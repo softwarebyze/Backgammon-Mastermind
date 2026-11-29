@@ -7,6 +7,7 @@ import {
   bearOffCheckerCenterY,
   bearOffHalfHeight,
   bearOffHingeReserve,
+  bearOffSlabOffset,
   bearOffSlotTopInSection,
   bearOffStackLayout,
   bearOffTokenSize,
@@ -73,6 +74,12 @@ describe('bearOffStackLayout', () => {
       const { thickness, gap } = bearOffStackLayout({ ...opts, cubeInCorner });
       expect([thickness, gap]).toEqual([7, 1]);
     }
+    // A 390-wide phone's editor is shorter still: 7 px pieces overlap slightly rather than thinning.
+    const small = fitBoardToViewport(358, 334, { extraHeight: 36, checkerCap: 64 });
+    const tight = bearOffStackLayout({ ...layoutOpts(small, cubeCornerClearance(small.pointHeight)), cubeInCorner: true });
+    expect(tight.thickness).toBe(7);
+    expect(tight.gap).toBeLessThan(0);
+    expect(tight.start + bearOffSlabOffset(tight, 14) + 7 + BEAR_OFF_COUNT_HEIGHT).toBeLessThanOrEqual(bearOffHalfHeight(small.boardHeight, small.middleHeight) - BEAR_OFF_PADDING);
   });
 
   it('keeps one thickness on a tall tray and thins it only on a short one', () => {

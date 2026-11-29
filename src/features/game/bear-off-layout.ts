@@ -63,7 +63,7 @@ export type BearOffStackLayout = {
   /** Room from `start` to the count, past which the hinge stays clear. */
   available: number;
   thickness: number;
-  /** Even space between neighbouring checkers. */
+  /** Even space between neighbouring checkers; negative when they overlap on a very short tray. */
   gap: number;
 };
 
@@ -110,6 +110,11 @@ export function bearOffStackLayout(options: {
   // On smaller boards, such as the position editor, tighten the gap to 1 px before thinning below 7 px.
   if (thickness < BEAR_OFF_TIGHT_PIECE && preferred >= BEAR_OFF_TIGHT_PIECE && fits(BEAR_OFF_TIGHT_PIECE, 1)) {
     return { start, available, thickness: BEAR_OFF_TIGHT_PIECE, gap: 1 };
+  }
+  // Still too short for 6 px (a small phone's editor): keep 7 px and let pieces overlap by up to 2 px instead.
+  const overlapGap = (room - BEAR_OFF_MAX_CHECKERS * BEAR_OFF_TIGHT_PIECE) / (BEAR_OFF_MAX_CHECKERS - 1);
+  if (thickness < BEAR_OFF_TIGHT_PIECE - 1 && preferred >= BEAR_OFF_TIGHT_PIECE && overlapGap >= -2) {
+    return { start, available, thickness: BEAR_OFF_TIGHT_PIECE, gap: overlapGap };
   }
   if (!fits(thickness)) {
     // A very short tray: share what room there is, each gap half a checker.
