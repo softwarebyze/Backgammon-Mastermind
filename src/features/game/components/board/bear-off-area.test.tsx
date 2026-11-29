@@ -87,10 +87,10 @@ it('places the empty-tray placeholder at the outer edge, not mid-tray', () => {
   );
   const slots = screen.getAllByTestId('bear-off-empty-slot');
   expect(slots).toHaveLength(2);
-  const tops = slots.map(slot => StyleSheet.flatten(slot.props.style).top as number);
+  const edges = slots.map(slot => StyleSheet.flatten(slot.props.style) as { top: number; height: number });
   const halfHeight = (300 - 12) / 2;
-  // Black's empty slot is near the top; White's is near the bottom of its half.
-  expect(Math.min(...tops)).toBeLessThan(20);
-  expect(Math.max(...tops)).toBeGreaterThan(halfHeight - 40);
+  // Black's empty slot starts at the top; White's ends at the bottom of its half.
+  expect(Math.min(...edges.map(e => e.top))).toBeLessThan(20);
+  expect(Math.max(...edges.map(e => e.top + e.height))).toBeGreaterThan(halfHeight - 20);
   view.unmount();
 });

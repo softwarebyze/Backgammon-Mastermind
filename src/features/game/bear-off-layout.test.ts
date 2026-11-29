@@ -66,6 +66,15 @@ describe('bearOffStackLayout', () => {
     expect(black[14] + thickness + BEAR_OFF_COUNT_HEIGHT).toBeLessThanOrEqual(opts.halfHeight - BEAR_OFF_PADDING - bearOffHingeReserve(opts));
   });
 
+  it('keeps 7 px pieces with a 1 px gap on a smaller board such as the position editor', () => {
+    const base = fitBoardToViewport(396, 410, { extraHeight: 36, checkerCap: 64 });
+    const opts = layoutOpts(base, cubeCornerClearance(base.pointHeight));
+    for (const cubeInCorner of [false, true]) {
+      const { thickness, gap } = bearOffStackLayout({ ...opts, cubeInCorner });
+      expect([thickness, gap]).toEqual([7, 1]);
+    }
+  });
+
   it('keeps one thickness on a tall tray and thins it only on a short one', () => {
     const tall = bearOffStackLayout(layoutOpts({ ...TEST_DIMS, boardHeight: 400 }));
     expect(bearOffStackLayout(layoutOpts({ ...TEST_DIMS, boardHeight: 500 })).thickness).toBe(tall.thickness);

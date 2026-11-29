@@ -23,6 +23,8 @@ export function bearOffHalfHeight(boardHeight: number, middleHeight: number): nu
 const BEAR_OFF_PIECE_RATIO = 0.42;
 const BEAR_OFF_MAX_PIECE = 9;
 const BEAR_OFF_MIN_PIECE = 2;
+/** Thinnest piece kept with an even gap before a stack goes thinner. */
+const BEAR_OFF_TIGHT_PIECE = 7;
 
 /**
  * The cube's widest extent once tilted: narrower than the tray and inside its
@@ -99,10 +101,15 @@ export function bearOffStackLayout(options: {
   const flushRoom = Math.max(0, Math.floor(options.halfHeight - BEAR_OFF_PADDING - bearOffHingeReserve(options) - BEAR_OFF_COUNT_HEIGHT) - BEAR_OFF_PADDING);
   const cornerRoom = Math.max(0, Math.floor(options.halfHeight - BEAR_OFF_PADDING - BEAR_OFF_COUNT_HEIGHT) - (BEAR_OFF_PADDING + cornerReserve(options)));
   const room = Math.min(flushRoom, cornerRoom);
-  let thickness = Math.max(BEAR_OFF_MIN_PIECE, Math.min(BEAR_OFF_MAX_PIECE, Math.round(options.tokenSize * BEAR_OFF_PIECE_RATIO)));
-  const fits = (t: number) => stackLength(BEAR_OFF_MAX_CHECKERS, t, gapFor(t)) <= room;
+  const preferred = Math.max(BEAR_OFF_MIN_PIECE, Math.min(BEAR_OFF_MAX_PIECE, Math.round(options.tokenSize * BEAR_OFF_PIECE_RATIO)));
+  const fits = (t: number, gap = gapFor(t)) => stackLength(BEAR_OFF_MAX_CHECKERS, t, gap) <= room;
+  let thickness = preferred;
   while (thickness > BEAR_OFF_MIN_PIECE && !fits(thickness)) {
     thickness -= 1;
+  }
+  // On smaller boards, such as the position editor, tighten the gap to 1 px before thinning below 7 px.
+  if (thickness < BEAR_OFF_TIGHT_PIECE && preferred >= BEAR_OFF_TIGHT_PIECE && fits(BEAR_OFF_TIGHT_PIECE, 1)) {
+    return { start, available, thickness: BEAR_OFF_TIGHT_PIECE, gap: 1 };
   }
   if (!fits(thickness)) {
     // A very short tray: share what room there is, each gap half a checker.
