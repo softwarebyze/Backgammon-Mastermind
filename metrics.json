@@ -1,0 +1,3902 @@
+[
+  {
+    "name": "pr-portrait428-w0-b0",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 0 off. Black: 0 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 0,
+    "counts": [],
+    "fill": null,
+    "minPiece": null,
+    "minCount": null,
+    "minClearance": null,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-w1-b1",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A1%2C%22black%22%3A1%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 1 off. Black: 1 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 2,
+    "counts": [
+      "1",
+      "1"
+    ],
+    "uniqueH": [
+      7
+    ],
+    "fill": {
+      "half": 202,
+      "nBlack": 1,
+      "nWhite": 1,
+      "spanBlack": 7,
+      "spanWhite": 7,
+      "fillBlack": 0.035,
+      "fillWhite": 0.035,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 7,
+      "uniqueH": [
+        7
+      ]
+    },
+    "minPiece": 179.12,
+    "minCount": 166.12,
+    "minClearance": 166.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-w5-b5",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A5%2C%22black%22%3A5%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 5 off. Black: 5 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 10,
+    "counts": [
+      "5",
+      "5"
+    ],
+    "uniqueH": [
+      7
+    ],
+    "fill": {
+      "half": 202,
+      "nBlack": 5,
+      "nWhite": 5,
+      "spanBlack": 43,
+      "spanWhite": 43,
+      "fillBlack": 0.213,
+      "fillWhite": 0.213,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 7,
+      "uniqueH": [
+        7
+      ]
+    },
+    "minPiece": 143.12,
+    "minCount": 130.12,
+    "minClearance": 130.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-w7-b7-center",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 7 off. Black: 7 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      7
+    ],
+    "fill": {
+      "half": 202,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 61,
+      "spanWhite": 61,
+      "fillBlack": 0.302,
+      "fillWhite": 0.302,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 7,
+      "uniqueH": [
+        7
+      ]
+    },
+    "minPiece": 125.12,
+    "minCount": 112.12,
+    "minClearance": 112.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-w7-b7-white",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 7 off. Black: 7 off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      7
+    ],
+    "fill": {
+      "half": 202,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 61,
+      "spanWhite": 61,
+      "fillBlack": 0.302,
+      "fillWhite": 0.302,
+      "outerGapBlack": 4,
+      "outerGapWhite": 34,
+      "slabH": 7,
+      "uniqueH": [
+        7
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 66.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-w7-b7-black",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22black%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 215.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 215.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 7 off. Black: 7 off",
+    "cubeLabel": "Cube 2 · Black",
+    "dir": "ltr",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      7
+    ],
+    "fill": {
+      "half": 202,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 61,
+      "spanWhite": 61,
+      "fillBlack": 0.302,
+      "fillWhite": 0.302,
+      "outerGapBlack": 34,
+      "outerGapWhite": 4,
+      "slabH": 7,
+      "uniqueH": [
+        7
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 66.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-w14-b14-center",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 14 off. Black: 14 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 28,
+    "counts": [
+      "14",
+      "14"
+    ],
+    "uniqueH": [
+      7
+    ],
+    "fill": {
+      "half": 202,
+      "nBlack": 14,
+      "nWhite": 14,
+      "spanBlack": 124,
+      "spanWhite": 124,
+      "fillBlack": 0.614,
+      "fillWhite": 0.614,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 7,
+      "uniqueH": [
+        7
+      ]
+    },
+    "minPiece": 62.12,
+    "minCount": 49.12,
+    "minClearance": 49.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-cube-white-w15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A9%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-white",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 15 off. Black: 9 off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 24,
+    "counts": [
+      "9",
+      "15"
+    ],
+    "uniqueH": [
+      7
+    ],
+    "fill": {
+      "half": 202,
+      "nBlack": 9,
+      "nWhite": 15,
+      "spanBlack": 79,
+      "spanWhite": 133,
+      "fillBlack": 0.391,
+      "fillWhite": 0.658,
+      "outerGapBlack": 4,
+      "outerGapWhite": 34,
+      "slabH": 7,
+      "uniqueH": [
+        7
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 138.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-cube-black-b15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A9%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22black%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22black%22%2C%22turnOwner%22%3A%22black%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-black",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 215.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 215.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 9 off. Black: 15 off",
+    "cubeLabel": "Cube 2 · Black",
+    "dir": "ltr",
+    "slabs": 24,
+    "counts": [
+      "15",
+      "9"
+    ],
+    "uniqueH": [
+      7
+    ],
+    "fill": {
+      "half": 202,
+      "nBlack": 15,
+      "nWhite": 9,
+      "spanBlack": 133,
+      "spanWhite": 79,
+      "fillBlack": 0.658,
+      "fillWhite": 0.391,
+      "outerGapBlack": 34,
+      "outerGapWhite": 4,
+      "slabH": 7,
+      "uniqueH": [
+        7
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 138.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-center-w15-b15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A15%2C%22black%22%3A15%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 16,
+      "y": 232,
+      "w": 396,
+      "h": 410
+    },
+    "tray": {
+      "x": 376,
+      "y": 254,
+      "w": 32,
+      "h": 366
+    },
+    "cubeSlot": {
+      "x": 368,
+      "y": 413,
+      "w": 49,
+      "h": 49
+    },
+    "cubeFace": {
+      "x": 378.76,
+      "y": 423.76,
+      "w": 27.48,
+      "h": 27.48
+    },
+    "trayLabel": "Bear off. White: 15 off. Black: 15 off",
+    "cubeLabel": "Doubling cube: 1. Cube owner: Centered",
+    "dir": "ltr",
+    "slabs": 30,
+    "counts": [
+      "15",
+      "15"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 183,
+      "nBlack": 15,
+      "nWhite": 15,
+      "spanBlack": 104,
+      "spanWhite": 104,
+      "fillBlack": 0.568,
+      "fillWhite": 0.568,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 60.76,
+    "minCount": 47.76,
+    "minClearance": 47.76,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait390-w7-b7-center",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 168,
+      "w": 390,
+      "h": 404
+    },
+    "tray": {
+      "x": 354,
+      "y": 190,
+      "w": 32,
+      "h": 360
+    },
+    "cubeSlot": {
+      "x": 357.27,
+      "y": 358.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 357.27,
+      "y": 358.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 7 off. Black: 7 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 180,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 48,
+      "spanWhite": 48,
+      "fillBlack": 0.267,
+      "fillWhite": 0.267,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 116.12,
+    "minCount": 103.12,
+    "minClearance": 103.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait390-w7-b7-white",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 168,
+      "w": 390,
+      "h": 404
+    },
+    "tray": {
+      "x": 354,
+      "y": 190,
+      "w": 32,
+      "h": 360
+    },
+    "cubeSlot": {
+      "x": 357.27,
+      "y": 520.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 357.27,
+      "y": 520.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 7 off. Black: 7 off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 180,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 48,
+      "spanWhite": 48,
+      "fillBlack": 0.267,
+      "fillWhite": 0.267,
+      "outerGapBlack": 4,
+      "outerGapWhite": 34,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 53.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait390-w14-b14-center",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 168,
+      "w": 390,
+      "h": 404
+    },
+    "tray": {
+      "x": 354,
+      "y": 190,
+      "w": 32,
+      "h": 360
+    },
+    "cubeSlot": {
+      "x": 357.27,
+      "y": 358.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 357.27,
+      "y": 358.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 14 off. Black: 14 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 28,
+    "counts": [
+      "14",
+      "14"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 180,
+      "nBlack": 14,
+      "nWhite": 14,
+      "spanBlack": 97,
+      "spanWhite": 97,
+      "fillBlack": 0.539,
+      "fillWhite": 0.539,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 67.12,
+    "minCount": 54.12,
+    "minClearance": 54.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait390-cube-white-w15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A9%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-white",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 168,
+      "w": 390,
+      "h": 404
+    },
+    "tray": {
+      "x": 354,
+      "y": 190,
+      "w": 32,
+      "h": 360
+    },
+    "cubeSlot": {
+      "x": 357.27,
+      "y": 520.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 357.27,
+      "y": 520.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 15 off. Black: 9 off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 24,
+    "counts": [
+      "9",
+      "15"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 180,
+      "nBlack": 9,
+      "nWhite": 15,
+      "spanBlack": 62,
+      "spanWhite": 104,
+      "fillBlack": 0.344,
+      "fillWhite": 0.578,
+      "outerGapBlack": 4,
+      "outerGapWhite": 34,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 109.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait390-cube-black-b15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A9%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22black%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22black%22%2C%22turnOwner%22%3A%22black%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-black",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 168,
+      "w": 390,
+      "h": 404
+    },
+    "tray": {
+      "x": 354,
+      "y": 190,
+      "w": 32,
+      "h": 360
+    },
+    "cubeSlot": {
+      "x": 357.27,
+      "y": 196.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 357.27,
+      "y": 196.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 9 off. Black: 15 off",
+    "cubeLabel": "Cube 2 · Black",
+    "dir": "ltr",
+    "slabs": 24,
+    "counts": [
+      "15",
+      "9"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 180,
+      "nBlack": 15,
+      "nWhite": 9,
+      "spanBlack": 104,
+      "spanWhite": 62,
+      "fillBlack": 0.578,
+      "fillWhite": 0.344,
+      "outerGapBlack": 34,
+      "outerGapWhite": 4,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 109.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait390-center-w15-b15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A15%2C%22black%22%3A15%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 16,
+      "y": 226,
+      "w": 358,
+      "h": 334
+    },
+    "tray": {
+      "x": 338,
+      "y": 248,
+      "w": 32,
+      "h": 290
+    },
+    "cubeSlot": {
+      "x": 330,
+      "y": 369,
+      "w": 48,
+      "h": 48
+    },
+    "cubeFace": {
+      "x": 340.81,
+      "y": 379.81,
+      "w": 26.38,
+      "h": 26.38
+    },
+    "trayLabel": "Bear off. White: 15 off. Black: 15 off",
+    "cubeLabel": "Doubling cube: 1. Cube owner: Centered",
+    "dir": "ltr",
+    "slabs": 30,
+    "counts": [
+      "15",
+      "15"
+    ],
+    "uniqueH": [
+      5
+    ],
+    "fill": {
+      "half": 145,
+      "nBlack": 15,
+      "nWhite": 15,
+      "spanBlack": 89,
+      "spanWhite": 89,
+      "fillBlack": 0.614,
+      "fillWhite": 0.614,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 5,
+      "uniqueH": [
+        5
+      ]
+    },
+    "minPiece": 38.81,
+    "minCount": 25.81,
+    "minClearance": 25.81,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-landscape-w0-b0",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 0.5,
+      "w": 379,
+      "h": 374
+    },
+    "tray": {
+      "x": 343,
+      "y": 22.5,
+      "w": 32,
+      "h": 330
+    },
+    "cubeSlot": {
+      "x": 346.27,
+      "y": 175.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 346.27,
+      "y": 175.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 0 off. Black: 0 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 0,
+    "counts": [],
+    "fill": null,
+    "minPiece": null,
+    "minCount": null,
+    "minClearance": null,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-landscape-w1-b1",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A1%2C%22black%22%3A1%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 0.5,
+      "w": 379,
+      "h": 374
+    },
+    "tray": {
+      "x": 343,
+      "y": 22.5,
+      "w": 32,
+      "h": 330
+    },
+    "cubeSlot": {
+      "x": 346.27,
+      "y": 175.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 346.27,
+      "y": 175.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 1 off. Black: 1 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 2,
+    "counts": [
+      "1",
+      "1"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 165,
+      "nBlack": 1,
+      "nWhite": 1,
+      "spanBlack": 6,
+      "spanWhite": 6,
+      "fillBlack": 0.036,
+      "fillWhite": 0.036,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 143.12,
+    "minCount": 130.12,
+    "minClearance": 130.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-landscape-w5-b5",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A5%2C%22black%22%3A5%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 0.5,
+      "w": 379,
+      "h": 374
+    },
+    "tray": {
+      "x": 343,
+      "y": 22.5,
+      "w": 32,
+      "h": 330
+    },
+    "cubeSlot": {
+      "x": 346.27,
+      "y": 175.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 346.27,
+      "y": 175.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 5 off. Black: 5 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 10,
+    "counts": [
+      "5",
+      "5"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 165,
+      "nBlack": 5,
+      "nWhite": 5,
+      "spanBlack": 34,
+      "spanWhite": 34,
+      "fillBlack": 0.206,
+      "fillWhite": 0.206,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 115.12,
+    "minCount": 102.12,
+    "minClearance": 102.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-landscape-w7-b7-center",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 0.5,
+      "w": 379,
+      "h": 374
+    },
+    "tray": {
+      "x": 343,
+      "y": 22.5,
+      "w": 32,
+      "h": 330
+    },
+    "cubeSlot": {
+      "x": 346.27,
+      "y": 175.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 346.27,
+      "y": 175.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 7 off. Black: 7 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 165,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 48,
+      "spanWhite": 48,
+      "fillBlack": 0.291,
+      "fillWhite": 0.291,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 101.12,
+    "minCount": 88.12,
+    "minClearance": 88.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-landscape-w7-b7-white",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 0.5,
+      "w": 379,
+      "h": 374
+    },
+    "tray": {
+      "x": 343,
+      "y": 22.5,
+      "w": 32,
+      "h": 330
+    },
+    "cubeSlot": {
+      "x": 346.27,
+      "y": 322.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 346.27,
+      "y": 322.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 7 off. Black: 7 off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 165,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 48,
+      "spanWhite": 48,
+      "fillBlack": 0.291,
+      "fillWhite": 0.291,
+      "outerGapBlack": 4,
+      "outerGapWhite": 34,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 53.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-landscape-w14-b14-center",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 0.5,
+      "w": 379,
+      "h": 374
+    },
+    "tray": {
+      "x": 343,
+      "y": 22.5,
+      "w": 32,
+      "h": 330
+    },
+    "cubeSlot": {
+      "x": 346.27,
+      "y": 175.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 346.27,
+      "y": 175.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 14 off. Black: 14 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 28,
+    "counts": [
+      "14",
+      "14"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 165,
+      "nBlack": 14,
+      "nWhite": 14,
+      "spanBlack": 97,
+      "spanWhite": 97,
+      "fillBlack": 0.588,
+      "fillWhite": 0.588,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 52.12,
+    "minCount": 39.12,
+    "minClearance": 39.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-landscape-cube-white-w15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A9%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-white",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 0.5,
+      "w": 379,
+      "h": 374
+    },
+    "tray": {
+      "x": 343,
+      "y": 22.5,
+      "w": 32,
+      "h": 330
+    },
+    "cubeSlot": {
+      "x": 346.27,
+      "y": 322.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 346.27,
+      "y": 322.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 15 off. Black: 9 off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 24,
+    "counts": [
+      "9",
+      "15"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 165,
+      "nBlack": 9,
+      "nWhite": 15,
+      "spanBlack": 62,
+      "spanWhite": 104,
+      "fillBlack": 0.376,
+      "fillWhite": 0.63,
+      "outerGapBlack": 4,
+      "outerGapWhite": 34,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 109.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-landscape-cube-black-b15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A9%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22black%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22black%22%2C%22turnOwner%22%3A%22black%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-black",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 0.5,
+      "w": 379,
+      "h": 374
+    },
+    "tray": {
+      "x": 343,
+      "y": 22.5,
+      "w": 32,
+      "h": 330
+    },
+    "cubeSlot": {
+      "x": 346.27,
+      "y": 28.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 346.27,
+      "y": 28.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 9 off. Black: 15 off",
+    "cubeLabel": "Cube 2 · Black",
+    "dir": "ltr",
+    "slabs": 24,
+    "counts": [
+      "15",
+      "9"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 165,
+      "nBlack": 15,
+      "nWhite": 9,
+      "spanBlack": 104,
+      "spanWhite": 62,
+      "fillBlack": 0.63,
+      "fillWhite": 0.376,
+      "outerGapBlack": 34,
+      "outerGapWhite": 4,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 109.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-landscape-center-w15-b15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A15%2C%22black%22%3A15%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 40,
+      "y": -475,
+      "w": 587,
+      "h": 476
+    },
+    "tray": {
+      "x": 583,
+      "y": -453,
+      "w": 40,
+      "h": 432
+    },
+    "cubeSlot": {
+      "x": 575,
+      "y": -265,
+      "w": 57,
+      "h": 57
+    },
+    "cubeFace": {
+      "x": 585.37,
+      "y": -254.63,
+      "w": 36.27,
+      "h": 36.27
+    },
+    "trayLabel": "Bear off. White: 15 off. Black: 15 off",
+    "cubeLabel": "Doubling cube: 1. Cube owner: Centered",
+    "dir": "ltr",
+    "slabs": 30,
+    "counts": [
+      "15",
+      "15"
+    ],
+    "uniqueH": [
+      8
+    ],
+    "fill": {
+      "half": 216,
+      "nBlack": 15,
+      "nWhite": 15,
+      "spanBlack": 148,
+      "spanWhite": 148,
+      "fillBlack": 0.685,
+      "fillWhite": 0.685,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 8,
+      "uniqueH": [
+        8
+      ]
+    },
+    "minPiece": 45.36,
+    "minCount": 32.36,
+    "minClearance": 32.36,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-ipad-w1-b1",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A1%2C%22black%22%3A1%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 128,
+      "y": 267,
+      "w": 768,
+      "h": 728
+    },
+    "tray": {
+      "x": 844,
+      "y": 289,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 853,
+      "y": 617,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 853,
+      "y": 617,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 1 off. Black: 1 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 2,
+    "counts": [
+      "1",
+      "1"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 1,
+      "nWhite": 1,
+      "spanBlack": 9,
+      "spanWhite": 9,
+      "fillBlack": 0.026,
+      "fillWhite": 0.026,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 315,
+    "minCount": 302,
+    "minClearance": 302,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-ipad-w7-b7-center",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 128,
+      "y": 267,
+      "w": 768,
+      "h": 728
+    },
+    "tray": {
+      "x": 844,
+      "y": 289,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 853,
+      "y": 617,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 853,
+      "y": 617,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 7 off. Black: 7 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 75,
+      "spanWhite": 75,
+      "fillBlack": 0.219,
+      "fillWhite": 0.219,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 249,
+    "minCount": 236,
+    "minClearance": 236,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-ipad-w7-b7-white",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 128,
+      "y": 267,
+      "w": 768,
+      "h": 728
+    },
+    "tray": {
+      "x": 844,
+      "y": 289,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 853,
+      "y": 937,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 853,
+      "y": 937,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 7 off. Black: 7 off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 75,
+      "spanWhite": 75,
+      "fillBlack": 0.219,
+      "fillWhite": 0.219,
+      "outerGapBlack": 4,
+      "outerGapWhite": 42,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 6,
+    "minCount": 82,
+    "minClearance": 6,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-ipad-w14-b14-center",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 128,
+      "y": 267,
+      "w": 768,
+      "h": 728
+    },
+    "tray": {
+      "x": 844,
+      "y": 289,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 853,
+      "y": 617,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 853,
+      "y": 617,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 14 off. Black: 14 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 28,
+    "counts": [
+      "14",
+      "14"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 14,
+      "nWhite": 14,
+      "spanBlack": 152,
+      "spanWhite": 152,
+      "fillBlack": 0.444,
+      "fillWhite": 0.444,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 172,
+    "minCount": 159,
+    "minClearance": 159,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-ipad-cube-white-w15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A9%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-white",
+    "lang": "en",
+    "board": {
+      "x": 128,
+      "y": 267,
+      "w": 768,
+      "h": 728
+    },
+    "tray": {
+      "x": 844,
+      "y": 289,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 853,
+      "y": 937,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 853,
+      "y": 937,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 15 off. Black: 9 off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 24,
+    "counts": [
+      "9",
+      "15"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 9,
+      "nWhite": 15,
+      "spanBlack": 97,
+      "spanWhite": 163,
+      "fillBlack": 0.284,
+      "fillWhite": 0.477,
+      "outerGapBlack": 4,
+      "outerGapWhite": 42,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 6,
+    "minCount": 170,
+    "minClearance": 6,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-ipad-cube-black-b15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A9%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22black%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22black%22%2C%22turnOwner%22%3A%22black%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-black",
+    "lang": "en",
+    "board": {
+      "x": 128,
+      "y": 267,
+      "w": 768,
+      "h": 728
+    },
+    "tray": {
+      "x": 844,
+      "y": 289,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 853,
+      "y": 297,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 853,
+      "y": 297,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 9 off. Black: 15 off",
+    "cubeLabel": "Cube 2 · Black",
+    "dir": "ltr",
+    "slabs": 24,
+    "counts": [
+      "15",
+      "9"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 15,
+      "nWhite": 9,
+      "spanBlack": 163,
+      "spanWhite": 97,
+      "fillBlack": 0.477,
+      "fillWhite": 0.284,
+      "outerGapBlack": 42,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 6,
+    "minCount": 170,
+    "minClearance": 6,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-ipad-center-w15-b15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A15%2C%22black%22%3A15%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 144,
+      "y": 225,
+      "w": 736,
+      "h": 766
+    },
+    "tray": {
+      "x": 825,
+      "y": 247,
+      "w": 51,
+      "h": 722
+    },
+    "cubeSlot": {
+      "x": 822,
+      "y": 580,
+      "w": 57,
+      "h": 57
+    },
+    "cubeFace": {
+      "x": 832.37,
+      "y": 590.37,
+      "w": 36.27,
+      "h": 36.27
+    },
+    "trayLabel": "Bear off. White: 15 off. Black: 15 off",
+    "cubeLabel": "Doubling cube: 1. Cube owner: Centered",
+    "dir": "ltr",
+    "slabs": 30,
+    "counts": [
+      "15",
+      "15"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 361,
+      "nBlack": 15,
+      "nWhite": 15,
+      "spanBlack": 163,
+      "spanWhite": 163,
+      "fillBlack": 0.452,
+      "fillWhite": 0.452,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 175.36,
+    "minCount": 162.36,
+    "minClearance": 162.36,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-ipad-land-w7-b7-center",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 148,
+      "w": 998,
+      "h": 728
+    },
+    "tray": {
+      "x": 946,
+      "y": 170,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 955,
+      "y": 498,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 955,
+      "y": 498,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 7 off. Black: 7 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 75,
+      "spanWhite": 75,
+      "fillBlack": 0.219,
+      "fillWhite": 0.219,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 249,
+    "minCount": 236,
+    "minClearance": 236,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-ipad-land-cube-white-w15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A9%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-white",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 148,
+      "w": 998,
+      "h": 728
+    },
+    "tray": {
+      "x": 946,
+      "y": 170,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 955,
+      "y": 818,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 955,
+      "y": 818,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 15 off. Black: 9 off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 24,
+    "counts": [
+      "9",
+      "15"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 9,
+      "nWhite": 15,
+      "spanBlack": 97,
+      "spanWhite": 163,
+      "fillBlack": 0.284,
+      "fillWhite": 0.477,
+      "outerGapBlack": 4,
+      "outerGapWhite": 42,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 6,
+    "minCount": 170,
+    "minClearance": 6,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-ipad-land-cube-black-b15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A9%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22black%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22black%22%2C%22turnOwner%22%3A%22black%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-black",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 148,
+      "w": 998,
+      "h": 728
+    },
+    "tray": {
+      "x": 946,
+      "y": 170,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 955,
+      "y": 178,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 955,
+      "y": 178,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 9 off. Black: 15 off",
+    "cubeLabel": "Cube 2 · Black",
+    "dir": "ltr",
+    "slabs": 24,
+    "counts": [
+      "15",
+      "9"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 15,
+      "nWhite": 9,
+      "spanBlack": 163,
+      "spanWhite": 97,
+      "fillBlack": 0.477,
+      "fillWhite": 0.284,
+      "outerGapBlack": 42,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 6,
+    "minCount": 170,
+    "minClearance": 6,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-ipad-land-center-w15-b15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A15%2C%22black%22%3A15%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 16,
+      "y": 109,
+      "w": 990,
+      "h": 916
+    },
+    "tray": {
+      "x": 938,
+      "y": 131,
+      "w": 64,
+      "h": 872
+    },
+    "cubeSlot": {
+      "x": 942,
+      "y": 539,
+      "w": 57,
+      "h": 57
+    },
+    "cubeFace": {
+      "x": 952.37,
+      "y": 549.37,
+      "w": 36.27,
+      "h": 36.27
+    },
+    "trayLabel": "Bear off. White: 15 off. Black: 15 off",
+    "cubeLabel": "Doubling cube: 1. Cube owner: Centered",
+    "dir": "ltr",
+    "slabs": 30,
+    "counts": [
+      "15",
+      "15"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 436,
+      "nBlack": 15,
+      "nWhite": 15,
+      "spanBlack": 163,
+      "spanWhite": 163,
+      "fillBlack": 0.374,
+      "fillWhite": 0.374,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 250.36,
+    "minCount": 237.36,
+    "minClearance": 237.36,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-ipad-land-w14-b14-center",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 148,
+      "w": 998,
+      "h": 728
+    },
+    "tray": {
+      "x": 946,
+      "y": 170,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 955,
+      "y": 498,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 955,
+      "y": 498,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 14 off. Black: 14 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 28,
+    "counts": [
+      "14",
+      "14"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 14,
+      "nWhite": 14,
+      "spanBlack": 152,
+      "spanWhite": 152,
+      "fillBlack": 0.444,
+      "fillWhite": 0.444,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 172,
+    "minCount": 159,
+    "minClearance": 159,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-desktop-w1-b1",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A3%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A1%2C%22black%22%3A1%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 36,
+      "y": 86,
+      "w": 1000,
+      "h": 728
+    },
+    "tray": {
+      "x": 984,
+      "y": 108,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 993,
+      "y": 436,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 993,
+      "y": 436,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 1 off. Black: 1 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 2,
+    "counts": [
+      "1",
+      "1"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 1,
+      "nWhite": 1,
+      "spanBlack": 9,
+      "spanWhite": 9,
+      "fillBlack": 0.026,
+      "fillWhite": 0.026,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 315,
+    "minCount": 302,
+    "minClearance": 302,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-desktop-w5-b5",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A5%2C%22black%22%3A5%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 36,
+      "y": 86,
+      "w": 1000,
+      "h": 728
+    },
+    "tray": {
+      "x": 984,
+      "y": 108,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 993,
+      "y": 436,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 993,
+      "y": 436,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 5 off. Black: 5 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 10,
+    "counts": [
+      "5",
+      "5"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 5,
+      "nWhite": 5,
+      "spanBlack": 53,
+      "spanWhite": 53,
+      "fillBlack": 0.155,
+      "fillWhite": 0.155,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 271,
+    "minCount": 258,
+    "minClearance": 258,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-desktop-w7-b7-center",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 36,
+      "y": 86,
+      "w": 1000,
+      "h": 728
+    },
+    "tray": {
+      "x": 984,
+      "y": 108,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 993,
+      "y": 436,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 993,
+      "y": 436,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 7 off. Black: 7 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 75,
+      "spanWhite": 75,
+      "fillBlack": 0.219,
+      "fillWhite": 0.219,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 249,
+    "minCount": 236,
+    "minClearance": 236,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-desktop-w7-b7-white",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 36,
+      "y": 86,
+      "w": 1000,
+      "h": 728
+    },
+    "tray": {
+      "x": 984,
+      "y": 108,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 993,
+      "y": 756,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 993,
+      "y": 756,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 7 off. Black: 7 off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 75,
+      "spanWhite": 75,
+      "fillBlack": 0.219,
+      "fillWhite": 0.219,
+      "outerGapBlack": 4,
+      "outerGapWhite": 42,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 6,
+    "minCount": 82,
+    "minClearance": 6,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-desktop-w14-b14-center",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 36,
+      "y": 86,
+      "w": 1000,
+      "h": 728
+    },
+    "tray": {
+      "x": 984,
+      "y": 108,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 993,
+      "y": 436,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 993,
+      "y": 436,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 14 off. Black: 14 off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 28,
+    "counts": [
+      "14",
+      "14"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 14,
+      "nWhite": 14,
+      "spanBlack": 152,
+      "spanWhite": 152,
+      "fillBlack": 0.444,
+      "fillWhite": 0.444,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 172,
+    "minCount": 159,
+    "minClearance": 159,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-desktop-cube-white-w15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A9%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-white",
+    "lang": "en",
+    "board": {
+      "x": 36,
+      "y": 86,
+      "w": 1000,
+      "h": 728
+    },
+    "tray": {
+      "x": 984,
+      "y": 108,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 993,
+      "y": 756,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 993,
+      "y": 756,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 15 off. Black: 9 off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 24,
+    "counts": [
+      "9",
+      "15"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 9,
+      "nWhite": 15,
+      "spanBlack": 97,
+      "spanWhite": 163,
+      "fillBlack": 0.284,
+      "fillWhite": 0.477,
+      "outerGapBlack": 4,
+      "outerGapWhite": 42,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 6,
+    "minCount": 170,
+    "minClearance": 6,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-desktop-cube-black-b15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A9%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22black%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22black%22%2C%22turnOwner%22%3A%22black%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-black",
+    "lang": "en",
+    "board": {
+      "x": 36,
+      "y": 86,
+      "w": 1000,
+      "h": 728
+    },
+    "tray": {
+      "x": 984,
+      "y": 108,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 993,
+      "y": 116,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 993,
+      "y": 116,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off. White: 9 off. Black: 15 off",
+    "cubeLabel": "Cube 2 · Black",
+    "dir": "ltr",
+    "slabs": 24,
+    "counts": [
+      "15",
+      "9"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 342,
+      "nBlack": 15,
+      "nWhite": 9,
+      "spanBlack": 163,
+      "spanWhite": 97,
+      "fillBlack": 0.477,
+      "fillWhite": 0.284,
+      "outerGapBlack": 42,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 6,
+    "minCount": 170,
+    "minClearance": 6,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-desktop-center-w15-b15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A15%2C%22black%22%3A15%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 16,
+      "y": 109,
+      "w": 1064,
+      "h": 792
+    },
+    "tray": {
+      "x": 1012,
+      "y": 131,
+      "w": 64,
+      "h": 748
+    },
+    "cubeSlot": {
+      "x": 1016,
+      "y": 477,
+      "w": 57,
+      "h": 57
+    },
+    "cubeFace": {
+      "x": 1026.37,
+      "y": 487.37,
+      "w": 36.27,
+      "h": 36.27
+    },
+    "trayLabel": "Bear off. White: 15 off. Black: 15 off",
+    "cubeLabel": "Doubling cube: 1. Cube owner: Centered",
+    "dir": "ltr",
+    "slabs": 30,
+    "counts": [
+      "15",
+      "15"
+    ],
+    "uniqueH": [
+      9
+    ],
+    "fill": {
+      "half": 374,
+      "nBlack": 15,
+      "nWhite": 15,
+      "spanBlack": 163,
+      "spanWhite": 163,
+      "fillBlack": 0.436,
+      "fillWhite": 0.436,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 9,
+      "uniqueH": [
+        9
+      ]
+    },
+    "minPiece": 188.36,
+    "minCount": 175.36,
+    "minClearance": 175.36,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-rtl-ar-w7-white",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "ar",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "إخراج الحجر. الأبيض: 7 خارج. الأسود: 7 خارج",
+    "cubeLabel": "المكعب 2 · الأبيض",
+    "dir": "rtl",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      7
+    ],
+    "fill": {
+      "half": 202,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 61,
+      "spanWhite": 61,
+      "fillBlack": 0.302,
+      "fillWhite": 0.302,
+      "outerGapBlack": 4,
+      "outerGapWhite": 34,
+      "slabH": 7,
+      "uniqueH": [
+        7
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 66.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-rtl-he-w7-white",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "he",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "הוצאת כלי. לבן: 7 בחוץ. שחור: 7 בחוץ",
+    "cubeLabel": "קובייה 2 · לבן",
+    "dir": "rtl",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      7
+    ],
+    "fill": {
+      "half": 202,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 61,
+      "spanWhite": 61,
+      "fillBlack": 0.302,
+      "fillWhite": 0.302,
+      "outerGapBlack": 4,
+      "outerGapWhite": 34,
+      "slabH": 7,
+      "uniqueH": [
+        7
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 66.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-rtl-ar-cube-white-w15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A9%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-white",
+    "lang": "ar",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "إخراج الحجر. الأبيض: 15 خارج. الأسود: 9 خارج",
+    "cubeLabel": "المكعب 2 · الأبيض",
+    "dir": "rtl",
+    "slabs": 24,
+    "counts": [
+      "9",
+      "15"
+    ],
+    "uniqueH": [
+      7
+    ],
+    "fill": {
+      "half": 202,
+      "nBlack": 9,
+      "nWhite": 15,
+      "spanBlack": 79,
+      "spanWhite": 133,
+      "fillBlack": 0.391,
+      "fillWhite": 0.658,
+      "outerGapBlack": 4,
+      "outerGapWhite": 34,
+      "slabH": 7,
+      "uniqueH": [
+        7
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 138.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-rtl-he-cube-white-w15",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A9%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "bearoff-white",
+    "lang": "he",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "הוצאת כלי. לבן: 15 בחוץ. שחור: 9 בחוץ",
+    "cubeLabel": "קובייה 2 · לבן",
+    "dir": "rtl",
+    "slabs": 24,
+    "counts": [
+      "9",
+      "15"
+    ],
+    "uniqueH": [
+      7
+    ],
+    "fill": {
+      "half": 202,
+      "nBlack": 9,
+      "nWhite": 15,
+      "spanBlack": 79,
+      "spanWhite": 133,
+      "fillBlack": 0.391,
+      "fillWhite": 0.658,
+      "outerGapBlack": 4,
+      "outerGapWhite": 34,
+      "slabH": 7,
+      "uniqueH": [
+        7
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 138.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-editor-center-w14",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": false,
+    "mode": "editor",
+    "lang": "en",
+    "board": {
+      "x": 16,
+      "y": 246,
+      "w": 396,
+      "h": 410
+    },
+    "tray": {
+      "x": 376,
+      "y": 268,
+      "w": 32,
+      "h": 366
+    },
+    "cubeSlot": {
+      "x": 368,
+      "y": 427,
+      "w": 49,
+      "h": 49
+    },
+    "cubeFace": {
+      "x": 378.76,
+      "y": 437.76,
+      "w": 27.48,
+      "h": 27.48
+    },
+    "trayLabel": "Bear off. White: 14 off. Black: 14 off",
+    "cubeLabel": "Doubling cube: 1. Cube owner: Centered",
+    "dir": "ltr",
+    "slabs": 28,
+    "counts": [
+      "14",
+      "14"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 183,
+      "nBlack": 14,
+      "nWhite": 14,
+      "spanBlack": 97,
+      "spanWhite": 97,
+      "fillBlack": 0.53,
+      "fillWhite": 0.53,
+      "outerGapBlack": 4,
+      "outerGapWhite": 4,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 67.76,
+    "minCount": 54.76,
+    "minClearance": 54.76,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-editor-cube-white-w14",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": false,
+    "mode": "editor",
+    "lang": "en",
+    "board": {
+      "x": 16,
+      "y": 246,
+      "w": 396,
+      "h": 410
+    },
+    "tray": {
+      "x": 376,
+      "y": 268,
+      "w": 32,
+      "h": 366
+    },
+    "cubeSlot": {
+      "x": 368,
+      "y": 592,
+      "w": 49,
+      "h": 49
+    },
+    "cubeFace": {
+      "x": 378.76,
+      "y": 602.76,
+      "w": 27.48,
+      "h": 27.48
+    },
+    "trayLabel": "Bear off. White: 14 off. Black: 14 off",
+    "cubeLabel": "Doubling cube: 2. Cube owner: White",
+    "dir": "ltr",
+    "slabs": 28,
+    "counts": [
+      "14",
+      "14"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 183,
+      "nBlack": 14,
+      "nWhite": 14,
+      "spanBlack": 97,
+      "spanWhite": 97,
+      "fillBlack": 0.53,
+      "fillWhite": 0.53,
+      "outerGapBlack": 4,
+      "outerGapWhite": 34,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 2.76,
+    "minCount": 100.76,
+    "minClearance": 2.76,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-editor-cube-black-w14",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22black%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": false,
+    "mode": "editor",
+    "lang": "en",
+    "board": {
+      "x": 16,
+      "y": 246,
+      "w": 396,
+      "h": 410
+    },
+    "tray": {
+      "x": 376,
+      "y": 268,
+      "w": 32,
+      "h": 366
+    },
+    "cubeSlot": {
+      "x": 368,
+      "y": 262,
+      "w": 49,
+      "h": 49
+    },
+    "cubeFace": {
+      "x": 378.76,
+      "y": 272.76,
+      "w": 27.48,
+      "h": 27.48
+    },
+    "trayLabel": "Bear off. White: 14 off. Black: 14 off",
+    "cubeLabel": "Doubling cube: 2. Cube owner: Black",
+    "dir": "ltr",
+    "slabs": 28,
+    "counts": [
+      "14",
+      "14"
+    ],
+    "uniqueH": [
+      6
+    ],
+    "fill": {
+      "half": 183,
+      "nBlack": 14,
+      "nWhite": 14,
+      "spanBlack": 97,
+      "spanWhite": 97,
+      "fillBlack": 0.53,
+      "fillWhite": 0.53,
+      "outerGapBlack": 34,
+      "outerGapWhite": 4,
+      "slabH": 6,
+      "uniqueH": [
+        6
+      ]
+    },
+    "minPiece": 1.76,
+    "minCount": 99.76,
+    "minClearance": 1.76,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "pr-portrait428-editor-then-play-w7",
+    "url": "https://backgammon-mastermind-mk9stctbp-softwarebyzes-projects.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "editor-then-play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 583.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off. White: 7 off. Black: 7 off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 14,
+    "counts": [
+      "7",
+      "7"
+    ],
+    "uniqueH": [
+      7
+    ],
+    "fill": {
+      "half": 202,
+      "nBlack": 7,
+      "nWhite": 7,
+      "spanBlack": 61,
+      "spanWhite": 61,
+      "fillBlack": 0.302,
+      "fillWhite": 0.302,
+      "outerGapBlack": 4,
+      "outerGapWhite": 34,
+      "slabH": 7,
+      "uniqueH": [
+        7
+      ]
+    },
+    "minPiece": 4.12,
+    "minCount": 66.12,
+    "minClearance": 4.12,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "prod-portrait428-w7-b7-center",
+    "url": "https://backgammon-mastermind.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 0,
+    "counts": [],
+    "fill": null,
+    "minPiece": null,
+    "minCount": null,
+    "minClearance": null,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "prod-portrait428-w14-b14-center",
+    "url": "https://backgammon-mastermind.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 399.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 0,
+    "counts": [],
+    "fill": null,
+    "minPiece": null,
+    "minCount": null,
+    "minClearance": null,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "prod-portrait428-cube-white-w15",
+    "url": "https://backgammon-mastermind.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A9%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 579.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 579.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 0,
+    "counts": [],
+    "fill": null,
+    "minPiece": null,
+    "minCount": null,
+    "minClearance": null,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "prod-portrait390-w7-b7-center",
+    "url": "https://backgammon-mastermind.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 168,
+      "w": 390,
+      "h": 404
+    },
+    "tray": {
+      "x": 354,
+      "y": 190,
+      "w": 32,
+      "h": 360
+    },
+    "cubeSlot": {
+      "x": 357.27,
+      "y": 358.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 357.27,
+      "y": 358.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 0,
+    "counts": [],
+    "fill": null,
+    "minPiece": null,
+    "minCount": null,
+    "minClearance": null,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "prod-landscape-w7-b7-center",
+    "url": "https://backgammon-mastermind.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 0.5,
+      "w": 379,
+      "h": 374
+    },
+    "tray": {
+      "x": 343,
+      "y": 22.5,
+      "w": 32,
+      "h": 330
+    },
+    "cubeSlot": {
+      "x": 346.27,
+      "y": 175.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 346.27,
+      "y": 175.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 0,
+    "counts": [],
+    "fill": null,
+    "minPiece": null,
+    "minCount": null,
+    "minClearance": null,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "prod-landscape-cube-white-w15",
+    "url": "https://backgammon-mastermind.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A9%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B1%2C2%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 0.5,
+      "w": 379,
+      "h": 374
+    },
+    "tray": {
+      "x": 343,
+      "y": 22.5,
+      "w": 32,
+      "h": 330
+    },
+    "cubeSlot": {
+      "x": 346.27,
+      "y": 318.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 346.27,
+      "y": 318.62,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "Bear off",
+    "cubeLabel": "Cube 2 · White",
+    "dir": "ltr",
+    "slabs": 0,
+    "counts": [],
+    "fill": null,
+    "minPiece": null,
+    "minCount": null,
+    "minClearance": null,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "prod-ipad-w7-b7-center",
+    "url": "https://backgammon-mastermind.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 128,
+      "y": 267,
+      "w": 768,
+      "h": 728
+    },
+    "tray": {
+      "x": 844,
+      "y": 289,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 853,
+      "y": 617,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 853,
+      "y": 617,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 0,
+    "counts": [],
+    "fill": null,
+    "minPiece": null,
+    "minCount": null,
+    "minClearance": null,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "prod-ipad-land-w7-b7-center",
+    "url": "https://backgammon-mastermind.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 0,
+      "y": 148,
+      "w": 998,
+      "h": 728
+    },
+    "tray": {
+      "x": 946,
+      "y": 170,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 955,
+      "y": 498,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 955,
+      "y": 498,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 0,
+    "counts": [],
+    "fill": null,
+    "minPiece": null,
+    "minCount": null,
+    "minClearance": null,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "prod-desktop-w7-b7-center",
+    "url": "https://backgammon-mastermind.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A0%2C%22cubeOwner%22%3Anull%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "en",
+    "board": {
+      "x": 36,
+      "y": 86,
+      "w": 1000,
+      "h": 728
+    },
+    "tray": {
+      "x": 984,
+      "y": 108,
+      "w": 48,
+      "h": 684
+    },
+    "cubeSlot": {
+      "x": 993,
+      "y": 436,
+      "w": 30,
+      "h": 28
+    },
+    "cubeFace": {
+      "x": 993,
+      "y": 436,
+      "w": 30,
+      "h": 28
+    },
+    "trayLabel": "Bear off",
+    "cubeLabel": "Cube 1 · Center",
+    "dir": "ltr",
+    "slabs": 0,
+    "counts": [],
+    "fill": null,
+    "minPiece": null,
+    "minCount": null,
+    "minClearance": null,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "prod-portrait428-rtl-ar-w7-white",
+    "url": "https://backgammon-mastermind.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A2%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A7%2C%22black%22%3A7%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": true,
+    "mode": "play",
+    "lang": "ar",
+    "board": {
+      "x": 0,
+      "y": 187,
+      "w": 428,
+      "h": 448
+    },
+    "tray": {
+      "x": 392,
+      "y": 209,
+      "w": 32,
+      "h": 404
+    },
+    "cubeSlot": {
+      "x": 395.27,
+      "y": 579.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "cubeFace": {
+      "x": 395.27,
+      "y": 579.12,
+      "w": 25.45,
+      "h": 23.76
+    },
+    "trayLabel": "إخراج الحجر",
+    "cubeLabel": "المكعب 2 · الأبيض",
+    "dir": "rtl",
+    "slabs": 0,
+    "counts": [],
+    "fill": null,
+    "minPiece": null,
+    "minCount": null,
+    "minClearance": null,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  },
+  {
+    "name": "prod-portrait428-editor-cube-white-w14",
+    "url": "https://backgammon-mastermind.vercel.app/position?data=%7B%22version%22%3A1%2C%22points%22%3A%5B%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22white%22%2C%22count%22%3A1%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3Anull%2C%22count%22%3A0%7D%2C%7B%22player%22%3A%22black%22%2C%22count%22%3A1%7D%5D%2C%22bar%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22borneOff%22%3A%7B%22white%22%3A14%2C%22black%22%3A14%7D%2C%22currentPlayer%22%3A%22white%22%2C%22dice%22%3A%5B0%2C0%5D%2C%22context%22%3A%7B%22cubeExponent%22%3A1%2C%22cubeOwner%22%3A%22white%22%2C%22turnOwner%22%3A%22white%22%2C%22matchLength%22%3A0%2C%22scores%22%3A%7B%22white%22%3A0%2C%22black%22%3A0%7D%2C%22crawford%22%3Afalse%2C%22jacoby%22%3Afalse%2C%22beavers%22%3Afalse%2C%22maxCube%22%3A10%2C%22gameState%22%3A1%2C%22resignation%22%3A0%2C%22doubleAction%22%3A%22%22%7D%7D",
+    "errors": [],
+    "played": false,
+    "mode": "editor",
+    "lang": "en",
+    "board": {
+      "x": 16,
+      "y": 246,
+      "w": 396,
+      "h": 410
+    },
+    "tray": {
+      "x": 376,
+      "y": 268,
+      "w": 32,
+      "h": 366
+    },
+    "cubeSlot": {
+      "x": 368,
+      "y": 588,
+      "w": 49,
+      "h": 49
+    },
+    "cubeFace": {
+      "x": 378.76,
+      "y": 598.76,
+      "w": 27.48,
+      "h": 27.48
+    },
+    "trayLabel": "Bear off",
+    "cubeLabel": "Doubling cube: 2. Cube owner: White",
+    "dir": "ltr",
+    "slabs": 0,
+    "counts": [],
+    "fill": null,
+    "minPiece": null,
+    "minCount": null,
+    "minClearance": null,
+    "overlaps": {
+      "pieces": 0,
+      "counts": 0
+    }
+  }
+]
