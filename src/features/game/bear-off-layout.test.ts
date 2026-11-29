@@ -48,14 +48,18 @@ function tops(dims: BoardDimensions, player: 'black' | 'white', opts = layoutOpt
 
 describe('bearOffStackLayout', () => {
   it('stacks 15 evenly spaced checkers flush from the outer edge, clear of the count and the centred cube', () => {
-    // The 428x926 phone portrait game board.
+    // The 428x926 phone portrait game board. 15 at 9 px plus a corner cube
+    // do not fit, so both halves stay at 7 px whether or not anyone owns it.
     const dims = { ...TEST_DIMS, boardHeight: 404, checkerSize: 27, bearOffWidth: 32 };
     const opts = layoutOpts(dims, 36);
     const { thickness, gap } = bearOffStackLayout(opts);
     const black = tops(dims, 'black', opts);
     const steps = black.slice(1).map((top, i) => top - black[i]);
+    const owned = bearOffStackLayout(layoutOpts(dims, 36, true));
 
-    expect([thickness, gap]).toEqual([9, 2]);
+    expect([thickness, gap]).toEqual([7, 2]);
+    expect([owned.thickness, owned.gap]).toEqual([thickness, gap]);
+    expect(owned.start).toBeGreaterThan(BEAR_OFF_PADDING);
     expect(new Set(steps)).toEqual(new Set([thickness + gap]));
     expect(black[0]).toBe(BEAR_OFF_PADDING);
     expect(tops(dims, 'white', opts)[0] + thickness).toBe(opts.halfHeight - BEAR_OFF_PADDING);

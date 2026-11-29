@@ -76,9 +76,11 @@ const gapFor = (thickness: number) => (thickness >= 7 ? 2 : 1);
  * whatever the count, evenly spaced, stacked flush from the tray's outer edge
  * toward the hinge. When this half's player owns the cube it sits in that
  * outer corner, as in XG, and the stack starts just past it (the hinge is
- * then free). Checkers only get thinner on a half too short for 15 at the
- * preferred thickness. Whole pixels so edges stay crisp, except on trays too
- * short for 15 of the minimum thickness.
+ * then free). Thickness is the largest size that still fits 15 in both
+ * positions, so pieces never change size when the cube is taken. They only
+ * get thinner on a half too short for 15 at the preferred thickness. Whole
+ * pixels so edges stay crisp, except on trays too short for 15 of the
+ * minimum thickness.
  */
 export function bearOffStackLayout(options: {
   halfHeight: number;
@@ -92,14 +94,19 @@ export function bearOffStackLayout(options: {
   const start = BEAR_OFF_PADDING + (options.cubeInCorner ? cornerReserve(options) : 0);
   const hinge = options.cubeInCorner ? 0 : bearOffHingeReserve(options);
   const available = Math.max(0, Math.floor(options.halfHeight - BEAR_OFF_PADDING - hinge - BEAR_OFF_COUNT_HEIGHT) - start);
+  // The tighter of a centred cube and one in this corner, so thickness is
+  // stable when the cube is taken. A board with no cube has no reserve.
+  const flushRoom = Math.max(0, Math.floor(options.halfHeight - BEAR_OFF_PADDING - bearOffHingeReserve(options) - BEAR_OFF_COUNT_HEIGHT) - BEAR_OFF_PADDING);
+  const cornerRoom = Math.max(0, Math.floor(options.halfHeight - BEAR_OFF_PADDING - BEAR_OFF_COUNT_HEIGHT) - (BEAR_OFF_PADDING + cornerReserve(options)));
+  const room = Math.min(flushRoom, cornerRoom);
   let thickness = Math.max(BEAR_OFF_MIN_PIECE, Math.min(BEAR_OFF_MAX_PIECE, Math.round(options.tokenSize * BEAR_OFF_PIECE_RATIO)));
-  const fits = (t: number) => stackLength(BEAR_OFF_MAX_CHECKERS, t, gapFor(t)) <= available;
+  const fits = (t: number) => stackLength(BEAR_OFF_MAX_CHECKERS, t, gapFor(t)) <= room;
   while (thickness > BEAR_OFF_MIN_PIECE && !fits(thickness)) {
     thickness -= 1;
   }
   if (!fits(thickness)) {
     // A very short tray: share what room there is, each gap half a checker.
-    const share = available / (BEAR_OFF_MAX_CHECKERS + (BEAR_OFF_MAX_CHECKERS - 1) / 2);
+    const share = room / (BEAR_OFF_MAX_CHECKERS + (BEAR_OFF_MAX_CHECKERS - 1) / 2);
     return { start, available, thickness: share, gap: share / 2 };
   }
   return { start, available, thickness, gap: gapFor(thickness) };
