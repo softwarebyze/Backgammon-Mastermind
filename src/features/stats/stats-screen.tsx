@@ -135,7 +135,7 @@ function RecentRow({ result, locale }: { result: GameResult; locale: string | un
   const kind = result.kind === 'single' ? null : translate(result.kind === 'gammon' ? 'stats.kind_gammon' : 'stats.kind_backgammon');
   const mode = translate(result.mode === 'vs-computer' ? 'stats.vs_computer_short' : 'stats.pass_and_play');
   const date = new Date(result.at).toLocaleDateString(locale, { month: 'short', day: 'numeric' });
-  const sub = [mode, kind, translate('stats.moves', { count: result.moves })].filter(Boolean).join(' · ');
+  const sub = [mode, kind, translate(result.moves === 1 ? 'stats.moves_one' : 'stats.moves_many', { count: result.moves })].filter(Boolean).join(' · ');
   return (
     <View style={styles.recentRow} accessible accessibilityLabel={`${title.text}. ${sub}. ${date}`}>
       {result.mode === 'vs-computer'
