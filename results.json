@@ -1,0 +1,433 @@
+{
+  "production": {
+    "homeLink": 0,
+    "settingsStats": 0,
+    "statsScreen": 0,
+    "url": "https://backgammon-mastermind.vercel.app/stats",
+    "body": "\n404\nOff the board\nThat page isn't part of Backgammon Mastermind. Head home to learn or start a game.\n\nBack to home",
+    "hasYourStats": false
+  },
+  "empty": {
+    "empty": true,
+    "playedTxt": "empty",
+    "wonTxt": "empty",
+    "streakTxt": "empty",
+    "recent0": null,
+    "ui": {
+      "vsText": null,
+      "recents": []
+    },
+    "storage": {
+      "raw": null,
+      "parsed": null,
+      "keys": [
+        "mmkv.default\\GAME_PREFERENCES",
+        "mmkv.default\\GAME_PREFERENCES_DICE_DOTS_V1",
+        "mmkv.default\\GAME_PREFERENCES_PLAY_DEFAULTS_V1",
+        "mmkv.default\\GAME_PREFERENCES_CONFIRM_MOVE_V1"
+      ]
+    },
+    "settingsStats": true,
+    "homeLink": 0
+  },
+  "humanDrop": {
+    "dropClicked": true,
+    "gameOver": {
+      "again": false,
+      "next": true,
+      "cap": "Computer wins 1 · Pass",
+      "statusW": "",
+      "statusB": "🏆 Winner",
+      "resign": false,
+      "over": true,
+      "ms": 4
+    },
+    "storageAfterGame": {
+      "vsComputer": {
+        "played": 1,
+        "whiteWins": 0,
+        "blackWins": 1,
+        "whiteGammons": 0,
+        "whiteBackgammons": 0,
+        "currentStreak": 0,
+        "bestStreak": 0
+      },
+      "passAndPlay": {
+        "played": 0,
+        "whiteWins": 0,
+        "blackWins": 0,
+        "whiteGammons": 0,
+        "whiteBackgammons": 0,
+        "currentStreak": 0,
+        "bestStreak": 0
+      },
+      "recent": [
+        {
+          "at": 1796020897095,
+          "mode": "vs-computer",
+          "winner": "black",
+          "kind": "single",
+          "moves": 0
+        }
+      ]
+    },
+    "stats": {
+      "empty": false,
+      "playedTxt": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nPlayed",
+      "wonTxt": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nWon",
+      "streakTxt": "Win streak: 0\nBest: 0",
+      "recent0": {
+        "at": 1796020897095,
+        "mode": "vs-computer",
+        "winner": "black",
+        "kind": "single",
+        "moves": 0
+      },
+      "ui": {
+        "vsText": "AGAINST THE COMPUTER 0 1 2 3 4 5 6 7 8 9 % Win rate 0 1 2 3 4 5 6 7 8 9 Played 0 1 2 3 4 5 6 7 8 9 Won 0 1 2 3 4 5 6 7 8 9 Lost  Win streak: 0 Best: 0",
+        "recents": [
+          " Loss vs Computer · 0 moves Nov 30",
+          "Loss vs Computer · 0 moves",
+          "vs Computer · 0 moves"
+        ]
+      },
+      "storage": {
+        "raw": "{\"vsComputer\":{\"played\":1,\"whiteWins\":0,\"blackWins\":1,\"whiteGammons\":0,\"whiteBackgammons\":0,\"currentStreak\":0,\"bestStreak\":0},\"passAndPlay\":{\"played\":0,\"whiteWins\":0,\"blackWins\":0,\"whiteGammons\":0,\"whiteBackgammons\":0,\"currentStreak\":0,\"bestStreak\":0},\"recent\":[{\"at\":1796020897095,\"mode\":\"vs-computer\",\"winner\":\"black\",\"kind\":\"single\",\"moves\":0}]}",
+        "parsed": {
+          "vsComputer": {
+            "played": 1,
+            "whiteWins": 0,
+            "blackWins": 1,
+            "whiteGammons": 0,
+            "whiteBackgammons": 0,
+            "currentStreak": 0,
+            "bestStreak": 0
+          },
+          "passAndPlay": {
+            "played": 0,
+            "whiteWins": 0,
+            "blackWins": 0,
+            "whiteGammons": 0,
+            "whiteBackgammons": 0,
+            "currentStreak": 0,
+            "bestStreak": 0
+          },
+          "recent": [
+            {
+              "at": 1796020897095,
+              "mode": "vs-computer",
+              "winner": "black",
+              "kind": "single",
+              "moves": 0
+            }
+          ]
+        },
+        "keys": [
+          "mmkv.default\\GAME_STATS_V1",
+          "mmkv.default\\ACTIVE_GAME_SESSION",
+          "mmkv.default\\GAME_PREFERENCES",
+          "mmkv.default\\GAME_PREFERENCES_DICE_DOTS_V1",
+          "mmkv.default\\GAME_PREFERENCES_PLAY_DEFAULTS_V1",
+          "mmkv.default\\GAME_PREFERENCES_CONFIRM_MOVE_V1"
+        ]
+      }
+    }
+  },
+  "computerDrop": {
+    "gameOver": {
+      "again": false,
+      "next": true,
+      "cap": "You win 1 · Pass",
+      "statusW": "🏆 Winner",
+      "statusB": "",
+      "resign": false,
+      "over": true,
+      "ms": 2
+    },
+    "caption": "You win 1 · Pass",
+    "ids": [
+      "game-toolbar",
+      "leave-game-button",
+      "header-undo-button",
+      "header-redo-button",
+      "save-position-button",
+      "game-settings-button",
+      "reset-game-button",
+      "game-board-slot",
+      "player-strip-black",
+      "player-name-black",
+      "pip-count-black",
+      "board-view",
+      "board-playing-surface",
+      "point-13",
+      "point-14",
+      "point-15",
+      "point-16",
+      "point-17",
+      "point-18",
+      "point-12",
+      "point-11",
+      "point-10",
+      "point-9",
+      "point-8",
+      "point-7",
+      "board-bar",
+      "point-19",
+      "point-20",
+      "point-21",
+      "point-22",
+      "point-23",
+      "point-24",
+      "point-6",
+      "point-5",
+      "point-4",
+      "point-3",
+      "point-2",
+      "point-1",
+      "board-cube-slot",
+      "match-cube",
+      "match-cube-owner-center",
+      "player-strip-white",
+      "player-name-white",
+      "player-status-white",
+      "pip-count-white",
+      "win-confetti",
+      "game-review-slot",
+      "history-turn-strip",
+      "history-cube-1",
+      "history-live",
+      "game-controls-layer",
+      "game-controls",
+      "game-action-slot",
+      "match-next",
+      "game-action-caption"
+    ],
+    "storageAfterGame": {
+      "vsComputer": {
+        "played": 1,
+        "whiteWins": 1,
+        "blackWins": 0,
+        "whiteGammons": 0,
+        "whiteBackgammons": 0,
+        "currentStreak": 1,
+        "bestStreak": 1
+      },
+      "passAndPlay": {
+        "played": 0,
+        "whiteWins": 0,
+        "blackWins": 0,
+        "whiteGammons": 0,
+        "whiteBackgammons": 0,
+        "currentStreak": 0,
+        "bestStreak": 0
+      },
+      "recent": [
+        {
+          "at": 1796020903483,
+          "mode": "vs-computer",
+          "winner": "white",
+          "kind": "single",
+          "moves": 0
+        }
+      ]
+    },
+    "stats": {
+      "empty": false,
+      "playedTxt": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nPlayed",
+      "wonTxt": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nWon",
+      "streakTxt": "Win streak: 1\nBest: 1",
+      "recent0": {
+        "at": 1796020903483,
+        "mode": "vs-computer",
+        "winner": "white",
+        "kind": "single",
+        "moves": 0
+      },
+      "ui": {
+        "vsText": "AGAINST THE COMPUTER 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 % Win rate 0 1 2 3 4 5 6 7 8 9 Played 0 1 2 3 4 5 6 7 8 9 Won 0 1 2 3 4 5 6 7 8 9 Lost  Win streak: 1 Best: 1  Share",
+        "recents": [
+          " Win vs Computer · 0 moves Nov 30",
+          "Win vs Computer · 0 moves",
+          "vs Computer · 0 moves"
+        ]
+      },
+      "storage": {
+        "raw": "{\"vsComputer\":{\"played\":1,\"whiteWins\":1,\"blackWins\":0,\"whiteGammons\":0,\"whiteBackgammons\":0,\"currentStreak\":1,\"bestStreak\":1},\"passAndPlay\":{\"played\":0,\"whiteWins\":0,\"blackWins\":0,\"whiteGammons\":0,\"whiteBackgammons\":0,\"currentStreak\":0,\"bestStreak\":0},\"recent\":[{\"at\":1796020903483,\"mode\":\"vs-computer\",\"winner\":\"white\",\"kind\":\"single\",\"moves\":0}]}",
+        "parsed": {
+          "vsComputer": {
+            "played": 1,
+            "whiteWins": 1,
+            "blackWins": 0,
+            "whiteGammons": 0,
+            "whiteBackgammons": 0,
+            "currentStreak": 1,
+            "bestStreak": 1
+          },
+          "passAndPlay": {
+            "played": 0,
+            "whiteWins": 0,
+            "blackWins": 0,
+            "whiteGammons": 0,
+            "whiteBackgammons": 0,
+            "currentStreak": 0,
+            "bestStreak": 0
+          },
+          "recent": [
+            {
+              "at": 1796020903483,
+              "mode": "vs-computer",
+              "winner": "white",
+              "kind": "single",
+              "moves": 0
+            }
+          ]
+        },
+        "keys": [
+          "mmkv.default\\GAME_STATS_V1",
+          "mmkv.default\\ACTIVE_GAME_SESSION",
+          "mmkv.default\\GAME_PREFERENCES",
+          "mmkv.default\\GAME_PREFERENCES_DICE_DOTS_V1",
+          "mmkv.default\\GAME_PREFERENCES_PLAY_DEFAULTS_V1",
+          "mmkv.default\\GAME_PREFERENCES_CONFIRM_MOVE_V1"
+        ]
+      }
+    }
+  },
+  "bearoff": {
+    "gameOver": {
+      "again": false,
+      "next": true,
+      "cap": "You win 1 · single",
+      "statusW": "🏆 Winner",
+      "statusB": "",
+      "resign": false,
+      "over": true,
+      "ms": 2
+    },
+    "storageAfterGame": {
+      "vsComputer": {
+        "played": 1,
+        "whiteWins": 1,
+        "blackWins": 0,
+        "whiteGammons": 0,
+        "whiteBackgammons": 0,
+        "currentStreak": 1,
+        "bestStreak": 1
+      },
+      "passAndPlay": {
+        "played": 0,
+        "whiteWins": 0,
+        "blackWins": 0,
+        "whiteGammons": 0,
+        "whiteBackgammons": 0,
+        "currentStreak": 0,
+        "bestStreak": 0
+      },
+      "recent": [
+        {
+          "at": 1796020908543,
+          "mode": "vs-computer",
+          "winner": "white",
+          "kind": "single",
+          "moves": 1
+        }
+      ]
+    },
+    "stats": {
+      "empty": false,
+      "playedTxt": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nPlayed",
+      "wonTxt": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nWon",
+      "streakTxt": "Win streak: 1\nBest: 1",
+      "recent0": {
+        "at": 1796020908543,
+        "mode": "vs-computer",
+        "winner": "white",
+        "kind": "single",
+        "moves": 1
+      },
+      "ui": {
+        "vsText": "AGAINST THE COMPUTER 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 % Win rate 0 1 2 3 4 5 6 7 8 9 Played 0 1 2 3 4 5 6 7 8 9 Won 0 1 2 3 4 5 6 7 8 9 Lost  Win streak: 1 Best: 1  Share",
+        "recents": [
+          " Win vs Computer · 1 moves Nov 30",
+          "Win vs Computer · 1 moves",
+          "vs Computer · 1 moves"
+        ]
+      },
+      "storage": {
+        "raw": "{\"vsComputer\":{\"played\":1,\"whiteWins\":1,\"blackWins\":0,\"whiteGammons\":0,\"whiteBackgammons\":0,\"currentStreak\":1,\"bestStreak\":1},\"passAndPlay\":{\"played\":0,\"whiteWins\":0,\"blackWins\":0,\"whiteGammons\":0,\"whiteBackgammons\":0,\"currentStreak\":0,\"bestStreak\":0},\"recent\":[{\"at\":1796020908543,\"mode\":\"vs-computer\",\"winner\":\"white\",\"kind\":\"single\",\"moves\":1}]}",
+        "parsed": {
+          "vsComputer": {
+            "played": 1,
+            "whiteWins": 1,
+            "blackWins": 0,
+            "whiteGammons": 0,
+            "whiteBackgammons": 0,
+            "currentStreak": 1,
+            "bestStreak": 1
+          },
+          "passAndPlay": {
+            "played": 0,
+            "whiteWins": 0,
+            "blackWins": 0,
+            "whiteGammons": 0,
+            "whiteBackgammons": 0,
+            "currentStreak": 0,
+            "bestStreak": 0
+          },
+          "recent": [
+            {
+              "at": 1796020908543,
+              "mode": "vs-computer",
+              "winner": "white",
+              "kind": "single",
+              "moves": 1
+            }
+          ]
+        },
+        "keys": [
+          "mmkv.default\\GAME_STATS_V1",
+          "mmkv.default\\ACTIVE_GAME_SESSION",
+          "mmkv.default\\GAME_PREFERENCES",
+          "mmkv.default\\GAME_PREFERENCES_DICE_DOTS_V1",
+          "mmkv.default\\GAME_PREFERENCES_PLAY_DEFAULTS_V1",
+          "mmkv.default\\GAME_PREFERENCES_CONFIRM_MOVE_V1"
+        ]
+      }
+    },
+    "afterReload": {
+      "empty": false,
+      "playedTxt": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nPlayed",
+      "storage": {
+        "vsComputer": {
+          "played": 1,
+          "whiteWins": 1,
+          "blackWins": 0,
+          "whiteGammons": 0,
+          "whiteBackgammons": 0,
+          "currentStreak": 1,
+          "bestStreak": 1
+        },
+        "passAndPlay": {
+          "played": 0,
+          "whiteWins": 0,
+          "blackWins": 0,
+          "whiteGammons": 0,
+          "whiteBackgammons": 0,
+          "currentStreak": 0,
+          "bestStreak": 0
+        },
+        "recent": [
+          {
+            "at": 1796020908543,
+            "mode": "vs-computer",
+            "winner": "white",
+            "kind": "single",
+            "moves": 1
+          }
+        ]
+      }
+    },
+    "homeLink": true,
+    "homeText": "\nYour stats\nWon 1 of 1\n"
+  }
+}
