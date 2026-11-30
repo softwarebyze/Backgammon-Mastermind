@@ -1,6 +1,7 @@
 import type { GameResult } from './stats';
 import { storage } from '@/lib/storage';
 import { createPositionState } from './create-position';
+import { createMatch, dropDouble, offerDouble } from './match';
 import {
   classifyWin,
   emptyStats,
@@ -41,6 +42,13 @@ describe('resultFromState', () => {
     expect(resultFromState(live, 10)).toBeNull();
     const done = { ...createPositionState({ borneOff: { white: 15, black: 3 } }), phase: 'game-over' as const, winner: 'white' as const };
     expect(resultFromState(done, 52, 99)).toEqual({ at: 99, mode: 'vs-computer', winner: 'white', kind: 'single', moves: 52 });
+  });
+
+  it('counts a dropped double as a single win whatever the board looks like', () => {
+    const opening = createPositionState({ useStandardSetup: true, match: createMatch(5) });
+    const dropped = dropDouble(offerDouble(opening, 0));
+    expect(dropped.phase).toBe('game-over');
+    expect(resultFromState(dropped, 0)?.kind).toBe('single');
   });
 });
 

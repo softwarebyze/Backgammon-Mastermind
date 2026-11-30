@@ -77,7 +77,9 @@ export function resultFromState(state: GameState, moves: number, at = Date.now()
   if (state.phase !== 'game-over' || !state.winner) {
     return null;
   }
-  return { at, mode: state.mode, winner: state.winner, kind: classifyWin(state, state.winner), moves };
+  // A dropped double ends the game before the board decides anything, so it is a single win.
+  const kind = state.match?.result?.kind === 'drop' ? 'single' : classifyWin(state, state.winner);
+  return { at, mode: state.mode, winner: state.winner, kind, moves };
 }
 
 function applyToMode(mode: ModeStats, result: GameResult): ModeStats {
