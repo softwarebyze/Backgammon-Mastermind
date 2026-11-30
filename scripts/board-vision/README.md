@@ -1,0 +1,111 @@
+# Offline board-vision synthetic fixtures
+
+This generator creates reproducible PNG images with exact checker labels. It does
+not call a service or download assets. It uses the existing game rules for legal
+random-game positions and an independent SVG renderer, then applies a perspective
+homography, bilinear sampling, lighting gradients, texture, blur and seeded noise.
+
+```sh
+pnpm exec tsx scripts/board-vision/generate.ts --count 100 --seed 4100 --split test --out /tmp/board-vision --fixtures
+pnpm exec tsx --test scripts/board-vision/render-checks.ts
+pnpm exec tsc -p scripts/board-vision/tsconfig.json
+```
+
+Use `--split train`, `validation`, or `test`. Defaults are 24 test samples, seed
+4100 and output `/tmp/backgammon-vision`. Keep generated corpora out of Git.
+`--fixtures` also writes six deliberately constructed edge cases, separately from
+the partitioned benchmark manifest: standard setup, bar, bearoff, tall stacks,
+low contrast and occlusion. Fixed edge cases must not be counted as independent
+held-out samples.
+
+## Label contract
+
+Each PNG has a matching JSON containing:
+
+- `version`, `seed`, `split`, `theme`, `scenario`, `source`, and `image`.
+- `width` and `height` in image pixels.
+- `corners` in image pixels: **top-left, top-right, bottom-right, bottom-left**
+  of the playable surface. The wooden frame is outside this quadrilateral.
+- `barRatio`: central bar width divided by playable-surface width (currently .08).
+- `boardAspect`: rectified physical width/height before camera perspective.
+- `position`: 25 point entries (index zero unused), bar, borne-off, current player,
+  and dice. Top points run **13–24 left to right**, bottom **12–1 left to right**.
+- `checkers`: projected centers and local approximate radii, color/player, point
+  or `white-bar` / `black-bar`, and visibility/overlap flags.
+- `recoverable`: false whenever checkers overlap or are occluded. This is a
+  conservative label about visual evidence, not a promise that detection works.
+- `warnings`: information not established by the photograph. In particular,
+  borne-off counts and current player are truth from simulation, not visible cues.
+
+Colors map light checkers to `white` and dark to `black`. No turn marker is drawn.
+Dice are drawn but cube and off trays are not. Do not treat missing detections as
+borne-off checkers.
+
+## Reproducibility and split integrity
+
+Each seed generates a legal sequence by rolling seeded dice and selecting from
+`getLegalMoves`. Samples stop before a game-winning move. Position content—not
+image seed—is hashed into a train/validation/test split, so identical checker
+positions cannot leak across splits even if reached by different games. The CLI
+also excludes duplicate positions within a batch. Theme palettes are disjoint
+across splits. Dice and turn do not enter the partition hash because they do not
+change checker recognition truth.
+
+After using a test batch to tune a detector, treat it as development data and
+create a new held-out seed range for the final report. Changing the generator or
+rules implementation can change images; record the Git revision alongside metrics.
+
+`renderSample(seed, split, scenario, optionalPosition)` is the programmatic API
+and returns `{png, metadata}`. It intentionally allows fixtures outside the CLI's
+partitioning policy; use the CLI manifest for benchmark split membership.
+
+A useful clean demo is `renderSample(11008, 'test', 'midgame')`: a legal varied
+30-checker position without overlapping stacks, bar checkers or borne-off pieces.
+
+## Limits
+
+This is **2D synthetic rendering with camera perspective**, not a physically based
+3D scene. It has soft checker shading, rings and shadows, but no true specular
+reflections, checker height/parallax, transparent dice, hands with articulated
+fingers, or real-world lens distortion. Tall stacks are compressed and overlap;
+the dataset explicitly flags those samples as not fully recoverable. Occlusion
+uses a simple hand-colored shape. Numeric stack labels and alternate screenshot
+UI layouts are not yet simulated. Simulated success alone does not establish
+accuracy on real photographs.
+
+Tests cover homography corner mapping/inversion, determinism, legal-simulation
+checker conservation, raster/label dimensions, checker projection, and explicit
+uncertainty for overlaps and occlusions.
+
+## Integrated importer and measured baseline
+
+In the app: **Set up a position → Import / export → Import a photo**.
+Choose a local photo, camera image, or bundled example. Mark the four inner board
+corners clockwise, adjust bar width, then detect. The review supports mirrored
+boards, 180° rotation, checker color swaps, and per-point/bar corrections. The user
+must choose who is on roll and explicitly confirm all counts, including borne-off
+checkers, before importing into the existing editor. Dice, cube, and match context
+must be entered separately. No image or inference request is sent to a service;
+the crop model and demo image ship with the app.
+
+The frozen seed-83000 batch (`evaluation.json`) contains 40 new legal positions:
+19/40 complete checker arrangements were exact. Of the 11 boards labelled as
+having neither overlap nor occlusion, 11/11 were exact. These small synthetic
+subsets are not a real-photo accuracy estimate. Ground-truth board corners and bar
+width were supplied, so this does not measure manual calibration error. Earlier
+seed-4100 fixtures were development data and are excluded from these figures.
+
+Three independently sourced images were also inspected locally: a Wikimedia
+physical board, an annotated GNU Backgammon screenshot, and a public-domain start
+position diagram. None was completely correct without review. Border handling
+helped, but false detections and hidden/overlapping checker counts remain. Their
+images are not included in the training corpus or repository. Sources:
+
+- https://commons.wikimedia.org/wiki/File:Backgammon_board.jpg
+- https://commons.wikimedia.org/wiki/File:Backgammon.jpg
+- https://commons.wikimedia.org/wiki/File:Bg-start.svg
+
+Automatic game recording is not implemented. It needs continuous local capture,
+frame stabilization, hand/occlusion rejection, and legal-move reconciliation with
+explicit handling of ambiguous observations. Single-image synthetic crop accuracy
+alone is insufficient to enable recording safely.

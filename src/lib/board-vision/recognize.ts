@@ -1,0 +1,167 @@
+import type { BoardCalibration, BoardObservation, PixelImage } from './types';
+import { checkerProbability } from './checker-model';
+import { boardProjection, rectifyBoard } from './geometry';
+
+type Candidate = { x: number; y: number; rx: number; ry: number; support: number; color: number[]; column: number };
+
+/** Strongest RGB-channel derivative preserves edges between equally bright colors. */
+function gradients(image: PixelImage) {
+  const { width, height, data } = image;
+  const gx = new Float32Array(width * height);
+  const gy = new Float32Array(width * height);
+  for (let y = 2; y < height - 2; y++) {
+    for (let x = 2; x < width - 2; x++) {
+      const i = y * width + x;
+      let best = 0;
+      for (let c = 0; c < 3; c++) {
+        const dx = data[(i + 2) * 4 + c]! - data[(i - 2) * 4 + c]!;
+        const dy = data[(i + width * 2) * 4 + c]! - data[(i - width * 2) * 4 + c]!;
+        const magnitude = Math.hypot(dx, dy);
+        if (magnitude > best) {
+          best = magnitude;
+          gx[i] = dx / magnitude;
+          gy[i] = dy / magnitude;
+        }
+      }
+      if (best < 16) {
+        gx[i] = 0;
+        gy[i] = 0;
+      }
+    }
+  }
+  return { gx, gy };
+}
+
+function centerColor(image: PixelImage, circle: Candidate): number[] {
+  const values: number[][] = [[], [], []];
+  for (let dy = -3; dy <= 3; dy++) {
+    for (let dx = -3; dx <= 3; dx++) {
+      const i = (Math.round(circle.y + dy) * image.width + Math.round(circle.x + dx)) * 4;
+      for (let c = 0; c < 3; c++) values[c]!.push(image.data[i + c]!);
+    }
+  }
+  return values.map(channel => channel.sort((a, b) => a - b)[24]!);
+}
+
+const angles = Array.from({ length: 32 }, (_, i) => ({ x: Math.cos(i * Math.PI / 16), y: Math.sin(i * Math.PI / 16) }));
+
+function findCheckers(image: PixelImage, barRatio: number): Candidate[] {
+  const { width, height } = image;
+  const { gx, gy } = gradients(image);
+  const cell = width * (1 - barRatio) / 12;
+  const candidates: Candidate[] = [];
+  // The 13th column is the central bar. Point geometry constrains false positives.
+  for (let column = 0; column < 13; column++) {
+    const cx = column === 12 ? width / 2 : (column + 0.5) * cell + (column >= 6 ? width * barRatio : 0);
+    for (let rx = cell * 0.37; rx <= cell * 0.54; rx += 2.5) {
+      for (let ry = 12; ry <= 32; ry += 2.5) {
+        const ring = angles.map(a => ({ dx: a.x * rx, dy: a.y * ry, nx: a.x / rx / Math.hypot(a.x / rx, a.y / ry), ny: a.y / ry / Math.hypot(a.x / rx, a.y / ry) }));
+        for (let x = cx - cell * 0.15; x <= cx + cell * 0.15; x += 3) {
+          // Checkers may touch the calibrated board edge. Permit a partial ring there.
+          for (let y = ry - 4; y < height - ry + 4; y += 3) {
+            if (column !== 12 && y > height * 0.45 && y < height * 0.55)
+              continue;
+            let positive = 0;
+            let negative = 0;
+            const quadrants = [0, 0, 0, 0];
+            let sample = 0;
+            for (const r of ring) {
+              const sampleX = Math.round(x + r.dx);
+              const sampleY = Math.round(y + r.dy);
+              if (sampleX < 0 || sampleX >= width || sampleY < 0 || sampleY >= height) {
+                sample++;
+                continue;
+              }
+              const offset = sampleY * width + sampleX;
+              const alignment = gx[offset]! * r.nx + gy[offset]! * r.ny;
+              if (alignment > 0.72)
+                positive++;
+              if (alignment < -0.72)
+                negative++;
+              if (Math.abs(alignment) > 0.72)
+                quadrants[Math.floor(sample / 8)]!++;
+              sample++;
+            }
+            const support = (positive + negative) / ring.length;
+            if (support >= 0.56 && quadrants.every(hits => hits >= 3))
+              candidates.push({ x, y, rx, ry, support, column, color: [] });
+          }
+        }
+      }
+    }
+  }
+  candidates.sort((a, b) => b.support - a.support || b.rx * b.ry - a.rx * a.ry);
+  const selected: Candidate[] = [];
+  for (const candidate of candidates) {
+    if (selected.some(other => Math.hypot((candidate.x - other.x) / Math.max(candidate.rx, other.rx), (candidate.y - other.y) / Math.max(candidate.ry, other.ry)) < 1.05))
+      continue;
+    if (checkerProbability(image, candidate.x, candidate.y, candidate.rx, candidate.ry) < 0.5)
+      continue;
+    candidate.color = centerColor(image, candidate);
+    selected.push(candidate);
+  }
+  const strong = selected.filter(c => c.support >= 0.78);
+  if (strong.length < 4)
+    return selected;
+  const sorted = [...strong].sort((a, b) => brightness(a.color) - brightness(b.color));
+  let centers = [sorted[Math.floor(sorted.length * 0.15)]!.color, sorted[Math.floor(sorted.length * 0.85)]!.color];
+  const distance = (a: number[], b: number[]) => Math.hypot(...a.map((v, i) => v - b[i]!));
+  for (let iteration = 0; iteration < 8; iteration++) {
+    centers = centers.map((center, index) => {
+      const group = strong.filter(c => (distance(c.color, centers[0]!) < distance(c.color, centers[1]!) ? 0 : 1) === index);
+      return group.length ? center.map((_, channel) => group.reduce((sum, c) => sum + c.color[channel]!, 0) / group.length) : center;
+    });
+  }
+  const medianRx = strong.map(c => c.rx).sort((a, b) => a - b)[Math.floor(strong.length / 2)]!;
+  const medianRy = strong.map(c => c.ry).sort((a, b) => a - b)[Math.floor(strong.length / 2)]!;
+  return selected.filter(c => Math.min(...centers.map(center => distance(c.color, center))) < 45
+    && c.rx / medianRx > 0.75 && c.rx / medianRx < 1.3 && c.ry / medianRy > 0.75 && c.ry / medianRy < 1.3);
+}
+
+function brightness(color: number[]): number {
+  return color[0]! * 0.299 + color[1]! * 0.587 + color[2]! * 0.114;
+}
+
+/** Offline geometric baseline. Every result requires human review; no inferred dice/off counts. */
+export function recognizeBoard(image: PixelImage, calibration: BoardCalibration): BoardObservation {
+  if (!Number.isFinite(calibration.barRatio) || calibration.barRatio < 0.02 || calibration.barRatio > 0.2)
+    throw new Error('Invalid bar width');
+  const rectified = rectifyBoard(image, calibration.corners);
+  const circles = findCheckers(rectified, calibration.barRatio);
+  const project = boardProjection(calibration.corners);
+  // Two brightness clusters; user can swap the light/dark mapping in review.
+  const brightnesses = circles.map(c => brightness(c.color));
+  const minimum = Math.min(...brightnesses);
+  const maximum = Math.max(...brightnesses);
+  let dark = maximum - minimum > 25 ? minimum : 40;
+  let light = maximum - minimum > 25 ? maximum : 210;
+  for (let iteration = 0; iteration < 8; iteration++) {
+    const low = circles.filter(c => brightness(c.color) < (dark + light) / 2);
+    const high = circles.filter(c => brightness(c.color) >= (dark + light) / 2);
+    if (low.length)
+      dark = low.reduce((sum, c) => sum + brightness(c.color), 0) / low.length;
+    if (high.length)
+      light = high.reduce((sum, c) => sum + brightness(c.color), 0) / high.length;
+  }
+  const points: BoardObservation['points'] = Array.from({ length: 25 }, () => ({ player: null, count: 0 }));
+  const bar = { white: 0, black: 0 };
+  const conflicts = new Set<number>();
+  const checkers: BoardObservation['checkers'] = circles.map((c) => {
+    const player = brightness(c.color) >= (dark + light) / 2 ? 'white' : 'black';
+    const point = c.column === 12 ? `${player}-bar` as const : c.y < rectified.height / 2 ? c.column + 13 : 12 - c.column;
+    if (typeof point === 'number') {
+      if (points[point]!.player && points[point]!.player !== player)
+        conflicts.add(point);
+      // Contradictory colors at one point are retained in detections for review.
+      points[point] = { player: points[point]!.player ?? player, count: points[point]!.count + 1 };
+    }
+    else {
+      bar[player]++;
+    }
+    const center = project(c.x / 599, c.y / 499);
+    const right = project((c.x + c.rx) / 599, c.y / 499);
+    const below = project(c.x / 599, (c.y + c.ry) / 499);
+    return { center, radiusX: Math.hypot(center.x - right.x, center.y - right.y), radiusY: Math.hypot(center.x - below.x, center.y - below.y), player, point, support: c.support };
+  });
+  return { points, bar, checkers, conflicts: [...conflicts], reviewRequired: true };
+}

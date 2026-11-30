@@ -5,6 +5,7 @@ import { Platform, Text, TextInput, View } from 'react-native';
 import { translate } from '@/lib/i18n';
 import { exportPosition, importPosition, positionLink } from '@/lib/positions/interchange';
 import { exportXgid } from '@/lib/positions/xgid';
+import { PhotoImport } from './photo-import';
 import { PositionAction } from './position-controls';
 import { positionError } from './position-errors';
 import { styles } from './position-styles';
@@ -44,6 +45,7 @@ export function PositionExchange({ position, onImport, open }: { open: boolean; 
     return null;
   return (
     <View style={styles.detailPanel}>
+      <PhotoImport onImport={onImport} />
       <View style={styles.row}>
         <PositionAction symbol="download" label={translate('positions.import')} testID="position-import-toggle" onPress={() => setExpanded(!expanded)} selected={expanded} />
         <PositionAction symbol="share-2" label={translate('positions.share')} testID="position-share" onPress={() => runExport('link')} />

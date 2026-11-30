@@ -1,0 +1,64 @@
+import type { BoardObservation } from '@/lib/board-vision/types';
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import { newPosition } from '@/lib/positions/position';
+import { PhotoReview } from './photo-review';
+
+jest.mock('@expo/vector-icons/Feather', () => () => null);
+
+jest.mock('@/lib/i18n', () => ({ translate: (key: string) => key, getLayoutIsRTL: () => false }));
+
+function observation(): BoardObservation {
+  const p = newPosition();
+  return { points: p.points, bar: p.bar, checkers: [], reviewRequired: true };
+}
+
+it('requires an explicit turn selection and confirmation before importing', () => {
+  const onImport = jest.fn();
+  render(<PhotoReview observation={observation()} onImport={onImport} onRecalibrate={jest.fn()} />);
+  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
+  fireEvent.press(screen.getByTestId('photo-confirm'));
+  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
+  fireEvent.press(screen.getByTestId('photo-turn-black'));
+  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
+  fireEvent.press(screen.getByTestId('photo-confirm'));
+  fireEvent.press(screen.getByTestId('photo-use-position'));
+  expect(onImport).toHaveBeenCalledWith(expect.objectContaining({ currentPlayer: 'black', dice: [0, 0], borneOff: { white: 0, black: 0 } }));
+});
+
+it('resets confirmation after count edits and keeps the original observation immutable', () => {
+  const original = observation();
+  const snapshot = JSON.stringify(original);
+  render(<PhotoReview observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
+  fireEvent.press(screen.getByTestId('photo-turn-white'));
+  fireEvent.press(screen.getByTestId('photo-confirm'));
+  expect(screen.getByTestId('photo-use-position')).toBeEnabled();
+  fireEvent.press(screen.getByTestId('photo-correct'));
+  fireEvent.changeText(screen.getByTestId('photo-point-count'), '1');
+  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
+  expect(JSON.stringify(original)).toBe(snapshot);
+});
+
+it('blocks extra checkers and lets the user correct the count', () => {
+  const original = observation();
+  original.bar.white = 2;
+  render(<PhotoReview observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
+  expect(screen.queryByTestId('photo-confirm')).toBeNull();
+  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
+  fireEvent.press(screen.getByTestId('photo-correct'));
+  fireEvent.changeText(screen.getByTestId('photo-bar-white'), '0');
+  expect(screen.getByTestId('photo-confirm')).toBeTruthy();
+});
+
+it('requires explicit correction of every conflicting point, even when totals are valid', () => {
+  const original = { ...observation(), conflicts: [1, 2] };
+  render(<PhotoReview observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
+  expect(screen.getByTestId('photo-conflicts')).toBeTruthy();
+  expect(screen.queryByTestId('photo-confirm')).toBeNull();
+  fireEvent.press(screen.getByTestId('photo-correct'));
+  fireEvent.changeText(screen.getByTestId('photo-point-count'), '2');
+  expect(screen.queryByTestId('photo-confirm')).toBeNull();
+  fireEvent.press(screen.getByTestId('photo-point-next'));
+  fireEvent.changeText(screen.getByTestId('photo-point-count'), '0');
+  expect(screen.queryByTestId('photo-conflicts')).toBeNull();
+  expect(screen.getByTestId('photo-confirm')).toBeTruthy();
+});

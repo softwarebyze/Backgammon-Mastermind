@@ -111,6 +111,7 @@ const appPlugins: ExpoConfig['plugins'] = [
       enableBackgroundPlayback: false,
     },
   ],
+  ['expo-image-picker', { photosPermission: 'Choose a board photo to recognize a position on this device.', cameraPermission: 'Photograph a backgammon board for offline position recognition.', microphonePermission: false }],
   'expo-image',
   'expo-localization',
   'expo-router',
