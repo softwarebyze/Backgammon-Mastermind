@@ -190,6 +190,11 @@ export function useGameProviderValue(active: boolean): GameContextType {
     resetForNewGame(reason);
   }, [resetCubeHistory, cancelCubeTutor, resetForNewGame]);
   const computerLevel = useGamePreferences().preferences.computerLevel;
+  const commitCubeDecision = useCallback((kind: 'offer' | 'accept' | 'drop' | 'beaver', before: GameState, after: GameState) => {
+    recordCubeEvent(kind, before, after);
+    noteMoveApplied(before, after);
+    setState(after);
+  }, [recordCubeEvent, noteMoveApplied]);
   const { clearAITimeout, resumeAIScheduling, computerCubeError, retryCubeAnalysis } = useComputerOpponent({
     enabled: active,
     state,
@@ -200,6 +205,7 @@ export function useGameProviderValue(active: boolean): GameContextType {
     hasRedo: canRedo,
     recordNoMove: handleNoMoveRecorded,
     recordCubeEvent,
+    applyCubeDecision: commitCubeDecision,
     paused: tutorPaused,
     level: computerLevel,
   });
@@ -434,11 +440,10 @@ export function useGameProviderValue(active: boolean): GameContextType {
         if (!latest.active || latest.isAnimating || latest.canRedo || cubeActionStateRef.current !== state)
           return;
         cubeActionStateRef.current = next;
-        recordCubeEvent(action, state, next);
-        setState(next);
+        commitCubeDecision(action, state, next);
       });
     }
-  }, [state, startFromPosition, moveLog.length, recordCubeEvent, checkCubeAction]);
+  }, [state, startFromPosition, moveLog.length, commitCubeDecision, checkCubeAction]);
 
   // These are the public human entry points. The AI uses playMove directly;
   // rejecting Black here also protects hint/board callers from playing for it.

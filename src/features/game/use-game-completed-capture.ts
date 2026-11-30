@@ -10,11 +10,12 @@ export type GameAbandonReason = 'new_game' | 'reset';
 
 /**
  * Fires `game_completed` (and counts the game in local stats) once per game, from the game provider (always
- * mounted) rather than from a screen effect. Only a live move that ends the
- * game arms the capture, so resuming a finished game for review or redoing
- * the winning move never counts as another completion. A game counts once:
- * undoing out of game-over and winning again is the same game, so the guard
- * only resets when `resetForNewGame` is called.
+ * mounted) rather than from a screen effect. Only a live transition into
+ * game-over — a checker move or a dropped double — arms the capture, so
+ * resuming a finished game for review, loading a finished position, or
+ * redoing the winning move never counts as another completion. A game counts
+ * once: undoing out of game-over and winning again is the same game, so the
+ * guard only resets when `resetForNewGame` is called.
  *
  * `resetForNewGame` also fires `game_abandoned` when the game it replaces
  * had moves and never completed, so every played game ends in exactly one of
@@ -68,7 +69,7 @@ export function useGameCompletedCapture(state: GameState | null, moveCount: numb
     armedRef.current = false;
     completedRef.current = true;
     recordFinishedGame(state, moveCount);
-    posthog.capture('game_completed', {
+    posthog?.capture('game_completed', {
       mode: state.mode,
       winner: state.winner,
       move_count: moveCount,
