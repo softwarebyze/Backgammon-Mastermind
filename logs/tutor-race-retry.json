@@ -1,0 +1,4 @@
+{
+  "ok": true,
+  "modal": "Big blunder\nYour move ranked 11 of 13 and scored 0.34 below the best choice.\nFine\n<0.04\nSlip\n0.04–0.08\nMistake\n0.08–0.16\nBig blunder\n0.16+\nBlunder scale (GNU Backgammon)\nThe engine compares the choices using the cube and match score. Higher is better.\nTake back & retry\nUndo last move\nShow the best move\nShow my move\nKeep my move\nTurn Tutor off"
+}

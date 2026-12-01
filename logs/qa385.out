@@ -1,0 +1,133 @@
+=== SMOKE ===
+smoke-preview-chromium {"suite":"smoke","site":"preview","browserName":"chromium","homeOk":true,"learnOk":true,"settingsOk":true,"url":"https://backgammon-mastermind-864ujgc4u-softwarebyzes-projects.vercel.app/settings","errors":[]}
+pageerror-ignored ttps://backgammon-mastermind-864ujgc4u-softwarebyzes-projects.vercel.app/43cfdb1c-da31-48ce-b298-102e8696c0ea due to access control checks.
+pageerror-ignored /us.i.posthog.com/batch/ due to access control checks.
+smoke-preview-webkit {"suite":"smoke","site":"preview","browserName":"webkit","homeOk":true,"learnOk":true,"settingsOk":true,"url":"https://backgammon-mastermind-864ujgc4u-softwarebyzes-projects.vercel.app/settings","errors":[]}
+smoke-prod-chromium {"suite":"smoke","site":"prod","browserName":"chromium","homeOk":true,"learnOk":true,"settingsOk":true,"url":"https://backgammon-mastermind.vercel.app/settings","errors":[]}
+pageerror-ignored ttps://backgammon-mastermind.vercel.app/812ce555-fb2f-4bf7-bf5a-cfa000ac719c due to access control checks.
+pageerror-ignored /us.i.posthog.com/batch/ due to access control checks.
+smoke-prod-webkit {"suite":"smoke","site":"prod","browserName":"webkit","homeOk":true,"learnOk":true,"settingsOk":true,"url":"https://backgammon-mastermind.vercel.app/settings","errors":[]}
+=== BOARD ===
+board-preview-chromium FAIL TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByTestId('point-8')
+    - locator resolved to <button tabindex="0" role="button" type="button" data-testid="point-8" aria-label="Point 8, 3 white checkers" class="css-g5y9jx r-1loqt21 r-1otgn73 r-633pao">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="css-g5y9jx r-ah5dr5">…</div> intercepts pointer events
+    - retrying click action
+
+saved video /workspace/qa-385-e188/ev/board-preview-chromium-gestures.webm
+board-preview-webkit FAIL TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByTestId('point-8')
+    - locator resolved to <button tabindex="0" role="button" type="button" data-testid="point-8" aria-label="Point 8, 3 white checkers" class="css-g5y9jx r-1loqt21 r-1otgn73 r-633pao">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="css-g5y9jx r-ah5dr5">…</div> intercepts pointer events
+    - retrying click action
+
+board-prod-chromium tap done {"afterTap":{"5":{"label":"Point 5, 2 white checkers","count":2,"color":"white"},"6":{"label":"Point 6, 4 white checkers","count":4,"color":"white"},"8":{"label":"Point 8, 2 white checkers","count":2,"color":"white"}}}
+board-prod-chromium undo/redo done
+board-prod-chromium drag done {"5":{"label":"Point 5, 1 white checker","count":1,"color":"white"},"8":{"label":"Point 8, 2 white checkers","count":2,"color":"white"}}
+board-prod-chromium ok=false {"status":{"white":"Your turn","black":null,"visible":false},"tap":true,"undo":{"afterUndo":{"5":{"label":"Point 5","count":null,"color":null},"6":{"label":"Point 6, 5 white checkers","count":5,"color":"white"},"8":{"label":"Point 8, 3 white checkers","count":3,"color":"white"}},"afterRedo":{"5":{"label":"Point 5, 2 white checkers","count":2,"color":"white"},"6":{"label":"Point 6, 4 white checkers","count":4,"color":"white"},"8":{"label":"Point 8, 2 white checkers","count":2,"color":"white"}},"undoRestored":true,"redoRestored":true},"drag":true,"slow":false,"dice":true,"hint":{"hintText":"Suggested move\n8/5 · 6/5\nPlay this move\nBack to my turn","ok":true},"bot":true,"editor":{"editorBefore":{"label":"Point 13, 5 white checkers","count":5,"color":"white"},"editorAfterDrag":{"label":"Point 13, 5 white checkers","count":5,"color":"white"},"editorAfterTap":{"label":"Point 8, 3 white checkers","count":3,"color":"white"},"scrollBefore":{"scrollTop":0,"windowY":0},"scrollAfter":{"scrollTop":0,"windowY":0},"dragChanged":false,"scrollStable":true},"back":{"midGame":{"5":{"label":"Point 5, 1 white checker","count":1,"color":"white"},"8":{"label":"Point 8, 2 white checkers","count":2,"color":"white"}},"afterBackUrl":"https://backgammon-mastermind.vercel.app/position","noBeforeunload":true,"resumed":null,"restored":false},"errors":[]}
+board-prod-webkit tap done {"afterTap":{"5":{"label":"Point 5, 2 white checkers","count":2,"color":"white"},"6":{"label":"Point 6, 4 white checkers","count":4,"color":"white"},"8":{"label":"Point 8, 2 white checkers","count":2,"color":"white"}}}
+board-prod-webkit undo/redo done
+pageerror-ignored ttps://backgammon-mastermind.vercel.app/670f38ef-7408-47a1-9941-e789b5b2425c due to access control checks.
+pageerror-ignored /us.i.posthog.com/batch/ due to access control checks.
+board-prod-webkit drag done {"5":{"label":"Point 5, 1 white checker","count":1,"color":"white"},"8":{"label":"Point 8, 2 white checkers","count":2,"color":"white"}}
+pageerror-ignored ttps://backgammon-mastermind.vercel.app/b62e0df6-345e-425a-8555-788b05999944 due to access control checks.
+pageerror-ignored /us.i.posthog.com/batch/ due to access control checks.
+pageerror-ignored ttps://backgammon-mastermind.vercel.app/a47e4d77-7445-4ea5-8015-4e70afc1a114 due to access control checks.
+pageerror-ignored /us.i.posthog.com/batch/ due to access control checks.
+board-prod-webkit ok=false {"status":{"white":"Your turn","black":null,"visible":false},"tap":true,"undo":{"afterUndo":{"5":{"label":"Point 5","count":null,"color":null},"6":{"label":"Point 6, 5 white checkers","count":5,"color":"white"},"8":{"label":"Point 8, 3 white checkers","count":3,"color":"white"}},"afterRedo":{"5":{"label":"Point 5, 2 white checkers","count":2,"color":"white"},"6":{"label":"Point 6, 4 white checkers","count":4,"color":"white"},"8":{"label":"Point 8, 2 white checkers","count":2,"color":"white"}},"undoRestored":true,"redoRestored":true},"drag":true,"slow":false,"dice":true,"hint":{"hintText":"Suggested move\n8/5 · 6/5\nPlay this move\nBack to my turn","ok":true},"bot":true,"editor":{"editorBefore":{"label":"Point 13, 5 white checkers","count":5,"color":"white"},"editorAfterDrag":{"label":"Point 13, 5 white checkers","count":5,"color":"white"},"editorAfterTap":{"label":"Point 8, 3 white checkers","count":3,"color":"white"},"scrollBefore":{"scrollTop":0,"windowY":0},"scrollAfter":{"scrollTop":0,"windowY":0},"dragChanged":false,"scrollStable":true},"back":{"midGame":{"5":{"label":"Point 5, 1 white checker","count":1,"color":"white"},"8":{"label":"Point 8, 2 white checkers","count":2,"color":"white"}},"afterBackUrl":"https://backgammon-mastermind.vercel.app/position","noBeforeunload":true,"resumed":null,"restored":false},"errors":[]}
+=== ENGINE PARITY ===
+parity-preview-human-std-31 OK 8/5 · 6/5 errors 0
+parity-preview-human-std-66 OK 13/7 · 13/7 · 24/18 · 24/18 errors 0
+parity-preview-human-mid-52 OK 13/8 · 6/4 errors 0
+parity-preview-human-mid-65 OK 24/18 · 18/13 errors 0
+parity-preview-human-race-44 OK 8/4 · 8/4 · 4/off · 4/off errors 0
+parity-preview-computer-std-31 MOVED Point 17, 2 black checkers, legal move target; Point 20, legal move target errors 0
+parity-preview-computer-std-66 MOVED Point 18, legal move target; Point 12, 4 black checkers, legal move target errors 0
+parity-preview-computer-mid-52 MOVED Point 16, legal move target; Point 11, legal move target errors 0
+parity-preview-computer-mid-22 MOVED Point 19, 3 black checkers, legal move target; Point 21, legal move target errors 0
+parity-preview-computer-race-44 MOVED Point 17, 1 black checker, legal move target; Point 21, 3 black checkers, legal move target errors 0
+parity-prod-human-std-31 OK 8/5 · 6/5 errors 0
+parity-prod-human-std-66 OK 13/7 · 13/7 · 24/18 · 24/18 errors 0
+parity-prod-human-mid-52 OK 13/8 · 6/4 errors 0
+parity-prod-human-mid-65 OK 24/18 · 18/13 errors 0
+parity-prod-human-race-44 OK 8/4 · 8/4 · 4/off · 4/off errors 0
+parity-prod-computer-std-31 MOVED Computer: 164 pips, 0 of 15 borne off; Point 17, 2 black checkers; Point 19, 4 black checkers, legal move target; Point 20, 1 black checker, legal move target errors 0
+parity-prod-computer-std-66 MOVED Computer: 161 pips, 0 of 15 borne off; Point 18, 1 black checker; Point 12, 4 black checkers errors 0
+parity-prod-computer-mid-52 MOVED Point 16, legal move target; Point 11, legal move target errors 0
+parity-prod-computer-mid-22 MOVED Point 19, 3 black checkers, legal move target; Point 21, legal move target errors 0
+parity-prod-computer-race-44 MOVED Point 17, 1 black checker, legal move target; Point 21, 3 black checkers, legal move target errors 0
+COMPARE human-std-31       MATCH preview=Hint 8/5 · 6/5 [pageerrors 0] || prod=Hint 8/5 · 6/5 [pageerrors 0]
+COMPARE human-std-66       MATCH preview=Hint 13/7 · 13/7 · 24/18 · 24/18 [pageerrors 0] || prod=Hint 13/7 · 13/7 · 24/18 · 24/18 [pageerrors 0]
+COMPARE human-mid-52       MATCH preview=Hint 13/8 · 6/4 [pageerrors 0] || prod=Hint 13/8 · 6/4 [pageerrors 0]
+COMPARE human-mid-65       MATCH preview=Hint 24/18 · 18/13 [pageerrors 0] || prod=Hint 24/18 · 18/13 [pageerrors 0]
+COMPARE human-race-44      MATCH preview=Hint 8/4 · 8/4 · 4/off · 4/off [pageerrors 0] || prod=Hint 8/4 · 8/4 · 4/off · 4/off [pageerrors 0]
+COMPARE computer-std-31    DIFF preview=changed: Point 17, 2 black checkers, legal move target; Point 20, legal move target [pageerrors 0] || prod=changed: Computer: 164 pips, 0 of 15 borne off; Point 17, 2 black checkers; Point 19, 4 black checkers, legal move target; Point 20, 1 black checker, legal move target [pageerrors 0]
+COMPARE computer-std-66    DIFF preview=changed: Point 18, legal move target; Point 12, 4 black checkers, legal move target [pageerrors 0] || prod=changed: Computer: 161 pips, 0 of 15 borne off; Point 18, 1 black checker; Point 12, 4 black checkers [pageerrors 0]
+COMPARE computer-mid-52    MATCH preview=changed: Point 16, legal move target; Point 11, legal move target [pageerrors 0] || prod=changed: Point 16, legal move target; Point 11, legal move target [pageerrors 0]
+COMPARE computer-mid-22    MATCH preview=changed: Point 19, 3 black checkers, legal move target; Point 21, legal move target [pageerrors 0] || prod=changed: Point 19, 3 black checkers, legal move target; Point 21, legal move target [pageerrors 0]
+COMPARE computer-race-44   MATCH preview=changed: Point 17, 1 black checker, legal move target; Point 21, 3 black checkers, legal move target [pageerrors 0] || prod=changed: Point 17, 1 black checker, legal move target; Point 21, 3 black checkers, legal move target [pageerrors 0]
+=== TUTOR ===
+tutor-preview-tutor-std-31 FAIL TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByTestId('point-24')
+    - locator resolved to <button tabindex="0" role="button" type="button" data-testid="point-24" aria-label="Point 24, 2 white checkers" class="css-g5y9jx r-1loqt21 r-1otgn73 r-633pao">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - 
+tutor-preview-tutor-std-66 FAIL TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByTestId('point-24')
+    - locator resolved to <button tabindex="0" role="button" type="button" data-testid="point-24" aria-label="Point 24, 2 white checkers" class="css-g5y9jx r-1loqt21 r-1otgn73 r-633pao">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - 
+tutor-preview-tutor-mid-52 FAIL TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByTestId('point-24')
+    - locator resolved to <button tabindex="0" role="button" type="button" data-testid="point-24" aria-label="Point 24, 1 white checker" class="css-g5y9jx r-1loqt21 r-1otgn73 r-633pao">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - e
+tutor-preview-tutor-mid-65 FAIL TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByTestId('point-13')
+    - locator resolved to <button tabindex="0" role="button" type="button" data-testid="point-13" aria-label="Point 13, 4 white checkers" class="css-g5y9jx r-1loqt21 r-1otgn73 r-633pao">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - 
+tutor-preview-tutor-race-44 FAIL TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByTestId('point-6')
+    - locator resolved to <button tabindex="0" role="button" type="button" data-testid="point-6" aria-label="Point 6, 3 white checkers" class="css-g5y9jx r-1loqt21 r-1otgn73 r-633pao">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - ele
+tutor-prod-tutor-std-31 FAIL TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByTestId('point-23')
+    - locator resolved to <button tabindex="0" role="button" type="button" data-testid="point-23" aria-label="Point 23, legal move target" class="css-g5y9jx r-1loqt21 r-1otgn73 r-ah5dr5">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - ele
+tutor-prod-tutor-std-66 OK present=true Your move vs the best move | You rolled 6–6 | Mine | Best | Both | Start | Best move | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 12 | 11 | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | You played: 24/18 · 24/18 · 13/7 · 8/2 | Best: 13/7 · 13/7 · 24/18 · 24/18 | Details ▸ | Play best move | Back to question | Take back & retry | Keep my move
+tutor-prod-tutor-mid-52 OK present=true Your move vs the best move | You rolled 5–2 | Mine | Best | Both | Start | Best move | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 12 | 11 | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | You played: 24/22 · 13/8 | Best: 13/8 · 6/4 | Details ▸ | Play best move | Back to question | Take back & retry | Keep my move
+tutor-prod-tutor-mid-65 OK present=true Your move vs the best move | You rolled 6–5 | Mine | Best | Both | Start | Best move | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 12 | 11 | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | You played: 13/7 · 8/3 | Best: 24/18 · 18/13 | Details ▸ | Play best move | Back to question | Take back & retry | Keep my move
+tutor-prod-tutor-race-44 OK present=true Your move vs the best move | You rolled 4–4 | Mine | Best | Both | Start | Best move | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 12 | 11 | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | You played: 6/2 · 6/2 · 5/1 · 5/1 | Best: 8/4 · 8/4 · 4/off · 4/off | Details ▸ | Play best move | Back to question | Take back & retry | Keep my move
+TUTOR-COMPARE tutor-std-31     DIFF preview=TimeoutError: locator.click: Timeout 30000ms exceeded. Call log: - waiting for getByTestId('point-24') - locator resolved to <button tabindex="0" role="button" type="button" data-t || prod=TimeoutError: locator.click: Timeout 30000ms exceeded. Call log: - waiting for getByTestId('point-23') - locator resolved to <button tabindex="0" role="button" type="button" data-t
+TUTOR-COMPARE tutor-std-66     DIFF preview=TimeoutError: locator.click: Timeout 30000ms exceeded. Call log: - waiting for getByTestId('point-24') - locator resolved to <button tabindex="0" role="button" type="button" data-t || prod=Your move vs the best move You rolled 6–6 Mine Best Both Start Best move 13 14 15 16 17 18 19 20 21 22 23 24 12 11 10 9 8 7 6 5 4 3 2 1 You played: 24/18 · 24/18 · 13/7 · 8/2 Best:
+TUTOR-COMPARE tutor-mid-52     DIFF preview=TimeoutError: locator.click: Timeout 30000ms exceeded. Call log: - waiting for getByTestId('point-24') - locator resolved to <button tabindex="0" role="button" type="button" data-t || prod=Your move vs the best move You rolled 5–2 Mine Best Both Start Best move 13 14 15 16 17 18 19 20 21 22 23 24 12 11 10 9 8 7 6 5 4 3 2 1 You played: 24/22 · 13/8 Best: 13/8 · 6/4 De
+TUTOR-COMPARE tutor-mid-65     DIFF preview=TimeoutError: locator.click: Timeout 30000ms exceeded. Call log: - waiting for getByTestId('point-13') - locator resolved to <button tabindex="0" role="button" type="button" data-t || prod=Your move vs the best move You rolled 6–5 Mine Best Both Start Best move 13 14 15 16 17 18 19 20 21 22 23 24 12 11 10 9 8 7 6 5 4 3 2 1 You played: 13/7 · 8/3 Best: 24/18 · 18/13 D
+TUTOR-COMPARE tutor-race-44    DIFF preview=TimeoutError: locator.click: Timeout 30000ms exceeded. Call log: - waiting for getByTestId('point-6') - locator resolved to <button tabindex="0" role="button" type="button" data-te || prod=Your move vs the best move You rolled 4–4 Mine Best Both Start Best move 13 14 15 16 17 18 19 20 21 22 23 24 12 11 10 9 8 7 6 5 4 3 2 1 You played: 6/2 · 6/2 · 5/1 · 5/1 Best: 8/4 
+wrote results 38

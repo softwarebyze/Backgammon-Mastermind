@@ -1,0 +1,98 @@
+[
+  {
+    "site": "preview",
+    "id": "tutor-std-31",
+    "expectedBest": "8/5 · 6/5",
+    "present": true,
+    "modal": "Your move vs the best move\nYou rolled 3–1\nMine\nBest\nBoth\nStart\nBest move\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nYou played: 24/21 · 24/23\nBest: 8/5 · 6/5\nHide details ▾\nYour move ranked 6 of 16 and scored 0.27 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.23\n2\n−0.02\n−0.25 vs best\n3\n−0.02\n−0.25 vs best\n4\n−0.03\n−0.26 vs best\nPlay best move\nBack to question\nTake back & retry\nKeep my move",
+    "details": "Your move ranked 6 of 16 and scored 0.27 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.23\n2\n−0.02\n−0.25 vs best\n3\n−0.02\n−0.25 vs best\n4\n−0.03\n−0.26 vs best",
+    "mentionsBest": true,
+    "ok": true
+  },
+  {
+    "site": "preview",
+    "id": "tutor-std-66",
+    "expectedBest": "13/7 · 13/7 · 24/18 · 24/18",
+    "present": true,
+    "modal": "Your move vs the best move\nYou rolled 6–6\nMine\nBest\nBoth\nStart\nBest move\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nYou played: 24/18 · 24/18 · 13/7 · 8/2\nBest: 13/7 · 13/7 · 24/18 · 24/18\nHide details ▾\nYour move ranked 8 of 11 and scored 0.51 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.59\n2\n+0.35\n−0.23 vs best\n3\n+0.24\n−0.34 vs best\n4\n+0.16\n−0.43 vs best\nPlay best move\nBack to question\nTake back & retry\nKeep my move",
+    "details": "Your move ranked 8 of 11 and scored 0.51 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.59\n2\n+0.35\n−0.23 vs best\n3\n+0.24\n−0.34 vs best\n4\n+0.16\n−0.43 vs best",
+    "mentionsBest": true,
+    "ok": true
+  },
+  {
+    "site": "preview",
+    "id": "tutor-mid-52",
+    "expectedBest": "13/8 · 6/4",
+    "present": true,
+    "modal": "Your move vs the best move\nYou rolled 5–2\nMine\nBest\nBoth\nStart\nBest move\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nYou played: 24/22 · 13/8\nBest: 13/8 · 6/4\nHide details ▾\nYour move ranked 5 of 13 and scored 0.46 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.65\n2\n+0.31\n−0.34 vs best\n3\n+0.28\n−0.37 vs best\n4\n+0.23\n−0.42 vs best\nPlay best move\nBack to question\nTake back & retry\nKeep my move",
+    "details": "Your move ranked 5 of 13 and scored 0.46 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.65\n2\n+0.31\n−0.34 vs best\n3\n+0.28\n−0.37 vs best\n4\n+0.23\n−0.42 vs best",
+    "mentionsBest": true,
+    "ok": true
+  },
+  {
+    "site": "preview",
+    "id": "tutor-mid-65",
+    "expectedBest": "24/18 · 18/13",
+    "present": true,
+    "modal": "Your move vs the best move\nYou rolled 6–5\nMine\nBest\nBoth\nStart\nBest move\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nYou played: 13/7 · 8/3\nBest: 24/18 · 18/13\nHide details ▾\nYour move ranked 7 of 7 and scored 1.09 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.51\n2\n+0.12\n−0.39 vs best\n3\n−0.06\n−0.58 vs best\n4\n−0.07\n−0.58 vs best\nPlay best move\nBack to question\nTake back & retry\nKeep my move",
+    "details": "Your move ranked 7 of 7 and scored 1.09 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.51\n2\n+0.12\n−0.39 vs best\n3\n−0.06\n−0.58 vs best\n4\n−0.07\n−0.58 vs best",
+    "mentionsBest": true,
+    "ok": true
+  },
+  {
+    "site": "preview",
+    "id": "tutor-race-44",
+    "fail": "Error: no bbox point-1",
+    "ok": false
+  },
+  {
+    "site": "prod",
+    "id": "tutor-std-31",
+    "expectedBest": "8/5 · 6/5",
+    "present": true,
+    "modal": "Your move vs the best move\nYou rolled 3–1\nMine\nBest\nBoth\nStart\nBest move\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nYou played: 24/21 · 24/23\nBest: 8/5 · 6/5\nHide details ▾\nYour move ranked 6 of 16 and scored 0.27 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.23\n2\n−0.02\n−0.25 vs best\n3\n−0.02\n−0.25 vs best\n4\n−0.03\n−0.26 vs best\nPlay best move\nBack to question\nTake back & retry\nKeep my move",
+    "details": "Your move ranked 6 of 16 and scored 0.27 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.23\n2\n−0.02\n−0.25 vs best\n3\n−0.02\n−0.25 vs best\n4\n−0.03\n−0.26 vs best",
+    "mentionsBest": true,
+    "ok": true
+  },
+  {
+    "site": "prod",
+    "id": "tutor-std-66",
+    "expectedBest": "13/7 · 13/7 · 24/18 · 24/18",
+    "present": true,
+    "modal": "Your move vs the best move\nYou rolled 6–6\nMine\nBest\nBoth\nStart\nBest move\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nYou played: 24/18 · 24/18 · 13/7 · 8/2\nBest: 13/7 · 13/7 · 24/18 · 24/18\nHide details ▾\nYour move ranked 8 of 11 and scored 0.51 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.59\n2\n+0.35\n−0.23 vs best\n3\n+0.24\n−0.34 vs best\n4\n+0.16\n−0.43 vs best\nPlay best move\nBack to question\nTake back & retry\nKeep my move",
+    "details": "Your move ranked 8 of 11 and scored 0.51 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.59\n2\n+0.35\n−0.23 vs best\n3\n+0.24\n−0.34 vs best\n4\n+0.16\n−0.43 vs best",
+    "mentionsBest": true,
+    "ok": true
+  },
+  {
+    "site": "prod",
+    "id": "tutor-mid-52",
+    "expectedBest": "13/8 · 6/4",
+    "present": true,
+    "modal": "Your move vs the best move\nYou rolled 5–2\nMine\nBest\nBoth\nStart\nBest move\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nYou played: 24/22 · 13/8\nBest: 13/8 · 6/4\nHide details ▾\nYour move ranked 5 of 13 and scored 0.46 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.65\n2\n+0.31\n−0.34 vs best\n3\n+0.28\n−0.37 vs best\n4\n+0.23\n−0.42 vs best\nPlay best move\nBack to question\nTake back & retry\nKeep my move",
+    "details": "Your move ranked 5 of 13 and scored 0.46 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.65\n2\n+0.31\n−0.34 vs best\n3\n+0.28\n−0.37 vs best\n4\n+0.23\n−0.42 vs best",
+    "mentionsBest": true,
+    "ok": true
+  },
+  {
+    "site": "prod",
+    "id": "tutor-mid-65",
+    "expectedBest": "24/18 · 18/13",
+    "present": true,
+    "modal": "Your move vs the best move\nYou rolled 6–5\nMine\nBest\nBoth\nStart\nBest move\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nYou played: 13/7 · 8/3\nBest: 24/18 · 18/13\nHide details ▾\nYour move ranked 7 of 7 and scored 1.09 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.51\n2\n+0.12\n−0.39 vs best\n3\n−0.06\n−0.58 vs best\n4\n−0.07\n−0.58 vs best\nPlay best move\nBack to question\nTake back & retry\nKeep my move",
+    "details": "Your move ranked 7 of 7 and scored 1.09 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.51\n2\n+0.12\n−0.39 vs best\n3\n−0.06\n−0.58 vs best\n4\n−0.07\n−0.58 vs best",
+    "mentionsBest": true,
+    "ok": true
+  },
+  {
+    "site": "prod",
+    "id": "tutor-race-44",
+    "expectedBest": "8/4 · 8/4 · 4/off · 4/off",
+    "present": true,
+    "modal": "Your move vs the best move\nYou rolled 4–4\nMine\nBest\nBoth\nStart\nBest move\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nYou played: 6/2 · 6/2 · 5/1 · 5/1\nBest: 8/4 · 8/4 · 4/off · 4/off\nHide details ▾\nYour move ranked 11 of 13 and scored 0.34 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.92\n2\n+0.90\n−0.02 vs best\n3\n+0.89\n−0.03 vs best\n4\n+0.85\n−0.07 vs best\nPlay best move\nBack to question\nTake back & retry\nKeep my move",
+    "details": "Your move ranked 11 of 13 and scored 0.34 below the best choice.\nThe engine compares the choices using the cube and match score. Higher is better.\nBest\n+0.92\n2\n+0.90\n−0.02 vs best\n3\n+0.89\n−0.03 vs best\n4\n+0.85\n−0.07 vs best",
+    "mentionsBest": true,
+    "ok": true
+  }
+]

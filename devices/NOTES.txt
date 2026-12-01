@@ -1,0 +1,3 @@
+Galaxy S22 (R5CT91DC4PL): official pr-385-preview.apk from the PR comment is x86_64-only (emulator CI). Install failed with INSTALL_FAILED_NO_MATCHING_ABIS. Screenshots in this folder are Chrome on the pinned Vercel preview, not the native app.
+iPhone 17 Pro and iPad Pro 11 were unavailable when probed.
+iPhone 13 Pro Max is paired; screenshots skipped because the developer disk image is not mounted.

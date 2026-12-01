@@ -1,0 +1,439 @@
+[
+  {
+    "test": "editor",
+    "site": "preview",
+    "browserName": "chromium",
+    "overlay": {
+      "x": 63.578125,
+      "y": 155.24,
+      "top": {
+        "tag": "DIV",
+        "testid": null,
+        "pe": "auto"
+      },
+      "chain": [
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": "board-playing-surface",
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": "board-view",
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        }
+      ]
+    },
+    "statuses": {
+      "texts": [
+        [
+          "player-status-black",
+          "Tap to put on roll"
+        ],
+        [
+          "player-status-white",
+          "On roll"
+        ]
+      ],
+      "hasWhite": true,
+      "hasBlack": true,
+      "hasPips": false
+    },
+    "before": {
+      "5": "Point 5",
+      "6": "Point 6, 5 white checkers",
+      "7": "Point 7",
+      "8": "Point 8, 3 white checkers",
+      "13": "Point 13, 5 white checkers"
+    },
+    "afterVert": {
+      "5": "Point 5",
+      "6": "Point 6, 5 white checkers",
+      "7": "Point 7",
+      "8": "Point 8, 3 white checkers",
+      "13": "Point 13, 5 white checkers"
+    },
+    "afterHoriz": {
+      "5": "Point 5",
+      "6": "Point 6, 5 white checkers",
+      "7": "Point 7",
+      "8": "Point 8, 3 white checkers",
+      "13": "Point 13, 5 white checkers"
+    },
+    "vertChanged": false,
+    "horizChanged": false,
+    "ok": false
+  },
+  {
+    "test": "editor",
+    "site": "preview",
+    "browserName": "webkit",
+    "overlay": {
+      "x": 43.203125,
+      "y": 233.26,
+      "top": {
+        "tag": "DIV",
+        "testid": null,
+        "pe": "auto"
+      },
+      "chain": [
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": "board-playing-surface",
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": "board-view",
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        }
+      ]
+    },
+    "statuses": {
+      "texts": [
+        [
+          "player-status-black",
+          "Tap to put on roll"
+        ],
+        [
+          "player-status-white",
+          "On roll"
+        ]
+      ],
+      "hasWhite": true,
+      "hasBlack": true,
+      "hasPips": false
+    },
+    "before": {
+      "5": "Point 5",
+      "6": "Point 6, 5 white checkers",
+      "7": "Point 7",
+      "8": "Point 8, 3 white checkers",
+      "13": "Point 13, 5 white checkers"
+    },
+    "afterVert": {
+      "5": "Point 5",
+      "6": "Point 6, 5 white checkers",
+      "7": "Point 7",
+      "8": "Point 8, 3 white checkers",
+      "13": "Point 13, 5 white checkers"
+    },
+    "afterHoriz": {
+      "5": "Point 5",
+      "6": "Point 6, 5 white checkers",
+      "7": "Point 7",
+      "8": "Point 8, 3 white checkers",
+      "13": "Point 13, 5 white checkers"
+    },
+    "vertChanged": false,
+    "horizChanged": false,
+    "ok": false
+  },
+  {
+    "test": "editor",
+    "site": "prod",
+    "browserName": "chromium",
+    "overlay": {
+      "x": 63.578125,
+      "y": 155.24,
+      "top": {
+        "tag": "DIV",
+        "testid": "point-13",
+        "pe": "auto"
+      },
+      "chain": [
+        {
+          "tag": "DIV",
+          "testid": "point-13",
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": "board-playing-surface",
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": "board-view",
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        }
+      ]
+    },
+    "statuses": {
+      "texts": [
+        [
+          "player-status-black",
+          "Tap to put on roll"
+        ],
+        [
+          "player-status-white",
+          "On roll"
+        ]
+      ],
+      "hasWhite": true,
+      "hasBlack": true,
+      "hasPips": false
+    },
+    "before": {
+      "5": "Point 5",
+      "6": "Point 6, 5 white checkers",
+      "7": "Point 7",
+      "8": "Point 8, 3 white checkers",
+      "13": "Point 13, 5 white checkers"
+    },
+    "afterVert": {
+      "5": "Point 5",
+      "6": "Point 6, 5 white checkers",
+      "7": "Point 7",
+      "8": "Point 8, 3 white checkers",
+      "13": "Point 13, 5 white checkers"
+    },
+    "afterHoriz": {
+      "5": "Point 5",
+      "6": "Point 6, 5 white checkers",
+      "7": "Point 7",
+      "8": "Point 8, 3 white checkers",
+      "13": "Point 13, 5 white checkers"
+    },
+    "vertChanged": false,
+    "horizChanged": false,
+    "ok": false
+  },
+  {
+    "test": "editor",
+    "site": "prod",
+    "browserName": "webkit",
+    "overlay": {
+      "x": 43.203125,
+      "y": 233.26,
+      "top": {
+        "tag": "DIV",
+        "testid": "point-13",
+        "pe": "auto"
+      },
+      "chain": [
+        {
+          "tag": "DIV",
+          "testid": "point-13",
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": "board-playing-surface",
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": "board-view",
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        },
+        {
+          "tag": "DIV",
+          "testid": null,
+          "pe": "auto"
+        }
+      ]
+    },
+    "statuses": {
+      "texts": [
+        [
+          "player-status-black",
+          "Tap to put on roll"
+        ],
+        [
+          "player-status-white",
+          "On roll"
+        ]
+      ],
+      "hasWhite": true,
+      "hasBlack": true,
+      "hasPips": false
+    },
+    "before": {
+      "5": "Point 5",
+      "6": "Point 6, 5 white checkers",
+      "7": "Point 7",
+      "8": "Point 8, 3 white checkers",
+      "13": "Point 13, 5 white checkers"
+    },
+    "afterVert": {
+      "5": "Point 5",
+      "6": "Point 6, 5 white checkers",
+      "7": "Point 7",
+      "8": "Point 8, 3 white checkers",
+      "13": "Point 13, 5 white checkers"
+    },
+    "afterHoriz": {
+      "5": "Point 5",
+      "6": "Point 6, 5 white checkers",
+      "7": "Point 7",
+      "8": "Point 8, 3 white checkers",
+      "13": "Point 13, 5 white checkers"
+    },
+    "vertChanged": false,
+    "horizChanged": false,
+    "ok": false
+  },
+  {
+    "test": "browserBack",
+    "site": "preview",
+    "browserName": "chromium",
+    "mid": {
+      "5": "Point 5, 2 white checkers",
+      "6": "Point 6, 4 white checkers",
+      "8": "Point 8, 2 white checkers",
+      "13": "Point 13, 5 white checkers",
+      "24": "Point 24, 2 white checkers"
+    },
+    "url": "about:blank",
+    "dialogs": [],
+    "noBeforeunload": true,
+    "hasResume": false,
+    "resumed": null,
+    "restored": false,
+    "ok": false
+  },
+  {
+    "test": "browserBack",
+    "site": "prod",
+    "browserName": "chromium",
+    "mid": {
+      "5": "Point 5, 2 white checkers",
+      "6": "Point 6, 4 white checkers",
+      "8": "Point 8, 2 white checkers",
+      "13": "Point 13, 5 white checkers",
+      "24": "Point 24, 2 white checkers"
+    },
+    "url": "about:blank",
+    "dialogs": [],
+    "noBeforeunload": true,
+    "hasResume": false,
+    "resumed": null,
+    "restored": false,
+    "ok": false
+  },
+  {
+    "test": "browserBack",
+    "site": "preview",
+    "browserName": "webkit",
+    "mid": {
+      "5": "Point 5, 2 white checkers",
+      "6": "Point 6, 2 white checkers",
+      "8": "Point 8, 2 white checkers",
+      "13": "Point 13, 5 white checkers",
+      "24": "Point 24, 2 white checkers"
+    },
+    "url": "about:blank",
+    "dialogs": [],
+    "noBeforeunload": true,
+    "hasResume": false,
+    "resumed": null,
+    "restored": false,
+    "ok": false
+  }
+]
