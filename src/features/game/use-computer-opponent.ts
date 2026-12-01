@@ -28,6 +28,8 @@ type ComputerOpponentOptions = {
   /** Tutor blunder prompt is open — pause the AI until the user chooses. */
   paused?: boolean;
   recordCubeEvent?: (kind: CubeHistoryEvent['kind'], before: GameState, after: GameState) => void;
+  /** Provider commit for a cube decision: records history, arms game-over capture, and sets state. */
+  applyCubeDecision?: (kind: CubeHistoryEvent['kind'], before: GameState, after: GameState) => void;
   /** How strong the computer plays. Read when it decides, so a change applies from its next decision. */
   level?: ComputerLevel;
 };
@@ -62,6 +64,7 @@ export function useComputerOpponent({
   recordNoMove,
   paused = false,
   recordCubeEvent,
+  applyCubeDecision,
   level = DEFAULT_COMPUTER_LEVEL,
 }: ComputerOpponentOptions): ComputerOpponentControls {
   const aiTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -137,8 +140,13 @@ export function useComputerOpponent({
               ? offerDouble(prev, moveCount)
               : best === 'accept' ? acceptDouble(prev) : best === 'beaver' ? beaverDouble(prev) : dropDouble(prev);
             if (next !== prev) {
-              recordCubeEvent?.(best, prev, next);
-              setState(next);
+              if (applyCubeDecision) {
+                applyCubeDecision(best, prev, next);
+              }
+              else {
+                recordCubeEvent?.(best, prev, next);
+                setState(next);
+              }
             }
             return;
           }
@@ -244,6 +252,7 @@ export function useComputerOpponent({
     hasRedo,
     recordNoMove,
     recordCubeEvent,
+    applyCubeDecision,
     clearAITimeout,
     scheduleGen,
     paused,

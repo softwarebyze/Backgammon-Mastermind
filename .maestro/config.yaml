@@ -1,4 +1,5 @@
 flows:
+  - app/dice-roller.yaml
   - app/game-clock.yaml
   - app/home-game-setup.yaml
   - app/match-board-presentation.yaml
@@ -23,6 +24,7 @@ flows:
   - app/center-bar-checkers.yaml
   - app/reduced-motion.yaml
   - app/hebrew-undo-redo.yaml
+  - app/stats.yaml
   - app/feedback.yaml
   - app/rapid-follow-up-input.yaml
   - app/bar-entry-hints.yaml

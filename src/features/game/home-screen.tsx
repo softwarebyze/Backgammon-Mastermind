@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import type { GameMode, GameState } from '@/lib/game';
 import Feather from '@expo/vector-icons/Feather';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { router } from 'expo-router';
 import { usePostHog } from 'posthog-react-native';
 import { useCallback, useState } from 'react';
@@ -27,6 +28,7 @@ import { useGame } from '@/features/game/use-game';
 import { useWebVisibleHeight } from '@/features/game/use-web-visible-height';
 import { learnHomeHref } from '@/features/learn/learn-home-href';
 import { useLearnProgress } from '@/features/learn/use-learn-progress';
+import { HomeStatsLink } from '@/features/stats/home-stats-link';
 import { settingProperties } from '@/lib/analytics/settings-analytics';
 import { useGamePreferences } from '@/lib/game-preferences/use-game-preferences';
 import { ensureGameSfxReady } from '@/lib/game-sfx/play-game-sfx';
@@ -234,6 +236,18 @@ export function HomeScreen() {
         />
       </View>
       <HomeCard
+        testID="dice-roller-button"
+        accessibilityLabel={translate('dice.title')}
+        symbol="dice-multiple-outline"
+        label={translate('dice.title')}
+        onPress={() => {
+          hapticLight();
+          router.push('/dice');
+        }}
+        dense={dense}
+        compact={split || tiny}
+      />
+      <HomeCard
         testID="game-clock-button"
         accessibilityLabel={translate('timer.title')}
         symbol="clock"
@@ -281,6 +295,7 @@ export function HomeScreen() {
                   <SavedGameRecoveryBanner onDismiss={() => setShowRecovery(false)} />
                 )}
                 <HomeGameSetup onStart={handleStart} columns aside={tiles} />
+                <HomeStatsLink />
               </View>
             )
           : (
@@ -301,6 +316,7 @@ export function HomeScreen() {
                 {reviewCard}
                 <HomeGameSetup onStart={handleStart} tight={tiny} />
                 {tiles}
+                <HomeStatsLink />
               </View>
             )}
       </ScrollView>
@@ -312,7 +328,7 @@ export function HomeScreen() {
 function HomeCard({ testID, accessibilityLabel, symbol, label, sub, onPress, prominent = false, dense = false, compact = false, inline = false }: {
   testID: string;
   accessibilityLabel: string;
-  symbol: ComponentProps<typeof Feather>['name'];
+  symbol: ComponentProps<typeof Feather>['name'] | 'dice-multiple-outline';
   label: string;
   sub?: string;
   onPress: () => void;
@@ -340,7 +356,9 @@ function HomeCard({ testID, accessibilityLabel, symbol, label, sub, onPress, pro
         pressed && styles.pressed,
       ]}
     >
-      <Feather name={symbol} size={20} color={prominent ? GAME_PALETTE.bg : HOME_INK.ivory} accessible={false} />
+      {symbol === 'dice-multiple-outline'
+        ? <MaterialCommunityIcons name="dice-multiple-outline" size={20} color={HOME_INK.ivory} accessible={false} />
+        : <Feather name={symbol} size={20} color={prominent ? GAME_PALETTE.bg : HOME_INK.ivory} accessible={false} />}
       <View style={styles.cardCopy}>
         <Text style={[styles.cardLabel, prominent && styles.cardLabelProminent]}>{label}</Text>
         {sub ? <Text style={[styles.cardSub, prominent && styles.cardSubProminent]}>{sub}</Text> : null}
