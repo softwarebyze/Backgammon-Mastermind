@@ -598,10 +598,10 @@ any of these packages included in the distributed application:
 - react-devtools-core@6.1.5
 - react-native-mmkv@4.1.1
 - react-native-nitro-modules@0.33.2
-- react-native-skia-android@154.0.0
-- react-native-skia-apple-ios@154.0.0
-- react-native-skia-apple-macos@154.0.0
-- react-native-skia-apple-tvos@154.0.0
+- react-native-skia-android@147.1.0
+- react-native-skia-apple-ios@147.1.0
+- react-native-skia-apple-macos@147.1.0
+- react-native-skia-apple-tvos@147.1.0
 - react-remove-scroll-bar@2.3.8
 - readable-web-to-node-stream@3.0.4
 - regenerate@1.4.2
@@ -6791,13 +6791,12 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 </pre>
 
-### @shopify/react-native-skia@2.14.0
+### @shopify/react-native-skia@2.6.2
 
 Declared license: MIT
 
 <pre>
-Copyright 2026-present, William Candillon
-Copyright 2021-2026, Shopify Inc.
+Copyright 2021-present, Shopify Inc.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -19492,25 +19491,25 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### react-native-skia-android@154.0.0
+### react-native-skia-android@147.1.0
 
 Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
-### react-native-skia-apple-ios@154.0.0
+### react-native-skia-apple-ios@147.1.0
 
 Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
-### react-native-skia-apple-macos@154.0.0
+### react-native-skia-apple-macos@147.1.0
 
 Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
-### react-native-skia-apple-tvos@154.0.0
+### react-native-skia-apple-tvos@147.1.0
 
 Declared license: MIT
 
