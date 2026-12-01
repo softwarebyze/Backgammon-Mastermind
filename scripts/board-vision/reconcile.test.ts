@@ -80,3 +80,12 @@ it('represents a confirmed blocked roll as a pass rather than a fabricated check
   expect(result.candidates[0]!.moves).toEqual([]);
   expect(result.candidates[0]!.after.currentPlayer).toBe('black');
 });
+
+it('uses an observed intermediate board to distinguish otherwise identical final positions', () => {
+  const input = { before: board(6), dice: [1, 2] as [number, number], observation: observation(board(3)) };
+  const result = reconcileObservedTurn({ ...input, checkpoints: [observation(board(4))] });
+  expect(result.status).toBe('unique');
+  expect(result.candidates[0]!.moves.map(m => m.to)).toEqual([4, 3]);
+  expect(reconcileObservedTurn({ ...input, checkpoints: [observation(board(3))] }).status).toBe('no-legal-match');
+  expect(reconcileObservedTurn({ ...input, checkpoints: [observation(board(4)), observation(board(5))] }).status).toBe('no-legal-match');
+});

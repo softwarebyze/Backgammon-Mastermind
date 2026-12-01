@@ -141,3 +141,19 @@ entry, bearoff, blocked rolls, malformed observations, and budget exhaustion.
 Next recording work needs temporally stable frames, occlusion rejection, reliable
 roll/turn-boundary input, and persistent sessions with correction and undo. This
 experiment deliberately does not expose an automatic-recording UI yet.
+
+The temporal experiment re-encodes each selected board as three JPEGs to test
+whether small compression changes alter recognition. The gate requires three
+matching observations over at least 600 ms. Unusable observations, a changed
+board or a gap of more than 1,200 ms clear the streak. Capture timestamps and a
+generation identifier discard stale results after restarting or recalibrating.
+The experiment supplies camera-quality input itself. It does not measure hand
+occlusion or camera motion.
+
+Ordered intermediate boards can narrow the legal move search. On the same 12
+simulated turns, exact intermediate boards resolved all five ambiguities from
+final-board-only matching. With image-derived observations the actual path was
+retained in 6/12 turns, three final boards failed the stability gate and three
+produced no legal match. One of the six retained paths remained ambiguous. This
+isolates the main remaining bottleneck: stable image readings can still be wrong
+or miss an intermediate position.
