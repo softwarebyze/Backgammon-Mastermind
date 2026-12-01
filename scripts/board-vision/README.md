@@ -109,3 +109,35 @@ Automatic game recording is not implemented. It needs continuous local capture,
 frame stabilization, hand/occlusion rejection, and legal-move reconciliation with
 explicit handling of ambiguous observations. Single-image synthetic crop accuracy
 alone is insufficient to enable recording safely.
+
+## Recording reconciliation experiment
+
+```sh
+pnpm exec tsx scripts/board-vision/recording-experiment.ts /tmp/board-recording-experiment.json
+pnpm exec jest scripts/board-vision/reconcile.test.ts --runInBand
+```
+
+This separate research path renders the end of 12 seeded legal turns, runs the
+pixel recognizer, and searches the existing rules engine for complete legal move
+sequences matching each observation. It assumes a **known roll**, a **confirmed
+turn boundary**, and known camera calibration. It does not capture video or read
+dice. The simulation also checks perfect observations separately to distinguish
+recognition failures from inherent move-order ambiguity.
+
+The initial seed-92000 run recovered the actual path among the image hypotheses
+in 6/12 cases (five unique, one ambiguous); four images had no legal match and two
+had conflicting/invalid detections. Perfect observations retained the actual
+path in all 12 cases, but five still admitted multiple move orders. These are
+small development experiments, not a reliability estimate or permission to
+record automatically. The report retains individual moves and search outcomes.
+
+`reconcileObservedTurn` returns all matching paths within a fixed node budget.
+It never treats an incomplete search as uniqueness, rejects partial turns, uses
+the rules engine for compulsory dice use and bar priority, and derives borne-off
+counts from legal play. Every result remains review-required: a wrong but legal
+image reading can still match. Tests cover ambiguous orders, doubles/hits/bar
+entry, bearoff, blocked rolls, malformed observations, and budget exhaustion.
+
+Next recording work needs temporally stable frames, occlusion rejection, reliable
+roll/turn-boundary input, and persistent sessions with correction and undo. This
+experiment deliberately does not expose an automatic-recording UI yet.
