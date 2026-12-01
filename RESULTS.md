@@ -39,3 +39,17 @@ ABI dirs: `lib/x86_64/` only. That is why the Galaxy S22 install failed with `IN
 ## Emulator smoke
 
 Passed. [Run backgammon smoke (emulator)](https://github.com/softwarebyze/Backgammon-Mastermind/actions/runs/46669098693/job/142732089186) on the dual-ABI APK finished in 47m 30s (9:54–10:41 AM ET), conclusion `success`. The full Android E2E workflow is green: https://github.com/softwarebyze/Backgammon-Mastermind/actions/runs/46669098693
+
+## #385 republish after merging main (includes #401)
+
+#385 head after a normal merge of `origin/main`: `a1a8749a33db622d60a3f7b132af6050617049b1`.
+`pr-385-preview.apk` was republished at 2026-12-01 11:33 AM ET (16:33:35Z).
+
+- URL: https://github.com/softwarebyze/Backgammon-Mastermind/releases/download/pr-test-builds/pr-385-preview.apk
+- Size: 85,951,549 bytes (82 MiB); previously 57,856,082 bytes and x86_64-only
+- SHA-256: `05bdecc16f304d5cfb4361b13547f7e827478de6c8cf21a85bfc853bb296514b`
+- `aapt dump badging`: `native-code: 'arm64-v8a' 'x86_64'`
+- `unzip -l | grep lib/`: 33 `.so` files under `lib/arm64-v8a/` and the same 33 names under `lib/x86_64/`
+
+Dumps: `aapt-dump-badging-pr-385-after.txt`, `unzip-lib-pr-385-after.txt`.
+Generate Test APK on this SHA passed in 23m 29s. #385 was not merged.
