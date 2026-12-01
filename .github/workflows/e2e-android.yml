@@ -42,6 +42,8 @@ jobs:
               - 'pnpm-lock.yaml'
               - '.github/workflows/e2e-android.yml'
               - '.github/actions/setup-jdk-generate-apk/**'
+              - '.github/scripts/tune-android-gradle-for-ci.sh'
+              - '.github/scripts/assemble-android-test-apk.sh'
               - '.github/scripts/run-maestro-e2e-emulator.sh'
               - '.github/scripts/install-android-system-image.sh'
               - '.github/scripts/maestro-post-e2e-report.sh'
