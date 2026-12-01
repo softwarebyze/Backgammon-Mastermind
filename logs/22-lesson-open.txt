@@ -1,0 +1,67 @@
+[0,0][1080,2340] click=false text='' desc='' id=com.backgammonmastermind.preview:id/action_bar_root
+[48,127][168,202] click=true text='' desc='Back' id=stack-escape-button
+[72,127][144,202] click=false text='\uf12f' desc='' id=
+[168,127][1032,202] click=false text='Goal & board' desc='' id=
+[0,249][1080,633] click=false text='' desc='' id=learn-caption-host
+[0,249][1080,633] click=false text='' desc='' id=learn-caption-scroll
+[60,273][1020,325] click=false text='Step 1 of 3' desc='' id=
+[60,337][601,417] click=false text='First to bear off wins' desc='' id=
+[60,429][1020,609] click=false text='You and your opponent each have 15 checkers. Move them around the board and off — first one finished wins.' desc='' id=
+[0,633][1080,2001] click=false text='' desc='' id=learn-board-slot
+[0,765][1080,1869] click=false text='' desc='' id=board-view
+[12,786][85,822] click=false text='13' desc='' id=
+[85,786][158,822] click=false text='14' desc='' id=
+[158,786][231,822] click=false text='15' desc='' id=
+[231,786][304,822] click=false text='16' desc='' id=
+[304,786][377,822] click=false text='17' desc='' id=
+[377,786][450,822] click=false text='18' desc='' id=
+[534,786][607,822] click=false text='19' desc='' id=
+[607,786][680,822] click=false text='20' desc='' id=
+[680,786][753,822] click=false text='21' desc='' id=
+[753,786][826,822] click=false text='22' desc='' id=
+[826,786][899,822] click=false text='23' desc='' id=
+[899,786][972,822] click=false text='24' desc='' id=
+[12,831][1068,1803] click=false text='' desc='' id=board-playing-surface
+[12,831][85,1299] click=true text='' desc='Point 13, 5 white checkers' id=point-13
+[85,831][158,1299] click=true text='' desc='Point 14' id=point-14
+[158,831][231,1299] click=true text='' desc='Point 15' id=point-15
+[231,831][304,1299] click=true text='' desc='Point 16' id=point-16
+[304,831][377,1299] click=true text='' desc='Point 17, 3 black checkers' id=point-17
+[377,831][450,1299] click=true text='' desc='Point 18' id=point-18
+[12,1335][85,1803] click=true text='' desc='Point 12, 5 black checkers' id=point-12
+[85,1335][158,1803] click=true text='' desc='Point 11' id=point-11
+[158,1335][231,1803] click=true text='' desc='Point 10' id=point-10
+[231,1335][304,1803] click=true text='' desc='Point 9' id=point-9
+[304,1335][377,1803] click=true text='' desc='Point 8, 3 white checkers' id=point-8
+[377,1335][450,1803] click=true text='' desc='Point 7' id=point-7
+[450,831][534,1803] click=true text='' desc='Bar' id=board-bar
+[534,831][607,1299] click=true text='' desc='Point 19, 5 black checkers' id=point-19
+[607,831][680,1299] click=true text='' desc='Point 20' id=point-20
+[680,831][753,1299] click=true text='' desc='Point 21' id=point-21
+[753,831][826,1299] click=true text='' desc='Point 22' id=point-22
+[826,831][899,1299] click=true text='' desc='Point 23' id=point-23
+[899,831][972,1299] click=true text='' desc='Point 24, 2 white checkers' id=point-24
+[534,1335][607,1803] click=true text='' desc='Point 6, 5 white checkers, legal move target' id=point-6
+[607,1335][680,1803] click=true text='' desc='Point 5, legal move target' id=point-5
+[680,1335][753,1803] click=true text='' desc='Point 4, legal move target' id=point-4
+[753,1335][826,1803] click=true text='' desc='Point 3, legal move target' id=point-3
+[826,1335][899,1803] click=true text='' desc='Point 2, legal move target' id=point-2
+[899,1335][972,1803] click=true text='' desc='Point 1, 2 black checkers, legal move target' id=point-1
+[972,831][1068,1803] click=true text='' desc='Bear off. White: 0 off. Black: 0 off' id=
+[984,843][1059,972] click=false text='' desc='' id=bear-off-empty-slot
+[984,1662][1059,1791] click=false text='' desc='' id=bear-off-empty-slot
+[12,1812][85,1848] click=false text='12' desc='' id=
+[85,1812][158,1848] click=false text='11' desc='' id=
+[158,1812][231,1848] click=false text='10' desc='' id=
+[231,1812][304,1848] click=false text='9' desc='' id=
+[304,1812][377,1848] click=false text='8' desc='' id=
+[377,1812][450,1848] click=false text='7' desc='' id=
+[534,1812][607,1848] click=false text='6' desc='' id=
+[607,1812][680,1848] click=false text='5' desc='' id=
+[680,1812][753,1848] click=false text='4' desc='' id=
+[753,1812][826,1848] click=false text='3' desc='' id=
+[826,1812][899,1848] click=false text='2' desc='' id=
+[899,1812][972,1848] click=false text='1' desc='' id=
+[0,2001][1080,2196] click=false text='' desc='' id=learn-lesson-footer
+[270,2013][810,2184] click=true text='' desc='Continue' id=learn-primary-cta
+[426,2061][654,2136] click=false text='Continue' desc='' id=

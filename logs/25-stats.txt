@@ -1,0 +1,94 @@
+[0,0][1080,2340] click=false text='' desc='' id=com.backgammonmastermind.preview:id/action_bar_root
+[48,127][168,202] click=true text='' desc='Back' id=stack-escape-button
+[72,127][144,202] click=false text='\uf12f' desc='' id=
+[168,124][1032,205] click=false text='Stats' desc='' id=
+[0,249][1080,2340] click=false text='' desc='' id=stats-screen
+[48,273][1032,958] click=false text='' desc='' id=stats-vs-computer
+[99,324][981,376] click=false text='AGAINST THE COMPUTER' desc='' id=
+[99,412][424,614] click=false text='' desc='Win rate: 100%' id=
+[99,412][357,562] click=false text='' desc='100' id=
+[99,412][185,412] click=false text='0' desc='' id=
+[99,412][185,562] click=false text='1' desc='' id=
+[99,562][185,562] click=false text='2' desc='' id=
+[99,712][185,562] click=false text='3' desc='' id=
+[99,862][185,562] click=false text='4' desc='' id=
+[99,1012][185,562] click=false text='5' desc='' id=
+[99,1162][185,562] click=false text='6' desc='' id=
+[99,1312][185,562] click=false text='7' desc='' id=
+[99,1462][185,562] click=false text='8' desc='' id=
+[99,1612][185,562] click=false text='9' desc='' id=
+[185,412][271,562] click=false text='0' desc='' id=
+[185,562][271,562] click=false text='1' desc='' id=
+[185,712][271,562] click=false text='2' desc='' id=
+[185,862][271,562] click=false text='3' desc='' id=
+[185,1012][271,562] click=false text='4' desc='' id=
+[185,1162][271,562] click=false text='5' desc='' id=
+[185,1312][271,562] click=false text='6' desc='' id=
+[185,1462][271,562] click=false text='7' desc='' id=
+[185,1612][271,562] click=false text='8' desc='' id=
+[185,1762][271,562] click=false text='9' desc='' id=
+[271,412][357,562] click=false text='0' desc='' id=
+[271,562][357,562] click=false text='1' desc='' id=
+[271,712][357,562] click=false text='2' desc='' id=
+[271,862][357,562] click=false text='3' desc='' id=
+[271,1012][357,562] click=false text='4' desc='' id=
+[271,1162][357,562] click=false text='5' desc='' id=
+[271,1312][357,562] click=false text='6' desc='' id=
+[271,1462][357,562] click=false text='7' desc='' id=
+[271,1612][357,562] click=false text='8' desc='' id=
+[271,1762][357,562] click=false text='9' desc='' id=
+[363,430][424,517] click=false text='%' desc='' id=
+[99,562][424,614] click=false text='Win rate' desc='' id=
+[472,445][626,581] click=false text='' desc='Played: 1' id=stats-played
+[472,445][515,529] click=false text='' desc='1' id=
+[472,445][515,445] click=false text='0' desc='' id=
+[472,445][515,529] click=false text='1' desc='' id=
+[472,529][515,529] click=false text='2' desc='' id=
+[472,613][515,529] click=false text='3' desc='' id=
+[472,697][515,529] click=false text='4' desc='' id=
+[472,781][515,529] click=false text='5' desc='' id=
+[472,865][515,529] click=false text='6' desc='' id=
+[472,949][515,529] click=false text='7' desc='' id=
+[472,1033][515,529] click=false text='8' desc='' id=
+[472,1117][515,529] click=false text='9' desc='' id=
+[472,529][588,581] click=false text='Played' desc='' id=
+[650,445][803,581] click=false text='' desc='Won: 1' id=stats-won
+[650,445][693,529] click=false text='' desc='1' id=
+[650,445][693,445] click=false text='0' desc='' id=
+[650,445][693,529] click=false text='1' desc='' id=
+[650,529][693,529] click=false text='2' desc='' id=
+[650,613][693,529] click=false text='3' desc='' id=
+[650,697][693,529] click=false text='4' desc='' id=
+[650,781][693,529] click=false text='5' desc='' id=
+[650,865][693,529] click=false text='6' desc='' id=
+[650,949][693,529] click=false text='7' desc='' id=
+[650,1033][693,529] click=false text='8' desc='' id=
+[650,1117][693,529] click=false text='9' desc='' id=
+[650,529][728,581] click=false text='Won' desc='' id=
+[827,445][981,581] click=false text='' desc='Lost: 0' id=
+[827,445][870,529] click=false text='' desc='0' id=
+[827,445][870,529] click=false text='0' desc='' id=
+[827,529][870,529] click=false text='1' desc='' id=
+[827,613][870,529] click=false text='2' desc='' id=
+[827,697][870,529] click=false text='3' desc='' id=
+[827,781][870,529] click=false text='4' desc='' id=
+[827,865][870,529] click=false text='5' desc='' id=
+[827,949][870,529] click=false text='6' desc='' id=
+[827,1033][870,529] click=false text='7' desc='' id=
+[827,1117][870,529] click=false text='8' desc='' id=
+[827,1201][870,529] click=false text='9' desc='' id=
+[827,529][901,581] click=false text='Lost' desc='' id=
+[126,723][180,780] click=false text='\uf21b' desc='' id=
+[243,689][683,815] click=false text='' desc='' id=stats-streak
+[243,689][683,759] click=false text='Win streak: 1' desc='' id=
+[243,759][683,815] click=false text='Best: 1' desc='' id=
+[719,698][981,806] click=true text='' desc='Share' id=stats-share-streak
+[758,727][806,777] click=false text='\uf1d4' desc='' id=
+[824,721][942,782] click=false text='Share' desc='' id=
+[99,851][981,907] click=false text='Gammons won: 1 · Backgammons won: 0' desc='' id=
+[60,1018][1032,1070] click=false text='RECENT GAMES' desc='' id=
+[99,1127][981,1308] click=false text='' desc='Win. vs Computer · Gammon · 2 moves. Dec 1' id=
+[120,1196][162,1240] click=false text='\uf119' desc='' id=
+[219,1157][847,1222] click=false text='Win' desc='' id=
+[219,1222][847,1278] click=false text='vs Computer · Gammon · 2 moves' desc='' id=
+[883,1189][981,1245] click=false text='Dec 1' desc='' id=

@@ -1,0 +1,28 @@
+[72,239][1008,2102] click=false text='' desc='' id=guidance-modal
+[77,310][1004,2032] click=false text='' desc='' id=guidance-modal-scroll
+[143,310][938,398] click=false text='Big blunder' desc='' id=
+[143,428][938,560] click=false text='Your move ranked 5 of 13 and scored 0.46 below the best choice.' desc='' id=
+[143,590][938,847] click=false text='' desc='Blunder severity: Big blunder. Score lost: 0.46.' id=guidance-blunder-meter
+[920,593][956,617] click=false text='' desc='' id=guidance-blunder-needle
+[165,668][227,712] click=false text='Fine' desc='' id=
+[275,668][329,712] click=false text='Slip' desc='' id=
+[403,668][518,712] click=false text='Mistake' desc='' id=
+[669,668][835,712] click=false text='Big blunder' desc='' id=
+[157,712][235,751] click=false text='<0.04' desc='' id=
+[249,712][355,784] click=false text='0.04–0.08' desc='' id=
+[394,712][528,751] click=false text='0.08–0.16' desc='' id=
+[713,712][791,751] click=false text='0.16+' desc='' id=
+[143,802][938,847] click=false text='Blunder scale (GNU Backgammon)' desc='' id=
+[143,877][938,979] click=false text='The engine compares the choices using the cube and match score. Higher is better.' desc='' id=
+[143,1033][938,1181] click=true text='' desc='Take back the whole turn and try again' id=guidance-take-back
+[338,1072][742,1142] click=false text='Take back & retry' desc='' id=
+[143,1211][938,1360] click=true text='' desc='Undo just the last move and replay it' id=guidance-undo-last-move
+[372,1253][709,1318] click=false text='Undo last move' desc='' id=
+[143,1390][938,1539] click=true text='' desc='Reveal the recommended move' id=guidance-reveal
+[320,1432][760,1497] click=false text='Show the best move' desc='' id=
+[143,1569][938,1718] click=true text='' desc='Show only my move, without revealing the best move' id=guidance-show-mine
+[375,1611][705,1676] click=false text='Show my move' desc='' id=
+[143,1748][938,1897] click=true text='' desc='Keep my move and continue' id=guidance-keep-move
+[380,1790][700,1855] click=false text='Keep my move' desc='' id=
+[143,1927][938,2032] click=true text='' desc='Turn Tutor mode off' id=guidance-turn-off
+[414,1951][667,2008] click=false text='Turn Tutor off' desc='' id=

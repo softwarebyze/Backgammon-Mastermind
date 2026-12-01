@@ -1,0 +1,153 @@
+[0,0][1080,2340] click=false text='' desc='' id=com.backgammonmastermind.preview:id/action_bar_root
+[0,81][1080,213] click=false text='' desc='' id=game-toolbar
+[12,81][144,213] click=true text='' desc='Leave game and return home' id=leave-game-button
+[45,113][111,181] click=false text='\uf184' desc='' id=
+[408,81][540,213] click=true text='' desc='Undo move' id=header-undo-button
+[444,115][504,178] click=false text='\uf14e' desc='' id=
+[540,81][672,213] click=true text='' desc='Redo move' id=header-redo-button
+[576,115][636,178] click=false text='\uf14f' desc='' id=
+[672,81][804,213] click=true text='' desc='Save this position' id=save-position-button
+[708,115][768,178] click=false text='\uf124' desc='' id=
+[804,81][936,213] click=true text='' desc='Settings' id=game-settings-button
+[840,115][900,178] click=false text='\uf1d3' desc='' id=
+[936,81][1068,213] click=true text='' desc='Start new game' id=reset-game-button
+[972,115][1032,178] click=false text='\uf1c8' desc='' id=
+[0,261][1080,1704] click=false text='' desc='' id=game-board-slot
+[24,267][1056,423] click=false text='' desc='' id=player-strip-black
+[57,296][861,395] click=false text='' desc='Computer' id=player-name-black
+[186,313][403,378] click=false text='Computer' desc='' id=
+[891,290][1023,400] click=false text='' desc='Computer: 167 pips, 0 of 15 borne off' id=pip-count-black
+[918,290][1023,356] click=false text='' desc='167' id=
+[918,290][953,290] click=false text='0' desc='' id=
+[918,290][953,356] click=false text='1' desc='' id=
+[918,356][953,356] click=false text='2' desc='' id=
+[918,422][953,356] click=false text='3' desc='' id=
+[918,488][953,356] click=false text='4' desc='' id=
+[918,554][953,356] click=false text='5' desc='' id=
+[918,620][953,356] click=false text='6' desc='' id=
+[918,686][953,356] click=false text='7' desc='' id=
+[918,752][953,356] click=false text='8' desc='' id=
+[918,818][953,356] click=false text='9' desc='' id=
+[953,290][988,26] click=false text='1' desc='' id=
+[953,290][988,92] click=false text='2' desc='' id=
+[953,290][988,158] click=false text='3' desc='' id=
+[953,290][988,224] click=false text='4' desc='' id=
+[953,290][988,290] click=false text='5' desc='' id=
+[953,290][988,356] click=false text='6' desc='' id=
+[953,356][988,356] click=false text='7' desc='' id=
+[953,422][988,356] click=false text='8' desc='' id=
+[953,488][988,356] click=false text='9' desc='' id=
+[988,290][1023,26] click=false text='2' desc='' id=
+[988,290][1023,92] click=false text='3' desc='' id=
+[988,290][1023,158] click=false text='4' desc='' id=
+[988,290][1023,224] click=false text='5' desc='' id=
+[988,290][1023,290] click=false text='6' desc='' id=
+[988,290][1023,356] click=false text='7' desc='' id=
+[988,356][1023,356] click=false text='8' desc='' id=
+[988,422][1023,356] click=false text='9' desc='' id=
+[949,356][1023,400] click=false text='PIPS' desc='' id=
+[0,429][1080,1526] click=true text='' desc='13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1' id=
+[0,429][1080,1526] click=false text='' desc='' id=board-view
+[12,450][85,486] click=false text='13' desc='' id=
+[85,450][158,486] click=false text='14' desc='' id=
+[158,450][231,486] click=false text='15' desc='' id=
+[231,450][304,486] click=false text='16' desc='' id=
+[304,450][377,486] click=false text='17' desc='' id=
+[377,450][450,486] click=false text='18' desc='' id=
+[534,450][607,486] click=false text='19' desc='' id=
+[607,450][680,486] click=false text='20' desc='' id=
+[680,450][753,486] click=false text='21' desc='' id=
+[753,450][826,486] click=false text='22' desc='' id=
+[826,450][899,486] click=false text='23' desc='' id=
+[899,450][972,486] click=false text='24' desc='' id=
+[12,495][1068,1461] click=false text='' desc='' id=board-playing-surface
+[12,495][85,960] click=true text='' desc='Point 13, 5 white checkers' id=point-13
+[85,495][158,960] click=true text='' desc='Point 14' id=point-14
+[158,495][231,960] click=true text='' desc='Point 15' id=point-15
+[231,495][304,960] click=true text='' desc='Point 16' id=point-16
+[304,495][377,960] click=true text='' desc='Point 17, 3 black checkers' id=point-17
+[377,495][450,960] click=true text='' desc='Point 18' id=point-18
+[12,996][85,1461] click=true text='' desc='Point 12, 5 black checkers' id=point-12
+[85,996][158,1461] click=true text='' desc='Point 11' id=point-11
+[158,996][231,1461] click=true text='' desc='Point 10' id=point-10
+[231,996][304,1461] click=true text='' desc='Point 9' id=point-9
+[304,996][377,1461] click=true text='' desc='Point 8, 3 white checkers' id=point-8
+[377,996][450,1461] click=true text='' desc='Point 7' id=point-7
+[450,495][534,1461] click=true text='' desc='Bar' id=board-bar
+[534,495][607,960] click=true text='' desc='Point 19, 5 black checkers' id=point-19
+[607,495][680,960] click=true text='' desc='Point 20' id=point-20
+[680,495][753,960] click=true text='' desc='Point 21' id=point-21
+[753,495][826,960] click=true text='' desc='Point 22' id=point-22
+[826,495][899,960] click=true text='' desc='Point 23' id=point-23
+[899,495][972,960] click=true text='' desc='Point 24, 2 white checkers' id=point-24
+[534,996][607,1461] click=true text='' desc='Point 6, 5 white checkers' id=point-6
+[607,996][680,1461] click=true text='' desc='Point 5' id=point-5
+[680,996][753,1461] click=true text='' desc='Point 4' id=point-4
+[753,996][826,1461] click=true text='' desc='Point 3' id=point-3
+[826,996][899,1461] click=true text='' desc='Point 2' id=point-2
+[899,996][972,1461] click=true text='' desc='Point 1, 2 black checkers' id=point-1
+[972,495][1068,1461] click=true text='' desc='Bear off. White: 0 off. Black: 0 off' id=
+[984,507][1059,609] click=false text='' desc='' id=bear-off-empty-slot
+[984,1347][1059,1449] click=false text='' desc='' id=bear-off-empty-slot
+[982,942][1058,1014] click=false text='' desc='' id=board-cube-slot
+[982,942][1058,1014] click=false text='' desc='Cube 1 · Center' id=match-cube
+[982,942][1058,1014] click=false text='' desc='' id=match-cube-owner-center
+[988,947][1052,1009] click=false text='64' desc='' id=
+[12,1470][85,1506] click=false text='12' desc='' id=
+[85,1470][158,1506] click=false text='11' desc='' id=
+[158,1470][231,1506] click=false text='10' desc='' id=
+[231,1470][304,1506] click=false text='9' desc='' id=
+[304,1470][377,1506] click=false text='8' desc='' id=
+[377,1470][450,1506] click=false text='7' desc='' id=
+[534,1470][607,1506] click=false text='6' desc='' id=
+[607,1470][680,1506] click=false text='5' desc='' id=
+[680,1470][753,1506] click=false text='4' desc='' id=
+[753,1470][826,1506] click=false text='3' desc='' id=
+[826,1470][899,1506] click=false text='2' desc='' id=
+[899,1470][972,1506] click=false text='1' desc='' id=
+[534,495][972,1461] click=false text='' desc='' id=board-dice-right
+[662,936][845,1020] click=false text='' desc='' id=dice-display
+[24,1532][1056,1698] click=false text='' desc='' id=player-strip-white
+[57,1553][861,1677] click=false text='' desc='You. Your turn' id=player-name-white
+[186,1553][354,1618] click=false text='You' desc='' id=
+[186,1621][354,1677] click=false text='Your turn' desc='' id=player-status-white
+[891,1560][1023,1670] click=false text='' desc='You: 167 pips, 0 of 15 borne off' id=pip-count-white
+[918,1560][1023,1626] click=false text='' desc='167' id=
+[918,1560][953,1560] click=false text='0' desc='' id=
+[918,1560][953,1626] click=false text='1' desc='' id=
+[918,1626][953,1626] click=false text='2' desc='' id=
+[918,1692][953,1626] click=false text='3' desc='' id=
+[918,1758][953,1626] click=false text='4' desc='' id=
+[918,1824][953,1626] click=false text='5' desc='' id=
+[918,1890][953,1626] click=false text='6' desc='' id=
+[918,1956][953,1626] click=false text='7' desc='' id=
+[918,2022][953,1626] click=false text='8' desc='' id=
+[918,2088][953,1626] click=false text='9' desc='' id=
+[953,1560][988,1230] click=false text='0' desc='' id=
+[953,1560][988,1296] click=false text='1' desc='' id=
+[953,1560][988,1362] click=false text='2' desc='' id=
+[953,1560][988,1428] click=false text='3' desc='' id=
+[953,1560][988,1494] click=false text='4' desc='' id=
+[953,1560][988,1560] click=false text='5' desc='' id=
+[953,1560][988,1626] click=false text='6' desc='' id=
+[953,1626][988,1626] click=false text='7' desc='' id=
+[953,1692][988,1626] click=false text='8' desc='' id=
+[953,1758][988,1626] click=false text='9' desc='' id=
+[988,1560][1023,1164] click=false text='0' desc='' id=
+[988,1560][1023,1230] click=false text='1' desc='' id=
+[988,1560][1023,1296] click=false text='2' desc='' id=
+[988,1560][1023,1362] click=false text='3' desc='' id=
+[988,1560][1023,1428] click=false text='4' desc='' id=
+[988,1560][1023,1494] click=false text='5' desc='' id=
+[988,1560][1023,1560] click=false text='6' desc='' id=
+[988,1560][1023,1626] click=false text='7' desc='' id=
+[988,1626][1023,1626] click=false text='8' desc='' id=
+[988,1692][1023,1626] click=false text='9' desc='' id=
+[949,1626][1023,1670] click=false text='PIPS' desc='' id=
+[0,1704][1080,1908] click=false text='' desc='' id=game-review-slot
+[0,1908][1080,2196] click=false text='' desc='' id=game-controls-layer
+[0,1908][1080,2196] click=false text='' desc='' id=game-controls
+[60,1920][1020,2076] click=false text='' desc='' id=game-action-slot
+[300,1923][780,2073] click=true text='' desc='Get a move hint' id=hint-button
+[492,1963][587,2033] click=false text='Hint' desc='' id=
+[297,2088][783,2184] click=false text='Move your white checkers' desc='' id=game-action-caption
