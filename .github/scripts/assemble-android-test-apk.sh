@@ -18,8 +18,20 @@ if [[ -z "$posthog_key" && -f app/build.gradle ]]; then
   sed -i.bak -e '/posthog\.gradle/d' -e 's/uploadNativeSymbols = true/uploadNativeSymbols = false/' app/build.gradle
   rm -f app/build.gradle.bak
 fi
-# Avoid a second Kotlin JVM inheriting the old 512 MiB metaspace ceiling.
-./gradlew assembleRelease --no-daemon --build-cache --stacktrace --max-workers=2 \
-  -Pkotlin.compiler.execution.strategy=in-process \
-  '-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m -XX:+UseParallelGC -Dfile.encoding=UTF-8' 
+build_log="$(mktemp)"
+trap 'rm -f "$build_log"' EXIT
+for attempt in 1 2 3; do
+  # Avoid a second Kotlin JVM inheriting the old 512 MiB metaspace ceiling.
+  if ./gradlew assembleRelease --no-daemon --build-cache --stacktrace --max-workers=2 \
+    -Pkotlin.compiler.execution.strategy=in-process \
+    '-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m -XX:+UseParallelGC -Dfile.encoding=UTF-8' \
+    2>&1 | tee "$build_log"; then
+    break
+  fi
+  if [[ "$attempt" == 3 ]] || ! grep -Eq 'repo[.]maven[.]apache[.]org.*(status code 429|429 Too Many Requests)' "$build_log"; then
+    exit 1
+  fi
+  echo "::warning::Maven Central rate-limited the Gradle build. Retrying attempt $attempt after a cooldown."
+  sleep "$((attempt * 30))"
+done
 cp app/build/outputs/apk/release/app-release.apk "$WORKSPACE/android-test.apk"

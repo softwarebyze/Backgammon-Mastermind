@@ -1,13 +1,14 @@
+import type * as ManipulatorModule from 'expo-image-manipulator';
+import type * as PickerModule from 'expo-image-picker';
 import type { BoardCalibration, PixelImage } from './types';
 import { Asset } from 'expo-asset';
-import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
-import * as ImagePicker from 'expo-image-picker';
 import { decode } from 'jpeg-js';
 
 export type BoardPhoto = { uri: string; image: PixelImage; calibration?: BoardCalibration };
 
 /** Normalize orientation and cap decoded memory before the pure-JS recognizer runs. */
 async function decodePhoto(uri: string): Promise<BoardPhoto> {
+  const { ImageManipulator, SaveFormat } = require('expo-image-manipulator') as typeof ManipulatorModule;
   const resources: { release: () => void }[] = [];
   try {
     const context = ImageManipulator.manipulate(uri);
@@ -35,12 +36,15 @@ async function decodePhoto(uri: string): Promise<BoardPhoto> {
 }
 
 export async function pickBoardPhoto(source: 'library' | 'camera'): Promise<BoardPhoto | null> {
+  // Existing builds can receive a JS preview before rebuilding with the photo module.
+  // Let the import flow handle missing native support without preventing app startup.
+  const ImagePicker = require('expo-image-picker') as typeof PickerModule;
   if (source === 'camera') {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
     if (!permission.granted)
       throw new Error('Camera permission is required');
   }
-  const options: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], allowsEditing: false, quality: 1, exif: false };
+  const options: PickerModule.ImagePickerOptions = { mediaTypes: ['images'], allowsEditing: false, quality: 1, exif: false };
   const selected = source === 'camera'
     ? await ImagePicker.launchCameraAsync(options)
     : await ImagePicker.launchImageLibraryAsync(options);
