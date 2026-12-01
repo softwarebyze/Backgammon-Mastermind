@@ -264,7 +264,7 @@ jobs:
           echo "app: $APP"
           FLOWS=("$GITHUB_WORKSPACE/.maestro/app/cube-decision-undo.yaml")
           if [[ "$IOS_CUBE_ONLY" != "true" ]]; then
-            FLOWS=("$GITHUB_WORKSPACE/.maestro/app/position-preview-ios.yaml" "$GITHUB_WORKSPACE/.maestro/app/match-seven-ios.yaml" "$GITHUB_WORKSPACE/.maestro/app/cube-tutor-beavers.yaml" "${FLOWS[@]}")
+            FLOWS=("$GITHUB_WORKSPACE/.maestro/app/shaders.yaml" "$GITHUB_WORKSPACE/.maestro/app/position-preview-ios.yaml" "$GITHUB_WORKSPACE/.maestro/app/match-seven-ios.yaml" "$GITHUB_WORKSPACE/.maestro/app/cube-tutor-beavers.yaml" "${FLOWS[@]}")
           fi
           bash .github/scripts/run-maestro-ios-sim-smoke.sh "$GITHUB_WORKSPACE" "$APP" com.backgammonmastermind.preview "${FLOWS[@]}"
 
