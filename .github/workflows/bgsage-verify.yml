@@ -253,6 +253,27 @@ jobs:
           EXPO_PUBLIC_APP_ENV: preview
           CI: 'true'
 
+      # Zip the Release simulator .app so QA can install it on a local
+      # simulator without rebuilding. Upload before Maestro so a smoke
+      # failure still leaves an installable artifact.
+      - name: Zip iOS simulator app
+        if: github.event_name == 'pull_request'
+        run: |
+          APP=$(ls -d "$RUNNER_TEMP"/bgsage-dd/Build/Products/Release-iphonesimulator/*.app | head -1)
+          echo "app: $APP"
+          test -d "$APP"
+          ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/ios-sim-app.zip"
+          ls -lh "$RUNNER_TEMP/ios-sim-app.zip"
+
+      - name: Upload iOS simulator app
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-sim-app-pr-${{ github.event.pull_request.number }}
+          path: ${{ runner.temp }}/ios-sim-app.zip
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Install Maestro
         run: |
           npm run install-maestro
