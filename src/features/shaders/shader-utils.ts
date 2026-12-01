@@ -25,6 +25,7 @@ export function hexToVec3(hex: string): Vec3 {
  * Reduced-motion users get a frozen frame so the effect stays still.
  */
 export function shaderClockSeconds(elapsedMs: number, speed = 1, animate = true): number {
+  'worklet';
   if (!animate || !Number.isFinite(elapsedMs)) {
     return 0;
   }
@@ -34,6 +35,7 @@ export function shaderClockSeconds(elapsedMs: number, speed = 1, animate = true)
 
 /** Keep shader strength inside the 0..1 range SkSL expects. */
 export function clampShaderIntensity(value: number): number {
+  'worklet';
   if (!Number.isFinite(value)) {
     return 0;
   }
