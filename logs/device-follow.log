@@ -1,0 +1,185 @@
+input help: Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
+
+The sources are: 
+      touchnavigation
+      touchscreen
+      joystick
+      stylus
+      touchpad
+      gamepad
+      dpad
+      mouse
+      keyboard
+      trackball
+
+-d: specify the display ID.
+      (Default: -1 for key event, 0 for motion event if not specified.)
+The commands and default sources are:
+      text <string> (Default: touchscreen)
+      keyevent [--longpress|--doubletap] <key code number or name> ... (Default: keyboard)
+      tap <x> <y> (Default: touchscreen)
+      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
+      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
+      press (Default: trackball)
+      roll <dx> <dy> (Default: trackball)
+      motionevent <DOWN|UP|MOVE|CANCEL> <x> <y> (Default: touchscreen)
+      keycombination [-t duration(ms)] <key code 1> <key code 2> ... (Default: keyboard, the key order is important here.)
+
+draganddrop probe: Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
+
+The sources are: 
+      touchnavigation
+      touchscreen
+      joystick
+      stylus
+      touchpad
+      gamepad
+      dpad
+      mouse
+      keyboard
+      trackball
+
+-d: specify the display ID.
+      (Default: -1 for key event, 0 for motion event if not specified.)
+The commands and default sources are:
+      text <string> (Default: touchscreen)
+      keyevent [--longpress|--doubletap] <key code number or name> ... (Default: keyboard)
+      tap <x> <y> (Default: touchscreen)
+      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
+      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
+      press (Default: trackball)
+      roll <dx> <dy> (Default: trackball)
+      motionevent <DOWN|UP|MOVE|CANCEL> <x> <y> (Default: touchscreen)
+      keycombination [-t duration(ms)] <key code 1> <key code 2> ... (Default: keyboard, the key order is important here.)
+rc:0
+ 
+=== STORE RESUME PEEK ===
+shot store-01-home-before-peek 233985
+dump store-01-home-before-peek rc 0 UI hierchary dumped to: /sdcard/window_dump.xml
+store resume node {'text': '', 'desc': 'Resume saved game', 'rid': 'resume-game-button', 'cls': 'android.widget.Button', 'bounds': '[72,1152][1008,1381]'}
+tapped resume (540, 1266, 72, 1152, 1008, 1381)
+shot store-02-resumed 244277
+dump store-02-resumed rc 0 UI hierchary dumped to: /sdcard/window_dump.xml
+  store-game [0,0][1080,2340]  com.backgammonmastermind:id/action_bar_root
+  store-game [48,99][228,231] Leave game and return home leave-game-button
+  store-game [240,1941][840,2097] Roll dice roll-dice-button
+  store-game [439,1986][640,2052] Roll Dice 
+  store-game [295,2115][785,2172] Roll dice — you play White 
+leave node {'text': '', 'desc': 'Leave game and return home', 'rid': 'leave-game-button', 'cls': 'android.widget.Button', 'bounds': '[48,99][228,231]'}
+dump store-02b-after-leave-tap rc 0 UI hierchary dumped to: /sdcard/window_dump.xml
+shot store-03-home-after-peek 233942
+dump store-03-home-after-peek rc 0 UI hierchary dumped to: /sdcard/window_dump.xml
+=== PREVIEW EDITOR STACK DRAG ===
+shot preview-01-home 208205
+dump preview-01-home rc 0 UI hierchary dumped to: /sdcard/window_dump.xml
+setup {'text': '', 'desc': 'Set up a position', 'rid': 'position-setup-button', 'cls': 'android.widget.Button', 'bounds': '[72,1758][1008,1974]'}
+shot preview-02-editor 290327
+dump preview-02-editor rc 0 UI hierchary dumped to: /sdcard/window_dump.xml
+standard setup node {'text': '', 'desc': 'Standard setup', 'rid': 'position-standard', 'cls': 'android.widget.Button', 'bounds': '[504,459][870,603]'}
+shot preview-03-standard 290327
+dump preview-03-standard rc 0 UI hierchary dumped to: /sdcard/window_dump.xml
+point13 hits [{'text': '', 'desc': 'Point 13, 5 white checkers', 'rid': 'point-13', 'cls': 'android.widget.SeekBar', 'bounds': '[60,883][125,1204]'}]
+  pointish [60,883][125,1204] Point 13, 5 white checkers point-13
+  pointish [125,883][190,1204] Point 14 point-14
+  pointish [190,883][255,1204] Point 15 point-15
+  pointish [255,883][320,1204] Point 16 point-16
+  pointish [320,883][385,1204] Point 17, 3 black checkers point-17
+  pointish [385,883][450,1204] Point 18 point-18
+  pointish [60,1240][125,1561] Point 12, 5 black checkers point-12
+  pointish [125,1240][190,1561] Point 11 point-11
+  pointish [190,1240][255,1561] Point 10 point-10
+  pointish [255,1240][320,1561] Point 9 point-9
+  pointish [320,1240][385,1561] Point 8, 3 white checkers point-8
+  pointish [385,1240][450,1561] Point 7 point-7
+  pointish [534,883][599,1204] Point 19, 5 black checkers point-19
+  pointish [599,883][664,1204] Point 20 point-20
+  pointish [664,883][729,1204] Point 21 point-21
+  pointish [729,883][794,1204] Point 22 point-22
+  pointish [794,883][859,1204] Point 23 point-23
+  pointish [859,883][924,1204] Point 24, 2 white checkers point-24
+  pointish [534,1240][599,1561] Point 6, 5 white checkers point-6
+  pointish [599,1240][664,1561] Point 5 point-5
+  pointish [664,1240][729,1561] Point 4 point-4
+  pointish [729,1240][794,1561] Point 3 point-3
+  pointish [794,1240][859,1561] Point 2 point-2
+  pointish [859,1240][924,1561] Point 1, 2 black checkers point-1
+drag start target {'text': '', 'desc': 'Point 13, 5 white checkers', 'rid': 'point-13', 'cls': 'android.widget.SeekBar', 'bounds': '[60,883][125,1204]'} center (92, 1043, 60, 883, 125, 1204)
+coords down 92 1043 -> 92 1600
+count before Point 13, 5 white checkers [60,883][125,1204]
+ATTEMPT draganddrop-down ['input', 'draganddrop', '92', '1043', '92', '1600', '1500']
+  rc 0 out  err 
+shot preview-04-draganddrop-down 290307
+dump preview-04-draganddrop-down rc 0 UI hierchary dumped to: /sdcard/window_dump.xml
+  count after Point 13, 5 white checkers [60,883][125,1204]
+ATTEMPT swipe-down-1500 ['input', 'swipe', '92', '1043', '92', '1600', '1500']
+  rc 0 out  err 
+shot preview-04-swipe-down-1500 290335
+dump preview-04-swipe-down-1500 rc 0 UI hierchary dumped to: /sdcard/window_dump.xml
+  count after Point 13, 5 white checkers [60,883][125,1204]
+ATTEMPT swipe-up-1500 ['input', 'swipe', '92', '1043', '92', '683', '1500']
+  rc 0 out  err 
+shot preview-04-swipe-up-1500 278420
+dump preview-04-swipe-up-1500 rc 0 UI hierchary dumped to: /sdcard/window_dump.xml
+  count after Point 13 [60,883][125,1204]
+ATTEMPT motionevent-down motionevent 92 1043 92 1600
+shot preview-04-motionevent-down 290335
+dump preview-04-motionevent-down rc 0 UI hierchary dumped to: /sdcard/window_dump.xml
+  count after Point 13, 5 white checkers [60,883][125,1204]
+video size 4044007
+RESULTS [
+  {
+    "name": "draganddrop-down",
+    "cmd": [
+      "input",
+      "draganddrop",
+      "92",
+      "1043",
+      "92",
+      "1600",
+      "1500"
+    ],
+    "after": "Point 13, 5 white checkers [60,883][125,1204]",
+    "before": "Point 13, 5 white checkers [60,883][125,1204]",
+    "rc": 0,
+    "err": ""
+  },
+  {
+    "name": "swipe-down-1500",
+    "cmd": [
+      "input",
+      "swipe",
+      "92",
+      "1043",
+      "92",
+      "1600",
+      "1500"
+    ],
+    "after": "Point 13, 5 white checkers [60,883][125,1204]",
+    "before": "Point 13, 5 white checkers [60,883][125,1204]",
+    "rc": 0,
+    "err": ""
+  },
+  {
+    "name": "swipe-up-1500",
+    "cmd": [
+      "input",
+      "swipe",
+      "92",
+      "1043",
+      "92",
+      "683",
+      "1500"
+    ],
+    "after": "Point 13 [60,883][125,1204]",
+    "before": "Point 13, 5 white checkers [60,883][125,1204]",
+    "rc": 0,
+    "err": ""
+  },
+  {
+    "name": "motionevent-down",
+    "cmd": "motionevent",
+    "after": "Point 13, 5 white checkers [60,883][125,1204]",
+    "before": "Point 13, 5 white checkers [60,883][125,1204]"
+  }
+]
+DONE_DEVICE

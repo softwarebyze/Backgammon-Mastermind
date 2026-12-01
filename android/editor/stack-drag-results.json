@@ -1,0 +1,73 @@
+{
+  "before": "Point 13, 5 white checkers [60,883][125,1204]",
+  "results": [
+    {
+      "name": "draganddrop-down",
+      "cmd": [
+        "input",
+        "draganddrop",
+        "92",
+        "1043",
+        "92",
+        "1600",
+        "1500"
+      ],
+      "after": "Point 13, 5 white checkers [60,883][125,1204]",
+      "before": "Point 13, 5 white checkers [60,883][125,1204]",
+      "rc": 0,
+      "err": ""
+    },
+    {
+      "name": "swipe-down-1500",
+      "cmd": [
+        "input",
+        "swipe",
+        "92",
+        "1043",
+        "92",
+        "1600",
+        "1500"
+      ],
+      "after": "Point 13, 5 white checkers [60,883][125,1204]",
+      "before": "Point 13, 5 white checkers [60,883][125,1204]",
+      "rc": 0,
+      "err": ""
+    },
+    {
+      "name": "swipe-up-1500",
+      "cmd": [
+        "input",
+        "swipe",
+        "92",
+        "1043",
+        "92",
+        "683",
+        "1500"
+      ],
+      "after": "Point 13 [60,883][125,1204]",
+      "before": "Point 13, 5 white checkers [60,883][125,1204]",
+      "rc": 0,
+      "err": ""
+    },
+    {
+      "name": "motionevent-down",
+      "cmd": "motionevent",
+      "after": "Point 13, 5 white checkers [60,883][125,1204]",
+      "before": "Point 13, 5 white checkers [60,883][125,1204]"
+    }
+  ],
+  "coords": {
+    "x1": 92,
+    "y1": 1043,
+    "x2": 92,
+    "y2": 1600,
+    "y_up": 683
+  },
+  "target": {
+    "text": "",
+    "desc": "Point 13, 5 white checkers",
+    "rid": "point-13",
+    "cls": "android.widget.SeekBar",
+    "bounds": "[60,883][125,1204]"
+  }
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "site": "prod",
+    "base": "https://backgammon-mastermind.vercel.app",
+    "before": {
+      "home": true,
+      "resumeVisible": false,
+      "reviewVisible": false,
+      "resumeText": null,
+      "reviewText": null,
+      "mentionsResume": false,
+      "mentionsReview": false,
+      "url": "https://backgammon-mastermind.vercel.app/",
+      "bodySnippet": " Backgammon Mastermind vs Computer 2 Players Easy Medium Hard Expert Single game Match Start game   Learn to play Interactive lessons for beginners  Set up a position 󱅖 Roll dice  Game clock"
+    },
+    "ended": true,
+    "caption": "You win 2 · gammon",
+    "status": "🏆 Winner",
+    "storageAfterGame": {
+      "mmkv.default\\GAME_STATS_V1": "{\"vsComputer\":{\"played\":1,\"whiteWins\":1,\"blackWins\":0,\"whiteGammons\":1,\"whiteBackgammons\":0,\"currentStreak\":1,\"bestStreak\":1},\"passAndPlay\":{\"played\":0,\"whiteWins\":0,\"blackWins\":0,\"whiteGammons\":0,\"whiteBackgammons\":0,\"currentStreak\":0,\"bestStreak\":0},\"recent\":[{\"at\":1796145342775,\"mode\":\"vs-computer\",\"winner\":\"white\",\"kind\":\"gammon\",\"moves\":2}]}",
+      "mmkv.default\\ACTIVE_GAME_SESSION": "{\"version\":1,\"cubeEvents\":[],\"state\":{\"points\":[{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":5},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":3},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":5},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":2}],\"bar\":{\"white\":0,\"black\":0},\"borneOff\":{\"white\":15,\"black\":0},\"currentPlayer\":\"white\",\"dice\":[1,1],\"remainingDice\":[],\"phase\":\"game-over\",\"winner\":\"white\",\"mode\":\"vs-computer\",\"openingRolls\":{\"white\":null,\"black\":null},\"selectedPoint\":null,\"legalMovesForSelected\":[],\"match\":{\"length\":0,\"jacoby\":false,\"beavers\":false,\"cubeLimit\":1024,\"score\":{\"white\":2,\"black\":0},\"cube\":{\"value\":1,\"owner\":\"center\"},\"pendingOffer\":null,\"crawford\":false,\"crawfordPlayed\":false,\"crawfordRule\":false,\"gameNumber\":1,\"winner\":null,\"result\":{\"winner\":\"white\",\"points\":2,\"kind\":\"gammon\"},\"undoFloor\":0}},\"moveLog\":[{\"ply\":1,\"player\":\"white\",\"dice\":[1,1],\"from\":1,\"to\":25,\"after\":{\"match\":{\"length\":0,\"jacoby\":false,\"beavers\":false,\"cubeLimit\":1024,\"score\":{\"white\":0,\"black\":0},\"cube\":{\"value\":1,\"owner\":\"center"
+    },
+    "afterLeave": {
+      "home": true,
+      "resumeVisible": true,
+      "reviewVisible": false,
+      "resumeText": "Resume saved game",
+      "reviewText": null,
+      "mentionsResume": true,
+      "mentionsReview": false,
+      "url": "https://backgammon-mastermind.vercel.app/",
+      "bodySnippet": " Backgammon Mastermind  Resume game Continue where you left off vs Computer 2 Players Easy Medium Hard Expert Single game Match Start game   Learn to play Interactive lessons for beginners  Set up a position 󱅖 Roll dice  Game clock  Your stats Won 1 of 1 "
+    },
+    "storageAfterLeave": {
+      "mmkv.default\\GAME_STATS_V1": "{\"vsComputer\":{\"played\":1,\"whiteWins\":1,\"blackWins\":0,\"whiteGammons\":1,\"whiteBackgammons\":0,\"currentStreak\":1,\"bestStreak\":1},\"passAndPlay\":{\"played\":0,\"whiteWins\":0,\"blackWins\":0,\"whiteGammons\":0,\"whiteBackgammons\":0,\"currentStreak\":0,\"bestStreak\":0},\"recent\":[{\"at\":1796145342775,\"mode\":\"vs-computer\",\"winner\":\"white\",\"kind\":\"gammon\",\"moves\":2}]}",
+      "mmkv.default\\ACTIVE_GAME_SESSION": "{\"version\":1,\"cubeEvents\":[],\"state\":{\"points\":[{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":5},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":3},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":5},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":2}],\"bar\":{\"white\":0,\"black\":0},\"borneOff\":{\"white\":15,\"black\":0},\"currentPlayer\":\"white\",\"dice\":[1,1],\"remainingDice\":[],\"phase\":\"game-over\",\"winner\":\"white\",\"mode\":\"vs-computer\",\"openingRolls\":{\"white\":null,\"black\":null},\"selectedPoint\":null,\"legalMovesForSelected\":[],\"match\":{\"length\":0,\"jacoby\":false,\"beavers\":false,\"cubeLimit\":1024,\"score\":{\"white\":2,\"black\":0},\"cube\":{\"value\":1,\"owner\":\"center\"},\"pendingOffer\":null,\"crawford\":false,\"crawfordPlayed\":false,\"crawfordRule\":false,\"gameNumber\":1,\"winner\":null,\"result\":{\"winner\":\"white\",\"points\":2,\"kind\":\"gammon\"},\"undoFloor\":0}},\"moveLog\":[{\"ply\":1,\"player\":\"white\",\"dice\":[1,1],\"from\":1,\"to\":25,\"after\":{\"match\":{\"length\":0,\"jacoby\":false,\"beavers\":false,\"cubeLimit\":1024,\"score\":{\"white\":0,\"black\":0},\"cube\":{\"value\":1,\"owner\":\"center"
+    },
+    "afterReload": {
+      "home": true,
+      "resumeVisible": true,
+      "reviewVisible": false,
+      "resumeText": "Resume saved game",
+      "reviewText": null,
+      "mentionsResume": true,
+      "mentionsReview": false,
+      "url": "https://backgammon-mastermind.vercel.app/",
+      "bodySnippet": " Backgammon Mastermind  Resume game Continue where you left off vs Computer 2 Players Easy Medium Hard Expert Single game Match Start game   Learn to play Interactive lessons for beginners  Set up a position 󱅖 Roll dice  Game clock  Your stats Won 1 of 1 "
+    },
+    "storageAfterReload": {
+      "mmkv.default\\GAME_STATS_V1": "{\"vsComputer\":{\"played\":1,\"whiteWins\":1,\"blackWins\":0,\"whiteGammons\":1,\"whiteBackgammons\":0,\"currentStreak\":1,\"bestStreak\":1},\"passAndPlay\":{\"played\":0,\"whiteWins\":0,\"blackWins\":0,\"whiteGammons\":0,\"whiteBackgammons\":0,\"currentStreak\":0,\"bestStreak\":0},\"recent\":[{\"at\":1796145342775,\"mode\":\"vs-computer\",\"winner\":\"white\",\"kind\":\"gammon\",\"moves\":2}]}",
+      "mmkv.default\\ACTIVE_GAME_SESSION": "{\"version\":1,\"cubeEvents\":[],\"state\":{\"match\":{\"length\":0,\"jacoby\":false,\"beavers\":false,\"cubeLimit\":1024,\"score\":{\"white\":2,\"black\":0},\"cube\":{\"value\":1,\"owner\":\"center\"},\"pendingOffer\":null,\"crawford\":false,\"crawfordPlayed\":false,\"crawfordRule\":false,\"gameNumber\":1,\"winner\":null,\"result\":{\"winner\":\"white\",\"points\":2,\"kind\":\"gammon\"},\"undoFloor\":0},\"points\":[{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":5},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":3},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":5},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":2}],\"bar\":{\"white\":0,\"black\":0},\"borneOff\":{\"white\":15,\"black\":0},\"currentPlayer\":\"white\",\"dice\":[1,1],\"remainingDice\":[],\"phase\":\"game-over\",\"winner\":\"white\",\"mode\":\"vs-computer\",\"openingRolls\":{\"white\":null,\"black\":null},\"selectedPoint\":null,\"legalMovesForSelected\":[]},\"moveLog\":[{\"ply\":1,\"player\":\"white\",\"dice\":[1,1],\"from\":1,\"to\":25,\"after\":{\"match\":{\"length\":0,\"jacoby\":false,\"beavers\":false,\"cubeLimit\":1024,\"score\":{\"white\":0,\"black\":0},\"cube\":{\"value\":1,\"owner\":\"center"
+    },
+    "resumeOfferedAfterLeave": true,
+    "resumeOfferedAfterReload": true,
+    "reviewOfferedAfterLeave": false,
+    "reviewOfferedAfterReload": false,
+    "ok": true
+  },
+  {
+    "site": "preview",
+    "base": "https://backgammon-mastermind-oms81t3wq-softwarebyzes-projects.vercel.app",
+    "before": {
+      "home": true,
+      "resumeVisible": false,
+      "reviewVisible": false,
+      "resumeText": null,
+      "reviewText": null,
+      "mentionsResume": false,
+      "mentionsReview": false,
+      "url": "https://backgammon-mastermind-oms81t3wq-softwarebyzes-projects.vercel.app/",
+      "bodySnippet": " Backgammon Mastermind vs Computer 2 Players Easy Medium Hard Expert Single game Match Start game   Learn to play Interactive lessons for beginners  Set up a position 󱅖 Roll dice  Game clock"
+    },
+    "ended": true,
+    "caption": "You win 2 · gammon",
+    "status": "🏆 Winner",
+    "storageAfterGame": {
+      "mmkv.default\\GAME_STATS_V1": "{\"vsComputer\":{\"played\":1,\"whiteWins\":1,\"blackWins\":0,\"whiteGammons\":1,\"whiteBackgammons\":0,\"currentStreak\":1,\"bestStreak\":1},\"passAndPlay\":{\"played\":0,\"whiteWins\":0,\"blackWins\":0,\"whiteGammons\":0,\"whiteBackgammons\":0,\"currentStreak\":0,\"bestStreak\":0},\"recent\":[{\"at\":1796145356391,\"mode\":\"vs-computer\",\"winner\":\"white\",\"kind\":\"gammon\",\"moves\":2}]}",
+      "mmkv.default\\ACTIVE_GAME_SESSION": "{\"version\":1,\"cubeEvents\":[],\"state\":{\"points\":[{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":5},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":3},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":5},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":2}],\"bar\":{\"white\":0,\"black\":0},\"borneOff\":{\"white\":15,\"black\":0},\"currentPlayer\":\"white\",\"dice\":[1,1],\"remainingDice\":[],\"phase\":\"game-over\",\"winner\":\"white\",\"mode\":\"vs-computer\",\"openingRolls\":{\"white\":null,\"black\":null},\"selectedPoint\":null,\"legalMovesForSelected\":[],\"match\":{\"length\":0,\"jacoby\":false,\"beavers\":false,\"cubeLimit\":1024,\"score\":{\"white\":2,\"black\":0},\"cube\":{\"value\":1,\"owner\":\"center\"},\"pendingOffer\":null,\"crawford\":false,\"crawfordPlayed\":false,\"crawfordRule\":false,\"gameNumber\":1,\"winner\":null,\"result\":{\"winner\":\"white\",\"points\":2,\"kind\":\"gammon\"},\"undoFloor\":0}},\"moveLog\":[{\"ply\":1,\"player\":\"white\",\"dice\":[1,1],\"from\":1,\"to\":25,\"after\":{\"match\":{\"length\":0,\"jacoby\":false,\"beavers\":false,\"cubeLimit\":1024,\"score\":{\"white\":0,\"black\":0},\"cube\":{\"value\":1,\"owner\":\"center"
+    },
+    "afterLeave": {
+      "home": true,
+      "resumeVisible": true,
+      "reviewVisible": false,
+      "resumeText": "Resume saved game",
+      "reviewText": null,
+      "mentionsResume": true,
+      "mentionsReview": false,
+      "url": "https://backgammon-mastermind-oms81t3wq-softwarebyzes-projects.vercel.app/",
+      "bodySnippet": " Backgammon Mastermind  Resume game Continue where you left off vs Computer 2 Players Easy Medium Hard Expert Single game Match Start game   Learn to play Interactive lessons for beginners  Set up a position 󱅖 Roll dice  Game clock  Your stats Won 1 of 1 "
+    },
+    "storageAfterLeave": {
+      "mmkv.default\\GAME_STATS_V1": "{\"vsComputer\":{\"played\":1,\"whiteWins\":1,\"blackWins\":0,\"whiteGammons\":1,\"whiteBackgammons\":0,\"currentStreak\":1,\"bestStreak\":1},\"passAndPlay\":{\"played\":0,\"whiteWins\":0,\"blackWins\":0,\"whiteGammons\":0,\"whiteBackgammons\":0,\"currentStreak\":0,\"bestStreak\":0},\"recent\":[{\"at\":1796145356391,\"mode\":\"vs-computer\",\"winner\":\"white\",\"kind\":\"gammon\",\"moves\":2}]}",
+      "mmkv.default\\ACTIVE_GAME_SESSION": "{\"version\":1,\"cubeEvents\":[],\"state\":{\"points\":[{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":5},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":3},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":5},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":2}],\"bar\":{\"white\":0,\"black\":0},\"borneOff\":{\"white\":15,\"black\":0},\"currentPlayer\":\"white\",\"dice\":[1,1],\"remainingDice\":[],\"phase\":\"game-over\",\"winner\":\"white\",\"mode\":\"vs-computer\",\"openingRolls\":{\"white\":null,\"black\":null},\"selectedPoint\":null,\"legalMovesForSelected\":[],\"match\":{\"length\":0,\"jacoby\":false,\"beavers\":false,\"cubeLimit\":1024,\"score\":{\"white\":2,\"black\":0},\"cube\":{\"value\":1,\"owner\":\"center\"},\"pendingOffer\":null,\"crawford\":false,\"crawfordPlayed\":false,\"crawfordRule\":false,\"gameNumber\":1,\"winner\":null,\"result\":{\"winner\":\"white\",\"points\":2,\"kind\":\"gammon\"},\"undoFloor\":0}},\"moveLog\":[{\"ply\":1,\"player\":\"white\",\"dice\":[1,1],\"from\":1,\"to\":25,\"after\":{\"match\":{\"length\":0,\"jacoby\":false,\"beavers\":false,\"cubeLimit\":1024,\"score\":{\"white\":0,\"black\":0},\"cube\":{\"value\":1,\"owner\":\"center"
+    },
+    "afterReload": {
+      "home": true,
+      "resumeVisible": true,
+      "reviewVisible": false,
+      "resumeText": "Resume saved game",
+      "reviewText": null,
+      "mentionsResume": true,
+      "mentionsReview": false,
+      "url": "https://backgammon-mastermind-oms81t3wq-softwarebyzes-projects.vercel.app/",
+      "bodySnippet": " Backgammon Mastermind  Resume game Continue where you left off vs Computer 2 Players Easy Medium Hard Expert Single game Match Start game   Learn to play Interactive lessons for beginners  Set up a position 󱅖 Roll dice  Game clock  Your stats Won 1 of 1 "
+    },
+    "storageAfterReload": {
+      "mmkv.default\\GAME_STATS_V1": "{\"vsComputer\":{\"played\":1,\"whiteWins\":1,\"blackWins\":0,\"whiteGammons\":1,\"whiteBackgammons\":0,\"currentStreak\":1,\"bestStreak\":1},\"passAndPlay\":{\"played\":0,\"whiteWins\":0,\"blackWins\":0,\"whiteGammons\":0,\"whiteBackgammons\":0,\"currentStreak\":0,\"bestStreak\":0},\"recent\":[{\"at\":1796145356391,\"mode\":\"vs-computer\",\"winner\":\"white\",\"kind\":\"gammon\",\"moves\":2}]}",
+      "mmkv.default\\ACTIVE_GAME_SESSION": "{\"version\":1,\"cubeEvents\":[],\"state\":{\"match\":{\"length\":0,\"jacoby\":false,\"beavers\":false,\"cubeLimit\":1024,\"score\":{\"white\":2,\"black\":0},\"cube\":{\"value\":1,\"owner\":\"center\"},\"pendingOffer\":null,\"crawford\":false,\"crawfordPlayed\":false,\"crawfordRule\":false,\"gameNumber\":1,\"winner\":null,\"result\":{\"winner\":\"white\",\"points\":2,\"kind\":\"gammon\"},\"undoFloor\":0},\"points\":[{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":5},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":3},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":5},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":null,\"count\":0},{\"player\":\"black\",\"count\":2}],\"bar\":{\"white\":0,\"black\":0},\"borneOff\":{\"white\":15,\"black\":0},\"currentPlayer\":\"white\",\"dice\":[1,1],\"remainingDice\":[],\"phase\":\"game-over\",\"winner\":\"white\",\"mode\":\"vs-computer\",\"openingRolls\":{\"white\":null,\"black\":null},\"selectedPoint\":null,\"legalMovesForSelected\":[]},\"moveLog\":[{\"ply\":1,\"player\":\"white\",\"dice\":[1,1],\"from\":1,\"to\":25,\"after\":{\"match\":{\"length\":0,\"jacoby\":false,\"beavers\":false,\"cubeLimit\":1024,\"score\":{\"white\":0,\"black\":0},\"cube\":{\"value\":1,\"owner\":\"center"
+    },
+    "resumeOfferedAfterLeave": true,
+    "resumeOfferedAfterReload": true,
+    "reviewOfferedAfterLeave": false,
+    "reviewOfferedAfterReload": false,
+    "ok": true
+  }
+]
