@@ -8,6 +8,14 @@ export function photoPointAtTap(tap: ImagePoint, display: { width: number; heigh
   return { x: tap.x / display.width * (image.width - 1), y: tap.y / display.height * (image.height - 1) };
 }
 
+export function photoPointAtBrowserTap(
+  tap: ImagePoint,
+  bounds: { left: number; top: number; width: number; height: number },
+  image: Pick<PixelImage, 'width' | 'height'>,
+): ImagePoint | undefined {
+  return photoPointAtTap({ x: tap.x - bounds.left, y: tap.y - bounds.top }, bounds, image);
+}
+
 /** Project the two visible bar edges into the original photo. Invalid drafts can still be edited. */
 export function boardBarGuides(corners: ImagePoint[], barRatio: number): [ImagePoint, ImagePoint][] {
   if (corners.length !== 4)

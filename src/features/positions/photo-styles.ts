@@ -6,6 +6,7 @@ export const photoStyles = StyleSheet.create({
   panel: { gap: 12, paddingVertical: 12 },
   heading: { ...interFont('semibold'), fontSize: 18, color: palette.text },
   image: { width: '100%', backgroundColor: palette.surface, borderRadius: 12, overflow: 'hidden' },
+  guides: { zIndex: 1 },
   overlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
   check: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingVertical: 8 },

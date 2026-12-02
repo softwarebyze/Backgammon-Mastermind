@@ -1,5 +1,5 @@
 import type { BoardCorners } from './types';
-import { boardBarGuides, boardProjection, photoPointAtTap, rectifyBoard } from './geometry';
+import { boardBarGuides, boardProjection, photoPointAtBrowserTap, photoPointAtTap, rectifyBoard } from './geometry';
 
 const corners: BoardCorners = [{ x: 10, y: 20 }, { x: 110, y: 10 }, { x: 130, y: 120 }, { x: 0, y: 100 }];
 
@@ -41,4 +41,12 @@ it('projects both adjustable bar edges, or just the center when the screenshot h
   ]);
   expect(boardBarGuides(quad, 0)).toEqual([[{ x: 60, y: 10 }, { x: 60, y: 110 }]]);
   expect(boardBarGuides([quad[0]!, quad[2]!, quad[1]!, quad[3]!], 0.2)).toEqual([]);
+});
+
+it('maps browser click coordinates relative to the rendered photo after scrolling', () => {
+  const bounds = { left: 32, top: -20, width: 200, height: 100 };
+  const image = { width: 801, height: 401 };
+  expect(photoPointAtBrowserTap({ x: 82, y: 30 }, bounds, image)).toEqual({ x: 200, y: 200 });
+  expect(photoPointAtBrowserTap({ x: 232, y: 80 }, bounds, image)).toEqual({ x: 800, y: 400 });
+  expect(photoPointAtBrowserTap({ x: 233, y: 80 }, bounds, image)).toBeUndefined();
 });
