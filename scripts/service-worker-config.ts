@@ -1,30 +1,46 @@
 import type { GenerateSWOptions, GetManifestOptions, ManifestEntry } from 'workbox-build';
 
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
 /**
  * Offline contract for the web build.
  *
- * Every file `expo export -p web` writes to dist/ is precached when the
- * service worker installs — the JS bundle and its lazy chunks, fonts, sounds,
- * images and the bgsage engine — so a player who goes offline right after
- * their first visit still gets the whole app, computer opponent included.
+ * Two tiers, because one 26MB install is too slow for slow links:
  *
- * Workbox stamps each entry with a content hash: a deploy re-downloads only
- * the files that changed, and nothing has to be versioned by hand.
+ * 1. Install precaches the app shell — the JS bundle and its lazy chunks,
+ *    fonts, sounds, images and legal pages — so a first visit works offline
+ *    as soon as the worker takes over.
+ * 2. The bgsage engine (~13MB) is deliberately left out of the install. Its
+ *    CacheFirst runtime route stores it when the app loads it, and
+ *    `warmEngineCache` in pwa.ts fetches it once the app is interactive. That
+ *    keeps the install inside Chrome's 5-minute event limit on 3G, and means
+ *    the engine is downloaded once instead of once by the page and again by
+ *    the precache.
+ *
+ * Workbox stamps each precached entry with a content hash: a deploy
+ * re-downloads only the files that changed, and nothing has to be versioned
+ * by hand.
  */
 
-/** The engine (bgsage.data ≈ 13MB) must fit; Workbox's default cap is 2MB. */
+/** Workbox's default cap is 2MB; keep room for a wide WebAssembly build. */
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
 /** Server-rendered pages that must never be answered with the app shell. */
 const LEGAL_PAGES = ['privacy', 'terms'] as const;
 
-/** What gets precached — shared by the build and the unit tests. */
+/** Engine files: cached on first use, never part of the install precache. */
+export const ENGINE_CACHE_NAME = 'bgsage-engine';
+export const ENGINE_ASSETS = ['bgsage.js', 'bgsage.wasm', 'bgsage.data'] as const;
+
+/** What gets precached at install — shared by the build and the unit tests. */
 export function precacheOptions(distDir: string): GetManifestOptions {
   return {
     globDirectory: distDir,
     globPatterns: ['**/*'],
     // sw.js is the worker itself; metadata.json is Expo export bookkeeping.
-    globIgnores: ['sw.js', 'metadata.json', '**/*.map'],
+    // bgsage/** is warmed by the runtime cache instead (see above).
+    globIgnores: ['sw.js', 'metadata.json', '**/*.map', 'bgsage/**'],
     maximumFileSizeToCacheInBytes: MAX_FILE_BYTES,
     // `/privacy` (no slash) is a Vercel rewrite of privacy/index.html; cache
     // it under the URL players actually open. `/privacy/` resolves to the
@@ -47,9 +63,22 @@ export function serviceWorkerOptions(distDir: string): GenerateSWOptions {
     // Every app route is the same SPA shell.
     navigateFallback: '/index.html',
     navigateFallbackDenylist: LEGAL_PAGES.map(page => new RegExp(`^/${page}(/|$)`)),
-    // The engine is loaded as /bgsage/bgsage.js?v=<context>; `v` only busts
-    // the HTTP cache, and the precache revision already tracks the content.
+    // Shell precache matching ignores campaign params and `v`; the engine's
+    // runtime-cache URLs are matched exactly, including `?v=`.
     ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
+    // The engine is not precached. This route stores it the first time the
+    // page loads it, so a later visit is offline-ready without a second copy.
+    runtimeCaching: [
+      {
+        urlPattern: /\/bgsage\/bgsage\.(?:js|wasm|data)(?:\?|$)/,
+        handler: 'CacheFirst',
+        options: {
+          cacheName: ENGINE_CACHE_NAME,
+          expiration: { maxEntries: ENGINE_ASSETS.length },
+          cacheableResponse: { statuses: [0, 200] },
+        },
+      },
+    ],
     // Take over straight away; pwa.ts offers a reload toast on updates.
     skipWaiting: true,
     clientsClaim: true,
@@ -58,16 +87,13 @@ export function serviceWorkerOptions(distDir: string): GenerateSWOptions {
 }
 
 /**
- * Files the app cannot start (or play the computer) without. A build that
- * would precache less than this fails loudly instead of shipping a worker
- * that only works online.
+ * Files the app cannot start without. A build that would precache less than
+ * this fails loudly instead of shipping a worker that only works online. The
+ * engine is checked separately: it is warmed at runtime, not precached.
  */
 const REQUIRED: { label: string; test: (url: string) => boolean }[] = [
   { label: 'index.html', test: url => url === 'index.html' },
   { label: 'JS entry bundle', test: url => /^_expo\/static\/js\/web\/entry-[\w-]+\.js$/.test(url) },
-  { label: 'bgsage.js', test: url => url === 'bgsage/bgsage.js' },
-  { label: 'bgsage.wasm', test: url => url === 'bgsage/bgsage.wasm' },
-  { label: 'bgsage.data', test: url => url === 'bgsage/bgsage.data' },
   { label: '/privacy', test: url => url === '/privacy' },
   { label: '/terms', test: url => url === '/terms' },
 ];
@@ -75,4 +101,14 @@ const REQUIRED: { label: string; test: (url: string) => boolean }[] = [
 export function missingPrecacheFiles(entries: Pick<ManifestEntry, 'url'>[]): string[] {
   const urls = entries.map(entry => entry.url);
   return REQUIRED.filter(({ test }) => !urls.some(test)).map(({ label }) => label);
+}
+
+/**
+ * The build must still ship the engine files: the runtime cache and
+ * `warmEngineCache` can only fetch what `expo export` copied to dist/.
+ */
+export function missingEngineFiles(distDir: string): string[] {
+  return ENGINE_ASSETS
+    .map(asset => `bgsage/${asset}`)
+    .filter(path => !existsSync(join(distDir, path)));
 }

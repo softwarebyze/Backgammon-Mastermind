@@ -55,6 +55,95 @@ export function requestPersistentStorage(): void {
   void storage.persist().catch(() => {});
 }
 
+type IdleWindow = Window & {
+  requestIdleCallback?: (callback: () => void, options?: { timeout?: number }) => number;
+};
+
+async function engineAssetUrls(): Promise<readonly string[]> {
+  const bgsage = await import('expo-bgsage');
+  return bgsage.SAGE_WEB_ASSET_URLS;
+}
+
+/**
+ * Put the engine in the offline cache after the app is interactive.
+ *
+ * The install precache deliberately skips the ~13MB engine so it fits inside
+ * Chrome's 5-minute event limit on slow links. This runs from the page, where
+ * no such deadline applies. The worker's CacheFirst route already stored any
+ * file the app loaded itself, so that file is never downloaded twice.
+ *
+ * `loadUrls` is injectable so unit tests can run without the engine package.
+ */
+export async function warmEngineCache(
+  loadUrls: () => Promise<readonly string[]> = engineAssetUrls,
+): Promise<void> {
+  if (typeof caches === 'undefined' || !navigator.serviceWorker?.controller) {
+    return;
+  }
+  let urls: readonly string[];
+  try {
+    urls = await loadUrls();
+  }
+  catch {
+    return;
+  }
+  for (const url of urls) {
+    try {
+      if (await caches.match(url)) {
+        continue;
+      }
+      const response = await fetch(url);
+      if (!response.ok) {
+        continue;
+      }
+      // The worker tees the body into its runtime cache and stores it under
+      // waitUntil. Read the body to completion so that store finishes;
+      // cancelling it aborts the download (and the cache write).
+      await response.arrayBuffer();
+    }
+    catch {
+      // Best effort. A flaky connection can finish the warm on a later visit.
+      return;
+    }
+  }
+}
+
+/**
+ * Resolve once this page is controlled, so its fetches pass through the worker.
+ * Exported for the slow-first-claim regression test.
+ */
+export async function whenControlled(
+  container: Pick<ServiceWorkerContainer, 'controller' | 'ready'> & {
+    addEventListener: (type: 'controllerchange', listener: () => void) => void;
+  } = navigator.serviceWorker,
+): Promise<void> {
+  if (container.controller) {
+    return;
+  }
+  // `ready` waits for the worker to activate. On a slow link that is the whole
+  // shell precache, so a short cap here would skip the warm entirely.
+  await container.ready;
+  if (container.controller) {
+    return;
+  }
+  await new Promise<void>((resolve) => {
+    container.addEventListener('controllerchange', () => resolve());
+  });
+}
+
+function scheduleEngineWarm(): void {
+  const idleWindow = window as IdleWindow;
+  const run = () => {
+    void warmEngineCache();
+  };
+  if (typeof idleWindow.requestIdleCallback === 'function') {
+    idleWindow.requestIdleCallback(run, { timeout: 10_000 });
+  }
+  else {
+    window.setTimeout(run, 3_000);
+  }
+}
+
 /**
  * Register the offline worker on the web and prompt for a reload when a new
  * version takes over. Returns a cleanup function; safe to call on native.
@@ -103,6 +192,9 @@ export function registerServiceWorker(): (() => void) | undefined {
       registration = registered;
       document.addEventListener('visibilitychange', checkForUpdate);
       requestPersistentStorage();
+      // Off the critical path: only after the shell is interactive and the
+      // worker controls this page can a fetch fill the engine cache.
+      void whenControlled().then(scheduleEngineWarm);
     })
     // Offline support is optional: a blocked worker (private mode, old
     // browser) simply leaves the app in its current online-only state.

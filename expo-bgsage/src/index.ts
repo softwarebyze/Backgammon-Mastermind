@@ -11,6 +11,7 @@ import { encodeCubeContext } from './cube-context';
 import { rankCandidates } from './rank-candidates';
 
 export type { SageCubeContext } from './cube-context';
+export { SAGE_WEB_ASSET_URLS } from './web-assets';
 
 export type SagePlayer = 'white' | 'black';
 export type SageBoardPoint = { player: SagePlayer | null; count: number };

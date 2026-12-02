@@ -8,7 +8,13 @@ import { dirname, join } from 'node:path';
 // cannot resolve; getManifest is the same code the build runs.
 import { getManifest } from 'workbox-build/build/get-manifest';
 
-import { missingPrecacheFiles, precacheOptions, serviceWorkerOptions } from './service-worker-config';
+import {
+  ENGINE_CACHE_NAME,
+  missingEngineFiles,
+  missingPrecacheFiles,
+  precacheOptions,
+  serviceWorkerOptions,
+} from './service-worker-config';
 
 /** A miniature `expo export -p web` output. */
 const DIST_FILES: Record<string, string | number> = {
@@ -43,7 +49,7 @@ describe('web service worker precache', () => {
   });
   afterAll(() => rmSync(dist, { recursive: true, force: true }));
 
-  it('precaches every exported file, the lazy chunks and the full engine included', async () => {
+  it('precaches the app shell and lazy chunks but not the engine', async () => {
     const { manifestEntries, warnings } = await getManifest(precacheOptions(dist));
     const urls = (manifestEntries ?? []).map(entry => entry.url).sort();
     expect(warnings).toEqual([]);
@@ -53,23 +59,46 @@ describe('web service worker precache', () => {
       '_expo/static/js/web/entry-abc123.js',
       '_expo/static/js/web/web-engine-def456.js',
       'assets/assets/sounds/roll.123.wav',
-      'bgsage/bgsage.data',
-      'bgsage/bgsage.js',
-      'bgsage/bgsage.wasm',
       'index.html',
       'privacy/index.html',
       'terms/index.html',
     ]);
+    expect(urls.some(url => url.startsWith('bgsage/'))).toBe(false);
     expect(missingPrecacheFiles(manifestEntries ?? [])).toEqual([]);
   });
 
-  it('names what a broken build would leave out', () => {
+  it('names what a broken shell build would leave out', () => {
     expect(missingPrecacheFiles([{ url: 'index.html' }, { url: '/privacy' }, { url: '/terms' }])).toEqual([
       'JS entry bundle',
-      'bgsage.js',
-      'bgsage.wasm',
-      'bgsage.data',
     ]);
+  });
+
+  it('checks the engine files exist even though they are not precached', () => {
+    expect(missingEngineFiles(dist)).toEqual([]);
+    const partial = mkdtempSync(join(tmpdir(), 'bam-dist-'));
+    try {
+      mkdirSync(join(partial, 'bgsage'), { recursive: true });
+      writeFileSync(join(partial, 'bgsage', 'bgsage.js'), 'engine');
+      expect(missingEngineFiles(partial)).toEqual([
+        'bgsage/bgsage.wasm',
+        'bgsage/bgsage.data',
+      ]);
+    }
+    finally {
+      rmSync(partial, { recursive: true, force: true });
+    }
+  });
+
+  it('caches the engine lazily instead of at install', () => {
+    const routes = serviceWorkerOptions(dist).runtimeCaching ?? [];
+    const engineRoute = routes.find(route => route.options?.cacheName === ENGINE_CACHE_NAME);
+    expect(engineRoute).toBeDefined();
+    expect(engineRoute?.handler).toBe('CacheFirst');
+    const matches = (url: string) => (engineRoute?.urlPattern as RegExp).test(url);
+    expect(matches('https://example.test/bgsage/bgsage.js?v=context-v1')).toBe(true);
+    expect(matches('https://example.test/bgsage/bgsage.wasm?v=context-v1')).toBe(true);
+    expect(matches('https://example.test/bgsage/bgsage.data?v=context-v1')).toBe(true);
+    expect(matches('https://example.test/assets/assets/sounds/roll.123.wav')).toBe(false);
   });
 
   it('serves app routes from the shell but never the legal pages', () => {
