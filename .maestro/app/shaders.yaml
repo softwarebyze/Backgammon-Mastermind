@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+tags:
+  - pull-request
+---
+# Home aurora + board wood shaders render on native (web uses the SVG fallback).
+- runFlow:
+    file: ../utils/launch-app.yaml
+    env:
+      CLEAR_STATE: 'true'
+      HOME_TEXT: Play against the computer
+- assertVisible:
+    id: home-aurora-shader
+- takeScreenshot: 01-home-aurora
+- scrollUntilVisible:
+    element:
+      id: home-start-game
+    direction: DOWN
+- tapOn:
+    id: home-start-game
+- extendedWaitUntil:
+    visible:
+      id: game-board-slot
+    timeout: 45000
+- assertVisible:
+    id: board-wood-shader
+- takeScreenshot: 02-board-wood

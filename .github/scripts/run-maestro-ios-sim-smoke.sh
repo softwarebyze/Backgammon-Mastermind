@@ -83,6 +83,10 @@ for kind in iPhone iPad; do
     continue
   fi
 
+  # Continuous shader animation keeps the app from idling for XCTest. Reduce
+  # Motion stops the frame callback, and Maestro's config sets it too.
+  xcrun simctl spawn "$udid" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true >/dev/null 2>&1 || true
+
   # Keep startup failures reviewable even when the first assertion never passes.
   xcrun simctl spawn "$udid" log stream --level debug --style compact \
     --predicate 'process == "BackgammonMastermind"' > "$out/app.log" 2>&1 &
@@ -98,6 +102,7 @@ for kind in iPhone iPad; do
   fi
   rc=0
   maestro --device "$udid" test "${FLOWS[@]}" \
+    --config "$WORKSPACE/.maestro/config.ios-ci.yaml" \
     -e "APP_ID=${APP_ID}" -e "DEVICE_KIND=$kind" \
     -e "POINT_8=$point8" -e "POINT_6=$point6" -e "POINT_5=$point5" \
     --format junit \

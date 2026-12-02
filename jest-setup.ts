@@ -20,6 +20,8 @@ jest.mock('react-native-reanimated', () => {
     },
     useReducedMotion: jest.fn(() => false),
     useSharedValue: jest.fn(() => ({ value: 0 })),
+    useDerivedValue: jest.fn((fn: () => unknown) => ({ value: fn() })),
+    useFrameCallback: jest.fn(() => ({ setActive: jest.fn(), isActive: false, callbackId: -1 })),
     useAnimatedStyle: jest.fn(fn => fn()),
     withTiming: jest.fn(value => value),
     withSpring: jest.fn(value => value),
@@ -50,6 +52,24 @@ jest.mock('react-native-reanimated', () => {
     SlideInRight: { duration: jest.fn(() => ({})) },
     Layout: {},
     Keyframe: jest.fn(),
+  };
+});
+
+// Mock Skia: its native JSI bindings are absent under Jest, so the shader
+// layers render with inert placeholders instead of pulling in the runtime.
+jest.mock('@shopify/react-native-skia', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  const Passthrough = ({ children }: { children?: unknown }) =>
+    React.createElement(View, null, children);
+  return {
+    __esModule: true,
+    Canvas: Passthrough,
+    Fill: Passthrough,
+    Shader: () => null,
+    // eslint-disable-next-line react/no-unnecessary-use-prefix
+    useClock: () => ({ value: 0 }),
+    Skia: { RuntimeEffect: { Make: () => null } },
   };
 });
 
