@@ -53,6 +53,13 @@ export default function AppLayout() {
         }}
       />
       <Stack.Screen
+        name="stats"
+        options={{
+          ...settingsStackOptions(t('stats.title')),
+          ...stackEscapeHeaderOptions(),
+        }}
+      />
+      <Stack.Screen
         name="language"
         options={pickerFormSheetOptions(t('settings.language'))}
       />
@@ -60,6 +67,14 @@ export default function AppLayout() {
         name="position"
         options={{
           ...settingsStackOptions(t('positions.title')),
+          ...stackEscapeHeaderOptions(),
+          headerLargeTitle: false,
+        }}
+      />
+      <Stack.Screen
+        name="dice"
+        options={{
+          ...settingsStackOptions(t('dice.title')),
           ...stackEscapeHeaderOptions(),
           headerLargeTitle: false,
         }}

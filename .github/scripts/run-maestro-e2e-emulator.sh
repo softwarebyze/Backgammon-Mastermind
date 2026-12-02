@@ -23,6 +23,7 @@ RECORD_PID=$!
 MAESTRO_EXIT=0
 # Smoke + regression flows + native RTL language restart (screenshots land in maestro-visual-report).
 maestro test \
+  "${WORKSPACE}/.maestro/app/dice-roller.yaml" \
   "${WORKSPACE}/.maestro/app/game-clock.yaml" \
   "${WORKSPACE}/.maestro/app/home-game-setup.yaml" \
   "${WORKSPACE}/.maestro/app/match-board-presentation.yaml" \
@@ -49,9 +50,11 @@ maestro test \
   "${WORKSPACE}/.maestro/app/bar-entry-hints.yaml" \
   "${WORKSPACE}/.maestro/app/dice-order.yaml" \
   "${WORKSPACE}/.maestro/app/dice-order-fallback.yaml" \
+  "${WORKSPACE}/.maestro/app/tap-opponent-point.yaml" \
   "${WORKSPACE}/.maestro/app/reduced-motion.yaml" \
   "${WORKSPACE}/.maestro/app/language-rtl-restart.yaml" \
   "${WORKSPACE}/.maestro/app/hebrew-undo-redo.yaml" \
+  "${WORKSPACE}/.maestro/app/stats.yaml" \
   "${WORKSPACE}/.maestro/app/feedback.yaml" \
   -e "APP_ID=${APP_ID}" \
   --format junit \
