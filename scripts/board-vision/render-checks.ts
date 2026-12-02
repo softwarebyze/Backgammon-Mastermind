@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import sharp from 'sharp';
+import { inverse, project, squareToQuad } from './geometry';
+import { fixturePosition, positionSplit, simulatePosition } from './positions';
+import { renderSample } from './render';
+
+test('perspective projection maps all corners and is invertible', () => {
+  const corners = [{ x: 40, y: 30 }, { x: 700, y: 60 }, { x: 800, y: 590 }, { x: 10, y: 630 }] as const;
+  const h = squareToQuad([...corners]);
+  const inv = inverse(h);
+  const unit = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 }];
+  for (let i = 0; i < 4; i++) {
+    const actual = project(h, unit[i]!);
+    assert.ok(Math.hypot(actual.x - corners[i]!.x, actual.y - corners[i]!.y) < 1e-8);
+    const restored = project(inv, actual);
+    assert.ok(Math.hypot(restored.x - unit[i]!.x, restored.y - unit[i]!.y) < 1e-8);
+  }
+});
+
+test('simulated positions retain 15 checkers per player and deterministic partitioning', () => {
+  for (let seed = 0; seed < 30; seed++) {
+    const p = simulatePosition(seed);
+    assert.deepEqual(simulatePosition(seed), p);
+    for (const player of ['white', 'black'] as const) {
+      const total = p.points.reduce((n, point) => n + (point.player === player ? point.count : 0), p.bar[player] + p.borneOff[player]);
+      assert.equal(total, 15);
+    }
+    assert.equal(positionSplit(p), positionSplit({ ...p, dice: [6, 6] }));
+  }
+});
+
+test('rendering is seeded, raster sizes match labels, and all circles map inside board', async () => {
+  const a = await renderSample(46, 'test', 'standard');
+  const b = await renderSample(46, 'test', 'standard');
+  assert.deepEqual(a.metadata, b.metadata);
+  assert.deepEqual(a.png, b.png);
+  const info = await sharp(a.png).metadata();
+  assert.equal(info.width, a.metadata.width);
+  assert.equal(info.height, a.metadata.height);
+  assert.equal(a.metadata.checkers.length, 30);
+  const inv = inverse(squareToQuad(a.metadata.corners));
+  for (const checker of a.metadata.checkers) {
+    const p = project(inv, checker.center);
+    assert.ok(p.x > 0 && p.x < 1 && p.y > 0 && p.y < 1);
+    if (typeof checker.point === 'number')
+      assert.equal(p.y < 0.5, checker.point >= 13);
+  }
+});
+
+test('occlusion and tall stacks are never mislabeled as fully recoverable', async () => {
+  for (const scenario of ['occlusion', 'tall-stack'] as const) {
+    const sample = await renderSample(46, 'test', scenario, fixturePosition(scenario));
+    assert.equal(sample.metadata.recoverable, false);
+    if (scenario === 'occlusion')
+      assert.ok(sample.metadata.checkers.some(c => !c.visible));
+    else
+      assert.ok(sample.metadata.checkers.some(c => c.overlaps));
+  }
+});
+
+test('bar and bearoff labels conserve checker counts without inventing off-tray detections', async () => {
+  for (const scenario of ['bar', 'bearoff'] as const) {
+    const sample = await renderSample(46, 'validation', scenario);
+    for (const player of ['white', 'black'] as const)
+      assert.equal(sample.metadata.checkers.filter(c => c.player === player).length + sample.metadata.position.borneOff[player], 15);
+  }
+});
