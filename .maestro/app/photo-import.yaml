@@ -56,6 +56,50 @@ tags:
       TARGET_ID: photo-detect
       START_Y: '80%'
       END_Y: '25%'
+# Exercise a real tap on the preview and adjust the overlaid bar width.
+- tapOn:
+    id: photo-corner-undo
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-next-corner
+      START_Y: '25%'
+      END_Y: '80%'
+- assertVisible:
+    id: photo-next-corner
+    text: 4. Bottom-left corner
+- tapOn:
+    id: photo-preview
+    point: '8%, 76%'
+- assertNotVisible:
+    id: photo-next-corner
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-widen-bar
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-widen-bar
+- assertVisible: 'Bar width: 9%'
+- tapOn:
+    id: photo-narrow-bar
+- assertVisible: 'Bar width: 8%'
+# Restore exact fixture coordinates for the checker-count assertion below.
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-demo
+      START_Y: '25%'
+      END_Y: '80%'
+- tapOn:
+    id: photo-demo
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-detect
+      START_Y: '80%'
+      END_Y: '25%'
 - takeScreenshot: photo-import-01-calibration
 - tapOn:
     id: photo-detect

@@ -1,5 +1,5 @@
 import type { BoardCorners } from './types';
-import { boardProjection, rectifyBoard } from './geometry';
+import { boardBarGuides, boardProjection, photoPointAtTap, rectifyBoard } from './geometry';
 
 const corners: BoardCorners = [{ x: 10, y: 20 }, { x: 110, y: 10 }, { x: 130, y: 120 }, { x: 0, y: 100 }];
 
@@ -23,4 +23,22 @@ it('bounds image allocation and rejects corners outside the image', () => {
   expect(() => rectifyBoard(image, corners)).toThrow();
   expect(() => rectifyBoard({ ...image, data: new Uint8Array(1) }, corners)).toThrow();
   expect(() => rectifyBoard({ ...image, width: 100000 }, corners)).toThrow();
+});
+
+it('maps taps at photo edges to valid pixels and ignores out-of-bounds presses', () => {
+  const display = { width: 200, height: 100 };
+  const image = { width: 800, height: 400 };
+  expect(photoPointAtTap({ x: 200, y: 100 }, display, image)).toEqual({ x: 799, y: 399 });
+  expect(photoPointAtTap({ x: 201, y: 100 }, display, image)).toBeUndefined();
+  expect(photoPointAtTap({ x: Number.NaN, y: 0 }, display, image)).toBeUndefined();
+});
+
+it('projects both adjustable bar edges, or just the center when the screenshot has no bar', () => {
+  const quad = [{ x: 10, y: 10 }, { x: 110, y: 10 }, { x: 110, y: 110 }, { x: 10, y: 110 }];
+  expect(boardBarGuides(quad, 0.2)).toEqual([
+    [{ x: 50, y: 10 }, { x: 50, y: 110 }],
+    [{ x: 70, y: 10 }, { x: 70, y: 110 }],
+  ]);
+  expect(boardBarGuides(quad, 0)).toEqual([[{ x: 60, y: 10 }, { x: 60, y: 110 }]]);
+  expect(boardBarGuides([quad[0]!, quad[2]!, quad[1]!, quad[3]!], 0.2)).toEqual([]);
 });

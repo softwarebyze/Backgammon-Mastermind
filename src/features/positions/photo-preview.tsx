@@ -1,14 +1,16 @@
 import type { BoardObservation, ImagePoint, PixelImage } from '@/lib/board-vision/types';
 import { useState } from 'react';
 import { Image, Pressable, View } from 'react-native';
-import Svg, { Circle, Ellipse, Polyline, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, Ellipse, Line, Polyline, Text as SvgText } from 'react-native-svg';
+import { boardBarGuides, photoPointAtTap } from '@/lib/board-vision/geometry';
 import { translate } from '@/lib/i18n';
 import { photoStyles } from './photo-styles';
 
-export function PhotoPreview({ uri, image, corners, observation, onCorner }: {
+export function PhotoPreview({ uri, image, corners, barRatio, observation, onCorner }: {
   uri: string;
   image: PixelImage;
   corners: ImagePoint[];
+  barRatio: number;
   observation: BoardObservation | null;
   onCorner: (point: ImagePoint) => void;
 }) {
@@ -22,16 +24,19 @@ export function PhotoPreview({ uri, image, corners, observation, onCorner }: {
       disabled={!!observation || corners.length === 4}
       onLayout={event => setWidth(event.nativeEvent.layout.width)}
       onPress={(event) => {
-        if (width > 0 && height > 0) {
-          onCorner({ x: event.nativeEvent.locationX * image.width / width, y: event.nativeEvent.locationY * image.height / height });
-        }
+        const point = photoPointAtTap({ x: event.nativeEvent.locationX, y: event.nativeEvent.locationY }, { width, height }, image);
+        if (point)
+          onCorner(point);
       }}
       style={[photoStyles.image, { aspectRatio: image.width / image.height }]}
     >
-      <Image source={{ uri }} style={photoStyles.overlay} resizeMode="stretch" accessible={false} />
       <View style={photoStyles.overlay} pointerEvents="none">
+        <Image source={{ uri }} style={photoStyles.overlay} resizeMode="stretch" accessible={false} />
         <Svg width="100%" height="100%" viewBox={`0 0 ${image.width} ${image.height}`}>
           <Polyline points={[...corners, ...(corners.length === 4 ? [corners[0]!] : [])].map(p => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#FFC566" strokeWidth={3 * image.width / 400} />
+          {boardBarGuides(corners, barRatio).map(([start, end]) => (
+            <Line key={`${start.x}:${end.x}`} x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke="#FFC566" strokeWidth={2 * image.width / 400} strokeDasharray={`${6 * image.width / 400},${4 * image.width / 400}`} />
+          ))}
           {corners.map(point => (
             <Circle key={`${point.x}:${point.y}`} cx={point.x} cy={point.y} r={8 * image.width / 400} fill="#FFC566" stroke="#1E0C02" strokeWidth={2 * image.width / 400} />
           ))}

@@ -1,5 +1,27 @@
 import type { BoardCorners, ImagePoint, PixelImage } from './types';
 
+export function photoPointAtTap(tap: ImagePoint, display: { width: number; height: number }, image: Pick<PixelImage, 'width' | 'height'>): ImagePoint | undefined {
+  if (!Number.isFinite(tap.x) || !Number.isFinite(tap.y) || display.width <= 0 || display.height <= 0
+    || tap.x < 0 || tap.y < 0 || tap.x > display.width || tap.y > display.height) {
+    return;
+  }
+  return { x: tap.x / display.width * (image.width - 1), y: tap.y / display.height * (image.height - 1) };
+}
+
+/** Project the two visible bar edges into the original photo. Invalid drafts can still be edited. */
+export function boardBarGuides(corners: ImagePoint[], barRatio: number): [ImagePoint, ImagePoint][] {
+  if (corners.length !== 4)
+    return [];
+  try {
+    const project = boardProjection(corners as BoardCorners);
+    const edges = barRatio === 0 ? [0.5] : [(1 - barRatio) / 2, (1 + barRatio) / 2];
+    return edges.map(x => [project(x, 0), project(x, 1)]);
+  }
+  catch {
+    return [];
+  }
+}
+
 /** Project the unit square onto four clockwise image corners. */
 export function boardProjection(corners: BoardCorners): (x: number, y: number) => ImagePoint {
   if (corners.some(p => !Number.isFinite(p.x) || !Number.isFinite(p.y)))

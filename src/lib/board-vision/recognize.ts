@@ -51,7 +51,7 @@ function findCheckers(image: PixelImage, barRatio: number): Candidate[] {
   const cell = width * (1 - barRatio) / 12;
   const candidates: Candidate[] = [];
   // The 13th column is the central bar. Point geometry constrains false positives.
-  for (let column = 0; column < 13; column++) {
+  for (let column = 0; column < (barRatio === 0 ? 12 : 13); column++) {
     const cx = column === 12 ? width / 2 : (column + 0.5) * cell + (column >= 6 ? width * barRatio : 0);
     for (let rx = cell * 0.37; rx <= cell * 0.54; rx += 2.5) {
       for (let ry = 12; ry <= 32; ry += 2.5) {
@@ -124,7 +124,7 @@ function brightness(color: number[]): number {
 
 /** Offline geometric baseline. Every result requires human review; no inferred dice/off counts. */
 export function recognizeBoard(image: PixelImage, calibration: BoardCalibration): BoardObservation {
-  if (!Number.isFinite(calibration.barRatio) || calibration.barRatio < 0.02 || calibration.barRatio > 0.2)
+  if (!Number.isFinite(calibration.barRatio) || calibration.barRatio < 0 || calibration.barRatio > 0.2)
     throw new Error('Invalid bar width');
   const rectified = rectifyBoard(image, calibration.corners);
   const circles = findCheckers(rectified, calibration.barRatio);

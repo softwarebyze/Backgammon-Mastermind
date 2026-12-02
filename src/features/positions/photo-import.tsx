@@ -56,15 +56,15 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
       {state.photo && (
         <>
           {!state.observation && <Text style={styles.caption}>{translate('positions.photo.mark_corners')}</Text>}
-          {!state.observation && state.corners.length < 4 && <Text style={photoStyles.label} accessibilityLiveRegion="polite">{translate(`positions.photo.${CORNER_KEYS[state.corners.length]!}`)}</Text>}
-          <PhotoPreview uri={state.photo.uri} image={state.photo.image} corners={state.corners} observation={state.observation} onCorner={point => state.setCorners([...state.corners, point])} />
+          {!state.observation && state.corners.length < 4 && <Text style={photoStyles.label} accessibilityLiveRegion="polite" testID="photo-next-corner">{translate(`positions.photo.${CORNER_KEYS[state.corners.length]!}`)}</Text>}
+          <PhotoPreview uri={state.photo.uri} image={state.photo.image} corners={state.corners} barRatio={state.barRatio} observation={state.observation} onCorner={point => state.setCorners([...state.corners, point])} />
           {!state.observation && (
             <>
               <View style={photoStyles.row}>
                 <PositionAction compact label={translate('positions.photo.undo_corner')} symbol="corner-up-left" disabled={state.busy || !state.corners.length} onPress={() => state.setCorners(state.corners.slice(0, -1))} testID="photo-corner-undo" />
                 <Text style={styles.caption}>{translate('positions.photo.bar_width', { percent: Math.round(state.barRatio * 100) })}</Text>
-                <PositionAction compact iconOnly symbol="minus" label={translate('positions.photo.narrow_bar')} disabled={state.busy || state.barRatio <= 0.02} onPress={() => state.setBarRatio(Math.max(0.02, state.barRatio - 0.01))} />
-                <PositionAction compact iconOnly symbol="plus" label={translate('positions.photo.widen_bar')} disabled={state.busy || state.barRatio >= 0.18} onPress={() => state.setBarRatio(Math.min(0.18, state.barRatio + 0.01))} />
+                <PositionAction compact iconOnly symbol="minus" label={translate('positions.photo.narrow_bar')} testID="photo-narrow-bar" disabled={state.busy || state.barRatio <= 0} onPress={() => state.setBarRatio(Math.max(0, Math.round(state.barRatio * 100) - 1) / 100)} />
+                <PositionAction compact iconOnly symbol="plus" label={translate('positions.photo.widen_bar')} testID="photo-widen-bar" disabled={state.busy || state.barRatio >= 0.2} onPress={() => state.setBarRatio(Math.min(20, Math.round(state.barRatio * 100) + 1) / 100)} />
               </View>
               <PositionAction primary label={translate('positions.photo.detect')} disabled={state.busy || state.corners.length !== 4} onPress={() => { void state.recognize(); }} testID="photo-detect" />
             </>

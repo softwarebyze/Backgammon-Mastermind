@@ -18,7 +18,7 @@ it('returns an empty, review-required observation for a blank image without inve
 
 it('rejects malformed calibration before scanning pixels', () => {
   const image = { width: 600, height: 500, data: new Uint8Array(600 * 500 * 4) };
-  for (const barRatio of [0, 1, Number.NaN, -0.1])
+  for (const barRatio of [1, Number.NaN, -0.1])
     expect(() => recognizeBoard(image, { ...calibration, barRatio })).toThrow();
 });
 
@@ -63,5 +63,22 @@ it('recognizes dark and light checkers touching the calibrated top and bottom ed
   expect(result.checkers).toHaveLength(2);
   expect(result.points[13]).toEqual({ player: 'black', count: 1 });
   expect(result.points[1]).toEqual({ player: 'white', count: 1 });
+  expect(result.bar).toEqual({ white: 0, black: 0 });
+});
+
+it('reads center-adjacent points on a screenshot with no space for a bar', () => {
+  const data = new Uint8Array(600 * 500 * 4);
+  for (let y = 0; y < 500; y++) {
+    for (let x = 0; x < 600; x++) {
+      const value = Math.hypot(x - 275, y - 21) <= 21
+        ? 20
+        : Math.hypot(x - 325, y - 478) <= 21 ? 240 : 180;
+      data.set([value, value, value, 255], (y * 600 + x) * 4);
+    }
+  }
+  const result = recognizeBoard({ width: 600, height: 500, data }, { ...calibration, barRatio: 0 });
+  expect(result.checkers).toHaveLength(2);
+  expect(result.points[18]).toEqual({ player: 'black', count: 1 });
+  expect(result.points[6]).toEqual({ player: 'white', count: 1 });
   expect(result.bar).toEqual({ white: 0, black: 0 });
 });
