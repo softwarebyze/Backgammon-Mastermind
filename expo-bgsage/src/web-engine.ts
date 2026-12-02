@@ -9,6 +9,8 @@
 // NOTE: keep every DOM access inside functions — this file is bundled into
 // the native apps too (via src/index.ts), where it must never execute.
 
+import { SAGE_ASSET_BASE, SAGE_ASSET_VERSION, sageWebAssetUrl } from './web-assets';
+
 // Minimal ambient DOM so the module still compiles without DOM lib types.
 declare const window: any;
 declare const document: any;
@@ -28,16 +30,12 @@ type SageWasm = {
   HEAP32: { set: (data: ArrayLike<number>, offset: number) => void };
 };
 
-/** Served from the host app's public/ dir (Expo serves public/ at root). */
-const ASSET_BASE = '/bgsage/';
-const ASSET_VERSION = 'context-v1';
-
 let modulePromise: Promise<SageWasm> | null = null;
 let engineHandle: number | null = null;
 
 function loadScript(src: string): Promise<void> {
   return new Promise((resolve, reject) => {
-    if (typeof window !== 'undefined' && typeof window.SageModule === 'function' && window.__bgsageVersion === ASSET_VERSION) {
+    if (typeof window !== 'undefined' && typeof window.SageModule === 'function' && window.__bgsageVersion === SAGE_ASSET_VERSION) {
       resolve();
       return;
     }
@@ -45,7 +43,7 @@ function loadScript(src: string): Promise<void> {
     s.src = src;
     s.async = true;
     s.onload = () => {
-      window.__bgsageVersion = ASSET_VERSION;
+      window.__bgsageVersion = SAGE_ASSET_VERSION;
       resolve();
     };
     s.onerror = () => reject(new Error(`failed to load ${src}`));
@@ -56,14 +54,14 @@ function loadScript(src: string): Promise<void> {
 async function getWasm(): Promise<SageWasm> {
   if (!modulePromise) {
     modulePromise = (async (): Promise<SageWasm> => {
-      await loadScript(`${ASSET_BASE}bgsage.js?v=${ASSET_VERSION}`);
+      await loadScript(sageWebAssetUrl('bgsage.js'));
       const factory = window.SageModule;
       if (typeof factory !== 'function') {
         throw new TypeError('bgsage.js did not expose a SageModule factory');
       }
       // locateFile keeps the .wasm/.data fetches under /bgsage/ too.
       const mod = await factory({
-        locateFile: (path: string) => `${ASSET_BASE}${path}?v=${ASSET_VERSION}`,
+        locateFile: (path: string) => `${SAGE_ASSET_BASE}${path}?v=${SAGE_ASSET_VERSION}`,
       });
       return mod as SageWasm;
     })().catch((err: unknown) => {
