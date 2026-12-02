@@ -1,7 +1,7 @@
 import type { ShaderLayerProps } from './types';
-import { Canvas, Fill, Shader, Skia, useClock } from '@shopify/react-native-skia';
+import { Canvas, Fill, Shader, Skia } from '@shopify/react-native-skia';
 import { View } from 'react-native';
-import { useDerivedValue, useReducedMotion } from 'react-native-reanimated';
+import { useDerivedValue, useFrameCallback, useReducedMotion, useSharedValue } from 'react-native-reanimated';
 
 import { GAME_PALETTE } from '@/features/game/game-palette';
 
@@ -20,11 +20,15 @@ export function AuroraShaderBackground({
   speed = 1,
   testID,
 }: ShaderLayerProps) {
-  const clock = useClock();
   const reducedMotion = useReducedMotion();
+  const elapsedMs = useSharedValue(0);
+  useFrameCallback((frame) => {
+    'worklet';
+    elapsedMs.value += frame.timeSincePreviousFrame ?? 16;
+  }, !reducedMotion);
   const uniforms = useDerivedValue(() => ({
     uResolution: [width, height],
-    uTime: shaderClockSeconds(clock.value, speed, !reducedMotion),
+    uTime: shaderClockSeconds(elapsedMs.value, speed, !reducedMotion),
     uBg: [...BACKGROUND],
     uGlowA: [...GLOW_A],
     uGlowB: [...GLOW_B],
