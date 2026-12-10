@@ -10,7 +10,7 @@ jest.mock('react-native-gesture-handler', () => ({ Gesture: { Manual: () => {
   const gesture: { handlers: Record<string, unknown>; [key: string]: unknown } = { handlers: {} };
   for (const name of ['enabled', 'shouldCancelWhenOutside'])
     gesture[name] = () => gesture;
-  for (const name of ['onTouchesDown', 'onTouchesMove', 'onTouchesUp', 'onEnd', 'onFinalize']) {
+  for (const name of ['onTouchesDown', 'onTouchesMove', 'onTouchesUp', 'onFinalize']) {
     gesture[name] = (callback: unknown) => {
       gesture.handlers[name] = callback;
       return gesture;
@@ -22,7 +22,7 @@ jest.mock('react-native-gesture-handler', () => ({ Gesture: { Manual: () => {
 type Handlers = ReturnType<typeof useStackEditGesture>['handlers'];
 type Touches = Parameters<NonNullable<Handlers['onTouchesDown']>>[0];
 type Manager = Parameters<NonNullable<Handlers['onTouchesDown']>>[1];
-type End = Parameters<NonNullable<Handlers['onEnd']>>[0];
+type End = Parameters<NonNullable<Handlers['onFinalize']>>[0];
 const callbacks = () => ({ onStart: jest.fn(), onDelta: jest.fn(), onEnd: jest.fn(), onCancel: jest.fn(), onAdjust: jest.fn() });
 const touch = (absoluteY: number, y = 27, id = 1) => ({ numberOfTouches: 1, changedTouches: [{ id, absoluteX: 100, absoluteY, y }] }) as Touches;
 const manager = () => ({ activate: jest.fn(), end: jest.fn(), fail: jest.fn() });
@@ -36,7 +36,6 @@ it('activates immediately and commits a stationary native tap instead of cancell
   expect(cb.onStart).toHaveBeenCalledWith(6, 27);
   result.current.handlers.onTouchesUp!(touch(300), state as unknown as Manager);
   expect(state.end).toHaveBeenCalledTimes(1);
-  result.current.handlers.onEnd!({} as End, true);
   result.current.handlers.onFinalize!({} as End, true);
   expect(cb.onEnd).toHaveBeenCalledWith(6, true, 0);
   expect(cb.onCancel).not.toHaveBeenCalled();
@@ -48,7 +47,7 @@ it('uses final touch coordinates for a fast drag crossing a point in one move', 
   const { result } = renderHook(() => useStackEditGesture(6, 20, cb));
   result.current.handlers.onTouchesDown!(touch(300), state as unknown as Manager);
   result.current.handlers.onTouchesUp!(touch(100), state as unknown as Manager);
-  result.current.handlers.onEnd!({} as End, true);
+  result.current.handlers.onFinalize!({} as End, true);
   expect(cb.onEnd).toHaveBeenCalledWith(6, false, -10);
 });
 
@@ -71,7 +70,6 @@ it('quantizes moves and ignores a second finger during an active stroke', () => 
   expect(cb.onDelta).toHaveBeenCalledWith(13, 2);
   result.current.handlers.onTouchesUp!(touch(145), state as unknown as Manager);
   expect(state.end).toHaveBeenCalledTimes(1);
-  result.current.handlers.onEnd!({} as End, true);
   result.current.handlers.onFinalize!({} as End, true);
   expect(cb.onEnd).toHaveBeenCalledWith(13, false, 2);
   expect(cb.onCancel).not.toHaveBeenCalled();

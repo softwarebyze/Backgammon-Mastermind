@@ -74,16 +74,16 @@ export function useStackEditGesture(point: number, step: number, handlers?: Stac
       }
       manager.end();
     })
-    .onEnd((_event, success) => {
-      if (!success)
-        return;
+    // onEnd only fires when the recognizer reached ACTIVE. On iOS with
+    // gesture-handler 3 a stroke can finish from BEGAN, so onEnd never runs and
+    // the page's scroll lock would stay on. onFinalize runs on every exit.
+    .onFinalize((_event, success) => {
       const dy = finalY.value - originY.value;
       const dx = finalX.value - originX.value;
-      runOnJS(callbacks.end)(Math.abs(dy) < 5 && Math.abs(dx) < 5, Math.trunc(dy / step));
-    })
-    .onFinalize((_event, success) => {
       pointerId.value = -1;
-      if (!success)
+      if (success)
+        runOnJS(callbacks.end)(Math.abs(dy) < 5 && Math.abs(dx) < 5, Math.trunc(dy / step));
+      else
         runOnJS(callbacks.cancel)();
     }), [enabled, step, callbacks, quantum, originX, originY, finalX, finalY, pointerId]);
 }
