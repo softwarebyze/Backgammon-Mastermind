@@ -537,17 +537,19 @@ any of these packages included in the distributed application:
 - @radix-ui/react-use-callback-ref@1.1.1
 - @radix-ui/react-use-layout-effect@1.1.1
 - @react-native/asset-utils@0.88.1
-- @react-native/babel-plugin-codegen@0.88.1
-- @react-native/codegen@0.88.1
-- @react-native/community-cli-plugin@0.88.1
-- @react-native/debugger-frontend@0.88.1
-- @react-native/debugger-shell@0.88.1
-- @react-native/dev-middleware@0.88.1
-- @react-native/gradle-plugin@0.88.1
-- @react-native/js-polyfills@0.88.1
+- @react-native/asset-utils@0.88.2
+- @react-native/babel-plugin-codegen@0.88.2
+- @react-native/codegen@0.88.2
+- @react-native/community-cli-plugin@0.88.2
+- @react-native/debugger-frontend@0.88.2
+- @react-native/debugger-shell@0.88.2
+- @react-native/dev-middleware@0.88.2
+- @react-native/gradle-plugin@0.88.2
+- @react-native/js-polyfills@0.88.2
 - @react-native/normalize-colors@0.74.89
 - @react-native/normalize-colors@0.88.1
-- @react-native/virtualized-lists@0.88.1
+- @react-native/normalize-colors@0.88.2
+- @react-native/virtualized-lists@0.88.2
 - @tokenizer/token@0.3.0
 - app-icon-badge@0.1.2
 - babel-plugin-react-compiler@1.0.0
@@ -560,36 +562,53 @@ any of these packages included in the distributed application:
 - client-only@0.0.1
 - cliui@8.0.1
 - emoji-regex@8.0.0
-- expo-router@58.0.33
+- expo-router@58.0.35
 - expo-structured-headers@58.0.1
 - expo-updates@58.0.23
 - fb-dotslash@0.5.8
 - fb-watchman@2.0.2
 - flow-estree@0.327.0
 - flow-estree@0.331.0
+- flow-estree@0.340.0
 - flow-parser@0.327.0
 - flow-parser@0.331.0
+- flow-parser@0.340.0
 - hermes-compiler@260318099.0.5
 - html-parse-stringify@3.0.1
 - ignore@5.3.2
 - jimp-compact@0.16.1
 - jsesc@3.1.0
 - metro@0.87.1
+- metro@0.88.2
 - metro-babel-transformer@0.87.1
+- metro-babel-transformer@0.88.2
 - metro-cache@0.87.1
+- metro-cache@0.88.2
 - metro-cache-key@0.87.1
+- metro-cache-key@0.88.2
 - metro-config@0.87.1
+- metro-config@0.88.2
 - metro-core@0.87.1
+- metro-core@0.88.2
 - metro-file-map@0.87.1
+- metro-file-map@0.88.2
 - metro-minify-terser@0.87.1
+- metro-minify-terser@0.88.2
 - metro-resolver@0.87.1
+- metro-resolver@0.88.2
 - metro-runtime@0.87.1
+- metro-runtime@0.88.2
 - metro-source-map@0.87.1
+- metro-source-map@0.88.2
 - metro-symbolicate@0.87.1
+- metro-symbolicate@0.88.2
 - metro-transform-plugins@0.87.1
+- metro-transform-plugins@0.88.2
 - metro-transform-worker@0.87.1
+- metro-transform-worker@0.88.2
 - moti@0.30.0
 - ob1@0.87.1
+- ob1@0.88.2
 - omggif@1.0.10
 - parse-bmfont-ascii@1.0.6
 - punycode@2.3.1
@@ -2763,7 +2782,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/cli@58.1.22
+### @expo/cli@58.1.24
 
 Declared license: MIT
 
@@ -3156,7 +3175,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/log-box@58.0.15
+### @expo/log-box@58.0.16
 
 Declared license: MIT
 
@@ -3212,7 +3231,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/metro@58.0.0
+### @expo/metro@58.1.1
 
 Declared license: MIT
 
@@ -3241,7 +3260,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/metro-config@58.0.24
+### @expo/metro-config@58.0.26
 
 Declared license: MIT
 
@@ -3269,7 +3288,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/metro-file-map@58.0.7
+### @expo/metro-file-map@58.0.9
 
 Declared license: MIT
 
@@ -3297,7 +3316,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/metro-runtime@58.0.17
+### @expo/metro-runtime@58.0.19
 
 Declared license: MIT
 
@@ -3493,7 +3512,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/router-server@58.0.24
+### @expo/router-server@58.0.26
 
 Declared license: MIT
 
@@ -6640,49 +6659,55 @@ Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
-### @react-native/babel-plugin-codegen@0.88.1
+### @react-native/asset-utils@0.88.2
 
 Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
-### @react-native/codegen@0.88.1
+### @react-native/babel-plugin-codegen@0.88.2
 
 Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
-### @react-native/community-cli-plugin@0.88.1
+### @react-native/codegen@0.88.2
 
 Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
-### @react-native/debugger-frontend@0.88.1
+### @react-native/community-cli-plugin@0.88.2
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
+### @react-native/debugger-frontend@0.88.2
 
 Declared license: BSD-3-Clause
 
 No license text found; review upstream notices before distribution.
 
-### @react-native/debugger-shell@0.88.1
+### @react-native/debugger-shell@0.88.2
 
 Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
-### @react-native/dev-middleware@0.88.1
+### @react-native/dev-middleware@0.88.2
 
 Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
-### @react-native/gradle-plugin@0.88.1
+### @react-native/gradle-plugin@0.88.2
 
 Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
-### @react-native/js-polyfills@0.88.1
+### @react-native/js-polyfills@0.88.2
 
 Declared license: MIT
 
@@ -6700,7 +6725,13 @@ Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
-### @react-native/virtualized-lists@0.88.1
+### @react-native/normalize-colors@0.88.2
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
+### @react-native/virtualized-lists@0.88.2
 
 Declared license: MIT
 
@@ -6811,6 +6842,146 @@ SOFTWARE.
 Declared license: MIT
 
 No license text found; review upstream notices before distribution.
+
+### @types/babel__core@7.20.5
+
+Declared license: MIT
+
+<pre>
+MIT License
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+</pre>
+
+### @types/babel__generator@7.27.0
+
+Declared license: MIT
+
+<pre>
+MIT License
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+</pre>
+
+### @types/babel__template@7.4.4
+
+Declared license: MIT
+
+<pre>
+MIT License
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+</pre>
+
+### @types/babel__traverse@7.28.0
+
+Declared license: MIT
+
+<pre>
+MIT License
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+</pre>
+
+### @types/connect@3.4.38
+
+Declared license: MIT
+
+<pre>
+MIT License
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+</pre>
 
 ### @types/istanbul-lib-coverage@2.0.6
 
@@ -6981,6 +7152,62 @@ MIT License
 </pre>
 
 ### @types/react-test-renderer@19.1.0
+
+Declared license: MIT
+
+<pre>
+MIT License
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+</pre>
+
+### @types/source-map@0.5.2
+
+Declared license: MIT
+
+<pre>
+MIT License
+
+    Copyright (c) Microsoft Corporation. All rights reserved.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+</pre>
+
+### @types/ws@7.4.7
 
 Declared license: MIT
 
@@ -7952,7 +8179,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### babel-preset-expo@58.0.27
+### babel-preset-expo@58.0.29
 
 Declared license: MIT
 
@@ -10458,7 +10685,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 </pre>
 
-### expo@58.1.0
+### expo@58.1.2
 
 Declared license: MIT
 
@@ -10850,7 +11077,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-file-system@58.0.15
+### expo-file-system@58.0.17
 
 Declared license: MIT
 
@@ -11214,7 +11441,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-modules-core@58.2.0
+### expo-modules-core@58.2.1
 
 Declared license: MIT
 
@@ -11298,13 +11525,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-router@58.0.33
+### expo-router@58.0.35
 
 Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
-### expo-server@58.1.0
+### expo-server@58.1.1
 
 Declared license: MIT
 
@@ -11360,7 +11587,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-status-bar@58.0.5
+### expo-status-bar@58.0.6
 
 Declared license: MIT
 
@@ -11891,6 +12118,12 @@ Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
+### flow-estree@0.340.0
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
 ### flow-parser@0.327.0
 
 Declared license: MIT
@@ -11898,6 +12131,12 @@ Declared license: MIT
 No license text found; review upstream notices before distribution.
 
 ### flow-parser@0.331.0
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
+### flow-parser@0.340.0
 
 Declared license: MIT
 
@@ -14460,7 +14699,19 @@ Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
+### metro@0.88.2
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
 ### metro-babel-transformer@0.87.1
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
+### metro-babel-transformer@0.88.2
 
 Declared license: MIT
 
@@ -14472,7 +14723,19 @@ Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
+### metro-cache@0.88.2
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
 ### metro-cache-key@0.87.1
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
+### metro-cache-key@0.88.2
 
 Declared license: MIT
 
@@ -14484,7 +14747,19 @@ Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
+### metro-config@0.88.2
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
 ### metro-core@0.87.1
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
+### metro-core@0.88.2
 
 Declared license: MIT
 
@@ -14496,7 +14771,19 @@ Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
+### metro-file-map@0.88.2
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
 ### metro-minify-terser@0.87.1
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
+### metro-minify-terser@0.88.2
 
 Declared license: MIT
 
@@ -14508,7 +14795,19 @@ Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
+### metro-resolver@0.88.2
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
 ### metro-runtime@0.87.1
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
+### metro-runtime@0.88.2
 
 Declared license: MIT
 
@@ -14520,7 +14819,19 @@ Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
+### metro-source-map@0.88.2
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
 ### metro-symbolicate@0.87.1
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
+### metro-symbolicate@0.88.2
 
 Declared license: MIT
 
@@ -14532,7 +14843,19 @@ Declared license: MIT
 
 No license text found; review upstream notices before distribution.
 
+### metro-transform-plugins@0.88.2
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
 ### metro-transform-worker@0.87.1
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
+### metro-transform-worker@0.88.2
 
 Declared license: MIT
 
@@ -15475,7 +15798,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 </pre>
 
-### noxcturnal@0.1.14
+### noxcturnal@0.2.2
 
 Declared license: MIT
 
@@ -15562,6 +15885,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 </pre>
 
 ### ob1@0.87.1
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
+
+### ob1@0.88.2
 
 Declared license: MIT
 
@@ -17203,7 +17532,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### react-native@0.88.1
+### react-native@0.88.2
 
 Declared license: MIT
 
@@ -17523,7 +17852,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### react-native-screens@4.30.1
+### react-native-screens@4.31.0
 
 Declared license: MIT
 
