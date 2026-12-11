@@ -120,6 +120,10 @@ tags:
       TARGET_ID: position-paint-white
       START_Y: '25%'
       END_Y: '80%'
+# The flung page is still decelerating on iPad when the toolbar first shows;
+# a tap aimed mid-scroll lands in the status bar and the board is not cleared.
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn:
     id: position-empty
 - runFlow: ../utils/position-bar.yaml
