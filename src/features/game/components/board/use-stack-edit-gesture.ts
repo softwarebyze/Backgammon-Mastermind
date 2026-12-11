@@ -49,6 +49,12 @@ export function useStackEditGesture(point: number, step: number, handlers?: Stac
       originY.value = touch.absoluteY;
       finalX.value = touch.absoluteX;
       finalY.value = touch.absoluteY;
+      // gesture-handler 3.3 on iOS delivers this touch before it records BEGAN
+      // and drops activate() from an UNDETERMINED handler, so the recognizer
+      // stayed Possible and the page's UIScrollView pan took the drag ~10pt in
+      // (fixed upstream in 3.4, software-mansion/react-native-gesture-handler#4535).
+      // begin() records BEGAN synchronously; elsewhere it is a no-op.
+      manager.begin();
       manager.activate();
       runOnJS(callbacks.start)(touch.y);
     })

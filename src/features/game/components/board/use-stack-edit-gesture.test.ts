@@ -25,14 +25,21 @@ type Manager = Parameters<NonNullable<Handlers['onTouchesDown']>>[1];
 type End = Parameters<NonNullable<Handlers['onFinalize']>>[0];
 const callbacks = () => ({ onStart: jest.fn(), onDelta: jest.fn(), onEnd: jest.fn(), onCancel: jest.fn(), onAdjust: jest.fn() });
 const touch = (absoluteY: number, y = 27, id = 1) => ({ numberOfTouches: 1, changedTouches: [{ id, absoluteX: 100, absoluteY, y }] }) as Touches;
-const manager = () => ({ activate: jest.fn(), end: jest.fn(), fail: jest.fn() });
+function manager() {
+  const calls: string[] = [];
+  const record = (name: string) => jest.fn(() => {
+    calls.push(name);
+  });
+  return { calls, begin: record('begin'), activate: record('activate'), end: record('end'), fail: record('fail') };
+}
 
 it('activates immediately and commits a stationary native tap instead of cancelling its placement', () => {
   const cb = callbacks();
   const state = manager();
   const { result } = renderHook(() => useStackEditGesture(6, 20, cb));
   result.current.handlers.onTouchesDown!(touch(300), state as unknown as Manager);
-  expect(state.activate).toHaveBeenCalledTimes(1);
+  // iOS gesture-handler 3.3 ignores activate() until the handler has begun.
+  expect(state.calls).toEqual(['begin', 'activate']);
   expect(cb.onStart).toHaveBeenCalledWith(6, 27);
   result.current.handlers.onTouchesUp!(touch(300), state as unknown as Manager);
   expect(state.end).toHaveBeenCalledTimes(1);
@@ -80,8 +87,7 @@ it('fails a two-finger start and still cancels an interrupted stroke', () => {
   const startedState = manager();
   const { result: startedResult } = renderHook(() => useStackEditGesture(13, 20, started));
   startedResult.current.handlers.onTouchesDown!({ numberOfTouches: 2 } as Touches, startedState as unknown as Manager);
-  expect(startedState.fail).toHaveBeenCalledTimes(1);
-  expect(startedState.activate).not.toHaveBeenCalled();
+  expect(startedState.calls).toEqual(['fail']);
   startedResult.current.handlers.onFinalize!({} as End, false);
   expect(started.onCancel).toHaveBeenCalledTimes(1);
 
