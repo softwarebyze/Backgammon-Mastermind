@@ -566,6 +566,7 @@ any of these packages included in the distributed application:
 - client-only@0.0.1
 - cliui@8.0.1
 - emoji-regex@8.0.0
+- expo-horizon-core@57.0.3
 - expo-router@57.0.30
 - expo-structured-headers@57.0.1
 - expo-updates@57.0.27
@@ -11630,6 +11631,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
+
+### expo-horizon-core@57.0.3
+
+Declared license: MIT
+
+No license text found; review upstream notices before distribution.
 
 ### expo-image@57.0.5
 

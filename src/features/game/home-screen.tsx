@@ -29,6 +29,7 @@ import { useWebVisibleHeight } from '@/features/game/use-web-visible-height';
 import { learnHomeHref } from '@/features/learn/learn-home-href';
 import { useLearnProgress } from '@/features/learn/use-learn-progress';
 import { HomeStatsLink } from '@/features/stats/home-stats-link';
+import { WebXrOffer } from '@/features/vr/webxr-offer';
 import { settingProperties } from '@/lib/analytics/settings-analytics';
 import { useGamePreferences } from '@/lib/game-preferences/use-game-preferences';
 import { ensureGameSfxReady } from '@/lib/game-sfx/play-game-sfx';
@@ -294,6 +295,7 @@ export function HomeScreen() {
                 {showRecovery && (
                   <SavedGameRecoveryBanner onDismiss={() => setShowRecovery(false)} />
                 )}
+                <WebXrOffer />
                 <HomeGameSetup onStart={handleStart} columns aside={tiles} />
                 <HomeStatsLink />
               </View>
@@ -312,6 +314,7 @@ export function HomeScreen() {
                 {showRecovery && (
                   <SavedGameRecoveryBanner onDismiss={() => setShowRecovery(false)} />
                 )}
+                <WebXrOffer />
                 {resumeCard}
                 {reviewCard}
                 <HomeGameSetup onStart={handleStart} tight={tiny} />

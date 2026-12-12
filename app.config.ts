@@ -152,6 +152,23 @@ const appPlugins: ExpoConfig['plugins'] = [
       uploadNativeSymbols: { includeSource: true },
     },
   ],
+  // Meta Quest panel build (Horizon OS). Adds mobile/quest Android flavors
+  // and a quest manifest overlay that strips prohibited permissions; iOS and
+  // web are unaffected. Pinned to the SDK 57 line in package.json. The App ID
+  // comes from the build environment so no Meta secret is committed, and the
+  // empty default lets the spike build before the Meta app exists.
+  // See docs/vr.md.
+  [
+    'expo-horizon-core',
+    {
+      horizonAppId: process.env.HORIZON_APP_ID ?? '',
+      supportedDevices: 'quest2|quest3|quest3s',
+      defaultWidth: '1280dp',
+      defaultHeight: '800dp',
+      disableVrHeadtracking: false,
+      allowBackup: false,
+    },
+  ],
 ];
 
 export default ({ config }: ConfigContext): ExpoConfig => ({

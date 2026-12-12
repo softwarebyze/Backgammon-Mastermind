@@ -858,5 +858,12 @@
     "waiting": "In attesa",
     "white": "Bianco"
   },
+  "vr": {
+    "body": "Stai navigando in VR. Entra in una vista immersiva sperimentale della scacchiera.",
+    "dismiss": "Non ora",
+    "enter": "Entra in VR",
+    "error": "Impossibile avviare la VR. Controlla che il visore consenta sessioni immersive e riprova.",
+    "title": "Gioca in VR"
+  },
   "welcome": "Benvenuto in Backgammon Mastermind"
 }

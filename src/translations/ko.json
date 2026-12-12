@@ -858,5 +858,12 @@
     "waiting": "대기 중",
     "white": "백"
   },
+  "vr": {
+    "body": "VR로 탐색 중입니다. 실험적인 몰입형 보드 보기로 들어가세요.",
+    "dismiss": "나중에",
+    "enter": "VR 들어가기",
+    "error": "VR을 시작할 수 없습니다. 헤드셋이 몰입형 세션을 허용하는지 확인한 뒤 다시 시도하세요.",
+    "title": "VR에서 플레이"
+  },
   "welcome": "Backgammon Mastermind에 오신 것을 환영해요"
 }
