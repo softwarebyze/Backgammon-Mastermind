@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Board vision review preview, iteration 13</title>
+<style>
+  :root{--bg:#171310;--card:#241d17;--ink:#f3ead9;--muted:#c9b896;--line:#4a3a28;
+    --priority:#ff7a59;--needs:#ffc857;--gold:#e8c476;--light:#f5ecd7;--dark:#2b2118;--felt:#3d5a45}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;padding:12px;max-width:560px;margin-inline:auto}
+  h1{font-size:21px;margin:4px 0} h2{font-size:17px;margin:18px 0 6px}
+  .sub{color:var(--muted);font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+  .warn{border-color:var(--priority)} .warn b{color:var(--priority)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tag{display:inline-block;font-size:11px;border:1px solid var(--muted);border-radius:99px;padding:0 7px;color:var(--muted)}
+  .tag.honest{border-color:var(--gold);color:var(--gold)}
+  select,button{font:inherit}
+  select{width:100%;padding:10px;border-radius:10px;background:#171310;color:var(--ink);border:1px solid var(--line)}
+  #board{display:grid;grid-template-columns:repeat(6,1fr) 0.85fr repeat(6,1fr);gap:3px;background:var(--felt);
+    border:6px solid #5a4028;border-radius:12px;padding:6px;margin:10px 0}
+  .pt{position:relative;min-height:104px;border:0;border-radius:6px;background:rgba(0,0,0,.18);color:var(--ink);
+    padding:2px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+  .pt.bottom{justify-content:flex-end}
+  .pt .tri{position:absolute;inset:0;opacity:.55;pointer-events:none}
+  .pt.top .tri{clip-path:polygon(6% 0,94% 0,50% 92%)}
+  .pt.bottom .tri{clip-path:polygon(6% 100%,94% 100%,50% 8%)}
+  .pt.alt .tri{background:#d9c49a}.pt:not(.alt) .tri{background:#8a5a3b}
+  .stack{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;z-index:1}
+  .pt.bottom .stack{flex-direction:column-reverse}
+  .chk{width:24px;height:24px;border-radius:50%;border:2px solid #171310;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center}
+  .chk.light{background:var(--light);color:#171310}.chk.dark{background:var(--dark);color:var(--light);border-color:#c9b896}
+  .lbl{position:relative;z-index:1;font-size:10px;color:#fff;text-shadow:0 1px 2px #000}
+  .badge{position:absolute;top:2px;right:2px;z-index:2;width:20px;height:20px;border-radius:50%;font-weight:800;
+    display:flex;align-items:center;justify-content:center;font-size:13px;background:#171310}
+  .pt.priority{outline:3px solid var(--priority);outline-offset:-3px}
+  .pt.priority .badge{color:var(--priority);border:2px solid var(--priority)}
+  .pt.needs{outline:3px dashed var(--needs);outline-offset:-3px}
+  .pt.needs .badge{color:var(--needs);border:2px dashed var(--needs)}
+  .pt.checked .badge{color:var(--gold);border:2px solid var(--gold)}
+  .pt.selected{box-shadow:inset 0 0 0 3px var(--gold)}
+  .pt.wrong{box-shadow:inset 0 0 0 3px #ff3b30}
+  #barcell{grid-row:1/3;grid-column:7;background:#5a4028;border-radius:6px;display:flex;flex-direction:column;gap:3px;padding:3px}
+  .barhalf{flex:1;border:0;border-radius:6px;background:rgba(0,0,0,.25);color:var(--ink);cursor:pointer;position:relative;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0}
+  .barhalf.priority{outline:3px solid var(--priority);outline-offset:-3px}
+  .barhalf.needs{outline:3px dashed var(--needs);outline-offset:-3px}
+  .barhalf.checked .badge{color:var(--gold);border:2px solid var(--gold)}
+  .barhalf.selected{box-shadow:inset 0 0 0 3px var(--gold)}
+  .barhalf.wrong{box-shadow:inset 0 0 0 3px #ff3b30}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .chip{border-radius:99px;padding:7px 11px;background:#171310;color:var(--ink);cursor:pointer;min-height:40px}
+  .chip.priority{border:2px solid var(--priority)} .chip.needs{border:2px dashed var(--needs)}
+  .chip.done{opacity:.55;text-decoration:line-through;border-color:var(--gold)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .btn{border:1px solid var(--line);background:#171310;color:var(--ink);border-radius:10px;padding:11px 14px;cursor:pointer;min-height:48px}
+  .btn.primary{background:var(--gold);color:#171310;font-weight:700;border:0}
+  .btn:disabled{opacity:.4}
+  .step{width:52px;font-size:22px}
+  .big{font-size:26px;font-weight:800;min-width:64px;text-align:center}
+  label.chkrow{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+  input[type=checkbox]{width:24px;height:24px;flex:none}
+  .legend span{margin-right:12px;font-size:14px}
+  .dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+  #truthOut{white-space:pre-wrap;font-size:14px}
+  .small{font-size:13px;color:var(--muted)}
+  #photoMock{position:relative;height:340px;border-radius:12px;overflow:hidden;background:#2e2620;border:1px solid var(--line);touch-action:none}
+  #fieldMock{position:absolute;inset:16% 14%;background:repeating-linear-gradient(90deg,#3d5a45 0 8%,#8a5a3b 8% 16%);border:8px solid #5a4028;border-radius:8px}
+  #quadSvg{position:absolute;inset:0;width:100%;height:100%}
+  .handle{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:3px solid var(--gold);
+    background:rgba(23,19,16,.55);color:var(--gold);font-weight:800;cursor:grab;z-index:3;touch-action:none}
+  .handle.sel{background:var(--gold);color:#171310}
+  .handle.done{border-color:#f3ead9;color:#f3ead9}
+  .scen[aria-pressed="true"]{background:var(--gold);color:#171310;font-weight:700}
+</style>
+</head>
+<body>
+<h1>Board photo review preview</h1>
+<p class="sub">Iteration 13 standalone harness. This is a manual-corner-first capture and review flow mock with real
+candidate example reads drawn as diagrams. No photo is embedded, nothing is uploaded, and
+nothing here imports a position. Mandatory review stays on for every board.</p>
+
+<div class="card warn">
+  <b>Target bar not met. Not ready to test for accuracy.</b>
+  <div class="small">The reader declined 100% of boards at the 0.6 cut and
+  confident-wrong was 0, which means it never silently accepts, but it also
+  never accepts. Exact-board rate is far below the 75 to 90% target and mean
+  corrections are about 5.9 per board auto and 5.3 manual against a target of at most 1.0.
+  Use this page only to judge the review flow and flag burden.</div>
+</div>
+
+<h2>Honest metrics, candidate v10 point head plus bar F2e2a275 plus bar DP</h2>
+<div class="card">
+<table>
+<tr><th>Set</th><th>Exact</th><th>Per point</th><th>Fixes/board</th><th>Label</th></tr>
+<tr><td>expanded94 auto</td><td>11/94</td><td>77.9%</td><td>5.39</td><td><span class="tag">development set</span></td></tr>
+<tr><td>expanded94 manual corners</td><td>11/94</td><td>81.2%</td><td>4.64</td><td><span class="tag">development set</span></td></tr>
+<tr><td>unseen31 auto</td><td>1/31</td><td>77.2%</td><td>5.74</td><td><span class="tag honest">check-only cell</span></td></tr>
+<tr><td>unseen31 manual corners</td><td>2/31</td><td>78.1%</td><td>5.48</td><td><span class="tag honest">check-only cell</span></td></tr>
+<tr><td>pristine22 auto</td><td>2/22</td><td>78.6%</td><td>5.27</td><td><span class="tag honest">check-only cell</span></td></tr>
+<tr><td>all196 auto</td><td>17/196</td><td>76.3%</td><td>5.86</td><td><span class="tag">mixed, bookkeeping</span></td></tr>
+<tr><td>all196 manual corners</td><td>16/196</td><td>78.6%</td><td>5.33</td><td><span class="tag">mixed, bookkeeping</span></td></tr>
+</table>
+<p class="small">Occupied-point accuracy 61.9% on all196 auto. Bar nonzero
+recall 17/46 auto and 15/46 manual, empty-bar false positives 5 auto and 8
+manual. Decline 100% in every cell. Confident-wrong 0. No safe acceptance
+rule exists, and no numeric confidence is shown for any stack in this flow
+because the scores are underconfident and are not a chance of being right.</p>
+<p class="small">Flag cuts were re-derived leave-one-source-out on expanded94
+for this candidate (development set): auto priority 0.48, needs-check 0.79;
+manual priority 0.48, needs-check 0.77. The examples below are manual-corner
+candidate reads, so they use the manual pair and flags match reads. Frozen
+manual cuts on check-only unseen31 caught 93.5% of wrong stacks combined,
+left 0.35 residual errors per board, and 95.2% of unflagged stacks were
+correct, so about 1 in 21 unflagged stacks was still wrong there. Auto cuts
+on unseen31 caught 91.0%, residual 0.52, unflagged 91.4% correct. Pristine22
+manual caught 99.1%, residual 0.05, but that is 22 frames from 5 sources and
+is not expected performance. Pristine25 was not evaluated with this
+candidate and is not spent here.</p>
+<p class="small">Bar uncertainty: both bar halves are always flagged and
+always need confirmation. When the internal bar score is low (manual cut
+0.38, development-set derived), both halves are escalated to the priority
+queue. On check-only unseen31 manual that escalation fired on 8 of 31 boards
+and caught 5 of 6 wrong bar pairs; on pristine22 it fired on 2 of 22 and
+caught 2 of 3. No bar number is displayed. Escalation only orders attention,
+it never clears the bar.</p>
+</div>
+
+<h2>Step 1: corners, manual by default for handheld photos</h2>
+<div class="card" id="cornerCard">
+<p class="small">Handheld corner detection was catastrophic on 23 of 34 enlarged
+corner frames, diagonal 8 of 8. Retrospective routing of that set with the
+rules below prefilled zero catastrophic picks. Landscape, end-on, and diagonal
+photos go to manual corners even if a detector gate would accept. Portrait
+photos may prefill a rough outline, and you still confirm or drag every
+corner. A declined detector pick is never shown: you start from a neutral
+inset outline instead, so a bad outline cannot anchor you. Pick a scenario:</p>
+<div class="row" id="scenarioRow"></div>
+<div class="small" id="routeNote" style="margin:8px 0"></div>
+<div id="photoMock" aria-label="Synthetic board photo diagram with draggable corners">
+  <div id="fieldMock"></div>
+  <svg id="quadSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <polygon id="quadPoly" points="" fill="rgba(232,196,118,.14)" stroke="#e8c476" stroke-width="0.8"></polygon>
+  </svg>
+  <div id="handles"></div>
+</div>
+<p class="small">Drag each handle to a corner of the playing field, inside the
+case rim where the points start, not on the trays. Preview in the app should
+show only the 24 points and the bar. If you see trays, pull the end handles
+inward. This diagram is synthetic, no photo is embedded.</p>
+<div class="small" id="cornerStatus"></div>
+<div class="row" style="margin-top:8px">
+  <button class="btn" id="confirmCornerBtn">Confirm selected corner</button>
+  <button class="btn" id="undoCornerBtn">Undo drag</button>
+  <button class="btn" id="resetCornerBtn">Reset outline</button>
+  <button class="btn" id="rotateCornerBtn">Rotate board</button>
+</div>
+<div class="row" style="margin-top:8px">
+  <button class="btn primary" id="useCornersBtn">Use these corners</button>
+  <button class="btn" id="retakeBtn">Retake photo</button>
+</div>
+<div class="small" id="cornerNote">No route skips corner confirmation, and no
+route skips review of the read position below.</div>
+</div>
+
+<h2>Step 2: review the read, mandatory</h2>
+<label class="small" for="example">Example read (diagram only, no downloaded frame)</label>
+<select id="example"></select>
+
+<div class="card warn" id="declineBanner">
+  <b>Reader declined this board.</b>
+  <div class="small">Nothing was auto-accepted. In the app you would get three
+  choices here: place corners yourself (manual by default for landscape or
+diagonal photos), retake the photo, or hand-correct below in
+  the same mandatory review. Decline never blocks review and never imports.</div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" onclick="document.getElementById('cornerCard').scrollIntoView({behavior:'smooth'})">Place corners myself</button>
+    <button class="btn" onclick="note('Mock only: this would reopen the camera.')">Retake</button>
+    <button class="btn primary" onclick="document.getElementById('queueCard').scrollIntoView({behavior:'smooth'})">Hand-correct</button>
+  </div>
+  <div class="small" id="bannerNote"></div>
+</div>
+
+<p class="legend">
+  <span><span class="dot" style="border:3px solid var(--priority)"></span>! priority check</span>
+  <span><span class="dot" style="border:3px dashed var(--needs)"></span>? needs check</span>
+  <span><span class="dot" style="border:3px solid var(--gold)"></span>checked by you</span>
+</p>
+<p class="small">Check flagged stacks first, then glance at every other stack.
+No flag does not mean verified: about 1 in 21 unflagged stacks was still
+wrong on unseen31 manual corners, and about 1 in 12 on auto corners. Light checkers are the higher-luminance set.
+Top row and bottom row are shown in reader strip order; the app must map
+strips to point numbers with a unit-tested mapping.</p>
+
+<div id="board" aria-label="Board diagram"></div>
+<div class="card" id="totals"></div>
+
+<div class="card" id="queueCard">
+  <b>Review queue</b>
+  <div class="small" id="progress"></div>
+  <div class="chips" id="chips"></div>
+  <button class="btn" id="nextBtn">Next flagged</button>
+</div>
+
+<div class="card" id="editor"></div>
+
+<div class="card">
+  <b>Confirm, mandatory</b>
+  <div class="small" id="missingWarn"></div>
+  <label class="chkrow"><input type="checkbox" id="confirmBox">
+    <span id="confirmText"></span></label>
+  <label class="small" for="onRoll">Who is on roll? A photo never establishes this.</label>
+  <select id="onRoll">
+    <option value="">Choose on roll</option><option>Light</option><option>Dark</option>
+  </select>
+  <div class="row" style="margin-top:10px">
+    <button class="btn primary" id="useBtn" disabled>Use this position</button>
+  </div>
+  <div class="small" id="useNote">Finishing the queue never checks this box and
+  never enables the button by itself. Dice, cube, turn, and match context stay
+  separate and are never read from the photo.</div>
+</div>
+
+<div class="card">
+  <b>Harness only, not in the app</b>
+  <p class="small">Reveal the labeled truth for this example to see what the
+  flags caught and missed. Do the review first, then reveal.</p>
+  <button class="btn" id="truthBtn">Reveal truth and score my board</button>
+  <div id="truthOut"></div>
+</div>
+
+<p class="small">Bar rule: both bar halves always need your confirmation,
+flagged or not. Nonzero bar recall was only 17/46 auto and 15/46 manual, so an empty-looking bar
+read is not trusted. Missing checkers are only treated as borne off after
+you confirm the exact counts above.</p>
+
+<script>
+"use strict";
+// Example reads: candidate manual corners, strips 0-11 top, 12-23 bottom, 24 light bar,
+// 25 dark bar. Signed count: positive light, negative dark. prob is the
+// internal chosen-label score used only to assign flag tiers. It is never
+// rendered as a number in this UI.
+var EXAMPLES = [{"name": "Exact read, still declined, manual corners (cKO7bBCb7II frame_02640s, development set)", "pred": [0, -2, -2, -2, -2, -2, 0, -1, 0, 0, -1, 0, 3, 0, 2, 3, 0, 3, 0, 3, -1, 0, -1, -1, 1, 0], "truth": [0, -2, -2, -2, -2, -2, 0, -1, 0, 0, -1, 0, 3, 0, 2, 3, 0, 3, 0, 3, -1, 0, -1, -1, 1, 0], "prob": [0.7419, 0.4943, 0.4831, 0.592, 0.5476, 0.4436, 0.7892, 0.6623, 0.7772, 0.8341, 0.6854, 0.543, 0.9661, 0.7268, 0.9296, 0.8713, 0.7575, 0.8836, 0.6534, 0.902, 0.8762, 0.5653, 0.7468, 0.7033, 0.4471, 0.1476], "barQ": 0.4471}, {"name": "Typical read, 5 corrections, manual corners (Ow_-WNcpLKo frame_11400s, development set)", "pred": [2, 1, 1, 0, 0, -5, -4, -4, 0, 0, 0, 3, 0, 0, 0, 0, -1, 3, 3, 0, 0, 0, 0, 2, 0, 0], "truth": [2, 1, 1, 0, 0, -5, -3, -3, 0, 0, 0, 3, 0, 0, 0, -1, -1, 3, 3, 2, 0, 0, 0, -2, 0, 0], "prob": [0.3362, 0.5812, 0.6957, 0.7564, 0.6005, 0.2577, 0.3071, 0.1831, 0.7341, 0.7213, 0.3096, 0.8635, 0.8495, 0.7464, 0.8235, 0.2791, 0.5051, 0.92, 0.883, 0.3416, 0.7408, 0.8219, 0.5428, 0.3885, 0.5789, 0.5789], "barQ": 0.5789}, {"name": "Bar missed, 2 corrections, bar escalated (ZkEgDExAYUs frame_00900s, check-only cell)", "pred": [-2, 0, -2, -2, -2, -3, 0, -2, 0, 0, -2, 1, 1, 0, 2, 3, 3, 2, 0, 3, 0, 0, 0, 0, 0, 0], "truth": [-2, 0, -2, -2, -2, -3, 0, -2, 0, 0, -2, 1, 0, 0, 2, 3, 3, 2, 0, 3, 0, 0, 0, 0, 1, 0], "prob": [0.4359, 0.6226, 0.5998, 0.7467, 0.6197, 0.5919, 0.3871, 0.6961, 0.5591, 0.6181, 0.5748, 0.7159, 0.4486, 0.3061, 0.4587, 0.6993, 0.3831, 0.8001, 0.5817, 0.3561, 0.7299, 0.6603, 0.6233, 0.4985, 0.1992, 0.1992], "barQ": 0.1992}, {"name": "Hard read, 10 corrections, manual corners (PPu38oxZNaE frame_03300s, development set)", "pred": [0, -1, -3, 3, 3, 2, 2, 0, 0, 0, 0, -1, 0, -2, 0, 0, 1, 2, -4, -2, -2, 0, 0, 2, 0, 0], "truth": [-1, -2, 3, 3, 2, 0, 2, 0, 0, 0, 0, -2, 0, -2, 0, 0, 1, -2, -4, -2, 2, 0, 2, 0, 0, 0], "prob": [0.6202, 0.5209, 0.1786, 0.8587, 0.8788, 0.5467, 0.8538, 0.7042, 0.763, 0.5883, 0.6936, 0.3929, 0.1802, 0.2085, 0.6909, 0.5935, 0.3836, 0.8138, 0.3017, 0.2314, 0.3674, 0.7308, 0.4141, 0.9603, 0.5074, 0.5074], "barQ": 0.5074}];
+var PRIORITY = 0.48, NEEDS = 0.77, BAR_ESCALATE = 0.38; // manual pair plus bar cut, development-set derived
+var state = null;
+function barEscalated(){ return state.ex.barQ < BAR_ESCALATE; }
+function tier(i){ if (i >= 24 && barEscalated()) return "priority";
+  var p = state.ex.prob[i]; return p < PRIORITY ? "priority" : (p < NEEDS ? "needs" : "none"); }
+function label(i){ return i === 24 ? "Light bar" : i === 25 ? "Dark bar" :
+  (i < 12 ? "Top " + (i + 1) : "Bottom " + (i - 11)); }
+function queue(){ return state.ex.pred.map(function(_, i){ return i; })
+  .filter(function(i){ return tier(i) !== "none"; })
+  .sort(function(a, b){ var ta = tier(a) === "priority" ? 0 : 1, tb = tier(b) === "priority" ? 0 : 1;
+    return ta - tb || state.ex.prob[a] - state.ex.prob[b]; }); }
+function totals(){ var l = 0, d = 0;
+  state.board.forEach(function(v){ if (v > 0) l += v; else d += -v; }); return {light:l, dark:d}; }
+function note(t){ document.getElementById("bannerNote").textContent = t; }
+
+function load(idx){
+  var ex = EXAMPLES[idx];
+  state = {ex:ex, board:ex.pred.slice(), checked:{}, selected:0, revealed:false};
+  state.selected = queue()[0];
+  document.getElementById("confirmBox").checked = false;
+  document.getElementById("onRoll").value = "";
+  document.getElementById("truthOut").textContent = "";
+  render();
+}
+function stackHtml(v){
+  var n = Math.abs(v), cls = v > 0 ? "light" : "dark", h = "";
+  var show = Math.min(n, 5);
+  for (var k = 0; k < show; k++)
+    h += '<span class="chk ' + cls + '">' + (k === show - 1 && n > 1 ? n : "") + "</span>";
+  return h;
+}
+function badge(i){
+  if (state.checked[i]) return '<span class="badge">\u2713</span>';
+  var t = tier(i);
+  if (t === "priority") return '<span class="badge">!</span>';
+  if (t === "needs") return '<span class="badge">?</span>';
+  return "";
+}
+function cellClass(i){
+  var c = state.checked[i] ? "checked" : tier(i);
+  if (state.selected === i) c += " selected";
+  if (state.revealed && state.board[i] !== state.ex.truth[i]) c += " wrong";
+  return c;
+}
+function render(){
+  var board = document.getElementById("board"); board.innerHTML = "";
+  function point(i, row, col){
+    var b = document.createElement("button");
+    b.className = "pt " + (row === 1 ? "top" : "bottom") + (i % 2 ? " alt" : "") + " " + cellClass(i);
+    b.style.gridRow = row; b.style.gridColumn = col;
+    b.setAttribute("aria-label", label(i) + ", " + describe(state.board[i]) + ", " + tierText(i));
+    b.innerHTML = '<span class="tri"></span>' + badge(i) +
+      '<span class="stack">' + stackHtml(state.board[i]) + "</span>" +
+      '<span class="lbl">' + label(i) + "</span>";
+    b.onclick = function(){ state.selected = i; render(); };
+    board.appendChild(b);
+  }
+  for (var i = 0; i < 6; i++) point(i, 1, i + 1);
+  for (i = 6; i < 12; i++) point(i, 1, i + 2);
+  for (i = 12; i < 18; i++) point(i, 2, i - 11);
+  for (i = 18; i < 24; i++) point(i, 2, i - 10);
+  var bar = document.createElement("div"); bar.id = "barcell";
+  [24, 25].forEach(function(i){
+    var b = document.createElement("button");
+    b.className = "barhalf " + cellClass(i);
+    b.setAttribute("aria-label", label(i) + ", " + describe(state.board[i]) + ", always confirm the bar");
+    b.innerHTML = badge(i) + '<span class="lbl">BAR</span><span class="stack">' +
+      stackHtml(state.board[i]) + '</span><span class="lbl">' +
+      (i === 24 ? "Light" : "Dark") + " " + Math.abs(state.board[i]) + "</span>";
+    b.onclick = function(){ state.selected = i; render(); };
+    bar.appendChild(b);
+  });
+  board.appendChild(bar);
+  renderQueue(); renderEditor(); renderTotals();
+}
+function describe(v){ return v === 0 ? "empty" : Math.abs(v) + (v > 0 ? " light" : " dark"); }
+function tierText(i){ return state.checked[i] ? "checked by you" :
+  tier(i) === "priority" ? "priority check" : tier(i) === "needs" ? "needs check" : "unflagged, still glance"; }
+function renderQueue(){
+  var q = queue(), done = q.filter(function(i){ return state.checked[i]; }).length;
+  var pri = q.filter(function(i){ return tier(i) === "priority"; });
+  var priDone = pri.filter(function(i){ return state.checked[i]; }).length;
+  document.getElementById("progress").textContent =
+    "Priority checked " + priDone + " of " + pri.length + ". Queue checked " + done +
+    " of " + q.length + " flagged stacks (of 26). " +
+    (done === q.length ? "Queue done. Now glance at every unflagged stack before confirming." :
+     "Flags order attention. They do not clear the rest of the board.");
+  var chips = document.getElementById("chips"); chips.innerHTML = "";
+  q.forEach(function(i){
+    var c = document.createElement("button");
+    c.className = "chip " + tier(i) + (state.checked[i] ? " done" : "");
+    c.textContent = (tier(i) === "priority" ? "! " : "? ") + label(i) + " " + describe(state.board[i]);
+    c.onclick = function(){ state.selected = i; render(); };
+    chips.appendChild(c);
+  });
+}
+function renderEditor(){
+  var i = state.selected, v = state.board[i], isBar = i >= 24;
+  var el = document.getElementById("editor");
+  el.innerHTML = "<b>" + label(i) + "</b> <span class='tag'>" + tierText(i) + "</span>" +
+    (isBar ? "<div class='small'>Always confirm the bar, flagged or not. An empty bar read is often wrong." +
+      (barEscalated() ? " Bar uncertainty is high on this read, so both bar halves are in the priority queue." : "") + "</div>" : "") +
+    "<div class='row' style='margin:10px 0'>" +
+    "<button class='btn step' id='minus' aria-label='One fewer'>-</button>" +
+    "<span class='big'>" + describe(v) + "</span>" +
+    "<button class='btn step' id='plus' aria-label='One more'>+</button></div>" +
+    (isBar ? "" : "<div class='row'><button class='btn' id='toLight'>Light</button>" +
+      "<button class='btn' id='toDark'>Dark</button><button class='btn' id='toEmpty'>Empty</button></div>") +
+    "<div class='row' style='margin-top:10px'>" +
+    "<button class='btn primary' id='markBtn'>Looks right, mark checked</button></div>" +
+    "<div class='small'>Tap any point or bar half on the board to correct it. Editing resets the confirmation below.</div>";
+  function set(nv){
+    if (isBar) nv = i === 24 ? Math.max(0, Math.min(15, nv)) : -Math.max(0, Math.min(15, -nv));
+    state.board[i] = Math.max(-15, Math.min(15, nv));
+    delete state.checked[i];
+    document.getElementById("confirmBox").checked = false;
+    render();
+  }
+  document.getElementById("minus").onclick = function(){ set(v > 0 ? v - 1 : v + 1); };
+  document.getElementById("plus").onclick = function(){
+    set(v > 0 ? v + 1 : v < 0 ? v - 1 : (isBar ? (i === 24 ? 1 : -1) : 1)); };
+  if (!isBar){
+    document.getElementById("toLight").onclick = function(){ set(Math.max(1, Math.abs(v))); };
+    document.getElementById("toDark").onclick = function(){ set(-Math.max(1, Math.abs(v))); };
+    document.getElementById("toEmpty").onclick = function(){ set(0); };
+  }
+  document.getElementById("markBtn").onclick = function(){
+    state.checked[i] = true;
+    var nxt = queue().filter(function(j){ return !state.checked[j]; })[0];
+    if (nxt !== undefined) state.selected = nxt;
+    render();
+  };
+}
+function renderTotals(){
+  var t = totals(), missL = 15 - t.light, missD = 15 - t.dark;
+  document.getElementById("totals").innerHTML =
+    "<b>Totals on board plus bar:</b> Light " + t.light + " of 15, Dark " + t.dark + " of 15." +
+    (missL > 0 || missD > 0
+      ? "<div class='small'>Missing checkers: Light " + Math.max(0, missL) + ", Dark " +
+        Math.max(0, missD) + ". They count as borne off only if you confirm below. " +
+        "If they are really on the board or bar, fix the stacks first.</div>" : "") +
+    (missL < 0 || missD < 0
+      ? "<div class='small'><b>Too many checkers.</b> A side cannot exceed 15. Fix a stack before confirming.</div>" : "");
+  document.getElementById("missingWarn").textContent =
+    (missL > 0 || missD > 0)
+      ? "Missing-checker warning: this read accounts for Light " + t.light + " and Dark " + t.dark +
+        ". Confirming treats the rest as borne off."
+      : "All 15 checkers per side are accounted for on the board and bar.";
+  document.getElementById("confirmText").textContent =
+    "I checked every stack and the bar. Borne off: Light " + Math.max(0, missL) +
+    ", Dark " + Math.max(0, missD) + ".";
+  updateUse();
+}
+function updateUse(){
+  var t = totals(), valid = t.light <= 15 && t.dark <= 15 && t.light + t.dark > 0;
+  document.getElementById("useBtn").disabled = !(
+    valid && document.getElementById("confirmBox").checked &&
+    document.getElementById("onRoll").value);
+}
+document.getElementById("confirmBox").onchange = updateUse;
+document.getElementById("onRoll").onchange = updateUse;
+document.getElementById("useBtn").onclick = function(){
+  document.getElementById("useNote").textContent =
+    "Mock only: in the app this would import your corrected board, then remind you to set dice, cube, and match context yourself. Nothing was imported here.";
+};
+document.getElementById("nextBtn").onclick = function(){
+  var q = queue(), pos = q.indexOf(state.selected);
+  for (var k = 1; k <= q.length; k++){
+    var j = q[(pos + k) % q.length];
+    if (!state.checked[j]){ state.selected = j; break; }
+  }
+  render();
+};
+document.getElementById("truthBtn").onclick = function(){
+  state.revealed = true;
+  var wrong = [], unflaggedWrong = [];
+  for (var i = 0; i < 26; i++) if (state.board[i] !== state.ex.truth[i]){
+    wrong.push(label(i) + ": yours " + describe(state.board[i]) + ", truth " +
+      describe(state.ex.truth[i]) + " (" + tierText(i) + ")");
+    if (tier(i) === "none") unflaggedWrong.push(label(i));
+  }
+  document.getElementById("truthOut").textContent = wrong.length === 0
+    ? "Your board matches the labeled truth exactly on all 24 points and both bar halves."
+    : "Still wrong on " + wrong.length + " stack(s), outlined in red:\n" + wrong.join("\n") +
+      (unflaggedWrong.length ? "\nUnflagged and wrong: " + unflaggedWrong.join(", ") +
+        ". That is the residual risk the glance step exists for." : "\nEvery remaining error was flagged.");
+  render();
+};
+
+// Corner routing mock. Routes encode the iter12 product spec.
+var SCENARIOS = [
+ {id:"landscape", label:"Landscape handheld", route:"manual_default",
+  note:"Route: manual corners by default. Landscape is manual even if a detector gate would accept. Neutral inset outline, detector pick not shown."},
+ {id:"diagonal", label:"Diagonal or end-on", route:"manual_default",
+  note:"Route: manual corners by default. Diagonal was catastrophic 8 of 8. Neutral inset outline, detector pick not shown."},
+ {id:"portrait-decline", label:"Portrait, gate declines", route:"manual_default",
+  note:"Route: manual corners. The declined detector pick is not shown and does not initialize the outline. Neutral inset outline. A straighter, closer photo may place corners for you next time."},
+ {id:"portrait-warn", label:"Portrait, gate warns", route:"manual_prefilled_flagged",
+  note:"Route: rough outline prefilled. Check each corner: this outline is a rough guess. Drag or confirm every corner before continuing."},
+ {id:"portrait-accept", label:"Portrait, gate accepts", route:"manual_prefilled",
+  note:"Route: outline prefilled for your confirmation. Prefill is initialization for review, never a silent pass. Confirm or drag, then continue."},
+ {id:"unavailable", label:"Detector unavailable", route:"manual_default",
+  note:"Route: manual corners. Import never blocks on the detector. Neutral inset outline."}
+];
+var NEUTRAL = [[10,12],[90,12],[90,88],[10,88]];
+var PREFILL = [[17,19],[84,15],[87,84],[14,81]];
+var CORNER_NAMES = ["far-left","far-right","near-right","near-left"];
+var cornerState = null;
+function setScenario(sc){
+  var prefill = sc.route !== "manual_default";
+  cornerState = {sc:sc, quad:(prefill ? PREFILL : NEUTRAL).map(function(p){return p.slice();}),
+    init:(prefill ? PREFILL : NEUTRAL).map(function(p){return p.slice();}),
+    confirmed:[false,false,false,false], selected:0, history:[], rotation:0};
+  document.querySelectorAll(".scen").forEach(function(b){
+    b.setAttribute("aria-pressed", b.dataset.id === sc.id ? "true" : "false"); });
+  document.getElementById("routeNote").textContent = sc.note;
+  document.getElementById("cornerNote").textContent =
+    "No route skips corner confirmation, and no route skips review of the read position below.";
+  renderCorners();
+}
+function quadValid(q){
+  function cross(a,b,c){ return (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]); }
+  var signs = [0,1,2,3].map(function(i){ return Math.sign(cross(q[i], q[(i+1)%4], q[(i+2)%4])); });
+  var convex = signs.every(function(v){ return v === signs[0] && v !== 0; });
+  var area = Math.abs(q.reduce(function(acc,p,i){ var n=q[(i+1)%4];
+    return acc + p[0]*n[1] - n[0]*p[1]; },0)) / 2 / 10000;
+  return {ok: convex && area >= 0.12 && area <= 0.98, convex:convex, area:area};
+}
+function renderCorners(){
+  var q = cornerState.quad, v = quadValid(q);
+  document.getElementById("quadPoly").setAttribute("points",
+    q.map(function(p){ return p[0]+","+p[1]; }).join(" "));
+  document.getElementById("quadPoly").setAttribute("stroke", v.ok ? "#e8c476" : "#ff7a59");
+  var box = document.getElementById("handles"); box.innerHTML = "";
+  q.forEach(function(p,i){
+    var b = document.createElement("button");
+    b.className = "handle" + (cornerState.selected===i ? " sel" : "") +
+      (cornerState.confirmed[i] ? " done" : "");
+    b.style.left = p[0]+"%"; b.style.top = p[1]+"%";
+    b.textContent = String(i+1);
+    b.setAttribute("aria-label", CORNER_NAMES[i] + " corner handle" +
+      (cornerState.confirmed[i] ? ", confirmed" : ""));
+    b.onpointerdown = function(ev){
+      ev.preventDefault(); cornerState.selected = i;
+      cornerState.history.push(q.map(function(x){return x.slice();}));
+      var mock = document.getElementById("photoMock").getBoundingClientRect();
+      function move(e){
+        var x = Math.max(0, Math.min(100, (e.clientX-mock.left)/mock.width*100));
+        var y = Math.max(0, Math.min(100, (e.clientY-mock.top)/mock.height*100));
+        cornerState.quad[i] = [x,y]; cornerState.confirmed[i] = true; renderCorners();
+      }
+      function up(){ window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", up); }
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+      renderCorners();
+    };
+    box.appendChild(b);
+  });
+  var needEach = cornerState.sc.route === "manual_prefilled_flagged";
+  var allConfirmed = cornerState.confirmed.every(Boolean);
+  var status = !v.ok ? (v.convex ? "Outline area is outside the sane range. Drag a corner back."
+                                 : "Corners cross. Drag the highlighted corner back.")
+    : needEach && !allConfirmed ? "Rough guess: drag or confirm each corner. Confirmed " +
+        cornerState.confirmed.filter(Boolean).length + " of 4."
+    : "Outline looks geometrically sane. That says nothing about read accuracy. Review below is still mandatory.";
+  document.getElementById("cornerStatus").textContent = status;
+  document.getElementById("useCornersBtn").disabled = !v.ok || (needEach && !allConfirmed);
+}
+var scenRow = document.getElementById("scenarioRow");
+SCENARIOS.forEach(function(sc){
+  var b = document.createElement("button");
+  b.className = "btn scen"; b.dataset.id = sc.id; b.textContent = sc.label;
+  b.setAttribute("aria-pressed","false");
+  b.onclick = function(){ setScenario(sc); };
+  scenRow.appendChild(b);
+});
+document.getElementById("confirmCornerBtn").onclick = function(){
+  cornerState.confirmed[cornerState.selected] = true; renderCorners(); };
+document.getElementById("undoCornerBtn").onclick = function(){
+  var prev = cornerState.history.pop();
+  if (prev) cornerState.quad = prev; renderCorners(); };
+document.getElementById("resetCornerBtn").onclick = function(){ setScenario(cornerState.sc); };
+document.getElementById("rotateCornerBtn").onclick = function(){
+  cornerState.rotation = (cornerState.rotation + 90) % 360;
+  cornerState.quad = cornerState.quad.map(function(p){ return [p[1], 100-p[0]]; });
+  document.getElementById("cornerNote").textContent =
+    "Board assignment rotated. In the app this changes which edge is nearest you and re-reads on confirm. Getting this wrong mirrors the position, so review shows the warped board next to the photo with a flip option.";
+  renderCorners(); };
+document.getElementById("retakeBtn").onclick = function(){
+  document.getElementById("cornerNote").textContent =
+    "Mock only: this would reopen the camera with framing guidance. Manual placement stays available and is not an error state."; };
+document.getElementById("useCornersBtn").onclick = function(){
+  document.getElementById("cornerNote").textContent =
+    "Mock only: in the app this warps the photo, runs the reader, and lands in the mandatory review below. Nothing was read or imported here.";
+  document.getElementById("declineBanner").scrollIntoView({behavior:"smooth"}); };
+setScenario(SCENARIOS[0]);
+
+var sel = document.getElementById("example");
+EXAMPLES.forEach(function(ex, i){
+  var o = document.createElement("option"); o.value = i; o.textContent = ex.name; sel.appendChild(o);
+});
+sel.onchange = function(){ load(Number(sel.value)); };
+load(1);
+sel.value = "1";
+</script>
+</body>
+</html>
