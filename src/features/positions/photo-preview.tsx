@@ -13,6 +13,8 @@ import { photoStyles } from './photo-styles';
 type Drag = { start: ImagePoint; page: ImagePoint; corners: BoardCorners; handle: CropHandle };
 const gold = '#FFC566';
 const pad = 14;
+// Keep a swipe on the crop surface from scrolling the browser underneath it.
+const gestureStyle = Platform.OS === 'web' ? { padding: pad, touchAction: 'none' } : { padding: pad };
 const sides = ['top', 'right', 'bottom', 'left'];
 
 export function PhotoPreview({ photo, crop, drawing, onChange, onFinish, busy }: {
@@ -76,7 +78,7 @@ export function PhotoPreview({ photo, crop, drawing, onChange, onFinish, busy }:
         <View
           testID="photo-preview"
           accessibilityLabel={translate(drawing ? 'positions.photo.draw_hint' : 'positions.photo.mark_corners')}
-          style={{ padding: pad, touchAction: 'none' }}
+          style={gestureStyle}
           onStartShouldSetResponder={() => !busy}
           onResponderGrant={start}
           onResponderMove={move}
