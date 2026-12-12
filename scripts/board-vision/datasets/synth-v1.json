@@ -1,0 +1,15 @@
+{
+  "name": "synth-v1",
+  "schema_version": 2,
+  "renderer": "scripts/board-vision/synth/render.py",
+  "image": {
+    "width": 1280,
+    "height": 720,
+    "quality": 85
+  },
+  "splits": {
+    "train": { "seed": 1000, "count": 20000 },
+    "val": { "seed": 5000000, "count": 1000 },
+    "test": { "seed": 9000000, "count": 1000 }
+  }
+}
