@@ -1,0 +1,41 @@
+import { fireEvent, fireEventAsync, render, screen } from '@testing-library/react-native';
+import { Platform } from 'react-native';
+import { pickBoardPhoto } from '@/lib/board-vision/load-photo';
+import { PhotoImport } from './photo-import';
+
+jest.mock('@expo/vector-icons/Feather', () => () => null);
+jest.mock('@/lib/board-vision/load-photo', () => ({ pickBoardPhoto: jest.fn() }));
+jest.mock('@/lib/i18n', () => ({ translate: (key: string) => key, getLayoutIsRTL: () => false }));
+
+afterEach(() => {
+  jest.restoreAllMocks();
+  jest.resetAllMocks();
+});
+
+it('opens the combined browser picker in one tap and allows retry after dismissal', async () => {
+  jest.replaceProperty(Platform, 'OS', 'web');
+  const onImport = jest.fn();
+  const pick = jest.mocked(pickBoardPhoto);
+  pick.mockImplementationOnce(() => new Promise(() => {})).mockResolvedValueOnce(null);
+  render(<PhotoImport onImport={onImport} />);
+  expect(screen.queryByTestId('photo-camera')).toBeNull();
+  const button = screen.getByLabelText('positions.photo.title');
+  fireEvent.press(button);
+  expect(pick).toHaveBeenCalledWith('library', expect.any(Function));
+  expect(screen.queryByText('positions.photo.processing')).toBeNull();
+  expect(button).toBeEnabled();
+  await fireEventAsync.press(button);
+  expect(pick).toHaveBeenCalledTimes(2);
+  expect(screen.queryByTestId('photo-error')).toBeNull();
+  expect(onImport).not.toHaveBeenCalled();
+});
+
+it('keeps direct camera and library actions available on native', async () => {
+  jest.mocked(pickBoardPhoto).mockResolvedValue(null);
+  render(<PhotoImport onImport={jest.fn()} />);
+  for (const source of ['camera', 'library']) {
+    await fireEventAsync.press(screen.getByTestId(`photo-${source}`));
+    expect(pickBoardPhoto).toHaveBeenLastCalledWith(source, expect.any(Function));
+  }
+  expect(screen.getByTestId('photo-demo')).toBeEnabled();
+});

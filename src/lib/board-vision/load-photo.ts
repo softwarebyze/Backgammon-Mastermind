@@ -5,7 +5,7 @@ import { decodePhoto } from './decode-photo';
 
 export type BoardPhoto = { uri: string; image: PixelImage };
 
-export async function pickBoardPhoto(source: 'library' | 'camera'): Promise<BoardPhoto | null> {
+export async function pickBoardPhoto(source: 'library' | 'camera', onSelected?: () => void): Promise<BoardPhoto | null> {
   // Existing builds can receive a JS preview before rebuilding with the photo module.
   // Let the import flow handle missing native support without preventing app startup.
   const ImagePicker = require('expo-image-picker') as typeof PickerModule;
@@ -20,6 +20,7 @@ export async function pickBoardPhoto(source: 'library' | 'camera'): Promise<Boar
     : await ImagePicker.launchImageLibraryAsync(options);
   if (selected.canceled || !selected.assets[0])
     return null;
+  onSelected?.();
   return decodePhoto(selected.assets[0].uri);
 }
 

@@ -1,6 +1,6 @@
 import type { Position } from '@/lib/positions/position';
 import { useState } from 'react';
-import { ActivityIndicator, Modal, ScrollView, View } from 'react-native';
+import { ActivityIndicator, Modal, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '@/components/ui/text';
 import { GAME_PALETTE } from '@/features/game/game-palette';
@@ -14,31 +14,43 @@ import { PositionAction } from './position-controls';
 import { styles } from './position-styles';
 
 export function PhotoImport({ onImport }: { onImport: (position: Position) => void }) {
-  const [open, setOpen] = useState(false);
+  const [session, setSession] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  const close = () => setSession(n => n + 1);
   return (
     <View>
-      <PositionAction
-        symbol="camera"
-        label={translate('positions.photo.title')}
-        selected={open}
-        testID="position-photo-toggle"
-        onPress={() => {
-          setOpen(!open);
-          setLoaded(false);
+      <PhotoImportWorkspace
+        key={session}
+        onImport={(position) => {
+          onImport(position);
+          setLoaded(true);
+          close();
         }}
+        onClose={close}
       />
-      {open && (
-        <PhotoImportWorkspace
-          onImport={(position) => {
-            onImport(position);
-            setOpen(false);
-            setLoaded(true);
-          }}
-          onClose={() => setOpen(false)}
-        />
-      )}
       {loaded && <Text style={styles.caption} accessibilityLiveRegion="polite" testID="photo-imported">{translate('positions.photo.imported')}</Text>}
+    </View>
+  );
+}
+
+function PhotoSources({ busy, load }: Pick<ReturnType<typeof usePhotoImport>, 'busy' | 'load'>) {
+  return (
+    <View style={photoStyles.row}>
+      <View style={photoStyles.importButton}>
+        <PositionAction
+          compact
+          symbol="image"
+          label={translate(Platform.OS === 'web' ? 'positions.photo.title' : 'positions.photo.library')}
+          disabled={busy}
+          onPress={() => void load('library')}
+          testID="photo-library"
+        />
+      </View>
+      {/* Mobile browsers already offer the camera in their image picker. */}
+      {Platform.OS !== 'web' && (
+        <PositionAction iconOnly symbol="camera" label={translate('positions.photo.camera')} disabled={busy} onPress={() => void load('camera')} testID="photo-camera" />
+      )}
+      <PositionAction compact label={translate('positions.photo.demo')} disabled={busy} onPress={() => void load('demo')} testID="photo-demo" />
     </View>
   );
 }
@@ -58,12 +70,7 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
   if (!photo || !calibration) {
     return (
       <View style={photoStyles.panel} testID="photo-workspace">
-        <Text style={styles.caption}>{translate('positions.photo.intro')}</Text>
-        <View style={photoStyles.row}>
-          <PositionAction symbol="image" label={translate('positions.photo.library')} disabled={busy} onPress={() => void state.load('library')} testID="photo-library" />
-          <PositionAction symbol="camera" label={translate('positions.photo.camera')} disabled={busy} onPress={() => void state.load('camera')} testID="photo-camera" />
-          <PositionAction label={translate('positions.photo.demo')} disabled={busy} onPress={() => void state.load('demo')} testID="photo-demo" />
-        </View>
+        <PhotoSources busy={busy} load={state.load} />
         {progress}
         {error}
       </View>

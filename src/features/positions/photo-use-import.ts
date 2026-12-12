@@ -44,10 +44,16 @@ export function usePhotoImport() {
   };
   const load = async (source: 'library' | 'camera' | 'demo') => {
     const token = ++operation.current;
-    setBusy(true);
     setError('');
+    // Open the picker within the tap. A browser can leave its promise
+    // pending on dismissal, so never lock the editor while choosing a file.
+    const processing = () => {
+      if (token === operation.current)
+        setBusy(true);
+    };
+    setBusy(source === 'demo');
     try {
-      const result = await (source === 'demo' ? loadDemoPhoto() : pickBoardPhoto(source));
+      const result = await (source === 'demo' ? loadDemoPhoto() : pickBoardPhoto(source, processing));
       if (token !== operation.current || !result)
         return;
       setPhoto(result);

@@ -12,7 +12,9 @@ beforeEach(() => jest.resetAllMocks());
 
 it('does not decode a cancelled library selection', async () => {
   jest.mocked(ImagePicker.launchImageLibraryAsync).mockResolvedValue({ canceled: true, assets: null });
-  expect(await pickBoardPhoto('library')).toBeNull();
+  const onSelected = jest.fn();
+  expect(await pickBoardPhoto('library', onSelected)).toBeNull();
+  expect(onSelected).not.toHaveBeenCalled();
   expect(ImageManipulator.manipulate).not.toHaveBeenCalled();
 });
 

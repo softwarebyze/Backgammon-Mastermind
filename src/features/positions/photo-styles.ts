@@ -3,7 +3,8 @@ import { GAME_PALETTE as palette } from '@/features/game/game-palette';
 import { interFont } from '@/lib/ui/fonts';
 
 export const photoStyles = StyleSheet.create({
-  panel: { gap: 12, paddingVertical: 12 },
+  panel: { gap: 8 },
+  importButton: { flexGrow: 1 },
   heading: { flexShrink: 1, ...interFont('semibold'), fontSize: 18, color: palette.text },
   screen: { flex: 1, backgroundColor: palette.bg },
   body: { width: '100%', maxWidth: 680, alignSelf: 'center', flex: 1, paddingHorizontal: 16, paddingVertical: 8 },
