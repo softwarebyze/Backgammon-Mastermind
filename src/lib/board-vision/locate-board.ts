@@ -1,6 +1,7 @@
 import type { BoardCalibration, BoardCorners, ImagePoint, PixelImage } from './types';
 
 import { boardProjection } from './geometry';
+import { screenGrid } from './screen-grid';
 
 type Line = { at: number; slope: number; strength: number };
 type Pair = { a: Line; b: Line; strength: number };
@@ -260,10 +261,15 @@ export function locateBoard(image: PixelImage, suggestCrop?: (crop: BoardCalibra
   }
   // Text rows and dialogs can have strong rails. Require the converging
   // triangle edges themselves to support the outline before suggesting it.
-  if (!winner)
-    return;
-  const confidence = pointScore(edges, winner);
-  if (confidence < 28 && (!suggestCrop || confidence < 16))
+  // Preserve perspective fits on photographed boards. A low-contrast
+  // screenshot can have a very clear checker grid but no visible rails.
+  const confidence = winner ? pointScore(edges, winner) : 0;
+  if (confidence < 28) {
+    const grid = screenGrid(image);
+    if (grid)
+      return grid;
+  }
+  if (!winner || (confidence < 28 && (!suggestCrop || confidence < 16)))
     return;
   const corners = winner.corners.map(p => ({
     x: Math.min(image.width - 1, Math.max(0, p.x * (image.width - 1) / (edges.width - 1))),

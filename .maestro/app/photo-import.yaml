@@ -66,6 +66,19 @@ tags:
     id: photo-totals
     text: 'On board and bar: White 15/15 · Black 15/15'
 - takeScreenshot: photo-import-02-detected
+# Verify the white stack itself. Matching totals could hide a misplaced checker.
+- tapOn:
+    id: point-13
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-point-count
+      START_Y: '80%'
+      END_Y: '25%'
+- assertVisible:
+    id: photo-point-count
+    text: '5'
+- takeScreenshot: photo-import-white-stack
 # Keep manual alignment and re-reading available after automatic detection.
 - runFlow:
     file: ../utils/position-scroll.yaml

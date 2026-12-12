@@ -122,8 +122,34 @@ function findCheckers(image: PixelImage, barRatio: number): Candidate[] {
   }
   const medianRx = strong.map(c => c.rx).sort((a, b) => a - b)[Math.floor(strong.length / 2)]!;
   const medianRy = strong.map(c => c.ry).sort((a, b) => a - b)[Math.floor(strong.length / 2)]!;
-  return selected.filter(c => Math.min(...centers.map(center => distance(c.color, center))) < 45
-    && c.rx / medianRx > 0.75 && c.rx / medianRx < 1.3 && c.ry / medianRy > 0.75 && c.ry / medianRy < 1.3);
+  return selected.filter((c) => {
+    // Radius search uses 2.5 pixel steps. Allow rounding at the lower bound.
+    if (c.rx + 0.5 < medianRx * 0.75 || c.rx >= medianRx * 1.3 || c.ry + 0.5 < medianRy * 0.75 || c.ry >= medianRy * 1.3)
+      return false;
+    if (centers.some(center => distance(c.color, center) < 45))
+      return true;
+    // Replay arrows can completely cover a checker's center. Only rescue
+    // a well-supported disk if its exposed face agrees on one known color.
+    // The bar may contain a numbered cube with a light border.
+    if (c.column === 12 || c.support < 0.78)
+      return false;
+    const votes = centers.map(() => 0);
+    for (const a of angles) {
+      const x = Math.round(c.x + a.x * c.rx * 0.66);
+      const y = Math.round(c.y + a.y * c.ry * 0.66);
+      const i = (y * image.width + x) * 4;
+      const color = [image.data[i]!, image.data[i + 1]!, image.data[i + 2]!];
+      for (const [j, center] of centers.entries()) {
+        if (distance(color, center) < 60)
+          votes[j]!++;
+      }
+    }
+    const matches = centers.filter((_, i) => votes[i]! >= angles.length * 0.6);
+    if (matches.length !== 1)
+      return false;
+    c.color = matches[0]!;
+    return true;
+  });
 }
 
 function brightness(color: number[]): number {
