@@ -1,4 +1,4 @@
-import type { BoardObservation } from '@/lib/board-vision/types';
+import type { BoardCorners, BoardObservation } from '@/lib/board-vision/types';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { newPosition } from '@/lib/positions/position';
 import { PhotoReview } from './photo-review';
@@ -7,6 +7,8 @@ jest.mock('@expo/vector-icons/Feather', () => () => null);
 
 jest.mock('@/lib/i18n', () => ({ translate: (key: string) => key, getLayoutIsRTL: () => false }));
 
+const source = { photo: { uri: 'file:///board.jpg', image: { width: 100, height: 100, data: new Uint8Array(40000) } }, crop: { corners: [{ x: 0, y: 0 }, { x: 99, y: 0 }, { x: 99, y: 99 }, { x: 0, y: 99 }] as BoardCorners, barRatio: 0.08 } };
+
 function observation(): BoardObservation {
   const p = newPosition();
   return { points: p.points, bar: p.bar, checkers: [], reviewRequired: true };
@@ -14,7 +16,7 @@ function observation(): BoardObservation {
 
 it('requires an explicit turn selection and confirmation before importing', () => {
   const onImport = jest.fn();
-  render(<PhotoReview observation={observation()} onImport={onImport} onRecalibrate={jest.fn()} />);
+  render(<PhotoReview source={source} observation={observation()} onImport={onImport} onRecalibrate={jest.fn()} />);
   expect(screen.getByTestId('photo-use-position')).toBeDisabled();
   fireEvent.press(screen.getByTestId('photo-confirm'));
   expect(screen.getByTestId('photo-use-position')).toBeDisabled();
@@ -28,11 +30,11 @@ it('requires an explicit turn selection and confirmation before importing', () =
 it('resets confirmation after count edits and keeps the original observation immutable', () => {
   const original = observation();
   const snapshot = JSON.stringify(original);
-  render(<PhotoReview observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
+  render(<PhotoReview source={source} observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
   fireEvent.press(screen.getByTestId('photo-turn-white'));
   fireEvent.press(screen.getByTestId('photo-confirm'));
   fireEvent.press(screen.getByTestId('photo-original'));
-  expect(screen.getByTestId('photo-source')).toBeTruthy();
+  expect(screen.getByTestId('photo-plus')).toBeTruthy();
   fireEvent.press(screen.getByTestId('photo-board'));
   expect(screen.getByTestId('photo-use-position')).toBeEnabled();
   fireEvent.press(screen.getByTestId('photo-correct'));
@@ -44,7 +46,7 @@ it('resets confirmation after count edits and keeps the original observation imm
 it('blocks extra checkers and lets the user correct the count', () => {
   const original = observation();
   original.bar.white = 2;
-  render(<PhotoReview observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
+  render(<PhotoReview source={source} observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
   expect(screen.queryByTestId('photo-confirm')).toBeNull();
   expect(screen.getByTestId('photo-use-position')).toBeDisabled();
   fireEvent.press(screen.getByTestId('photo-correct'));
@@ -54,7 +56,7 @@ it('blocks extra checkers and lets the user correct the count', () => {
 
 it('requires explicit correction of every conflicting point, even when totals are valid', () => {
   const original = { ...observation(), conflicts: [1, 2] };
-  render(<PhotoReview observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
+  render(<PhotoReview source={source} observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
   expect(screen.getByTestId('photo-conflicts')).toBeTruthy();
   expect(screen.queryByTestId('photo-confirm')).toBeNull();
   fireEvent.press(screen.getByTestId('photo-correct'));
@@ -68,7 +70,7 @@ it('requires explicit correction of every conflicting point, even when totals ar
 
 it('opens the tapped stack for correction and updates only that point', () => {
   const onImport = jest.fn();
-  render(<PhotoReview observation={observation()} onImport={onImport} onRecalibrate={jest.fn()} />);
+  render(<PhotoReview source={source} observation={observation()} onImport={onImport} onRecalibrate={jest.fn()} />);
   fireEvent.press(screen.getByTestId('point-13'));
   expect(screen.getByTestId('photo-point-count').props.value).toBe('5');
   fireEvent.changeText(screen.getByTestId('photo-point-count'), '4');

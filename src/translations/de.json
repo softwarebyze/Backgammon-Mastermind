@@ -787,7 +787,9 @@
       "totals": "Auf Brett und Bar: Weiß {{white}}/15 · Schwarz {{black}}/15",
       "use_position": "Position übernehmen",
       "white": "Weiß",
-      "widen_bar": "Breitere Bar"
+      "widen_bar": "Breitere Bar",
+      "zoom_in": "Vergrößern",
+      "zoom_out": "Verkleinern"
     },
     "place": "Setzen",
     "play_short": "Spielen",

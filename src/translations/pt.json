@@ -787,7 +787,9 @@
       "totals": "No tabuleiro e na barra: Brancas {{white}}/15 · Pretas {{black}}/15",
       "use_position": "Usar posição",
       "white": "Brancas",
-      "widen_bar": "Barra mais larga"
+      "widen_bar": "Barra mais larga",
+      "zoom_in": "Ampliar",
+      "zoom_out": "Reduzir"
     },
     "place": "Colocar",
     "play_short": "Jogar",

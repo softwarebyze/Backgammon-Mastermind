@@ -787,7 +787,9 @@
       "totals": "Plansza i banda: Białe {{white}}/15 · Czarne {{black}}/15",
       "use_position": "Użyj pozycji",
       "white": "Białe",
-      "widen_bar": "Szersza banda"
+      "widen_bar": "Szersza banda",
+      "zoom_in": "Powiększ",
+      "zoom_out": "Pomniejsz"
     },
     "place": "Ustaw",
     "play_short": "Graj",

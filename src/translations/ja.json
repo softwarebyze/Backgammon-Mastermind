@@ -787,7 +787,9 @@
       "totals": "盤面とバー：白 {{white}}/15 · 黒 {{black}}/15",
       "use_position": "この局面を使う",
       "white": "白",
-      "widen_bar": "バーを広くする"
+      "widen_bar": "バーを広くする",
+      "zoom_in": "拡大",
+      "zoom_out": "縮小"
     },
     "place": "配置",
     "play_short": "プレイ",

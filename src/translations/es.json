@@ -787,7 +787,9 @@
       "totals": "En tablero y barra: Blancas {{white}}/15 · Negras {{black}}/15",
       "use_position": "Usar posición",
       "white": "Blancas",
-      "widen_bar": "Barra más ancha"
+      "widen_bar": "Barra más ancha",
+      "zoom_in": "Acercar",
+      "zoom_out": "Alejar"
     },
     "place": "Colocar",
     "play_short": "Jugar",

@@ -3,6 +3,7 @@ import type { BoardCalibration, BoardObservation } from '@/lib/board-vision/type
 import { useEffect, useRef, useState } from 'react';
 import { loadDemoPhoto, pickBoardPhoto } from '@/lib/board-vision/load-photo';
 import { locateBoard } from '@/lib/board-vision/locate-board';
+import { overheadBoard } from '@/lib/board-vision/overhead';
 import { recognizeBoard } from '@/lib/board-vision/recognize';
 import { translate } from '@/lib/i18n';
 
@@ -10,6 +11,17 @@ function imageFrame(photo: BoardPhoto): BoardCalibration {
   const x = photo.image.width - 1;
   const y = photo.image.height - 1;
   return { corners: [{ x: 0, y: 0 }, { x, y: 0 }, { x, y }, { x: 0, y }], barRatio: 0.08 };
+}
+
+function scanPhoto(photo: BoardPhoto) {
+  const overhead = overheadBoard(photo.image);
+  if (overhead)
+    return { crop: overhead.calibration, observation: overhead.observation, needsBox: false, detected: true };
+  let suggestion: BoardCalibration | undefined;
+  const detected = locateBoard(photo.image, (crop) => {
+    suggestion = crop;
+  });
+  return { crop: detected ?? suggestion ?? imageFrame(photo), needsBox: !detected && !suggestion, detected: !!detected, observation: null };
 }
 
 const paint = () => new Promise(resolve => setTimeout(resolve, 30));
@@ -45,12 +57,8 @@ export function usePhotoImport() {
   const load = async (source: 'library' | 'camera' | 'demo') => {
     const token = ++operation.current;
     setError('');
-    // Open the picker within the tap. A browser can leave its promise
-    // pending on dismissal, so never lock the editor while choosing a file.
-    const processing = () => {
-      if (token === operation.current)
-        setBusy(true);
-    };
+    // Browser dismissal may never resolve. Only lock the editor after selection.
+    const processing = () => token === operation.current && setBusy(true);
     setBusy(source === 'demo');
     try {
       const result = await (source === 'demo' ? loadDemoPhoto() : pickBoardPhoto(source, processing));
@@ -63,16 +71,14 @@ export function usePhotoImport() {
       await paint();
       if (token !== operation.current)
         return;
-      let suggestion: BoardCalibration | undefined;
-      const detected = locateBoard(result.image, (crop) => {
-        suggestion = crop;
-      });
-      const crop = detected ?? suggestion ?? imageFrame(result);
-      setNeedsBox(!detected && !suggestion);
+      const { crop, needsBox, detected, observation } = scanPhoto(result);
+      setNeedsBox(needsBox);
       setInitial(crop);
       setCalibration(crop);
-      if (detected)
-        read(result, detected);
+      if (observation)
+        setObservation(observation);
+      else if (detected)
+        read(result, crop);
     }
     catch {
       if (token === operation.current)
@@ -91,7 +97,9 @@ export function usePhotoImport() {
     setError('');
     await paint();
     if (token === operation.current) {
-      read(photo, crop);
+      if (crop === previous)
+        setPrevious(null);
+      else read(photo, crop);
       setBusy(false);
     }
   };

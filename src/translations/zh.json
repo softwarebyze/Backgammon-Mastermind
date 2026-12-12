@@ -787,7 +787,9 @@
       "totals": "棋盘及隔栏：白方 {{white}}/15 · 黑方 {{black}}/15",
       "use_position": "使用此局面",
       "white": "白方",
-      "widen_bar": "加宽隔栏"
+      "widen_bar": "加宽隔栏",
+      "zoom_in": "放大",
+      "zoom_out": "缩小"
     },
     "place": "放置",
     "play_short": "开始",

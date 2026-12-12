@@ -787,7 +787,9 @@
       "totals": "Plateau et barre : Blancs {{white}}/15 · Noirs {{black}}/15",
       "use_position": "Utiliser la position",
       "white": "Blancs",
-      "widen_bar": "Barre plus large"
+      "widen_bar": "Barre plus large",
+      "zoom_in": "Agrandir",
+      "zoom_out": "Réduire"
     },
     "place": "Placer",
     "play_short": "Jouer",

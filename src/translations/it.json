@@ -787,7 +787,9 @@
       "totals": "Su tavoliere e bar: Bianche {{white}}/15 · Nere {{black}}/15",
       "use_position": "Usa posizione",
       "white": "Bianche",
-      "widen_bar": "Bar più largo"
+      "widen_bar": "Bar più largo",
+      "zoom_in": "Ingrandisci",
+      "zoom_out": "Riduci"
     },
     "place": "Posiziona",
     "play_short": "Gioca",

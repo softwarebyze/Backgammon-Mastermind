@@ -1,21 +1,23 @@
 import type { PhotoDraft, PhotoTransform } from './photo-draft';
-import type { BoardObservation } from '@/lib/board-vision/types';
+import type { BoardPhoto } from '@/lib/board-vision/load-photo';
+import type { BoardCalibration, BoardObservation } from '@/lib/board-vision/types';
 import type { Player } from '@/lib/game/types';
 import type { Position } from '@/lib/positions/position';
 import Feather from '@expo/vector-icons/Feather';
 import { useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { GAME_PALETTE } from '@/features/game/game-palette';
 import { translate } from '@/lib/i18n';
 import { PhotoCountEditor } from './photo-count-editor';
 import { photoDraftPosition, photoTotals, transformPhotoDraft } from './photo-draft';
+import { PhotoPreview } from './photo-preview';
 import { PhotoReconstructed } from './photo-reconstructed';
 import { photoStyles } from './photo-styles';
 import { PositionAction } from './position-controls';
 import { styles } from './position-styles';
 
-export function PhotoReview({ uri, observation, onImport, onRecalibrate }: { uri?: string; observation: BoardObservation; onImport: (position: Position) => void; onRecalibrate: () => void }) {
+export function PhotoReview({ source, observation, onImport, onRecalibrate }: { source: { photo: BoardPhoto; crop: BoardCalibration }; observation: BoardObservation; onImport: (position: Position) => void; onRecalibrate: () => void }) {
   const [compare, setCompare] = useState(false);
   const [draft, setDraft] = useState<PhotoDraft>(observation);
   const [reviewed, setReviewed] = useState(false);
@@ -37,7 +39,7 @@ export function PhotoReview({ uri, observation, onImport, onRecalibrate }: { uri
         <PositionAction segment symbol="image" label={translate('positions.photo.original')} selected={compare} onPress={() => setCompare(true)} testID="photo-original" />
       </View>
       {compare
-        ? <Image source={{ uri }} resizeMode="contain" style={photoStyles.comparison} testID="photo-source" />
+        ? <View style={photoStyles.comparison}><PhotoPreview {...source} /></View>
         : (
             <PhotoReconstructed
               draft={draft}

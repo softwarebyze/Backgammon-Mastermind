@@ -141,7 +141,7 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
             <ScrollView style={editing && { display: 'none' }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
               <PhotoReview
                 key={state.revision}
-                uri={photo.uri}
+                source={{ photo, crop: calibration }}
                 observation={observation}
                 onImport={onImport}
                 onRecalibrate={() => {

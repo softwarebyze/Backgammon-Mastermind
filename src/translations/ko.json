@@ -787,7 +787,9 @@
       "totals": "보드 및 바: 백 {{white}}/15 · 흑 {{black}}/15",
       "use_position": "이 포지션 사용",
       "white": "백",
-      "widen_bar": "바 넓히기"
+      "widen_bar": "바 넓히기",
+      "zoom_in": "확대",
+      "zoom_out": "축소"
     },
     "place": "배치",
     "play_short": "플레이",

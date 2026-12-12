@@ -787,7 +787,9 @@
       "totals": "Tahta ve bar: Beyaz {{white}}/15 · Siyah {{black}}/15",
       "use_position": "Bu pozisyonu kullan",
       "white": "Beyaz",
-      "widen_bar": "Barı genişlet"
+      "widen_bar": "Barı genişlet",
+      "zoom_in": "Yakınlaştır",
+      "zoom_out": "Uzaklaştır"
     },
     "place": "Yerleştir",
     "play_short": "Oyna",

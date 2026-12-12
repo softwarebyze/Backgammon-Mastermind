@@ -787,7 +787,9 @@
       "totals": "Op bord en bar: Wit {{white}}/15 · Zwart {{black}}/15",
       "use_position": "Positie gebruiken",
       "white": "Wit",
-      "widen_bar": "Bredere bar"
+      "widen_bar": "Bredere bar",
+      "zoom_in": "Inzoomen",
+      "zoom_out": "Uitzoomen"
     },
     "place": "Plaatsen",
     "play_short": "Spelen",

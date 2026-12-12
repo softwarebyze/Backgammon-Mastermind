@@ -53,6 +53,13 @@ tags:
 - assertVisible:
     id: photo-source
 - tapOn:
+    id: photo-plus
+- takeScreenshot: photo-import-zoom
+- tapOn:
+    id: photo-full
+- tapOn:
+    id: photo-fit
+- tapOn:
     id: photo-board
 - runFlow:
     file: ../utils/position-scroll.yaml
@@ -88,6 +95,10 @@ tags:
     id: photo-recalibrate
 - assertVisible:
     id: photo-preview
+- tapOn:
+    id: photo-plus
+- tapOn:
+    id: photo-fit
 - tapOn:
     id: photo-draw
 - swipe:

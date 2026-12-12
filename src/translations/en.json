@@ -787,7 +787,9 @@
       "totals": "On board and bar: White {{white}}/15 · Black {{black}}/15",
       "use_position": "Use this position",
       "white": "White",
-      "widen_bar": "Wider bar"
+      "widen_bar": "Wider bar",
+      "zoom_in": "Zoom in",
+      "zoom_out": "Zoom out"
     },
     "place": "Place",
     "play_short": "Play",

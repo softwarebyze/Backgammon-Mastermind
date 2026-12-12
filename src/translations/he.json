@@ -787,7 +787,9 @@
       "totals": "על הלוח ובמחיצה: לבן {{white}}/15 · שחור {{black}}/15",
       "use_position": "שימוש במצב הזה",
       "white": "לבן",
-      "widen_bar": "הרחבת המחיצה"
+      "widen_bar": "הרחבת המחיצה",
+      "zoom_in": "הגדלה",
+      "zoom_out": "הקטנה"
     },
     "place": "הנחה",
     "play_short": "שחק",

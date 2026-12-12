@@ -13,7 +13,7 @@ export const photoStyles = StyleSheet.create({
   stage: { flex: 1, minHeight: 200, alignItems: 'center', justifyContent: 'center' },
   lens: { position: 'absolute', top: 0, width: 100, height: 100, borderRadius: 50, overflow: 'hidden', borderWidth: 2, borderColor: palette.accent, backgroundColor: palette.surface, justifyContent: 'center', alignItems: 'center' },
   review: { gap: 10, paddingVertical: 10 },
-  comparison: { width: '100%', height: 300, backgroundColor: palette.surface, borderRadius: 10 },
+  comparison: { width: '100%', height: 380, backgroundColor: palette.surface, borderRadius: 10 },
   grow: { flexGrow: 1, gap: 10, paddingBottom: 8 },
   overlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
