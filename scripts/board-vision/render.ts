@@ -59,7 +59,7 @@ function shade(hex: string, factor: number): string {
 }
 
 /** Render SVG independently of app drawing code so shared renderer bugs cannot hide errors. */
-function boardSvg(p: BoardPosition, theme: Theme, width: number, height: number, rng: () => number, scenario: Scenario) {
+function boardSvg(p: BoardPosition, theme: Theme, width: number, height: number, rng: () => number, scenario: Scenario, finish: Finish = 'polished') {
   const barRatio = 0.08;
   const bar = width * barRatio;
   const column = (width - bar) / 12;
@@ -84,8 +84,10 @@ function boardSvg(p: BoardPosition, theme: Theme, width: number, height: number,
     const color = player === 'white' ? theme.white : theme.black;
     defs.push(`<radialGradient id="${id}" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="${shade(color, 1.15)}"/><stop offset="0.76" stop-color="${color}"/><stop offset="1" stop-color="${shade(color, 0.7)}"/></radialGradient>`);
     elements.push(`<ellipse cx="${x + 1.3}" cy="${y + 2}" rx="${radius + 1}" ry="${radius + 1}" fill="#000" opacity="0.19"/>`);
-    elements.push(`<circle cx="${x}" cy="${y}" r="${radius}" fill="url(#${id})" stroke="${shade(color, 0.65)}" stroke-width="1.1"/>`);
-    if (rng() > 0.25)
+    elements.push(`<circle cx="${x}" cy="${y}" r="${radius}" fill="${finish === 'flat' ? color : `url(#${id})`}" stroke="${shade(color, 0.65)}" stroke-width="1.1"/>`);
+    if (finish === 'ridged')
+      elements.push(`<circle cx="${x}" cy="${y}" r="${radius * 0.61}" fill="${shade(color, 0.88)}" stroke="${shade(color, 1.35)}" stroke-width="2"/>`);
+    if (rng() > 0.25 && finish !== 'flat')
       elements.push(`<circle cx="${x}" cy="${y}" r="${radius * 0.77}" fill="none" stroke="${shade(color, 1.2)}" stroke-opacity="0.32" stroke-width="1"/>`);
     labels.push({ point, player, center: { x, y }, sourceCenter: { x, y }, radiusX: radius, radiusY: radius, visible: true, overlaps });
   };
@@ -172,9 +174,15 @@ function warp(source: Uint8Array, sw: number, sh: number, corners: Corners, widt
   return target;
 }
 
-export async function renderSample(seed: number, split: Split = 'test', scenario: Scenario = 'midgame', suppliedPosition?: BoardPosition): Promise<{ png: Buffer; metadata: SampleMetadata }> {
+export const surfaces = Object.values(themes).flat();
+type Finish = 'flat' | 'ridged' | 'polished';
+type Variant = { surface: Theme; white: string; black: string; view: 'square' | 'tilt' | 'natural' | 'roll'; finish: Finish };
+
+export async function renderSample(seed: number, split: Split = 'test', scenario: Scenario = 'midgame', suppliedPosition?: BoardPosition, variant?: Variant): Promise<{ png: Buffer; metadata: SampleMetadata }> {
   const rng = random(seed ^ 0x418A673);
   const theme = { ...themes[split][Math.floor(rng() * themes[split].length)]! };
+  if (variant)
+    Object.assign(theme, variant.surface, { white: variant.white, black: variant.black });
   const position = suppliedPosition ?? (scenario === 'midgame' || scenario === 'low-contrast' || scenario === 'occlusion' ? simulatePosition(seed) : fixturePosition(scenario));
   if (scenario === 'low-contrast') {
     theme.white = '#D0BA93';
@@ -195,7 +203,22 @@ export async function renderSample(seed: number, split: Split = 'test', scenario
     { x: width - inset - rng() * 30, y: inset + boardHeight + rng() * 25 },
     { x: inset + rng() * 25, y: inset + boardHeight - rng() * 15 },
   ];
-  const board = boardSvg(position, theme, sourceWidth, sourceHeight, rng, scenario);
+  if (variant?.view === 'square' || variant?.view === 'tilt') {
+    const dx = variant.view === 'tilt' ? 105 : 0;
+    corners[0] = { x: inset + dx, y: inset };
+    corners[1] = { x: width - inset - dx, y: inset };
+    corners[2] = { x: width - inset, y: inset + boardHeight - dx };
+    corners[3] = { x: inset, y: inset + boardHeight - dx };
+  }
+  if (variant?.view === 'roll') {
+    for (const p of corners) {
+      const x = p.x - 450;
+      const y = p.y - 350;
+      p.x = 450 + x * 0.9 - y * 0.15;
+      p.y = 365 + x * 0.15 + y * 0.9;
+    }
+  }
+  const board = boardSvg(position, theme, sourceWidth, sourceHeight, rng, scenario, variant?.finish);
   const source = await sharp(Buffer.from(board.svg)).removeAlpha().raw().toBuffer();
   const pixels = warp(source, sourceWidth, sourceHeight, corners, width, height, rng, theme.frame);
   const blur = rng() * 0.65;

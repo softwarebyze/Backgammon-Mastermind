@@ -53,6 +53,9 @@ export function PhotoReview({ source, observation, onImport, onRecalibrate }: { 
       {corrections && !compare && <PhotoCountEditor draft={draft} onChange={change} point={point} setPoint={setPoint} />}
       {!!unresolved && <Text accessibilityRole="alert" style={styles.error} testID="photo-conflicts">{translate('positions.photo.conflicts', { points: draft.conflicts!.join(', ') })}</Text>}
       <Text style={photoStyles.label} testID="photo-totals">{translate('positions.photo.totals', { white: totals.white, black: totals.black })}</Text>
+      {valid && (totals.white < 15 || totals.black < 15) && (
+        <Text style={[photoStyles.label, photoStyles.selected, { lineHeight: 21 }]} testID="photo-missing">{translate('positions.photo.missing')}</Text>
+      )}
       <View style={photoStyles.row}>
         <PositionAction
           compact

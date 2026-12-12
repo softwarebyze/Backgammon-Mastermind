@@ -157,3 +157,21 @@ retained in 6/12 turns, three final boards failed the stability gate and three
 produced no legal match. One of the six retained paths remained ambiguous. This
 isolates the main remaining bottleneck: stable image readings can still be wrong
 or miss an intermediate position.
+
+## Photo import stress test
+
+Run the [tournament stress matrix](stress-results.md) from the repo root.
+The first two arguments are the zero-based shard index and shard count.
+Every shard emits JSON Lines and exits nonzero on a wrong, conflict-free
+15/15 result. Keep the logs even on failure. A passing exit code alone
+does not measure recognition quality. Compare exact and declined rates too.
+
+```sh
+for finish in polished flat ridged; do
+  pnpm exec tsx scripts/board-vision/stress.ts 0 1 "$finish" > "/tmp/board-$finish.jsonl" || exit 1
+done
+```
+
+Each finish generates 1,344 rows. To replay a failure, pass the matching
+seed and condition from `stressCases(finish)` to `evaluateCase`. The returned
+JPEG is the exact input for visual inspection. Keep user photos outside git.

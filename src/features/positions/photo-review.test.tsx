@@ -81,3 +81,13 @@ it('opens the tapped stack for correction and updates only that point', () => {
   expected[13] = { player: 'white', count: 4 };
   expect(onImport).toHaveBeenCalledWith(expect.objectContaining({ points: expected }));
 });
+
+it('explains incomplete counts until the missing stack is restored', () => {
+  const original = observation();
+  original.points[13]!.count--;
+  render(<PhotoReview source={source} observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
+  expect(screen.getByTestId('photo-missing')).toBeTruthy();
+  fireEvent.press(screen.getByTestId('point-13'));
+  fireEvent.changeText(screen.getByTestId('photo-point-count'), '5');
+  expect(screen.queryByTestId('photo-missing')).toBeNull();
+});

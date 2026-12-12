@@ -768,6 +768,7 @@
       "load_error": "No se pudo abrir la imagen. Revisa el acceso a fotos/cámara o elige otra.",
       "mark_corners": "Arrastra un borde blanco o una esquina dorada, o traza otro marco.",
       "mirror": "Reflejar",
+      "missing": "Las fichas que faltan cuentan como retiradas. Si es un error, toca una pila para corregirla o prueba con una foto más clara.",
       "narrow_bar": "Barra más estrecha",
       "next_point": "Punto siguiente",
       "no_checkers": "No se encontraron fichas. Revisa las esquinas o elige una imagen más clara.",

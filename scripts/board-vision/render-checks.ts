@@ -4,6 +4,7 @@ import sharp from 'sharp';
 import { inverse, project, squareToQuad } from './geometry';
 import { fixturePosition, positionSplit, simulatePosition } from './positions';
 import { renderSample } from './render';
+import { evaluateCase, stressCases } from './stress-cases';
 
 test('perspective projection maps all corners and is invertible', () => {
   const corners = [{ x: 40, y: 30 }, { x: 700, y: 60 }, { x: 800, y: 590 }, { x: 10, y: 630 }] as const;
@@ -65,4 +66,26 @@ test('bar and bearoff labels conserve checker counts without inventing off-tray 
     for (const player of ['white', 'black'] as const)
       assert.equal(sample.metadata.checkers.filter(c => c.player === player).length + sample.metadata.position.borneOff[player], 15);
   }
+});
+
+test('stress matrix covers every finish, camera view, color combination and condition', () => {
+  const samples = [...stressCases('flat'), ...stressCases('polished'), ...stressCases('ridged')];
+  const keys = samples.map(s => [s.surface.name, s.finish, s.view, s.pair, s.condition].join('/'));
+  assert.equal(new Set(keys).size, 7 * 3 * 4 * 8 * 6);
+  assert.equal(new Set(samples.map(s => s.seed)).size, 672);
+});
+
+test('tilted boards retain every point and bar checker in dim light', async () => {
+  for (const finish of ['polished', 'flat', 'ridged'] as const) {
+    const sample = [...stressCases(finish)].find(s => s.condition === 'dim' && s.index === (finish === 'ridged' ? 3 : 7))!;
+    assert.equal((await evaluateCase(sample)).report.result, 'exact');
+  }
+});
+
+test('a half-board crop and a pale triangle cannot masquerade as correct totals', async () => {
+  const samples = [...stressCases('ridged')].filter(s => s.condition === 'broadcast');
+  const half = await evaluateCase(samples.find(s => s.seed === 82021)!);
+  assert.ok(['declined', 'exact'].includes(half.report.result));
+  const triangle = await evaluateCase(samples.find(s => s.seed === 82170)!);
+  assert.equal(triangle.report.result, 'exact');
 });

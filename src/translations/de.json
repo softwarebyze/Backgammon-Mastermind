@@ -768,6 +768,7 @@
       "load_error": "Bild nicht geöffnet. Prüfe den Foto-/Kamerazugriff oder wähle ein anderes Bild.",
       "mark_corners": "Ziehe an einer weißen Kante oder goldenen Ecke oder zeichne einen neuen Rahmen.",
       "mirror": "Spiegeln",
+      "missing": "Fehlende Steine zählen als ausgespielt. Falls das falsch ist, tippe zum Korrigieren auf einen Stapel oder versuche ein klareres Foto.",
       "narrow_bar": "Schmalere Bar",
       "next_point": "Nächster Punkt",
       "no_checkers": "Keine Steine gefunden. Prüfe die Ecken oder wähle ein klareres Bild.",

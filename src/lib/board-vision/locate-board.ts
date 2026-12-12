@@ -1,5 +1,6 @@
 import type { BoardCalibration, BoardCorners, ImagePoint, PixelImage } from './types';
 
+import { exposureGain } from './exposure';
 import { boardProjection } from './geometry';
 import { screenGrid } from './screen-grid';
 
@@ -18,6 +19,11 @@ function sampleEdges(image: PixelImage) {
       for (let c = 0; c < 3; c++)
         channels[3 * (y * width + x) + c] = image.data[src + c]!;
     }
+  }
+  const gain = exposureGain(channels, 3);
+  if (gain > 1) {
+    for (let i = 0; i < channels.length; i++)
+      channels[i] = Math.min(255, channels[i]! * gain);
   }
   const horizontal = new Uint8Array(width * height);
   const vertical = new Uint8Array(width * height);
@@ -72,7 +78,7 @@ function railPairs(edges: Edges, vertical: boolean) {
   const pairs: Pair[] = [];
   for (const a of lines) {
     for (const b of lines) {
-      if (b.at - a.at >= axis * 0.18 && Math.abs(a.slope - b.slope) <= 0.32)
+      if (b.at - a.at >= axis * 0.18 && Math.abs(a.slope - b.slope) <= (vertical ? 0.6 : 0.32))
         pairs.push({ a, b, strength: a.strength + b.strength });
     }
   }
@@ -200,6 +206,13 @@ export function locateBoard(image: PixelImage, suggestCrop?: (crop: BoardCalibra
   const edges = sampleEdges(image);
   if (Math.min(edges.width, edges.height) < 24)
     return;
+  // On portrait replays, clocks and side panels can outscore the board
+  // rails. Prefer a verified multi-row checker grid when one exists.
+  if (image.height > image.width) {
+    const grid = screenGrid(image);
+    if (grid)
+      return grid;
+  }
   const rows = railPairs(edges, false);
   const columns = railPairs(edges, true);
   const shortlist: Match[] = [];
@@ -264,7 +277,7 @@ export function locateBoard(image: PixelImage, suggestCrop?: (crop: BoardCalibra
   // Preserve perspective fits on photographed boards. A low-contrast
   // screenshot can have a very clear checker grid but no visible rails.
   const confidence = winner ? pointScore(edges, winner) : 0;
-  if (confidence < 28) {
+  if (confidence < 28 && image.height <= image.width) {
     const grid = screenGrid(image);
     if (grid)
       return grid;

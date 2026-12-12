@@ -42,6 +42,7 @@ function replay(stacked: boolean) {
 it('reads both colors through replay markings and keeps the black checker on the bar', () => {
   const image = replay(true);
   const crop = locateBoard(image);
+  expect(crop?.screenGrid).toBe(true);
   expect(crop?.barRatio).toBeCloseTo(1 / 13);
   const board = recognizeBoard(image, crop!);
   const points = board.points.slice(1).map(p => p.player === 'black' ? -p.count : p.count);

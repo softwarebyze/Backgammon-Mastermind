@@ -109,7 +109,7 @@ export function screenGrid(image: PixelImage): BoardCalibration | undefined {
       const right = Math.min(image.width - 1, last + pitch / 2);
       const y = Math.max(0, top.y - d / 2);
       const end = Math.min(image.height - 1, bottom.y + d / 2);
-      best = { barRatio: 1 / 13, corners: [{ x: left, y }, { x: right, y }, { x: right, y: end }, { x: left, y: end }] };
+      best = { screenGrid: true, barRatio: 1 / 13, corners: [{ x: left, y }, { x: right, y }, { x: right, y: end }, { x: left, y: end }] };
     }
   }
   return best;

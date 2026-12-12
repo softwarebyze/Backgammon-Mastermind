@@ -84,6 +84,33 @@ tags:
     id: photo-point-count
     text: '5'
 - takeScreenshot: photo-import-white-stack
+- tapOn:
+    id: photo-point-count
+- eraseText
+- inputText: '4'
+- hideKeyboard
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-missing
+      START_Y: '80%'
+      END_Y: '25%'
+- assertVisible:
+    id: photo-missing
+- takeScreenshot: photo-import-missing
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-point-count
+      START_Y: '25%'
+      END_Y: '80%'
+- tapOn:
+    id: photo-point-count
+- eraseText
+- inputText: '5'
+- hideKeyboard
+- assertNotVisible:
+    id: photo-missing
 # Keep manual alignment and re-reading available after automatic detection.
 - runFlow:
     file: ../utils/position-scroll.yaml

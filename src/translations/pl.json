@@ -768,6 +768,7 @@
       "load_error": "Nie można otworzyć obrazu. Sprawdź dostęp do zdjęć/aparatu lub wybierz inny obraz.",
       "mark_corners": "Przeciągnij białą krawędź lub złoty róg albo narysuj nową ramkę.",
       "mirror": "Odbij",
+      "missing": "Brakujące pionki są uznawane za zdjęte. Jeśli to błąd, stuknij stos, aby go poprawić, lub użyj wyraźniejszego zdjęcia.",
       "narrow_bar": "Węższa banda",
       "next_point": "Następny punkt",
       "no_checkers": "Nie znaleziono pionów. Sprawdź rogi lub wybierz wyraźniejszy obraz.",

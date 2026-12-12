@@ -768,6 +768,7 @@
       "load_error": "Impossibile aprire l’immagine. Controlla l’accesso a foto/fotocamera o scegli un’altra immagine.",
       "mark_corners": "Trascina un bordo bianco o un angolo dorato oppure disegna una nuova area.",
       "mirror": "Specchia",
+      "missing": "Le pedine mancanti contano come uscite. Se è un errore, tocca una pila per correggerla o prova con una foto più nitida.",
       "narrow_bar": "Bar più stretto",
       "next_point": "Punta successiva",
       "no_checkers": "Nessuna pedina trovata. Controlla gli angoli o scegli una foto più nitida.",

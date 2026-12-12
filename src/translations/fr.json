@@ -768,6 +768,7 @@
       "load_error": "Impossible d’ouvrir l’image. Vérifiez l’accès aux photos/à l’appareil photo ou choisissez une autre image.",
       "mark_corners": "Déplacez un bord blanc ou un coin doré, ou tracez un nouveau cadre.",
       "mirror": "Miroir",
+      "missing": "Les pions manquants comptent comme sortis. En cas d’erreur, touchez une pile pour la corriger ou essayez une photo plus nette.",
       "narrow_bar": "Barre plus étroite",
       "next_point": "Pointe suivante",
       "no_checkers": "Aucun pion trouvé. Vérifiez les coins ou choisissez une image plus nette.",

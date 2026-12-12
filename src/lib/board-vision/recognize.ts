@@ -1,5 +1,6 @@
 import type { BoardCalibration, BoardObservation, PixelImage } from './types';
 import { checkerProbability } from './checker-model';
+import { exposureGain } from './exposure';
 import { boardProjection, rectifyBoard } from './geometry';
 
 type Candidate = { x: number; y: number; rx: number; ry: number; support: number; color: number[]; column: number };
@@ -156,12 +157,50 @@ function brightness(color: number[]): number {
   return color[0]! * 0.299 + color[1]! * 0.587 + color[2]! * 0.114;
 }
 
+// A triangle base can look round where it meets neighboring pieces. For a
+// weak isolated disk, require an edge on the side facing the board center.
+function hasInnerRim(image: PixelImage, c: Candidate) {
+  const direction = c.y < image.height / 2 ? 1 : -1;
+  const pixel = (r: number) => (Math.round(c.y + direction * r * c.ry) * image.width + Math.round(c.x)) * 4;
+  const inner = pixel(0.6);
+  for (let step = 8; step <= 13; step++) {
+    const outer = pixel(step / 10);
+    for (let k = 0; k < 3; k++) {
+      if (Math.abs(image.data[inner + k]! - image.data[outer + k]!) >= 22)
+        return true;
+    }
+  }
+  return false;
+}
+
+function supportedDisks(image: PixelImage, barRatio: number) {
+  const disks = findCheckers(image, barRatio).filter(c => c.support >= 0.69);
+  // A crop of just one half can align checker edges with alternate columns.
+  // Decline a dense read dominated by partial arcs and ask for alignment.
+  if (disks.length >= 12 && disks.filter(c => c.support >= 0.85).length * 2 < disks.length)
+    return [];
+  return disks.filter(c => c.support >= 0.81 || c.column === 12
+    || disks.some(other => c !== other && c.column === other.column && Math.abs(c.y - other.y) < 3 * c.ry)
+    || hasInnerRim(image, c));
+}
+
 /** Offline geometric baseline. Every result requires human review; no inferred dice/off counts. */
 export function recognizeBoard(image: PixelImage, calibration: BoardCalibration): BoardObservation {
   if (!Number.isFinite(calibration.barRatio) || calibration.barRatio < 0 || calibration.barRatio > 0.2)
     throw new Error('Invalid bar width');
   const rectified = rectifyBoard(image, calibration.corners);
-  const circles = findCheckers(rectified, calibration.barRatio);
+  const gain = exposureGain(rectified.data, 4);
+  if (gain > 1) {
+    for (let i = 0; i < rectified.data.length; i++)
+      rectified.data[i] = Math.min(255, rectified.data[i]! * gain);
+  }
+  // A weak partial arc can be a point tip, an overlay, or two touching
+  // disks. Do not count it just because its center matches a checker.
+  // Portrait replay grids already passed a separate alignment check across
+  // multiple rows. Compression can weaken even genuine checker rims there.
+  const circles = calibration.screenGrid && image.height > image.width
+    ? findCheckers(rectified, calibration.barRatio)
+    : supportedDisks(rectified, calibration.barRatio);
   const project = boardProjection(calibration.corners);
   // Two brightness clusters; user can swap the light/dark mapping in review.
   const brightnesses = circles.map(c => brightness(c.color));

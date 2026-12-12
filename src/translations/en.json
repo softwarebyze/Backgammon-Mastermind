@@ -768,6 +768,7 @@
       "load_error": "Could not open that image. Check photo/camera access or choose another image.",
       "mark_corners": "Drag a white edge or a gold corner to fit the board. Or draw a new box.",
       "mirror": "Mirror",
+      "missing": "Missing checkers count as borne off. If that looks wrong, tap a stack to fix it or try a clearer photo.",
       "narrow_bar": "Narrower bar",
       "next_point": "Next point",
       "no_checkers": "No checkers found. Check the corners or choose a clearer image.",

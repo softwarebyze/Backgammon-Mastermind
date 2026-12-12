@@ -79,7 +79,7 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
   const drawing = drawMode ?? state.needsBox;
   const back = editing && observation ? state.cancelAdjustment : onClose;
   const percent = Math.round(calibration.barRatio * 100);
-  const changeBar = (value: number) => state.adjust({ ...calibration, barRatio: value / 100 });
+  const changeBar = (value: number) => state.adjust({ corners: calibration.corners, barRatio: value / 100 });
   return (
     <Modal visible onRequestClose={busy ? undefined : back} supportedOrientations={['portrait', 'landscape']}>
       <SafeAreaView style={photoStyles.screen}>
@@ -96,7 +96,7 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
                 crop={calibration}
                 busy={busy}
                 drawing={drawing}
-                onChange={corners => state.adjust({ ...calibration, corners })}
+                onChange={corners => state.adjust({ barRatio: calibration.barRatio, corners })}
                 onFinish={() => {
                   if (drawing) {
                     const fit = refineDrawnBox(photo.image, calibration.corners);
