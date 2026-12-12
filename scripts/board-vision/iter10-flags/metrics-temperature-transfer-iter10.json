@@ -1,0 +1,315 @@
+{
+ "note": "frozen expanded94 LOSO median temperatures applied report-only; decode unchanged by uniform temperature",
+ "modes": {
+  "auto": {
+   "frozen_T": 0.82,
+   "subsets": {
+    "additions18": {
+     "boards": 18,
+     "exact": "0/18",
+     "bar_chosen_prob_max": 0.6816,
+     "shipped_T1.12": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.36329736329736323,
+      "chosen_prob_ece": 0.14337106228361773,
+      "truth_nll": 1.1318182254247007,
+      "sum_1_minus_p_per_board": 10.838758730485173,
+      "wrong_strips_per_board": 7.111111111111111
+     },
+     "frozen_T0.82": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.45138196860703445,
+      "chosen_prob_ece": 0.05372193724939617,
+      "truth_nll": 1.12603941422294,
+      "sum_1_minus_p_per_board": 7.936726225478288,
+      "wrong_strips_per_board": 7.111111111111111
+     }
+    },
+    "all157": {
+     "boards": 157,
+     "exact": "14/157",
+     "bar_chosen_prob_max": 0.7423,
+     "shipped_T1.12": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.513224,
+      "chosen_prob_ece": 0.19558266081582398,
+      "truth_nll": 0.9441092203948679,
+      "sum_1_minus_p_per_board": 10.566345456037105,
+      "wrong_strips_per_board": 5.598726114649682
+     },
+     "frozen_T0.82": {
+      "decline_rate_at_0.6": 0.9936305732484076,
+      "accepted_at_0.6": 1,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.6741293847952645,
+      "chosen_prob_ece": 0.09486744715097038,
+      "truth_nll": 0.8812082127462397,
+      "sum_1_minus_p_per_board": 7.5178337838289595,
+      "wrong_strips_per_board": 5.598726114649682
+     }
+    },
+    "expanded94": {
+     "boards": 94,
+     "exact": "10/94",
+     "bar_chosen_prob_max": 0.6197,
+     "shipped_T1.12": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.513224,
+      "chosen_prob_ece": 0.19831190850342367,
+      "truth_nll": 0.926853831848566,
+      "sum_1_minus_p_per_board": 10.363505859666146,
+      "wrong_strips_per_board": 5.446808510638298
+     },
+     "frozen_T0.82": {
+      "decline_rate_at_0.6": 0.9893617021276596,
+      "accepted_at_0.6": 1,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.6741293847952645,
+      "chosen_prob_ece": 0.09465739871086636,
+      "truth_nll": 0.8640971356362328,
+      "sum_1_minus_p_per_board": 7.2897714341725734,
+      "wrong_strips_per_board": 5.446808510638298
+     }
+    },
+    "pristine12_excl_africa": {
+     "boards": 12,
+     "exact": "2/12",
+     "bar_chosen_prob_max": 0.6017,
+     "shipped_T1.12": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.41310458689541313,
+      "chosen_prob_ece": 0.23011355490376453,
+      "truth_nll": 0.8083291056419438,
+      "sum_1_minus_p_per_board": 10.06628576083121,
+      "wrong_strips_per_board": 4.083333333333333
+     },
+     "frozen_T0.82": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.547928417566569,
+      "chosen_prob_ece": 0.1164815511177979,
+      "truth_nll": 0.6990351461008358,
+      "sum_1_minus_p_per_board": 6.626418997329825,
+      "wrong_strips_per_board": 4.083333333333333
+     }
+    },
+    "pristine14": {
+     "boards": 14,
+     "exact": "2/14",
+     "bar_chosen_prob_max": 0.6017,
+     "shipped_T1.12": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.41310458689541313,
+      "chosen_prob_ece": 0.2288431412988786,
+      "truth_nll": 0.831753650144006,
+      "sum_1_minus_p_per_board": 10.436873959485128,
+      "wrong_strips_per_board": 4.5
+     },
+     "frozen_T0.82": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.547928417566569,
+      "chosen_prob_ece": 0.11711608935189717,
+      "truth_nll": 0.7198763747225657,
+      "sum_1_minus_p_per_board": 7.0425621483635235,
+      "wrong_strips_per_board": 4.5
+     }
+    },
+    "unseen31": {
+     "boards": 31,
+     "exact": "2/31",
+     "bar_chosen_prob_max": 0.7423,
+     "shipped_T1.12": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.3585900000000001,
+      "chosen_prob_ece": 0.20785706353310524,
+      "truth_nll": 0.9381809112441415,
+      "sum_1_minus_p_per_board": 11.081703006699444,
+      "wrong_strips_per_board": 5.67741935483871
+     },
+     "frozen_T0.82": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.4645621077583999,
+      "chosen_prob_ece": 0.11333903084447929,
+      "truth_nll": 0.8637929015879003,
+      "sum_1_minus_p_per_board": 8.180788616555693,
+      "wrong_strips_per_board": 5.67741935483871
+     }
+    }
+   }
+  },
+  "manual": {
+   "frozen_T": 0.76,
+   "subsets": {
+    "additions18": {
+     "boards": 18,
+     "exact": "1/18",
+     "bar_chosen_prob_max": 0.6424,
+     "shipped_T1.12": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.4085361829276341,
+      "chosen_prob_ece": 0.15781434446675216,
+      "truth_nll": 0.8999254653302772,
+      "sum_1_minus_p_per_board": 10.380950733913336,
+      "wrong_strips_per_board": 6.277777777777778
+     },
+     "frozen_T0.76": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.5400957099101337,
+      "chosen_prob_ece": 0.07132121073154321,
+      "truth_nll": 0.8271982384642282,
+      "sum_1_minus_p_per_board": 6.775130726839257,
+      "wrong_strips_per_board": 6.277777777777778
+     }
+    },
+    "all157": {
+     "boards": 157,
+     "exact": "14/157",
+     "bar_chosen_prob_max": 0.7038,
+     "shipped_T1.12": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.485889,
+      "chosen_prob_ece": 0.18200021860855162,
+      "truth_nll": 0.8599563300908523,
+      "sum_1_minus_p_per_board": 10.04260459846115,
+      "wrong_strips_per_board": 5.356687898089172
+     },
+     "frozen_T0.76": {
+      "decline_rate_at_0.6": 0.9936305732484076,
+      "accepted_at_0.6": 1,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.6306731761768163,
+      "chosen_prob_ece": 0.06283348123252053,
+      "truth_nll": 0.783960638133447,
+      "sum_1_minus_p_per_board": 6.44030376934547,
+      "wrong_strips_per_board": 5.356687898089172
+     }
+    },
+    "expanded94": {
+     "boards": 94,
+     "exact": "11/94",
+     "bar_chosen_prob_max": 0.6247,
+     "shipped_T1.12": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.485889,
+      "chosen_prob_ece": 0.18782181996100447,
+      "truth_nll": 0.8049723319984203,
+      "sum_1_minus_p_per_board": 9.640317032246392,
+      "wrong_strips_per_board": 4.776595744680851
+     },
+     "frozen_T0.76": {
+      "decline_rate_at_0.6": 0.9893617021276596,
+      "accepted_at_0.6": 1,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.6306731761768163,
+      "chosen_prob_ece": 0.0629228556885341,
+      "truth_nll": 0.7191303302476467,
+      "sum_1_minus_p_per_board": 5.977490466792812,
+      "wrong_strips_per_board": 4.776595744680851
+     }
+    },
+    "pristine12_excl_africa": {
+     "boards": 12,
+     "exact": "0/12",
+     "bar_chosen_prob_max": 0.7038,
+     "shipped_T1.12": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.28154400000000007,
+      "chosen_prob_ece": 0.1480172252163014,
+      "truth_nll": 1.2055082726662711,
+      "sum_1_minus_p_per_board": 10.62720363935621,
+      "wrong_strips_per_board": 7.916666666666667
+     },
+     "frozen_T0.76": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.36652151808823447,
+      "chosen_prob_ece": 0.1170693091052756,
+      "truth_nll": 1.2503426128216724,
+      "sum_1_minus_p_per_board": 6.877320484925897,
+      "wrong_strips_per_board": 7.916666666666667
+     }
+    },
+    "pristine14": {
+     "boards": 14,
+     "exact": "0/14",
+     "bar_chosen_prob_max": 0.7038,
+     "shipped_T1.12": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.28154400000000007,
+      "chosen_prob_ece": 0.1395645654865452,
+      "truth_nll": 1.1652439237287284,
+      "sum_1_minus_p_per_board": 10.532375262892185,
+      "wrong_strips_per_board": 7.714285714285714
+     },
+     "frozen_T0.76": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.36652151808823447,
+      "chosen_prob_ece": 0.10761401197431764,
+      "truth_nll": 1.1997906730261378,
+      "sum_1_minus_p_per_board": 6.922661757669748,
+      "wrong_strips_per_board": 7.714285714285714
+     }
+    },
+    "unseen31": {
+     "boards": 31,
+     "exact": "2/31",
+     "bar_chosen_prob_max": 0.6297,
+     "shipped_T1.12": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.3145293145293146,
+      "chosen_prob_ece": 0.2049488263477778,
+      "truth_nll": 0.8656023002666168,
+      "sum_1_minus_p_per_board": 10.844798517300283,
+      "wrong_strips_per_board": 5.516129032258065
+     },
+     "frozen_T0.76": {
+      "decline_rate_at_0.6": 1.0,
+      "accepted_at_0.6": 0,
+      "accepted_wrong_at_0.6": 0,
+      "max_min_chosen_prob": 0.39577237988755415,
+      "chosen_prob_ece": 0.0811626203158315,
+      "truth_nll": 0.767642949320979,
+      "sum_1_minus_p_per_board": 7.4314183941364975,
+      "wrong_strips_per_board": 5.516129032258065
+     }
+    }
+   }
+  }
+ }
+}

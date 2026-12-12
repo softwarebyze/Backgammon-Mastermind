@@ -1,0 +1,231 @@
+{
+ "definition": "sim scenes seeds 900000+, disjoint from iter9 reranker train/val; catastrophic reranker err over 100px, good under 50px; gate margin sweep, frozen margin>=25 consensus>=0.5 dispersion<=50 pred<=60 in gate.py; quad10 is constrained perspective refinement",
+ "summary": {
+  "all": {
+   "err_reranker": {
+    "n": 48,
+    "mean_px": 64.5,
+    "median_px": 30.5,
+    "p90_px": 125.5,
+    "within_50px": 36,
+    "catastrophic_gt100": 6
+   },
+   "err_refined9": {
+    "n": 48,
+    "mean_px": 64.0,
+    "median_px": 32.1,
+    "p90_px": 126.0,
+    "within_50px": 35,
+    "catastrophic_gt100": 7
+   },
+   "err_quad10": {
+    "n": 48,
+    "mean_px": 63.5,
+    "median_px": 30.9,
+    "p90_px": 124.2,
+    "within_50px": 35,
+    "catastrophic_gt100": 6
+   },
+   "err_oracle_rect": {
+    "n": 48,
+    "mean_px": 10.6,
+    "median_px": 11.1,
+    "p90_px": 16.6,
+    "within_50px": 48,
+    "catastrophic_gt100": 0
+   },
+   "err_oracle_quad": {
+    "n": 48,
+    "mean_px": 10.6,
+    "median_px": 9.6,
+    "p90_px": 18.6,
+    "within_50px": 48,
+    "catastrophic_gt100": 0
+   }
+  },
+  "portrait_endon": {
+   "err_reranker": {
+    "n": 36,
+    "mean_px": 64.9,
+    "median_px": 29.9,
+    "p90_px": 93.3,
+    "within_50px": 29,
+    "catastrophic_gt100": 4
+   },
+   "err_refined9": {
+    "n": 36,
+    "mean_px": 63.9,
+    "median_px": 28.8,
+    "p90_px": 91.2,
+    "within_50px": 29,
+    "catastrophic_gt100": 4
+   },
+   "err_quad10": {
+    "n": 36,
+    "mean_px": 63.8,
+    "median_px": 29.7,
+    "p90_px": 92.1,
+    "within_50px": 29,
+    "catastrophic_gt100": 4
+   },
+   "err_oracle_rect": {
+    "n": 36,
+    "mean_px": 9.4,
+    "median_px": 7.9,
+    "p90_px": 15.2,
+    "within_50px": 36,
+    "catastrophic_gt100": 0
+   },
+   "err_oracle_quad": {
+    "n": 36,
+    "mean_px": 9.0,
+    "median_px": 8.1,
+    "p90_px": 15.4,
+    "within_50px": 36,
+    "catastrophic_gt100": 0
+   }
+  },
+  "landscape_sideon": {
+   "err_reranker": {
+    "n": 12,
+    "mean_px": 63.4,
+    "median_px": 41.8,
+    "p90_px": 123.5,
+    "within_50px": 7,
+    "catastrophic_gt100": 2
+   },
+   "err_refined9": {
+    "n": 12,
+    "mean_px": 64.5,
+    "median_px": 46.5,
+    "p90_px": 124.4,
+    "within_50px": 6,
+    "catastrophic_gt100": 3
+   },
+   "err_quad10": {
+    "n": 12,
+    "mean_px": 62.6,
+    "median_px": 43.5,
+    "p90_px": 121.5,
+    "within_50px": 6,
+    "catastrophic_gt100": 2
+   },
+   "err_oracle_rect": {
+    "n": 12,
+    "mean_px": 14.1,
+    "median_px": 15.4,
+    "p90_px": 21.0,
+    "within_50px": 12,
+    "catastrophic_gt100": 0
+   },
+   "err_oracle_quad": {
+    "n": 12,
+    "mean_px": 15.3,
+    "median_px": 17.4,
+    "p90_px": 21.0,
+    "within_50px": 12,
+    "catastrophic_gt100": 0
+   }
+  },
+  "gate_sweep_portrait": [
+   {
+    "margin_min": 0,
+    "accepted": 32,
+    "n": 36,
+    "good_accepted": "27/29",
+    "catastrophic_accepted": "2/4",
+    "accepted_mean_err_px": 54.9
+   },
+   {
+    "margin_min": 10,
+    "accepted": 30,
+    "n": 36,
+    "good_accepted": "26/29",
+    "catastrophic_accepted": "2/4",
+    "accepted_mean_err_px": 55.0
+   },
+   {
+    "margin_min": 15,
+    "accepted": 27,
+    "n": 36,
+    "good_accepted": "25/29",
+    "catastrophic_accepted": "1/4",
+    "accepted_mean_err_px": 40.3
+   },
+   {
+    "margin_min": 20,
+    "accepted": 22,
+    "n": 36,
+    "good_accepted": "21/29",
+    "catastrophic_accepted": "1/4",
+    "accepted_mean_err_px": 42.4
+   },
+   {
+    "margin_min": 25,
+    "accepted": 16,
+    "n": 36,
+    "good_accepted": "16/29",
+    "catastrophic_accepted": "0/4",
+    "accepted_mean_err_px": 26.2
+   },
+   {
+    "margin_min": 30,
+    "accepted": 12,
+    "n": 36,
+    "good_accepted": "12/29",
+    "catastrophic_accepted": "0/4",
+    "accepted_mean_err_px": 25.8
+   }
+  ],
+  "gate_sweep_all": [
+   {
+    "margin_min": 0,
+    "accepted": 41,
+    "n": 48,
+    "good_accepted": "33/36",
+    "catastrophic_accepted": "3/6",
+    "accepted_mean_err_px": 54.0
+   },
+   {
+    "margin_min": 10,
+    "accepted": 38,
+    "n": 48,
+    "good_accepted": "32/36",
+    "catastrophic_accepted": "3/6",
+    "accepted_mean_err_px": 54.0
+   },
+   {
+    "margin_min": 15,
+    "accepted": 34,
+    "n": 48,
+    "good_accepted": "31/36",
+    "catastrophic_accepted": "1/6",
+    "accepted_mean_err_px": 40.1
+   },
+   {
+    "margin_min": 20,
+    "accepted": 28,
+    "n": 48,
+    "good_accepted": "26/36",
+    "catastrophic_accepted": "1/6",
+    "accepted_mean_err_px": 42.1
+   },
+   {
+    "margin_min": 25,
+    "accepted": 21,
+    "n": 48,
+    "good_accepted": "20/36",
+    "catastrophic_accepted": "0/6",
+    "accepted_mean_err_px": 30.7
+   },
+   {
+    "margin_min": 30,
+    "accepted": 16,
+    "n": 48,
+    "good_accepted": "15/36",
+    "catastrophic_accepted": "0/6",
+    "accepted_mean_err_px": 31.6
+   }
+  ]
+ }
+}

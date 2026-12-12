@@ -1,0 +1,16 @@
+{
+ "candidate": {
+  "bar_flat": 0.0,
+  "bar_per": 0.0,
+  "bar_temp": 1.0,
+  "bar_cap": 8,
+  "both_bar_gamma": 0.0,
+  "slack_mu": 0.0,
+  "slack_quad": 0.0,
+  "bar_off_gamma": 0.0,
+  "bar_single_obs": true,
+  "bar_pair_gamma": 2.0
+ },
+ "optional_slack_mu": 0.1,
+ "optional_slack_note": "Separate total prior, default off, see RESULTS-bar-iter10.md"
+}
