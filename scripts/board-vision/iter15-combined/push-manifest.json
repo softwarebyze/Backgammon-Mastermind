@@ -1,0 +1,102 @@
+[
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-combined/RESULTS-iter15.md",
+  "repo": "scripts/board-vision/iter15-combined/RESULTS-iter15.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-combined/push_iter15.py",
+  "repo": "scripts/board-vision/iter15-combined/push_iter15.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-corners/RESULTS-corners-iter15.md",
+  "repo": "scripts/board-vision/iter15-corners/RESULTS-corners-iter15.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-corners/eval15.py",
+  "repo": "scripts/board-vision/iter15-corners/eval15.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-corners/gate-config-iter15.json",
+  "repo": "scripts/board-vision/iter15-corners/gate-config-iter15.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-corners/gen_data15.py",
+  "repo": "scripts/board-vision/iter15-corners/gen_data15.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-corners/metrics-corners-iter15.json",
+  "repo": "scripts/board-vision/iter15-corners/metrics-corners-iter15.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-corners/model15.py",
+  "repo": "scripts/board-vision/iter15-corners/model15.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-corners/sim15.py",
+  "repo": "scripts/board-vision/iter15-corners/sim15.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-corners/train15.py",
+  "repo": "scripts/board-vision/iter15-corners/train15.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-data/RESULTS-data-iter15.md",
+  "repo": "scripts/board-vision/iter15-data/RESULTS-data-iter15.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-data/build_additions.py",
+  "repo": "scripts/board-vision/iter15-data/build_additions.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-data/eval_pristine_iter15.py",
+  "repo": "scripts/board-vision/iter15-data/eval_pristine_iter15.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-data/metrics-pristine-iter15-first-eval.json",
+  "repo": "scripts/board-vision/iter15-data/metrics-pristine-iter15-first-eval.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-data/sign-evidence-iter15.json",
+  "repo": "scripts/board-vision/iter15-data/sign-evidence-iter15.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-integration/RESULTS-integration-iter15.md",
+  "repo": "scripts/board-vision/iter15-integration/RESULTS-integration-iter15.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-integration/metrics-tau-check-iter15.json",
+  "repo": "scripts/board-vision/iter15-integration/metrics-tau-check-iter15.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-train/PREREGISTRATION-v15.md",
+  "repo": "scripts/board-vision/iter15-train/PREREGISTRATION-v15.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-train/RESULTS-train-iter15.md",
+  "repo": "scripts/board-vision/iter15-train/RESULTS-train-iter15.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-train/bar_dp.py",
+  "repo": "scripts/board-vision/iter15-train/bar_dp.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-train/eval_v15.py",
+  "repo": "scripts/board-vision/iter15-train/eval_v15.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-train/metrics-v15-expanded94.json",
+  "repo": "scripts/board-vision/iter15-train/metrics-v15-expanded94.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-train/metrics-v15.json",
+  "repo": "scripts/board-vision/iter15-train/metrics-v15.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-train/select_v15.py",
+  "repo": "scripts/board-vision/iter15-train/select_v15.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter15-combined/push-manifest.json",
+  "repo": "scripts/board-vision/iter15-combined/push-manifest.json"
+ }
+]

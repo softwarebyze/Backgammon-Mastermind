@@ -1,0 +1,9 @@
+{
+ "presence_t": 0.92,
+ "peak_t": 0.55,
+ "selection": "dev only",
+ "dev_harm_accepts": 0,
+ "dev_accepted_cat": 0,
+ "dev_target_accept_rate": 0.752,
+ "dev_accepted_mean_eq": 10.8
+}
