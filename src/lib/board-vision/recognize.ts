@@ -90,10 +90,15 @@ function findCheckers(image: PixelImage, barRatio: number): Candidate[] {
       }
     }
   }
-  candidates.sort((a, b) => b.support - a.support || b.rx * b.ry - a.rx * a.ry);
+  // A tall ellipse around two touching checkers can have as much support
+  // as either face. Break ties by proximity to the typical strong ring.
+  const heights = candidates.filter(c => c.support >= 0.9).map(c => c.ry).sort((a, b) => a - b);
+  const typical = heights[Math.floor(heights.length / 2)];
+  const sizePenalty = (c: Candidate) => typical ? Math.abs(Math.log(c.ry / typical)) * 0.16 : 0;
+  candidates.sort((a, b) => b.support - sizePenalty(b) - (a.support - sizePenalty(a)) || b.rx * b.ry - a.rx * a.ry);
   const selected: Candidate[] = [];
   for (const candidate of candidates) {
-    if (selected.some(other => Math.hypot((candidate.x - other.x) / Math.max(candidate.rx, other.rx), (candidate.y - other.y) / Math.max(candidate.ry, other.ry)) < 1.05))
+    if (selected.some(other => Math.hypot((candidate.x - other.x) / Math.max(candidate.rx, other.rx), (candidate.y - other.y) / Math.max(candidate.ry, other.ry)) < 1.35))
       continue;
     if (checkerProbability(image, candidate.x, candidate.y, candidate.rx, candidate.ry) < 0.5)
       continue;
@@ -102,7 +107,9 @@ function findCheckers(image: PixelImage, barRatio: number): Candidate[] {
   }
   const strong = selected.filter(c => c.support >= 0.78);
   if (strong.length < 4)
-    return selected;
+    // Sparse boards cannot support a two-color model. Weak rings here
+    // are often the triangle bases, not additional checkers.
+    return strong;
   const sorted = [...strong].sort((a, b) => brightness(a.color) - brightness(b.color));
   let centers = [sorted[Math.floor(sorted.length * 0.15)]!.color, sorted[Math.floor(sorted.length * 0.85)]!.color];
   const distance = (a: number[], b: number[]) => Math.hypot(...a.map((v, i) => v - b[i]!));

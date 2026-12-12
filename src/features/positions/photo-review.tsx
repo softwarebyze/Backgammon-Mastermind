@@ -20,6 +20,7 @@ export function PhotoReview({ observation, onImport, onRecalibrate }: { observat
   const [reviewed, setReviewed] = useState(false);
   const [player, setPlayer] = useState<Player | null>(null);
   const [corrections, setCorrections] = useState(false);
+  const [point, setPoint] = useState(observation.conflicts?.[0] ?? 1);
   const totals = photoTotals(draft);
   const unresolved = draft.conflicts?.length ?? 0;
   const valid = !unresolved && totals.white <= 15 && totals.black <= 15 && totals.white + totals.black > 0;
@@ -32,7 +33,15 @@ export function PhotoReview({ observation, onImport, onRecalibrate }: { observat
     <View style={photoStyles.panel} testID="photo-review">
       <Text style={photoStyles.heading}>{translate('positions.photo.review_title')}</Text>
       <Text style={styles.caption}>{translate('positions.photo.review_hint')}</Text>
-      <PhotoReconstructed draft={draft} />
+      <PhotoReconstructed
+        draft={draft}
+        point={corrections ? point : null}
+        onPoint={(selected) => {
+          setPoint(selected);
+          setCorrections(true);
+        }}
+      />
+      {corrections && <PhotoCountEditor draft={draft} onChange={change} point={point} setPoint={setPoint} />}
       {!!unresolved && <Text accessibilityRole="alert" style={styles.error} testID="photo-conflicts">{translate('positions.photo.conflicts', { points: draft.conflicts!.join(', ') })}</Text>}
       <Text style={photoStyles.label} testID="photo-totals">{translate('positions.photo.totals', { white: totals.white, black: totals.black })}</Text>
       <Text style={styles.caption}>{translate('positions.photo.orientation')}</Text>
@@ -45,7 +54,6 @@ export function PhotoReview({ observation, onImport, onRecalibrate }: { observat
         <PositionAction compact symbol="edit-3" label={translate('positions.photo.correct')} selected={corrections} onPress={() => setCorrections(!corrections)} testID="photo-correct" />
         <PositionAction compact label={translate('positions.photo.recalibrate')} onPress={onRecalibrate} testID="photo-recalibrate" />
       </View>
-      {corrections && <PhotoCountEditor draft={draft} onChange={change} />}
       {!valid && <Text accessibilityRole="alert" style={styles.error}>{translate('positions.photo.total_error')}</Text>}
       <Text style={photoStyles.label}>{translate('positions.photo.on_roll')}</Text>
       <View style={photoStyles.row}>

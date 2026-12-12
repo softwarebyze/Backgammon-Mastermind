@@ -6,12 +6,16 @@ import { boardBarGuides, photoPointAtBrowserTap, photoPointAtTap } from '@/lib/b
 import { translate } from '@/lib/i18n';
 import { photoStyles } from './photo-styles';
 
-export function PhotoPreview({ uri, image, corners, barRatio, observation, onCorner }: {
+const cornerNames = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
+
+export function PhotoPreview({ uri, image, corners, barRatio, observation, selectedCorner, busy, onCorner }: {
   uri: string;
   image: PixelImage;
   corners: ImagePoint[];
   barRatio: number;
   observation: BoardObservation | null;
+  selectedCorner: number | null;
+  busy: boolean;
   onCorner: (point: ImagePoint) => void;
 }) {
   const [layout, setLayout] = useState({ width: 0, height: 0 });
@@ -20,7 +24,7 @@ export function PhotoPreview({ uri, image, corners, barRatio, observation, onCor
       testID="photo-preview"
       accessibilityRole="button"
       accessibilityLabel={translate('positions.photo.mark_corners')}
-      disabled={!!observation || corners.length === 4}
+      disabled={!!observation || busy}
       onLayout={event => setLayout(event.nativeEvent.layout)}
       onPress={(event) => {
         if (Platform.OS === 'web') {
@@ -48,11 +52,11 @@ export function PhotoPreview({ uri, image, corners, barRatio, observation, onCor
             {boardBarGuides(corners, barRatio).map(([start, end]) => (
               <Line key={`${start.x}:${end.x}`} x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke="#FFC566" strokeWidth={2 * image.width / 400} strokeDasharray={`${6 * image.width / 400},${4 * image.width / 400}`} />
             ))}
-            {corners.map(point => (
-              <Circle key={`${point.x}:${point.y}`} cx={point.x} cy={point.y} r={8 * image.width / 400} fill="#FFC566" stroke="#1E0C02" strokeWidth={2 * image.width / 400} />
+            {corners.map((point, index) => (
+              <Circle key={cornerNames[index]} cx={point.x} cy={point.y} r={8 * image.width / 400} fill={index === selectedCorner ? '#FFFFFF' : '#FFC566'} stroke="#1E0C02" strokeWidth={2 * image.width / 400} />
             ))}
             {corners.map((point, index) => (
-              <SvgText key={`${point.x}:${point.y}`} x={point.x} y={point.y + 3.5 * image.width / 400} textAnchor="middle" fill="#1E0C02" fontSize={11 * image.width / 400} fontWeight="bold">{index + 1}</SvgText>
+              <SvgText key={`label-${cornerNames[index]}`} x={point.x} y={point.y + 3.5 * image.width / 400} textAnchor="middle" fill="#1E0C02" fontSize={11 * image.width / 400} fontWeight="bold">{index + 1}</SvgText>
             ))}
             {observation?.checkers.map(checker => (
               <Ellipse key={`${checker.center.x}:${checker.center.y}`} cx={checker.center.x} cy={checker.center.y} rx={checker.radiusX} ry={checker.radiusY} fill="none" stroke="#58D6B3" strokeWidth={2 * image.width / 400} />

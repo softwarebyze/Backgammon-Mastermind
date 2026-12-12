@@ -62,3 +62,17 @@ it('requires explicit correction of every conflicting point, even when totals ar
   expect(screen.queryByTestId('photo-conflicts')).toBeNull();
   expect(screen.getByTestId('photo-confirm')).toBeTruthy();
 });
+
+it('opens the tapped stack for correction and updates only that point', () => {
+  const onImport = jest.fn();
+  render(<PhotoReview observation={observation()} onImport={onImport} onRecalibrate={jest.fn()} />);
+  fireEvent.press(screen.getByTestId('point-13'));
+  expect(screen.getByTestId('photo-point-count').props.value).toBe('5');
+  fireEvent.changeText(screen.getByTestId('photo-point-count'), '4');
+  fireEvent.press(screen.getByTestId('photo-turn-white'));
+  fireEvent.press(screen.getByTestId('photo-confirm'));
+  fireEvent.press(screen.getByTestId('photo-use-position'));
+  const expected = observation().points;
+  expected[13] = { player: 'white', count: 4 };
+  expect(onImport).toHaveBeenCalledWith(expect.objectContaining({ points: expected }));
+});

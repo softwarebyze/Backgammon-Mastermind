@@ -1,15 +1,22 @@
-import type { BoardCorners, BoardObservation, ImagePoint } from '@/lib/board-vision/types';
+import type { BoardPhoto } from '@/lib/board-vision/load-photo';
+import type { BoardCalibration, BoardCorners, BoardObservation, ImagePoint } from '@/lib/board-vision/types';
 import { useEffect, useRef, useState } from 'react';
 import { loadDemoPhoto, pickBoardPhoto } from '@/lib/board-vision/load-photo';
+import { locateBoard } from '@/lib/board-vision/locate-board';
 import { recognizeBoard } from '@/lib/board-vision/recognize';
 import { translate } from '@/lib/i18n';
 
-type Photo = Awaited<ReturnType<typeof loadDemoPhoto>>;
+function imageFrame(photo: BoardPhoto): BoardCalibration {
+  const x = photo.image.width - 1;
+  const y = photo.image.height - 1;
+  return { corners: [{ x: 0, y: 0 }, { x, y: 0 }, { x, y }, { x: 0, y }], barRatio: 0.08 };
+}
+
+const paint = () => new Promise(resolve => setTimeout(resolve, 30));
 
 export function usePhotoImport() {
-  const [photo, setPhoto] = useState<Photo | null>(null);
-  const [corners, setCorners] = useState<ImagePoint[]>([]);
-  const [barRatio, setBarRatio] = useState(0.08);
+  const [photo, setPhoto] = useState<BoardPhoto | null>(null);
+  const [calibration, setCalibration] = useState<BoardCalibration | null>(null);
   const [observation, setObservation] = useState<BoardObservation | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -17,6 +24,15 @@ export function usePhotoImport() {
   useEffect(() => () => {
     operation.current++;
   }, []);
+  const read = (input: BoardPhoto, geometry: BoardCalibration) => {
+    try {
+      const result = recognizeBoard(input.image, geometry);
+      if (result.checkers.length)
+        setObservation(result);
+      else setError(translate('positions.photo.no_checkers'));
+    }
+    catch { setError(translate('positions.photo.recognition_error')); }
+  };
   const load = async (source: 'library' | 'camera' | 'demo') => {
     const token = ++operation.current;
     setBusy(true);
@@ -26,9 +42,17 @@ export function usePhotoImport() {
       if (token !== operation.current || !result)
         return;
       setPhoto(result);
-      setCorners(result.calibration?.corners ?? []);
-      setBarRatio(result.calibration?.barRatio ?? 0.08);
       setObservation(null);
+      setCalibration(null);
+      await paint();
+      if (token !== operation.current)
+        return;
+      setCalibration(imageFrame(result));
+      const detected = locateBoard(result.image);
+      if (detected) {
+        setCalibration(detected);
+        read(result, detected);
+      }
     }
     catch {
       if (token === operation.current)
@@ -40,32 +64,32 @@ export function usePhotoImport() {
     }
   };
   const recognize = async () => {
-    if (!photo || corners.length !== 4 || busy)
+    if (!photo || !calibration || busy)
       return;
     const token = ++operation.current;
     setBusy(true);
     setError('');
-    // Let the spinner paint before the bounded local pixel-processing pass.
-    await new Promise(resolve => setTimeout(resolve, 30));
-    if (token !== operation.current)
-      return;
-    try {
-      const result = recognizeBoard(photo.image, { corners: corners as BoardCorners, barRatio });
-      if (result.checkers.length === 0) {
-        setError(translate('positions.photo.no_checkers'));
-        return;
-      }
-      setObservation(result);
+    await paint();
+    if (token === operation.current) {
+      read(photo, calibration);
+      setBusy(false);
     }
-    catch { setError(translate('positions.photo.recognition_error')); }
-    finally { setBusy(false); }
+  };
+  const moveCorner = (point: ImagePoint, selected: number | null) => {
+    if (!calibration)
+      return;
+    const distances = calibration.corners.map(p => Math.hypot(p.x - point.x, p.y - point.y));
+    const index = selected ?? distances.indexOf(Math.min(...distances));
+    const corners: BoardCorners = [...calibration.corners];
+    corners[index] = point;
+    setCalibration({ ...calibration, corners });
+    setError('');
   };
   return {
     photo,
-    corners,
-    setCorners,
-    barRatio,
-    setBarRatio,
+    calibration,
+    moveCorner,
+    setBarRatio: (barRatio: number) => calibration && setCalibration({ ...calibration, barRatio }),
     observation,
     busy,
     error,
@@ -73,7 +97,6 @@ export function usePhotoImport() {
     recognize,
     recalibrate: () => {
       setObservation(null);
-      setCorners([]);
       setError('');
     },
   };

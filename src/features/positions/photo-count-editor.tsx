@@ -25,8 +25,7 @@ function CountInput({ value, label, testID, onChange }: { value: number; label: 
   );
 }
 
-export function PhotoCountEditor({ draft, onChange }: { draft: PhotoDraft; onChange: (draft: PhotoDraft) => void }) {
-  const [point, setPoint] = useState(1);
+export function PhotoCountEditor({ draft, onChange, point, setPoint }: { draft: PhotoDraft; point: number; setPoint: (point: number) => void; onChange: (draft: PhotoDraft) => void }) {
   const [color, setColor] = useState<Player>('white');
   const stack = draft.points[point]!;
   const changeStack = (count: number, player = stack.player ?? color) => {

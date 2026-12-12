@@ -25,14 +25,6 @@ tags:
 - runFlow:
     file: ../utils/position-scroll.yaml
     env:
-      TARGET_ID: position-exchange-toggle
-      START_Y: '80%'
-      END_Y: '25%'
-- tapOn:
-    id: position-exchange-toggle
-- runFlow:
-    file: ../utils/position-scroll.yaml
-    env:
       TARGET_ID: position-photo-toggle
       START_Y: '80%'
       END_Y: '25%'
@@ -50,63 +42,7 @@ tags:
     visible:
       id: photo-preview
     timeout: 30000
-- runFlow:
-    file: ../utils/position-scroll.yaml
-    env:
-      TARGET_ID: photo-detect
-      START_Y: '80%'
-      END_Y: '25%'
-# Exercise a real tap on the preview and adjust the overlaid bar width.
-- tapOn:
-    id: photo-corner-undo
-- runFlow:
-    file: ../utils/position-scroll.yaml
-    env:
-      TARGET_ID: photo-next-corner
-      START_Y: '25%'
-      END_Y: '80%'
-- assertVisible:
-    id: photo-next-corner
-    text: 4. Bottom-left corner
-- tapOn:
-    id: photo-preview
-    point: '8%, 76%'
-- assertNotVisible:
-    id: photo-next-corner
-- runFlow:
-    file: ../utils/position-scroll.yaml
-    env:
-      TARGET_ID: photo-widen-bar
-      START_Y: '80%'
-      END_Y: '25%'
-- tapOn:
-    id: photo-widen-bar
-- assertVisible: 'Bar width: 9%'
-- tapOn:
-    id: photo-narrow-bar
-- assertVisible: 'Bar width: 8%'
-# Restore exact fixture coordinates for the checker-count assertion below.
-- runFlow:
-    file: ../utils/position-scroll.yaml
-    env:
-      TARGET_ID: photo-demo
-      START_Y: '25%'
-      END_Y: '80%'
-- tapOn:
-    id: photo-demo
-- runFlow:
-    file: ../utils/position-scroll.yaml
-    env:
-      TARGET_ID: photo-detect
-      START_Y: '80%'
-      END_Y: '25%'
-- takeScreenshot: photo-import-01-calibration
-- tapOn:
-    id: photo-detect
-- extendedWaitUntil:
-    visible:
-      id: photo-review
-    timeout: 30000
+# Recognition starts when the image opens, without corner taps or a Read action.
 - runFlow:
     file: ../utils/position-scroll.yaml
     env:
@@ -124,6 +60,38 @@ tags:
     id: photo-totals
     text: 'On board and bar: White 15/15 · Black 15/15'
 - takeScreenshot: photo-import-02-detected
+# Keep manual alignment and re-reading available after automatic detection.
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-recalibrate
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-recalibrate
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-widen-bar
+      START_Y: '25%'
+      END_Y: '80%'
+- tapOn:
+    id: photo-widen-bar
+- tapOn:
+    id: photo-narrow-bar
+- takeScreenshot: photo-import-03-calibration
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-detect
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-detect
+- extendedWaitUntil:
+    visible:
+      id: photo-review
+    timeout: 30000
 - runFlow:
     file: ../utils/position-scroll.yaml
     env:
