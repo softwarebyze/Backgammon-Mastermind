@@ -197,3 +197,15 @@ python scripts/board-vision/reader/finetune.py --init reader-v7 --name reader-v1
     --distill-root data/board-vision/distill-ens --steps 3000 --lr 5e-5 --real-weight 1.5
 python scripts/board-vision/reader/eval_real.py --ckpt data/board-vision/models/reader-v13-ens.pt
 ```
+
+### Red positives are unlearnable in-domain (not just a sim-to-real gap)
+
+Splitting synthetic val by the positive set's color shows the same hole as real
+frames: red-positive points score 22–30% for v7/v11/v12/v13, while other
+positives score 63–74%. Forcing the blended set to stay ≥35 luma from the other
+checker set (so the two sets never merge) and retraining synth-only from v7
+(`reader-v14-distinct`) did **not** fix it (pos_red 22%, pristine22 77.5%), so
+that renderer constraint was reverted. The model reads red checkers but routes
+them to the negative side: the "side" feature it learned is chroma, not
+luminance. This must be fixed with an explicit color/luma cue (e.g. Cr/Cb
+channels or a signed-color head), not with more of the same data.
