@@ -1,0 +1,136 @@
+{
+ "config": {
+  "family": "quad_score",
+  "T": 25,
+  "M": 20,
+  "rim_condition": "none"
+ },
+ "selected_on": "sim dev split only, seeds 1400000+, n=64 scenes",
+ "objective": "zero catastrophic dev accepts, then highest dev diag plus club accept rate, then lowest accepted mean err",
+ "dev_summary_of_selected": {
+  "diag15": {
+   "n": 8,
+   "accepted": 0,
+   "accept_rate": 0.0,
+   "declined": 8,
+   "accepted_mean_err_px": null,
+   "accepted_median_err_px": null,
+   "accepted_within_50": 0,
+   "catastrophic_accepted": 0,
+   "false_accepts": []
+  },
+  "diag28": {
+   "n": 8,
+   "accepted": 1,
+   "accept_rate": 0.125,
+   "declined": 7,
+   "accepted_mean_err_px": 27.5,
+   "accepted_median_err_px": 27.5,
+   "accepted_within_50": 1,
+   "catastrophic_accepted": 0,
+   "false_accepts": []
+  },
+  "diag42": {
+   "n": 8,
+   "accepted": 0,
+   "accept_rate": 0.0,
+   "declined": 8,
+   "accepted_mean_err_px": null,
+   "accepted_median_err_px": null,
+   "accepted_within_50": 0,
+   "catastrophic_accepted": 0,
+   "false_accepts": []
+  },
+  "diag_small": {
+   "n": 8,
+   "accepted": 1,
+   "accept_rate": 0.125,
+   "declined": 7,
+   "accepted_mean_err_px": 40.0,
+   "accepted_median_err_px": 40.0,
+   "accepted_within_50": 1,
+   "catastrophic_accepted": 0,
+   "false_accepts": []
+  },
+  "club_persp": {
+   "n": 8,
+   "accepted": 0,
+   "accept_rate": 0.0,
+   "declined": 8,
+   "accepted_mean_err_px": null,
+   "accepted_median_err_px": null,
+   "accepted_within_50": 0,
+   "catastrophic_accepted": 0,
+   "false_accepts": []
+  },
+  "sideon": {
+   "n": 8,
+   "accepted": 1,
+   "accept_rate": 0.125,
+   "declined": 7,
+   "accepted_mean_err_px": 5.9,
+   "accepted_median_err_px": 5.9,
+   "accepted_within_50": 1,
+   "catastrophic_accepted": 0,
+   "false_accepts": []
+  },
+  "endon": {
+   "n": 8,
+   "accepted": 0,
+   "accept_rate": 0.0,
+   "declined": 8,
+   "accepted_mean_err_px": null,
+   "accepted_median_err_px": null,
+   "accepted_within_50": 0,
+   "catastrophic_accepted": 0,
+   "false_accepts": []
+  },
+  "lowangle": {
+   "n": 8,
+   "accepted": 0,
+   "accept_rate": 0.0,
+   "declined": 8,
+   "accepted_mean_err_px": null,
+   "accepted_median_err_px": null,
+   "accepted_within_50": 0,
+   "catastrophic_accepted": 0,
+   "false_accepts": []
+  },
+  "all": {
+   "n": 64,
+   "accepted": 3,
+   "accept_rate": 0.047,
+   "declined": 61,
+   "accepted_mean_err_px": 24.5,
+   "accepted_median_err_px": 27.5,
+   "accepted_within_50": 3,
+   "catastrophic_accepted": 0,
+   "false_accepts": []
+  },
+  "diag_plus_club": {
+   "n": 40,
+   "accepted": 2,
+   "accept_rate": 0.05,
+   "declined": 38,
+   "accepted_mean_err_px": 33.8,
+   "accepted_median_err_px": 33.8,
+   "accepted_within_50": 2,
+   "catastrophic_accepted": 0,
+   "false_accepts": []
+  },
+  "harm_endon_lowangle": {
+   "n": 16,
+   "accepted": 0,
+   "accept_rate": 0.0,
+   "declined": 16,
+   "accepted_mean_err_px": null,
+   "accepted_median_err_px": null,
+   "accepted_within_50": 0,
+   "catastrophic_accepted": 0,
+   "false_accepts": []
+  }
+ },
+ "manual_default_unchanged": true,
+ "per_corner_confirmation_required": true,
+ "mandatory_review_retained": true
+}

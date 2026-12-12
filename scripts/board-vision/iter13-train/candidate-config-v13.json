@@ -1,0 +1,31 @@
+{
+ "candidate_name": "v13 B1e2a20 point head plus bar head F2e2a275 plus bar DP gamma 2.0",
+ "model_file": "model_v13_candidateB1e2a20.npz",
+ "point_head": "warm start v10, board-level soft-exact loss lambda 1.5, teacher-exact replay jitter-weighted, tall-stack jitter robustness, Gibraltar-like and London-like synthetic themes, lr 0.00012 epoch1 and 0.00008 epoch2, epoch2 alpha 0.2 toward trained",
+ "bar_head": "F2e2a275 frozen byte-equal, verified per-array",
+ "bar_head_sha256_arrays": "287be1e4b0c501f96bf4adbc2fb5dba2b0cbb83b00ed7a8d5de9b3307a99c52c",
+ "decode": {
+  "bar_single_obs": true,
+  "bar_pair_gamma": 2.0
+ },
+ "temperature": 1.12,
+ "decline_threshold": 0.6,
+ "mandatory_review": true,
+ "selection": "held-out synthetic fresh seeds plus expanded94 macro/LOSO only; expanded94 partly development-set; pristine/unseen/additions/all196 never used by this worker",
+ "expanded94_auto_development_set": {
+  "exact": "11/94",
+  "per_point": 0.7819148936170213,
+  "mean_corrections": 5.329787234042553,
+  "empty_accuracy": 0.9157608695652174,
+  "occupied_accuracy": 0.6536458333333334,
+  "macro_per_point": 0.7444953194953193,
+  "macro_occupied_accuracy": 0.5942313676306866,
+  "loso_macro_pp_min": 0.7280462415077799,
+  "loso_macro_pp_max": 0.7584949594564978,
+  "bar_nonzero": "10/19",
+  "bar_empty_to_occupied": 0,
+  "decline_rate": 1.0,
+  "confident_wrong": 0
+ },
+ "recommendation": "provisional adopt pending coordinator honest-cell check; synthetic and development-set gains are not real-photo accuracy"
+}

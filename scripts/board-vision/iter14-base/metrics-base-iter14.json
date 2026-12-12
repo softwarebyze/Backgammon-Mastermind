@@ -1,0 +1,236 @@
+{
+ "iteration": 14,
+ "worker": "base",
+ "task": "rebase planning only, no rebase performed, nothing pushed",
+ "verified": {
+  "base_branch": "feat/offline-board-import",
+  "base_tip": "b22a81f1841e60847ac8b89a82644cb0b43780fb",
+  "base_pr": 397,
+  "base_pr_state": "open draft",
+  "loop_branch": "feat/board-vision-sim-loop",
+  "loop_head": "43c6c0012857ae5a96bc74a432ab1a203bbcc9a6",
+  "loop_pr": 408,
+  "loop_pr_state": "open draft",
+  "loop_pr_base_ref": "feat/offline-board-import",
+  "merge_base": "89c8567c119a4e8e6ad5aea732f361943828e3b1",
+  "ahead": 14,
+  "behind": 3,
+  "loop_pr_changed_files": 346,
+  "loop_pr_additions": 545941,
+  "loop_pr_deletions": 0,
+  "github_mergeable": true,
+  "github_mergeable_state": "unstable (checks)",
+  "checks_base_tip": {
+   "total": 14,
+   "success": 12,
+   "failure": [
+    "Run backgammon smoke (emulator)"
+   ],
+   "skipped": 1,
+   "note": "lint, type-check, jest, knip success on b22a81f; Maestro smoke failure pre-existing"
+  },
+  "checks_loop_head": {
+   "total": 3,
+   "note": "path-filtered; react-doctor success, EAS preview in progress at read, Macroscope skipped"
+  }
+ },
+ "base_delta_89c8567_to_b22a81f": {
+  "commits": [
+   {
+    "sha": "7affea8e0984f859c609d1173dff5cb7d7423a3f",
+    "subject": "fix: recover flat touching checkers and benchmark 18 tournament videos"
+   },
+   {
+    "sha": "5a6e6298bdf978d887451c73583fc0b888c60473",
+    "subject": "fix: read checker stacks in tournament video screenshots"
+   },
+   {
+    "sha": "b22a81f1841e60847ac8b89a82644cb0b43780fb",
+    "subject": "fix: align angled board photos using checker rims and hinge edges"
+   }
+  ],
+  "files_changed": 21,
+  "files": [
+   {
+    "path": ".maestro/app/photo-import.yaml",
+    "status": "modified",
+    "additions": 31,
+    "deletions": 0
+   },
+   {
+    "path": "assets/board-vision/stack-model.json",
+    "status": "added",
+    "additions": 1,
+    "deletions": 0
+   },
+   {
+    "path": "scripts/board-vision/README.md",
+    "status": "modified",
+    "additions": 23,
+    "deletions": 0
+   },
+   {
+    "path": "scripts/board-vision/broadcasts.md",
+    "status": "added",
+    "additions": 112,
+    "deletions": 0
+   },
+   {
+    "path": "scripts/board-vision/render-checks.ts",
+    "status": "modified",
+    "additions": 23,
+    "deletions": 0
+   },
+   {
+    "path": "scripts/board-vision/stress-results.md",
+    "status": "modified",
+    "additions": 29,
+    "deletions": 29
+   },
+   {
+    "path": "scripts/board-vision/tilt-results.md",
+    "status": "added",
+    "additions": 46,
+    "deletions": 0
+   },
+   {
+    "path": "scripts/board-vision/train-stack.py",
+    "status": "added",
+    "additions": 176,
+    "deletions": 0
+   },
+   {
+    "path": "src/lib/board-vision/geometry.ts",
+    "status": "modified",
+    "additions": 2,
+    "deletions": 2
+   },
+   {
+    "path": "src/lib/board-vision/gradients.ts",
+    "status": "added",
+    "additions": 29,
+    "deletions": 0
+   },
+   {
+    "path": "src/lib/board-vision/locate-board.test.ts",
+    "status": "modified",
+    "additions": 13,
+    "deletions": 0
+   },
+   {
+    "path": "src/lib/board-vision/locate-board.ts",
+    "status": "modified",
+    "additions": 50,
+    "deletions": 6
+   },
+   {
+    "path": "src/lib/board-vision/point-model.ts",
+    "status": "added",
+    "additions": 92,
+    "deletions": 0
+   },
+   {
+    "path": "src/lib/board-vision/point-read.ts",
+    "status": "added",
+    "additions": 79,
+    "deletions": 0
+   },
+   {
+    "path": "src/lib/board-vision/recognize.ts",
+    "status": "modified",
+    "additions": 50,
+    "deletions": 45
+   },
+   {
+    "path": "src/lib/board-vision/rim-grid.ts",
+    "status": "added",
+    "additions": 163,
+    "deletions": 0
+   },
+   {
+    "path": "src/lib/board-vision/stack-scan.test.ts",
+    "status": "added",
+    "additions": 64,
+    "deletions": 0
+   },
+   {
+    "path": "src/lib/board-vision/stack-scan.ts",
+    "status": "added",
+    "additions": 106,
+    "deletions": 0
+   },
+   {
+    "path": "src/lib/board-vision/types.ts",
+    "status": "modified",
+    "additions": 1,
+    "deletions": 1
+   },
+   {
+    "path": "src/lib/board-vision/video-band.test.ts",
+    "status": "added",
+    "additions": 18,
+    "deletions": 0
+   },
+   {
+    "path": "src/lib/board-vision/video-band.ts",
+    "status": "added",
+    "additions": 43,
+    "deletions": 0
+   }
+  ]
+ },
+ "dry_run": {
+  "method": "recursive git trees via ghapi, three-way path classification; per-commit file overlap for all 14 loop commits; no clone, no git execution, execution-risk flag on repo content",
+  "merge_base_blobs": 1931,
+  "base_tip_blobs": 1943,
+  "loop_head_blobs": 2277,
+  "merged_blobs": 2289,
+  "changed_only_base": 21,
+  "changed_only_head": 346,
+  "changed_both_identically": 0,
+  "conflicts": [],
+  "loop_files_all_added": true,
+  "loop_files_all_under": "scripts/board-vision/",
+  "per_commit_overlap_with_base21": "empty for all 14 loop commits",
+  "textual_conflict_risk": "nil, proven disjoint paths",
+  "semantic_risk": "medium: four new reader paths, corner routing and completeRead acceptance, BoardCalibration broadcast/rimGrid flags, loop thresholds have no input on shipped reader"
+ },
+ "thresholds_candidate_only": {
+  "decline_cut": 0.6,
+  "temperature": 1.12,
+  "flag_priority_needs_check": {
+   "auto": [
+    0.48,
+    0.79
+   ],
+   "manual": [
+    0.48,
+    0.77
+   ]
+  },
+  "bar_escalation": {
+   "auto": 0.35,
+   "manual": 0.38
+  },
+  "bar_margin_tau": 0.55,
+  "derived_on": "expanded94 LOSO (development set) and synthetic, loop candidate score semantics at old base 89c8567",
+  "rederivation": "per reader path and score definition; tuning on synthetic plus expanded94 macro/LOSO only; never pristine38/25/22/14/13, unseen31, additions18, tilted4 or new sources; those stay frozen check-only"
+ },
+ "recommendation": "Option A merge b22a81f into loop branch (preserves loop SHAs, no force push, ghapi pushable) over Option B true rebase (rewrites 14 SHAs, stale checkpoint citations); coordinator decides; recheck tips immediately before push",
+ "rollback": "reset refs/heads/feat/board-vision-sim-loop to 43c6c0012857ae5a96bc74a432ab1a203bbcc9a6 via ghapi; triggers and steps in RESULTS-base-iter14.md",
+ "execution_environment": {
+  "node": "v24.22.1",
+  "npm": "10.9.4",
+  "pnpm": "absent",
+  "corepack": "absent",
+  "package_manager_pin": "pnpm@10.12.3",
+  "node_modules": "absent in existing clone",
+  "repo_execution": "blocked, execution-risk flagged fresh clones in iterations 1, 2 and again iter14; install would run preinstall/postinstall scripts; needs explicit approval",
+  "tests_if_approved": "pnpm install, pnpm run check-all, targeted jest src/lib/board-vision"
+ },
+ "blockers": [
+  "Repo execution approval needed for local tests and shipped-reader threshold re-derivation",
+  "Coordinator decision: merge vs true rebase, and which reader path ships behind flag channel",
+  "Pre-existing Maestro smoke failure on base tip, photo-import flow needs device lane"
+ ]
+}

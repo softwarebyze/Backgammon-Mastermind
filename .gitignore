@@ -62,3 +62,10 @@ expo-bgsage/build/
 
 # Local native-module Gradle caches
 expo-bgsage/android/.gradle/
+
+# Board-vision local corpora, clips and venv. Frames and labels never enter git.
+data/board-vision/
+
+# Python bytecode from build/eval tooling
+__pycache__/
+*.pyc

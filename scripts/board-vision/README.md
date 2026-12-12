@@ -1,5 +1,45 @@
 # Offline board-vision synthetic fixtures
 
+Goal and measurable acceptance gates: [docs/board-vision-goal.md](../../docs/board-vision-goal.md).
+
+## Datasets (reproducible, no media in git)
+
+Bulk pixels live under `data/board-vision/` (gitignored). Committed specs rebuild
+them anywhere:
+
+```sh
+python scripts/board-vision/datasets/materialize.py all        # synth + pristine22
+python scripts/board-vision/synth/validate.py 'data/board-vision/synth/synth-v1/*/labels-*.jsonl'
+```
+
+- `datasets/synth-v1.json` + `synth/render.py` are the synthetic source of truth
+  (renderer SHA-256, seeds and counts are recorded in `dataset.json`).
+- `datasets/pristine22.jsonl` holds broadcast labels + YouTube ids/timestamps;
+  `loop/fetch_sections.py` rebuilds the frames. Never commit or publish them.
+- `datasets/hf_sync.py` pushes/pulls *synthetic* shards to a private HF dataset.
+  Broadcast frames stay local for copyright reasons.
+
+Details: [scripts/board-vision/datasets/README.md](datasets/README.md).
+
+## Whole-board reader
+
+Canonical rectified reader (Python/PyTorch prototype) that shares one label
+schema across synthetic and broadcast data:
+
+```sh
+python scripts/board-vision/reader/train.py --name reader-v3 --steps 8000
+python scripts/board-vision/reader/eval_real.py --ckpt data/board-vision/models/reader-v3.pt
+```
+
+`reader/` contains the geometry, torch datasets, model and eval. Iteration 1
+results and the sim-to-real diagnosis are in
+[reader/RESULTS-reader-iter1.md](reader/RESULTS-reader-iter1.md). The reader is a
+research prototype; the shipped app still uses the TypeScript heuristics.
+
+## TypeScript generator (legacy fixtures)
+
+Real-frame fetching: `scripts/board-vision/loop/fetch_sections.py` (local-only; never commit media).
+
 This generator creates reproducible PNG images with exact checker labels. It does
 not call a service or download assets. It uses the existing game rules for legal
 random-game positions and an independent SVG renderer, then applies a perspective

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review flags prototype iter9, Backgammon Mastermind board import</title>
+<style>
+  :root{
+    --bg:#1E0C02; --surface:#2A1408; --surface2:#3A1D0B;
+    --ink:#FAF7F2; --muted:#C9BBA9; --gold:#F0C060; --gold-ink:#1E0C02;
+    --priority:#FF7A59; --needs:#FFC566; --line:rgba(255,196,153,.25);
+    --board:#7A4A21; --board-dark:#5C3617; --point-a:#E8D3AC; --point-b:#A63D2A;
+    --white-checker:#F5EFE2; --black-checker:#26221F;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.45}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px;
+    display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px;align-items:start}
+  @media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}} .wrap>*{min-width:0}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+  .phone{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);
+    border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px}
+  .tabs button{appearance:none;border:0;background:transparent;color:var(--muted);
+    font:inherit;font-weight:600;padding:9px;border-radius:9px;cursor:pointer;min-height:44px}
+  .tabs button[aria-selected="true"]{background:var(--surface2);color:var(--ink);
+    box-shadow:inset 0 0 0 1px var(--line)}
+  .honest{background:rgba(255,197,102,.12);border:1px solid rgba(255,197,102,.55);
+    border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+  .honest strong{color:var(--needs)}
+  .boardbox{position:relative}
+  svg.board{width:100%;height:auto;display:block;border-radius:10px}
+  .photo-caption{display:none;font-size:13px;color:var(--muted);margin:8px 2px 0}
+  .photo-mode .photo-caption{display:block}
+  .corner{display:none}
+  .photo-mode .corner{display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;margin:12px 2px 4px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .swatch{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;
+    justify-content:center;font-size:11px;font-weight:800;flex:none}
+  .sw-priority{background:var(--priority);color:#2A0E04;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--priority)}
+  .sw-needs{background:transparent;color:var(--needs);border:2px dashed var(--needs)}
+  .sw-unflagged{background:transparent;border:1px solid var(--muted);color:var(--muted)}
+  .sw-checked{background:var(--gold);color:var(--gold-ink)}
+  .progress{margin:12px 0 4px;font-size:14px}
+  .bar-track{height:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--gold);width:0%}
+  .queue-head{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 8px}
+  .queue-head h2{font-size:16px;margin:0}
+  .queue{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+  .queue button{appearance:none;font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    min-height:40px;padding:6px 10px;border-radius:99px;background:var(--bg);color:var(--ink)}
+  .queue button.q-priority{border:2px solid var(--priority)}
+  .queue button.q-needs{border:2px dashed var(--needs)}
+  .queue button.done{opacity:.55;text-decoration:line-through}
+  .queue button.current{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+  .editor{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:14px;background:var(--surface2)}
+  .editor h2{font-size:16px;margin:0 0 2px}
+  .tier-label{font-size:13px;font-weight:700;margin:0 0 10px}
+  .tier-label.priority{color:var(--priority)} .tier-label.needs{color:var(--needs)}
+  .tier-label.unflagged{color:var(--muted)} .tier-label.checked{color:var(--gold)}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .row .grow{flex:1}
+  button.action{appearance:none;font:inherit;font-weight:600;cursor:pointer;min-height:44px;
+    padding:9px 14px;border-radius:11px;border:1px solid var(--line);
+    background:var(--bg);color:var(--ink)}
+  button.action[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+  button.primary{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);width:100%}
+  button.primary:disabled{opacity:.4;cursor:not-allowed}
+  .stepper{display:inline-flex;align-items:center;gap:10px}
+  .stepper button{width:44px;height:44px;border-radius:50%;font-size:20px}
+  .count{font-size:20px;font-weight:800;min-width:28px;text-align:center}
+  .totals{font-size:14px;margin:14px 2px 0}
+  .warn{color:var(--needs);font-size:14px;margin:6px 2px 0}
+  .confirm{display:flex;gap:10px;align-items:flex-start;margin:14px 0;cursor:pointer;font-size:14px}
+  .confirm input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--gold)}
+  .toast{display:none;background:var(--bg);border:1px solid var(--gold);border-radius:12px;
+    padding:10px 12px;font-size:14px;margin-top:12px}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .panel h2{font-size:18px;margin:22px 0 8px}
+  .panel h2:first-child{margin-top:4px}
+  .panel p,.panel li{font-size:14.5px;color:#EDE4D6}
+  .panel .muted{color:var(--muted)}
+  .tablewrap{overflow-x:auto} table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:7px 8px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{background:var(--surface)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;
+    border:1px solid var(--line);color:var(--muted);vertical-align:1px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main>
+    <h1>Review the position</h1>
+    <p class="sub">Iteration 9 extension of the iter8 prototype. Synthetic board only, no photo embedded, no downloaded frames. Tap any point or the bar to correct it. Candidate v8 is not integrated and the target bar is not met, so this is a design preview, not a launch.</p>
+    <section class="phone" aria-label="Review screen prototype">
+      <div class="tabs" role="tablist" aria-label="Board or photo">
+        <button role="tab" id="tab-board" aria-selected="true">Board</button>
+        <button role="tab" id="tab-photo" aria-selected="false">Photo</button>
+      </div>
+      <p class="honest"><strong>Check the flagged stacks first, then glance at every other stack.</strong>
+        Points with no flag are not verified. In testing, about 1 in 8 unflagged stacks on new boards was still wrong, so the full board still needs your eyes before you confirm below.</p>
+      <div class="boardbox" id="boardbox">
+        <svg class="board" id="board" viewBox="0 0 520 400" role="group" aria-label="Reconstructed board with review flags"></svg>
+        <p class="photo-caption">Photo tab stand-in: a synthetic diagram, not a real photo. In the app the same flag rings and badges overlay the rectified photo inside the crop corners, so each flag can be compared against the actual checkers.</p>
+      </div>
+      <div class="legend" aria-label="Flag legend">
+        <span><span class="swatch sw-priority" aria-hidden="true">!</span> Priority check</span>
+        <span><span class="swatch sw-needs" aria-hidden="true">?</span> Needs check</span>
+        <span><span class="swatch sw-unflagged" aria-hidden="true"></span> No flag, still glance</span>
+        <span><span class="swatch sw-checked" aria-hidden="true">&#10003;</span> You checked it</span>
+      </div>
+      <div class="progress">
+        <div id="progress-text" aria-live="polite"></div>
+        <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="progress-fill"></div></div>
+      </div>
+      <div class="queue-head">
+        <h2>Check in this order</h2>
+        <button class="action" id="next-btn">Next flagged</button>
+      </div>
+      <ol class="queue" id="queue" aria-label="Flagged stacks in suggested order"></ol>
+      <div class="editor" id="editor" aria-live="polite"></div>
+      <p class="totals" id="totals"></p>
+      <p class="warn" id="borne-off"></p>
+      <div class="row" role="group" aria-label="Who is on roll">
+        <span class="grow">Who is on roll?</span>
+        <button class="action" id="roll-white" aria-pressed="false">White</button>
+        <button class="action" id="roll-black" aria-pressed="false">Black</button>
+      </div>
+      <label class="confirm">
+        <input type="checkbox" id="confirm">
+        <span id="confirm-text"></span>
+      </label>
+      <button class="action primary" id="use-btn" disabled>Use this position</button>
+      <p class="toast" id="toast" role="status"></p>
+      <div class="row" role="group" aria-label="Prototype scenario">
+        <span class="grow">Scenario</span>
+        <button class="action" id="scen-typical" aria-pressed="true">Typical flagged board</button>
+        <button class="action" id="scen-declined" aria-pressed="false">Reader declined</button>
+      </div>
+      <p class="warn" id="decline-note" hidden role="alert">Reader declined this board (minimum strip confidence below 0.60, which is 100% of boards so far). Nothing is auto-accepted. Options in the app: adjust crop and read again, retake a clearer overhead photo, or continue to this same mandatory review and correct every stack by hand. Decline never imports, never fills dice, cube, turn, or match context.</p>
+      <details>
+        <summary>Confidence channel data for selected stack (design inspector)</summary>
+        <pre id="inspector" style="white-space:pre-wrap;font-size:12px"></pre>
+        <p class="muted">Proposed BoardObservation.reviewFlags entry. Tier and queue rank ship to the UI. Raw chosen probability stays in the reader for thresholding and is never shown as a chance of correctness.</p>
+      </details>
+    </section>
+  </main>
+  <aside class="panel" aria-label="Measured flag quality">
+    <h2>What the flags measured</h2>
+    <p>Thresholds on the reader chosen-label probability, auto corners: priority below 0.49, needs-check below 0.74, derived leave-one-source-out in iteration 7 and held fixed here. A flag means "look here first", never "this is wrong", and no flag never means "verified".</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Set</th><th>Priority flags/board</th><th>Priority precision / recall</th><th>All flags/board</th><th>Combined precision / recall</th><th>Residual errors/board</th><th>Exact after perfect flagged-only fix</th></tr></thead>
+      <tbody>
+        <tr><td>expanded93 <span class="tag">development set</span></td><td>9.37</td><td>43.1% / 66.0%</td><td>18.97</td><td>29.2% / 90.7%</td><td>0.57</td><td>61/93</td></tr>
+        <tr><td>pristine15 <span class="tag">held out</span></td><td>9.40</td><td>44.7% / 55.8%</td><td>18.20</td><td>34.4% / 83.2%</td><td>1.27</td><td>5/15</td></tr>
+        <tr><td>new16 <span class="tag">first evaluation</span></td><td>10.44</td><td>39.5% / 64.7%</td><td>19.94</td><td>29.2% / 91.2%</td><td>0.56</td><td>12/16</td></tr>
+        <tr><td>unseen31 (pristine15 + new16)</td><td>9.94</td><td>41.9% / 60.0%</td><td>19.10</td><td>31.6% / 87.0%</td><td>0.90</td><td>17/31</td></tr>
+        <tr><td>all124 <span class="tag">mixed, bookkeeping</span></td><td>9.51</td><td>42.7% / 64.4%</td><td>19.00</td><td>29.8% / 89.7%</td><td>0.65</td><td>78/124</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">Precision: share of flagged stacks that were actually wrong. Recall: share of wrong stacks that got flagged. Residual: wrong stacks left in unflagged points after perfect correction of every flagged stack, an upper bound on flag-guided review, not a promise. Unflagged stacks were 91.9% correct on expanded93 but only 83.8% correct on pristine15 and 86.9% on unseen31, which is why the review copy insists on a glance at everything.</p>
+    <h2>How review flows</h2>
+    <ol>
+      <li>Priority queue first: about 9 to 10 stacks, catching roughly 60% of errors on unseen boards at about 2.4 checks per correction found.</li>
+      <li>Needs-check band next, as a highlighted scan rather than a forced march: about 9 more stacks, lower yield per check.</li>
+      <li>Bar counts always confirmed explicitly. Flags fire on the bar almost every board (1.87 of 2 strips on unseen31) at low precision, so the bar gets a standing prompt, not just a flag.</li>
+      <li>Borne-off warning whenever a side totals under 15, because missing checkers silently become borne off on import.</li>
+      <li>Final confirmation checkbox and on-roll choice stay mandatory. Finishing the queue never checks the box for you.</li>
+    </ol>
+    <h2>Iteration 9 integration notes</h2>
+    <ul>
+      <li>Flags plug into PhotoReview beside the existing draft, reviewed, player, and selected point state. Queue completion never sets the confirmation checkbox.</li>
+      <li>Photo tab overlay reuses the PhotoPreview SVG Guides layer and boardProjection geometry. Selection stays shared across tabs.</li>
+      <li>Bar halves become tappable stacks. Today PhotoReconstructed passes onBarPress as a no-op.</li>
+      <li>Mirror, rotate, and swap-colors transforms remap flag targets like conflicts today, and clear checked-by-you marks.</li>
+      <li>Decline is a routing state, not a rejection of the user: recrop, retake, or hand-correct in the same mandatory review.</li>
+    </ul>
+    <h2>Not color alone</h2>
+    <p>Priority is a solid double ring with a filled triangle-style badge marked "!". Needs-check is a dashed ring with a "?" badge. Checked-by-you is a filled badge with a check mark. Queue chips repeat the same border styles and carry text labels, and every point button announces its tier to assistive tech. Unflagged points get no green and no check mark.</p>
+  </aside>
+</div>
+<script>
+"use strict";
+// Synthetic example position. Counts mirror a typical flagged board:
+// 9 priority, 10 needs-check, 7 unflagged of 26 strips (24 points + 2 bar).
+const POINTS = {
+  1:{c:"b",n:2,tier:"needs"}, 2:{c:null,n:0,tier:"needs"},
+  3:{c:null,n:0,tier:"priority"}, 4:{c:null,n:0,tier:"unflagged"},
+  5:{c:null,n:0,tier:"priority"}, 6:{c:"w",n:4,tier:"needs"},
+  7:{c:null,n:0,tier:"needs"}, 8:{c:"w",n:3,tier:"priority"},
+  9:{c:null,n:0,tier:"unflagged"}, 10:{c:null,n:0,tier:"needs"},
+  11:{c:null,n:0,tier:"unflagged"}, 12:{c:"b",n:4,tier:"priority"},
+  13:{c:"w",n:3,tier:"priority"}, 14:{c:null,n:0,tier:"unflagged"},
+  15:{c:null,n:0,tier:"needs"}, 16:{c:null,n:0,tier:"unflagged"},
+  17:{c:"b",n:3,tier:"priority"}, 18:{c:null,n:0,tier:"unflagged"},
+  19:{c:"b",n:4,tier:"needs"}, 20:{c:null,n:0,tier:"needs"},
+  21:{c:null,n:0,tier:"priority"}, 22:{c:null,n:0,tier:"unflagged"},
+  23:{c:null,n:0,tier:"needs"}, 24:{c:"w",n:2,tier:"priority"}
+};
+const BAR = { white:{n:1,tier:"priority"}, black:{n:1,tier:"needs"} };
+const QUEUE = ["24","13","8","17","12","3","21","bar-white","5",
+               "6","19","1","bar-black","2","10","15","20","23","7"];
+const checked = new Set();
+let selected = "24";
+let roll = null;
+
+const svg = document.getElementById("board");
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, text){
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+}
+// Geometry: 12 columns of points, bar between columns 6 and 7, tray at right.
+const W=520,H=400,pad=14,trayW=44,barW=40;
+const fieldW = W - pad*2 - trayW - 10;
+const colW = (fieldW - barW)/12;
+const pointH = 158, checkerR = Math.min(colW/2-2, 17);
+function colX(i){ // i 0..11 left to right
+  return pad + i*colW + (i>=6 ? barW : 0);
+}
+function pointGeom(p){
+  // Top row left to right: 13..24. Bottom row left to right: 12..1.
+  if (p>=13) return {col:p-13, top:true};
+  return {col:12-p, top:false};
+}
+function stackOf(id){
+  if (id==="bar-white") return {c:"w", n:BAR.white.n, tier:BAR.white.tier, label:"White on bar"};
+  if (id==="bar-black") return {c:"b", n:BAR.black.n, tier:BAR.black.tier, label:"Black on bar"};
+  const s = POINTS[id];
+  return {c:s.c, n:s.n, tier:s.tier, label:"Point "+id};
+}
+function tierWords(tier){
+  return tier==="priority" ? "Priority check" :
+         tier==="needs" ? "Needs check" : "No flag, still glance";
+}
+function flagBadge(g, cx, cy, id){
+  const tier = stackOf(id).tier;
+  if (checked.has(id)){
+    g.appendChild(el("circle",{cx:cx,cy:cy,r:10,fill:"#F0C060",stroke:"#1E0C02","stroke-width":1.5}));
+    g.appendChild(el("text",{x:cx,y:cy+4,"text-anchor":"middle","font-size":12,"font-weight":800,fill:"#1E0C02"},"\u2713"));
+    return;
+  }
+  if (tier==="priority"){
+    g.appendChild(el("circle",{cx:cx,cy:cy,r:11,fill:"none",stroke:"#FF7A59","stroke-width":2.5}));
+    g.appendChild(el("circle",{cx:cx,cy:cy,r:8,fill:"#FF7A59"}));
+    g.appendChild(el("text",{x:cx,y:cy+4,"text-anchor":"middle","font-size":12,"font-weight":800,fill:"#2A0E04"},"!"));
+  } else if (tier==="needs"){
+    g.appendChild(el("circle",{cx:cx,cy:cy,r:10,fill:"rgba(30,12,2,.75)",stroke:"#FFC566","stroke-width":2,"stroke-dasharray":"4 3"}));
+    g.appendChild(el("text",{x:cx,y:cy+4,"text-anchor":"middle","font-size":12,"font-weight":800,fill:"#FFC566"},"?"));
+  }
+}
+function drawCheckers(g, cx, top, n, color){
+  const shown = Math.min(n,5);
+  for (let i=0;i<shown;i++){
+    const cy = top ? pad+checkerR+2 + i*(checkerR*1.55)
+                   : H-pad-checkerR-2 - i*(checkerR*1.55);
+    g.appendChild(el("circle",{cx:cx,cy:cy,r:checkerR,
+      fill: color==="w" ? "#F5EFE2" : "#26221F",
+      stroke: color==="w" ? "#8A7A5F" : "#C9BBA9","stroke-width":1.5}));
+    if (i===shown-1 && n>5){
+      g.appendChild(el("text",{x:cx,y:cy+5,"text-anchor":"middle","font-size":14,
+        "font-weight":800,fill: color==="w" ? "#26221F" : "#F5EFE2"}, String(n)));
+    }
+  }
+}
+function hitTarget(g, id, x, y, w, h){
+  const s = stackOf(id);
+  const desc = s.label + ", " + (s.n===0 ? "empty" :
+    s.n + " " + (s.c==="w"?"white":"black")) + ", " +
+    (checked.has(id) ? "you checked it" : tierWords(s.tier).toLowerCase()) +
+    ". Activate to correct.";
+  const r = el("rect",{x:x,y:y,width:w,height:h,fill:"transparent",
+    tabindex:"0", role:"button", "aria-label":desc, style:"cursor:pointer"});
+  r.addEventListener("click",()=>select(id));
+  r.addEventListener("keydown",ev=>{
+    if (ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); select(id); }
+  });
+  g.appendChild(r);
+  if (selected===id){
+    g.appendChild(el("rect",{x:x+1,y:y+1,width:w-2,height:h-2,fill:"none",
+      stroke:"#F0C060","stroke-width":3,"stroke-dasharray":"2 0",rx:6,"pointer-events":"none"}));
+  }
+}
+function render(){
+  svg.textContent = "";
+  svg.appendChild(el("rect",{x:0,y:0,width:W,height:H,fill:"#5C3617",rx:10}));
+  svg.appendChild(el("rect",{x:pad-6,y:pad-6,width:fieldW+12,height:H-pad*2+12,fill:"#7A4A21",rx:6}));
+  // Bar
+  const barX = pad + 6*colW;
+  svg.appendChild(el("rect",{x:barX,y:pad-6,width:barW,height:H-pad*2+12,fill:"#4A2A10"}));
+  svg.appendChild(el("text",{x:barX+barW/2,y:H/2+4,"text-anchor":"middle","font-size":11,
+    "font-weight":700,fill:"#C9BBA9",transform:"rotate(-90 "+(barX+barW/2)+" "+(H/2)+")"},"BAR"));
+  // Points
+  for (let p=1;p<=24;p++){
+    const {col,top} = pointGeom(p);
+    const x = colX(col), cx = x + colW/2;
+    const yBase = top ? pad-6 : H-pad+6;
+    const yTip = top ? pad-6+pointH : H-pad+6-pointH;
+    svg.appendChild(el("polygon",{
+      points:(x+2)+","+yBase+" "+(x+colW-2)+","+yBase+" "+cx+","+yTip,
+      fill: (p%2===0) ? "#A63D2A" : "#E8D3AC", opacity:.92}));
+    const s = POINTS[p];
+    if (s.n>0) drawCheckers(svg, cx, top, s.n, s.c);
+    const badgeY = top ? pad+pointH-2 : H-pad-pointH+2;
+    flagBadge(svg, cx, badgeY, String(p));
+    svg.appendChild(el("text",{x:cx,y: top? pad+pointH+16 : H-pad-pointH-8,
+      "text-anchor":"middle","font-size":11,fill:"#EDE4D6"}, String(p)));
+    hitTarget(svg, String(p), x, top? pad-6 : H/2, colW, H/2-pad+6);
+  }
+  // Bar stacks: black top half, white bottom half
+  const barCx = barX + barW/2;
+  drawCheckers(svg, barCx, true, BAR.black.n, "b");
+  drawCheckers(svg, barCx, false, BAR.white.n, "w");
+  flagBadge(svg, barCx, H/2-26, "bar-black");
+  flagBadge(svg, barCx, H/2+26, "bar-white");
+  hitTarget(svg, "bar-black", barX, pad-6, barW, H/2-pad+6);
+  hitTarget(svg, "bar-white", barX, H/2, barW, H/2-pad+6);
+  // Borne-off tray
+  const trayX = pad + fieldW + 10;
+  const totals = computeTotals();
+  svg.appendChild(el("rect",{x:trayX,y:pad-6,width:trayW,height:H-pad*2+12,fill:"#4A2A10",rx:6}));
+  svg.appendChild(el("text",{x:trayX+trayW/2,y:pad+12,"text-anchor":"middle","font-size":10,fill:"#C9BBA9"},"OFF"));
+  const offB = 15-totals.black, offW = 15-totals.white;
+  for (let i=0;i<Math.min(offB,6);i++)
+    svg.appendChild(el("rect",{x:trayX+7,y:pad+22+i*13,width:trayW-14,height:10,rx:3,fill:"#26221F",stroke:"#C9BBA9"}));
+  if (offB>0) svg.appendChild(el("text",{x:trayX+trayW/2,y:pad+22+Math.min(offB,6)*13+14,"text-anchor":"middle","font-size":12,"font-weight":700,fill:"#EDE4D6"},String(offB)));
+  for (let i=0;i<Math.min(offW,6);i++)
+    svg.appendChild(el("rect",{x:trayX+7,y:H-pad-32-i*13,width:trayW-14,height:10,rx:3,fill:"#F5EFE2",stroke:"#8A7A5F"}));
+  if (offW>0) svg.appendChild(el("text",{x:trayX+trayW/2,y:H-pad-40-Math.min(offW,6)*13,"text-anchor":"middle","font-size":12,"font-weight":700,fill:"#EDE4D6"},String(offW)));
+  // Photo-mode crop corners
+  const corners = [[pad-6,pad-6],[pad+fieldW+6,pad-6],[pad+fieldW+6,H-pad+6],[pad-6,H-pad+6]];
+  for (const [cx,cy] of corners)
+    svg.appendChild(el("circle",{class:"corner",cx:cx,cy:cy,r:9,fill:"#FFC566",stroke:"#fff","stroke-width":2}));
+  renderQueue(); renderEditor(); renderTotals(totals);
+}
+function computeTotals(){
+  const t = {white:BAR.white.n, black:BAR.black.n};
+  for (let p=1;p<=24;p++){
+    const s = POINTS[p];
+    if (s.c==="w") t.white += s.n;
+    if (s.c==="b") t.black += s.n;
+  }
+  return t;
+}
+function renderQueue(){
+  const q = document.getElementById("queue");
+  q.textContent = "";
+  for (const id of QUEUE){
+    const s = stackOf(id);
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.className = "q-"+s.tier + (checked.has(id)?" done":"") + (selected===id?" current":"");
+    b.textContent = (s.tier==="priority" ? "! " : "? ") + s.label.replace("Point ","Pt ");
+    b.setAttribute("aria-label", s.label + ", " + tierWords(s.tier) +
+      (checked.has(id) ? ", checked" : ""));
+    b.addEventListener("click",()=>select(id));
+    li.appendChild(b); q.appendChild(li);
+  }
+  const pri = QUEUE.filter(id=>stackOf(id).tier==="priority");
+  const priDone = pri.filter(id=>checked.has(id)).length;
+  const done = QUEUE.filter(id=>checked.has(id)).length;
+  const pt = document.getElementById("progress-text");
+  if (done===QUEUE.length){
+    pt.textContent = "Flagged queue done. Now glance at the unflagged stacks before confirming. No flag is not a guarantee.";
+  } else {
+    pt.textContent = "Priority " + priDone + " of " + pri.length +
+      " checked. Flagged queue " + done + " of " + QUEUE.length + ".";
+  }
+  document.getElementById("progress-fill").style.width =
+    Math.round(100*done/QUEUE.length) + "%";
+}
+function renderEditor(){
+  const s = stackOf(selected);
+  const ed = document.getElementById("editor");
+  const isBar = selected.startsWith("bar-");
+  ed.innerHTML = "";
+  const h = document.createElement("h2"); h.textContent = s.label; ed.appendChild(h);
+  const tl = document.createElement("p");
+  tl.className = "tier-label " + (checked.has(selected) ? "checked" : s.tier);
+  tl.textContent = checked.has(selected) ? "You checked this stack." :
+    s.tier==="priority" ? "! Priority check: the reader was least sure here. Compare against the photo." :
+    s.tier==="needs" ? "? Needs check: worth a look against the photo." :
+    "No flag: the reader was comparatively confident, but that is not verified. A quick glance still counts.";
+  ed.appendChild(tl);
+  const row = document.createElement("div"); row.className = "row";
+  const stepper = document.createElement("span"); stepper.className = "stepper";
+  const minus = document.createElement("button");
+  minus.className="action"; minus.textContent="\u2212";
+  minus.setAttribute("aria-label","One fewer checker");
+  minus.addEventListener("click",()=>setCount(s.n-1));
+  const count = document.createElement("span");
+  count.className="count"; count.textContent=String(s.n);
+  count.setAttribute("aria-label","Checker count");
+  const plus = document.createElement("button");
+  plus.className="action"; plus.textContent="+";
+  plus.setAttribute("aria-label","One more checker");
+  plus.addEventListener("click",()=>setCount(s.n+1));
+  stepper.append(minus,count,plus); row.appendChild(stepper);
+  if (!isBar){
+    for (const [c,name] of [["w","White"],["b","Black"]]){
+      const b = document.createElement("button");
+      b.className="action"; b.textContent=name;
+      b.setAttribute("aria-pressed", String(s.c===c));
+      b.addEventListener("click",()=>setColor(c));
+      row.appendChild(b);
+    }
+  }
+  ed.appendChild(row);
+  const row2 = document.createElement("div"); row2.className="row";
+  const ok = document.createElement("button");
+  ok.className="action grow";
+  ok.textContent = checked.has(selected) ? "Checked. Next flagged" : "Looks right, mark checked";
+  ok.addEventListener("click",()=>{
+    checked.add(selected);
+    const next = QUEUE.find(id=>!checked.has(id));
+    if (next) selected = next;
+    render();
+  });
+  row2.appendChild(ok); ed.appendChild(row2);
+  if (isBar){
+    const note = document.createElement("p");
+    note.className = "tier-label unflagged";
+    note.textContent = "Always confirm both bar counts. The reader flags the bar on almost every board, right or wrong.";
+    ed.appendChild(note);
+  }
+}
+function setCount(n){
+  n = Math.max(0, Math.min(15, n));
+  if (selected==="bar-white") BAR.white.n = n;
+  else if (selected==="bar-black") BAR.black.n = n;
+  else {
+    const s = POINTS[selected];
+    s.n = n;
+    if (n===0) s.c = null;
+    else if (!s.c) s.c = "w";
+  }
+  document.getElementById("confirm").checked = false;
+  render();
+}
+function setColor(c){
+  const s = POINTS[selected];
+  s.c = c;
+  if (s.n===0) s.n = 1;
+  document.getElementById("confirm").checked = false;
+  render();
+}
+function renderTotals(t){
+  document.getElementById("totals").textContent =
+    "On board and bar: White " + t.white + "/15 \u00B7 Black " + t.black + "/15";
+  const offW = 15-t.white, offB = 15-t.black;
+  const warn = document.getElementById("borne-off");
+  if (offW<0 || offB<0){
+    warn.textContent = "A side has more than 15 checkers. Correct the extra detections before importing.";
+  } else if (offW>0 || offB>0){
+    warn.textContent = "Missing checkers count as borne off: White " + offW +
+      " off, Black " + offB + " off. If that looks wrong, tap a stack to fix it, " +
+      "especially a tall stack the reader may have undercounted, or try a clearer photo.";
+  } else {
+    warn.textContent = "All 15 checkers per side are on the board or bar. None borne off.";
+  }
+  document.getElementById("confirm-text").textContent =
+    "I checked every stack and the bar. White has " + Math.max(offW,0) +
+    " off; Black has " + Math.max(offB,0) + " off.";
+  updateUse(t);
+}
+function updateUse(t){
+  t = t || computeTotals();
+  const valid = t.white<=15 && t.black<=15 && t.white+t.black>0;
+  document.getElementById("use-btn").disabled =
+    !(valid && document.getElementById("confirm").checked && roll);
+}
+function select(id){ selected = id; render(); }
+// Tabs
+const tabBoard = document.getElementById("tab-board");
+const tabPhoto = document.getElementById("tab-photo");
+function setTab(photo){
+  tabBoard.setAttribute("aria-selected", String(!photo));
+  tabPhoto.setAttribute("aria-selected", String(photo));
+  document.getElementById("boardbox").classList.toggle("photo-mode", photo);
+}
+tabBoard.addEventListener("click",()=>setTab(false));
+tabPhoto.addEventListener("click",()=>setTab(true));
+document.getElementById("next-btn").addEventListener("click",()=>{
+  const idx = QUEUE.indexOf(selected);
+  const ordered = QUEUE.slice(idx+1).concat(QUEUE.slice(0,idx+1));
+  const next = ordered.find(id=>!checked.has(id)) || ordered[0];
+  if (next) select(next);
+});
+for (const side of ["white","black"]){
+  document.getElementById("roll-"+side).addEventListener("click",()=>{
+    roll = side;
+    document.getElementById("roll-white").setAttribute("aria-pressed", String(roll==="white"));
+    document.getElementById("roll-black").setAttribute("aria-pressed", String(roll==="black"));
+    updateUse();
+  });
+}
+document.getElementById("confirm").addEventListener("change",()=>updateUse());
+document.getElementById("use-btn").addEventListener("click",()=>{
+  const toast = document.getElementById("toast");
+  toast.style.display = "block";
+  toast.textContent = "Prototype only: nothing was imported. In the app this hands the corrected position to the editor, with dice, cube, and match settings still to check there.";
+});
+render();
+
+// Iter9 additions: decline scenario toggle and data inspector.
+const TIER_PROB = {priority:0.31, needs:0.62, unflagged:0.88};
+function updateInspector(){
+  const st = stackOf(selected);
+  const rank = QUEUE.indexOf(selected);
+  const entry = {target: selected.startsWith("bar-") ? selected : Number(selected),
+    tier: st.tier==="priority" ? "priority-check" : st.tier==="needs" ? "needs-check" : "none",
+    queueRank: rank>=0 ? rank : null,
+    readerChosenProb_synthetic_example: TIER_PROB[st.tier],
+    checkedByYou: checked.has(selected)};
+  document.getElementById("inspector").textContent =
+    "reviewRequired: true (always)\n" + JSON.stringify(entry,null,2);
+}
+const _render = render;
+render = function(){ _render(); updateInspector(); };
+document.getElementById("scen-declined").addEventListener("click",()=>{
+  document.getElementById("decline-note").hidden=false;
+  document.getElementById("scen-declined").setAttribute("aria-pressed","true");
+  document.getElementById("scen-typical").setAttribute("aria-pressed","false");
+  document.getElementById("confirm").checked=false; render();
+});
+document.getElementById("scen-typical").addEventListener("click",()=>{
+  document.getElementById("decline-note").hidden=true;
+  document.getElementById("scen-typical").setAttribute("aria-pressed","true");
+  document.getElementById("scen-declined").setAttribute("aria-pressed","false");
+});
+updateInspector();
+</script>
+</body>
+</html>

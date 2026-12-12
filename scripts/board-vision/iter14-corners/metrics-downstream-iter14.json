@@ -1,0 +1,230 @@
+{
+ "definition": "embedded-board diagonal sim, reader v13 B1e2a20 plus bar F2e2a275 plus bar DP plus tau 0.55; reader trained on this renderer family, absolute numbers inflated synthetic, auto versus manual gap is the signal; gated route uses accepted quad or manual truth quad on decline, matching product routing",
+ "gate_config": {
+  "family": "quad_score",
+  "T": 25,
+  "M": 20,
+  "rim_condition": "none"
+ },
+ "gate_accepted": "5/16",
+ "all": {
+  "manual_truth": {
+   "n": 16,
+   "exact": "1/16",
+   "per_point": 0.7708,
+   "occupied_accuracy": 0.6701,
+   "empty_accuracy": 0.877,
+   "mean_corrections": 6.12,
+   "decline_rate": 1.0,
+   "confident_wrong": 0
+  },
+  "base_reranker": {
+   "n": 16,
+   "exact": "0/16",
+   "per_point": 0.3359,
+   "occupied_accuracy": 0.1624,
+   "empty_accuracy": 0.5187,
+   "mean_corrections": 17.06,
+   "decline_rate": 1.0,
+   "confident_wrong": 0
+  },
+  "multirot_predicted_err": {
+   "n": 16,
+   "exact": "0/16",
+   "per_point": 0.3776,
+   "occupied_accuracy": 0.1675,
+   "empty_accuracy": 0.5989,
+   "mean_corrections": 16.0,
+   "decline_rate": 1.0,
+   "confident_wrong": 0
+  },
+  "quad_top_ungated": {
+   "n": 16,
+   "exact": "0/16",
+   "per_point": 0.3359,
+   "occupied_accuracy": 0.1523,
+   "empty_accuracy": 0.5294,
+   "mean_corrections": 17.06,
+   "decline_rate": 1.0,
+   "confident_wrong": 0
+  },
+  "gated_route": {
+   "n": 16,
+   "exact": "1/16",
+   "per_point": 0.6797,
+   "occupied_accuracy": 0.5178,
+   "empty_accuracy": 0.8503,
+   "mean_corrections": 8.44,
+   "decline_rate": 1.0,
+   "confident_wrong": 0
+  },
+  "oracle_pool": {
+   "n": 16,
+   "exact": "0/16",
+   "per_point": 0.3828,
+   "occupied_accuracy": 0.1827,
+   "empty_accuracy": 0.5936,
+   "mean_corrections": 15.81,
+   "decline_rate": 1.0,
+   "confident_wrong": 0
+  }
+ },
+ "by_variant": {
+  "diag28": {
+   "manual_truth": {
+    "n": 8,
+    "exact": "1/8",
+    "per_point": 0.7917,
+    "occupied_accuracy": 0.7097,
+    "empty_accuracy": 0.8687,
+    "mean_corrections": 5.5,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   },
+   "base_reranker": {
+    "n": 8,
+    "exact": "0/8",
+    "per_point": 0.2656,
+    "occupied_accuracy": 0.129,
+    "empty_accuracy": 0.3939,
+    "mean_corrections": 18.5,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   },
+   "multirot_predicted_err": {
+    "n": 8,
+    "exact": "0/8",
+    "per_point": 0.4115,
+    "occupied_accuracy": 0.1935,
+    "empty_accuracy": 0.6162,
+    "mean_corrections": 14.75,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   },
+   "quad_top_ungated": {
+    "n": 8,
+    "exact": "0/8",
+    "per_point": 0.3854,
+    "occupied_accuracy": 0.1505,
+    "empty_accuracy": 0.6061,
+    "mean_corrections": 15.88,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   },
+   "gated_route": {
+    "n": 8,
+    "exact": "1/8",
+    "per_point": 0.7396,
+    "occupied_accuracy": 0.6022,
+    "empty_accuracy": 0.8687,
+    "mean_corrections": 7.0,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   },
+   "oracle_pool": {
+    "n": 8,
+    "exact": "0/8",
+    "per_point": 0.4167,
+    "occupied_accuracy": 0.1828,
+    "empty_accuracy": 0.6364,
+    "mean_corrections": 14.75,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   }
+  },
+  "club_persp": {
+   "manual_truth": {
+    "n": 8,
+    "exact": "0/8",
+    "per_point": 0.75,
+    "occupied_accuracy": 0.6346,
+    "empty_accuracy": 0.8864,
+    "mean_corrections": 6.75,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   },
+   "base_reranker": {
+    "n": 8,
+    "exact": "0/8",
+    "per_point": 0.4062,
+    "occupied_accuracy": 0.1923,
+    "empty_accuracy": 0.6591,
+    "mean_corrections": 15.62,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   },
+   "multirot_predicted_err": {
+    "n": 8,
+    "exact": "0/8",
+    "per_point": 0.3438,
+    "occupied_accuracy": 0.1442,
+    "empty_accuracy": 0.5795,
+    "mean_corrections": 17.25,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   },
+   "quad_top_ungated": {
+    "n": 8,
+    "exact": "0/8",
+    "per_point": 0.2865,
+    "occupied_accuracy": 0.1538,
+    "empty_accuracy": 0.4432,
+    "mean_corrections": 18.25,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   },
+   "gated_route": {
+    "n": 8,
+    "exact": "0/8",
+    "per_point": 0.6198,
+    "occupied_accuracy": 0.4423,
+    "empty_accuracy": 0.8295,
+    "mean_corrections": 9.88,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   },
+   "oracle_pool": {
+    "n": 8,
+    "exact": "0/8",
+    "per_point": 0.349,
+    "occupied_accuracy": 0.1827,
+    "empty_accuracy": 0.5455,
+    "mean_corrections": 16.88,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   }
+  }
+ },
+ "gated_accepted_only": {
+  "manual_truth": {
+   "n": 5,
+   "exact": "0/5",
+   "per_point": 0.7,
+   "occupied_accuracy": 0.6176,
+   "empty_accuracy": 0.8077,
+   "mean_corrections": 8.2,
+   "decline_rate": 1.0,
+   "confident_wrong": 0
+  },
+  "gated_route": {
+   "n": 5,
+   "exact": "0/5",
+   "per_point": 0.4083,
+   "occupied_accuracy": 0.1765,
+   "empty_accuracy": 0.7115,
+   "mean_corrections": 15.6,
+   "decline_rate": 1.0,
+   "confident_wrong": 0
+  },
+  "base_reranker": {
+   "n": 5,
+   "exact": "0/5",
+   "per_point": 0.2667,
+   "occupied_accuracy": 0.1176,
+   "empty_accuracy": 0.4615,
+   "mean_corrections": 18.8,
+   "decline_rate": 1.0,
+   "confident_wrong": 0
+  }
+ }
+}
