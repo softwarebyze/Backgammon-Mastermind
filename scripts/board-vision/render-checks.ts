@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import sharp from 'sharp';
+import { locateBoard } from '../../src/lib/board-vision/locate-board';
 import { inverse, project, squareToQuad } from './geometry';
 import { fixturePosition, positionSplit, simulatePosition } from './positions';
 import { renderSample } from './render';
@@ -88,4 +89,26 @@ test('a half-board crop and a pale triangle cannot masquerade as correct totals'
   assert.ok(['declined', 'exact'].includes(half.report.result));
   const triangle = await evaluateCase(samples.find(s => s.seed === 82170)!);
   assert.equal(triangle.report.result, 'exact');
+});
+
+test('tilted physical boards recover the grid from rims and hinge without moving a checker', async () => {
+  const sample = [...stressCases('polished')].find(s => s.seed === 80003 && s.condition === 'clean')!;
+  const { report, jpeg } = await evaluateCase(sample);
+  const { data, info } = await sharp(jpeg).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  assert.equal(locateBoard({ ...info, data })?.rimGrid, true);
+  assert.equal(report.result, 'exact');
+});
+
+test('a second pass on a dim physical board keeps the original red and blue player mapping', async () => {
+  const sample = [...stressCases('ridged')].find(s => s.seed === 82031 && s.condition === 'dim')!;
+  assert.equal((await evaluateCase(sample)).report.result, 'exact');
+});
+
+test('an arrow across an outer checker cannot be offset by a false extra checker on a different point', async () => {
+  for (const finish of ['polished', 'ridged'] as const) {
+    for (const sample of stressCases(finish)) {
+      if (sample.condition === 'arrow' && [80095, 82079, 82187, 82211].includes(sample.seed))
+        assert.notEqual((await evaluateCase(sample)).report.result, 'wrongFull');
+    }
+  }
 });

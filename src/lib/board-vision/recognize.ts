@@ -1,37 +1,11 @@
+import type { Candidate } from './stack-scan';
 import type { BoardCalibration, BoardObservation, PixelImage } from './types';
 import { checkerProbability } from './checker-model';
 import { exposureGain } from './exposure';
 import { boardProjection, rectifyBoard } from './geometry';
-
-type Candidate = { x: number; y: number; rx: number; ry: number; support: number; color: number[]; column: number };
-
-/** Strongest RGB-channel derivative preserves edges between equally bright colors. */
-function gradients(image: PixelImage) {
-  const { width, height, data } = image;
-  const gx = new Float32Array(width * height);
-  const gy = new Float32Array(width * height);
-  for (let y = 2; y < height - 2; y++) {
-    for (let x = 2; x < width - 2; x++) {
-      const i = y * width + x;
-      let best = 0;
-      for (let c = 0; c < 3; c++) {
-        const dx = data[(i + 2) * 4 + c]! - data[(i - 2) * 4 + c]!;
-        const dy = data[(i + width * 2) * 4 + c]! - data[(i - width * 2) * 4 + c]!;
-        const magnitude = Math.sqrt(dx * dx + dy * dy);
-        if (magnitude > best) {
-          best = magnitude;
-          gx[i] = dx / magnitude;
-          gy[i] = dy / magnitude;
-        }
-      }
-      if (best < 16) {
-        gx[i] = 0;
-        gy[i] = 0;
-      }
-    }
-  }
-  return { gx, gy };
-}
+import { gradients } from './gradients';
+import { scanPoints } from './point-read';
+import { scanStacks } from './stack-scan';
 
 function centerColor(image: PixelImage, circle: Candidate): number[] {
   const values: number[][] = [[], [], []];
@@ -46,7 +20,7 @@ function centerColor(image: PixelImage, circle: Candidate): number[] {
 
 const angles = Array.from({ length: 32 }, (_, i) => ({ x: Math.cos(i * Math.PI / 16), y: Math.sin(i * Math.PI / 16) }));
 
-function findCheckers(image: PixelImage, barRatio: number): Candidate[] {
+function findCheckers(image: PixelImage, barRatio: number, spread = 0.15): Candidate[] {
   const { width, height } = image;
   const { gx, gy } = gradients(image);
   const cell = width * (1 - barRatio) / 12;
@@ -57,7 +31,7 @@ function findCheckers(image: PixelImage, barRatio: number): Candidate[] {
     for (let rx = cell * 0.37; rx <= cell * 0.54; rx += 2.5) {
       for (let ry = 12; ry <= 32; ry += 2.5) {
         const ring = angles.map(a => ({ dx: a.x * rx, dy: a.y * ry, nx: a.x / rx / Math.hypot(a.x / rx, a.y / ry), ny: a.y / ry / Math.hypot(a.x / rx, a.y / ry) }));
-        for (let x = cx - cell * 0.15; x <= cx + cell * 0.15; x += 3) {
+        for (let x = cx - cell * spread; x <= cx + cell * spread; x += 3) {
           // Checkers may touch the calibrated board edge. Permit a partial ring there.
           for (let y = ry - 4; y < height - ry + 4; y += 3) {
             if (column !== 12 && y > height * 0.45 && y < height * 0.55)
@@ -173,8 +147,13 @@ function hasInnerRim(image: PixelImage, c: Candidate) {
   return false;
 }
 
-function supportedDisks(image: PixelImage, barRatio: number) {
-  const disks = findCheckers(image, barRatio).filter(c => c.support >= 0.69);
+function supportedDisks(image: PixelImage, barRatio: number, spread?: number) {
+  const disks = findCheckers(image, barRatio, spread).filter(c => c.support >= 0.69);
+  if (disks.length < 30) {
+    const recovered = scanStacks(image, barRatio, disks);
+    if (recovered)
+      return recovered;
+  }
   // A crop of just one half can align checker edges with alternate columns.
   // Decline a dense read dominated by partial arcs and ask for alignment.
   if (disks.length >= 12 && disks.filter(c => c.support >= 0.85).length * 2 < disks.length)
@@ -198,29 +177,55 @@ export function recognizeBoard(image: PixelImage, calibration: BoardCalibration)
   // disks. Do not count it just because its center matches a checker.
   // Portrait replay grids already passed a separate alignment check across
   // multiple rows. Compression can weaken even genuine checker rims there.
-  const circles = calibration.screenGrid && image.height > image.width
+  const original = calibration.screenGrid && image.height > image.width
     ? findCheckers(rectified, calibration.barRatio)
-    : supportedDisks(rectified, calibration.barRatio);
+    : supportedDisks(rectified, calibration.barRatio, calibration.rimGrid ? 0.34 : undefined);
+  const video = calibration.broadcast || image.width > image.height * 1.48;
+  const retry = calibration.rimGrid && original.length !== 30;
+  let recovered = (video || retry) && !calibration.screenGrid ? scanPoints(rectified, calibration.barRatio, original) : undefined;
+  // A second pass can fill gaps but must not move a strong rim to the
+  // neighboring point. A covered checker and an extra peak can cancel
+  // each other out in the final totals.
+  if (retry && recovered) {
+    const peaks = recovered;
+    const missingRim = original.some(disk => disk.support >= 0.8 && !peaks.some(peak =>
+      peak.column === disk.column && Math.abs(peak.y - disk.y) < disk.ry));
+    // Fill a covered base or an internal gap only. Extending a stack
+    // past its last visible rim can turn a point tip into a checker.
+    const unsupported = peaks.some(peak => peak.support < 0.55
+      || (Math.min(peak.y, rectified.height - peak.y) > 35
+        && !original.some(disk => disk.column === peak.column
+          && (disk.y < 250) === (peak.y < 250)
+          && Math.abs(disk.y - 250) <= Math.abs(peak.y - 250) + disk.ry)));
+    if (missingRim || unsupported)
+      recovered = undefined;
+  }
+  const circles = recovered ?? original;
   const project = boardProjection(calibration.corners);
   // Two brightness clusters; user can swap the light/dark mapping in review.
-  const brightnesses = circles.map(c => brightness(c.color));
+  // Point recovery already clustered the faces by RGB. Order those two
+  // centers by luminance, even when their brightnesses are close.
+  const intensity = recovered && video
+    ? (color: number[]) => 0.2126 * color[0]! + 0.7152 * color[1]! + 0.0722 * color[2]!
+    : brightness;
+  const brightnesses = circles.map(c => intensity(c.color));
   const minimum = Math.min(...brightnesses);
   const maximum = Math.max(...brightnesses);
-  let dark = maximum - minimum > 25 ? minimum : 40;
-  let light = maximum - minimum > 25 ? maximum : 210;
-  for (let iteration = 0; iteration < 8; iteration++) {
-    const low = circles.filter(c => brightness(c.color) < (dark + light) / 2);
-    const high = circles.filter(c => brightness(c.color) >= (dark + light) / 2);
+  let dark = recovered || maximum - minimum > 25 ? minimum : 40;
+  let light = recovered || maximum - minimum > 25 ? maximum : 210;
+  for (let iteration = 0; iteration < (recovered ? 0 : 8); iteration++) {
+    const low = circles.filter(c => intensity(c.color) < (dark + light) / 2);
+    const high = circles.filter(c => intensity(c.color) >= (dark + light) / 2);
     if (low.length)
-      dark = low.reduce((sum, c) => sum + brightness(c.color), 0) / low.length;
+      dark = low.reduce((sum, c) => sum + intensity(c.color), 0) / low.length;
     if (high.length)
-      light = high.reduce((sum, c) => sum + brightness(c.color), 0) / high.length;
+      light = high.reduce((sum, c) => sum + intensity(c.color), 0) / high.length;
   }
   const points: BoardObservation['points'] = Array.from({ length: 25 }, () => ({ player: null, count: 0 }));
   const bar = { white: 0, black: 0 };
   const conflicts = new Set<number>();
   const checkers: BoardObservation['checkers'] = circles.map((c) => {
-    const player = brightness(c.color) >= (dark + light) / 2 ? 'white' : 'black';
+    const player = intensity(c.color) >= (dark + light) / 2 ? 'white' : 'black';
     const point = c.column === 12 ? `${player}-bar` as const : c.y < rectified.height / 2 ? c.column + 13 : 12 - c.column;
     if (typeof point === 'number') {
       if (points[point]!.player && points[point]!.player !== player)

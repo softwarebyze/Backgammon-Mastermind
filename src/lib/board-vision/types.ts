@@ -4,7 +4,7 @@ import type { BoardPoint, Player } from '@/lib/game/types';
 export type ImagePoint = { x: number; y: number };
 export type BoardCorners = [ImagePoint, ImagePoint, ImagePoint, ImagePoint];
 export type PixelImage = { width: number; height: number; data: Uint8Array | Uint8ClampedArray };
-export type BoardCalibration = { corners: BoardCorners; barRatio: number; screenGrid?: boolean };
+export type BoardCalibration = { corners: BoardCorners; barRatio: number; screenGrid?: boolean; broadcast?: boolean; rimGrid?: boolean };
 type CheckerDetection = {
   center: ImagePoint;
   radiusX: number;

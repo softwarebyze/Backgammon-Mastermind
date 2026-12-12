@@ -111,6 +111,25 @@ tags:
 - hideKeyboard
 - assertNotVisible:
     id: photo-missing
+# Also verify a dark stack before returning to the photo.
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: point-12
+      START_Y: '25%'
+      END_Y: '80%'
+- tapOn:
+    id: point-12
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-point-count
+      START_Y: '80%'
+      END_Y: '25%'
+- assertVisible:
+    id: photo-point-count
+    text: '4'
+- takeScreenshot: photo-import-dark-stack
 # Keep manual alignment and re-reading available after automatic detection.
 - runFlow:
     file: ../utils/position-scroll.yaml
@@ -163,6 +182,16 @@ tags:
 - runFlow:
     file: ../utils/position-scroll.yaml
     env:
+      TARGET_ID: photo-totals
+      START_Y: '80%'
+      END_Y: '25%'
+- assertVisible:
+    id: photo-totals
+    text: 'On board and bar: White 15/15 · Black 15/15'
+- takeScreenshot: photo-import-rescan
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
       TARGET_ID: photo-turn-white
       START_Y: '80%'
       END_Y: '25%'
@@ -182,6 +211,8 @@ tags:
       TARGET_ID: photo-use-position
       START_Y: '80%'
       END_Y: '25%'
+- assertNotVisible:
+    id: photo-missing
 - takeScreenshot: photo-import-03-reviewed
 - tapOn:
     id: photo-use-position

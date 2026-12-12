@@ -175,3 +175,26 @@ done
 Each finish generates 1,344 rows. To replay a failure, pass the matching
 seed and condition from `stressCases(finish)` to `evaluateCase`. The returned
 JPEG is the exact input for visual inspection. Keep user photos outside git.
+
+## Broadcast stack reader
+
+For wide images and video bands inside phone screenshots, the app samples
+24 strips of the rectified playing surface. A five-layer convolutional
+network predicts candidate checker centers along each strip. The reader
+filters by spacing and face color and assigns one color per stack. Bar
+detections come from the existing geometric reader. Sparse or ambiguous
+palettes fall back to that reader. A large score describes one local peak
+and cannot certify a position. See [frame results](broadcasts.md).
+
+The app evaluates the bundled weights entirely in TypeScript. To retrain,
+run the following in a separate Python 3.12 environment from the repo root.
+
+```sh
+python -m pip install torch==2.15.0 numpy==2.5.5 opencv-python-headless==5.1.0.95
+python scripts/board-vision/train-stack.py
+```
+
+Training generates 32,000 synthetic point strips with seed 979. Each epoch
+overwrites assets/board-vision/stack-model.json. Keep the last of 18 epochs.
+Floating-point results may differ across machines. Rerun the regression
+suite and inspect real positions after changing the weights.

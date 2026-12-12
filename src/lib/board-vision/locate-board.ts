@@ -2,7 +2,10 @@ import type { BoardCalibration, BoardCorners, ImagePoint, PixelImage } from './t
 
 import { exposureGain } from './exposure';
 import { boardProjection } from './geometry';
+import { recognizeBoard } from './recognize';
+import { angledPhoto, refineRimGrid } from './rim-grid';
 import { screenGrid } from './screen-grid';
+import { videoBand } from './video-band';
 
 type Line = { at: number; slope: number; strength: number };
 type Pair = { a: Line; b: Line; strength: number };
@@ -44,14 +47,14 @@ type Edges = ReturnType<typeof sampleEdges>;
 
 // A board rail spans many pixels along a line. Saturating contrast lets long,
 // low-contrast rails compete with short high-contrast text and checker rims.
-function railPairs(edges: Edges, vertical: boolean) {
+function railPairs(edges: Edges, vertical: boolean, limit: number) {
   const axis = vertical ? edges.width : edges.height;
   const span = vertical ? edges.height : edges.width;
   const values = vertical ? edges.horizontal : edges.vertical;
   const candidates: Line[] = [];
   for (let at = 1; at < axis - 1; at++) {
     let best = { at, slope: 0, strength: 0 };
-    for (let tilt = -12; tilt <= 12; tilt++) {
+    for (let tilt = -limit; tilt <= limit; tilt++) {
       const slope = tilt * 0.025;
       let sum = 0;
       for (let t = 1; t < span - 1; t += 2) {
@@ -203,6 +206,31 @@ function refineBar(edges: Edges, candidate: Match) {
 export function locateBoard(image: PixelImage, suggestCrop?: (crop: BoardCalibration) => void): BoardCalibration | undefined {
   if (image.width < 48 || image.height < 48 || image.data.length !== image.width * image.height * 4)
     return;
+  const band = videoBand(image);
+  if (band) {
+    const fit = locateBoard(band.frame);
+    if (fit && fit.corners[1].x - fit.corners[0].x >= (fit.corners[3].y - fit.corners[0].y) * 0.85) {
+      const corners = fit.corners.map(p => ({ x: p.x, y: p.y + band.top })) as BoardCorners;
+      return { ...fit, corners, broadcast: true };
+    }
+  }
+  const crop = locateRails(image, 12, suggestCrop);
+  if (!crop || crop.screenGrid || crop.rimGrid || image.width > image.height * 1.48)
+    return crop;
+  // Rotation plus perspective can push a side rail beyond the ordinary
+  // slope search. Keep the first fit unless the wider search is verified
+  // by the hinge, both rows of checker rims and the checker reader.
+  const [a, b, c, d] = crop.corners;
+  const steep = Math.max(Math.abs(a.x - d.x) / (d.y - a.y), Math.abs(b.x - c.x) / (c.y - b.y));
+  if (steep >= 0.27 || Math.abs(a.y - b.y) > 0.075 * (b.x - a.x) || Math.abs(c.y - d.y) > 0.075 * (c.x - d.x)) {
+    const wide = locateRails(image, 18);
+    if (wide?.rimGrid && (crop.barRatio < 0.02 || !completeRead(image, crop)))
+      return wide;
+  }
+  return crop;
+}
+
+function locateRails(image: PixelImage, limit: number, suggestCrop?: (crop: BoardCalibration) => void): BoardCalibration | undefined {
   const edges = sampleEdges(image);
   if (Math.min(edges.width, edges.height) < 24)
     return;
@@ -213,8 +241,8 @@ export function locateBoard(image: PixelImage, suggestCrop?: (crop: BoardCalibra
     if (grid)
       return grid;
   }
-  const rows = railPairs(edges, false);
-  const columns = railPairs(edges, true);
+  const rows = railPairs(edges, false, limit);
+  const columns = railPairs(edges, true, limit);
   const shortlist: Match[] = [];
   for (const row of rows) {
     for (const col of columns) {
@@ -292,7 +320,7 @@ export function locateBoard(image: PixelImage, suggestCrop?: (crop: BoardCalibra
     boardProjection(corners);
     const crop = { corners, barRatio: refineBar(edges, winner) };
     if (confidence >= 28)
-      return crop;
+      return refinePhoto(image, crop);
     // A tentative outline can save manual work but never triggers a read.
     suggestCrop?.(crop);
   }
@@ -324,5 +352,21 @@ export function refineDrawnBox(image: PixelImage, box: BoardCorners): BoardCalib
     return;
   const corners = fit.corners.map(p => ({ x: p.x + left, y: p.y + top })) as BoardCorners;
   if (corners.every((p, i) => Math.abs(p.x - box[i]!.x) < dx * 0.2 && Math.abs(p.y - box[i]!.y) < dy * 0.2))
-    return { corners, barRatio: fit.barRatio };
+    return { ...fit, corners };
+}
+
+function completeRead(image: PixelImage, fit: BoardCalibration) {
+  const read = recognizeBoard(image, fit);
+  return !read.conflicts?.length && read.checkers.length === 30 && read.checkers.filter(c => c.player === 'white').length === 15;
+}
+
+function refinePhoto(image: PixelImage, crop: BoardCalibration) {
+  if (!angledPhoto(image, crop))
+    return crop;
+  const improved = refineRimGrid(image, crop);
+  if (!improved)
+    return crop;
+  // A missing bar can shift an entire quadrant while preserving totals.
+  // Otherwise keep a complete read and never add disks to fill a quota.
+  return (crop.barRatio < 0.02 || !completeRead(image, crop)) && completeRead(image, improved) ? improved : crop;
 }
