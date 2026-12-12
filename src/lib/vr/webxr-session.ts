@@ -29,8 +29,11 @@ const BAR: Rgb = [0.22, 0.13, 0.08];
  */
 export function buildBoardVertices(): Float32Array {
   const vertices: number[] = [];
+  // Layers sit a centimetre apart toward the viewer. Coplanar quads with
+  // depth testing on would hide every layer behind the first one drawn.
+  let layerZOffset = 0;
   const push = (x: number, y: number, color: Rgb) => {
-    vertices.push(x, y, BOARD_Z, color[0], color[1], color[2]);
+    vertices.push(x, y, BOARD_Z + layerZOffset, color[0], color[1], color[2]);
   };
   const quad = (rect: {
     x0: number;
@@ -38,8 +41,10 @@ export function buildBoardVertices(): Float32Array {
     x1: number;
     y1: number;
     color: Rgb;
+    zOffset?: number;
   }) => {
-    const { x0, y0, x1, y1, color } = rect;
+    const { x0, y0, x1, y1, color, zOffset } = rect;
+    layerZOffset = zOffset ?? 0;
     push(x0, y0, color);
     push(x1, y0, color);
     push(x1, y1, color);
@@ -61,8 +66,9 @@ export function buildBoardVertices(): Float32Array {
     x1: right - inset,
     y1: top - inset,
     color: FELT,
+    zOffset: 0.01,
   });
-  quad({ x0: -0.035, y0: bottom + inset, x1: 0.035, y1: top - inset, color: BAR });
+  quad({ x0: -0.035, y0: bottom + inset, x1: 0.035, y1: top - inset, color: BAR, zOffset: 0.02 });
 
   const innerLeft = left + inset;
   const innerRight = right - inset;
@@ -70,6 +76,7 @@ export function buildBoardVertices(): Float32Array {
   const pointWidth = innerWidth / 12;
   const pointHeight = (BOARD_HALF_HEIGHT - inset) * 0.82;
 
+  layerZOffset = 0.02;
   for (let index = 0; index < 12; index++) {
     const x0 = innerLeft + index * pointWidth;
     const x1 = x0 + pointWidth;
