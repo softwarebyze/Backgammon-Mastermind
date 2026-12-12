@@ -26,6 +26,14 @@ tags:
 - assertVisible:
     id: position-match-length
     text: 'Match to: 5'
+# The upper arrow can be visible while the lower half is below the reader row
+# and outside the viewport. Bring the whole stepper into view before editing.
+- runFlow:
+    file: position-scroll.yaml
+    env:
+      TARGET_ID: position-score-white-lower
+      START_Y: '80%'
+      END_Y: '25%'
 - repeat:
     times: 3
     commands:
