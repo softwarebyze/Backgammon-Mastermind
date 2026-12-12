@@ -1,0 +1,475 @@
+{
+ "note": "Iteration 11 worker 2 summary. Expanded94 partly development-set. Pristine/unseen/additions never evaluated by this worker. Mandatory review, decline 0.6.",
+ "recommendation": "provisional adopt frozen v10 plus bar DP gamma2 plus C_dy, pending coordinator honest cells; reject trained bar heads for now",
+ "candidate_config": {
+  "bar_crop_context": {
+   "aggregation": "average raw signed q over both bar crops and all three shifts, then temperature 1.12",
+   "approx_pixel_shifts": [
+    -8,
+    0,
+    8
+   ],
+   "edge_handling": "edge replication on the 28x12 feature grid",
+   "feature_grid_row_shifts_cells": [
+    -2,
+    0,
+    2
+   ],
+   "name": "C_dy"
+  },
+  "candidate_name": "v10 plus bar DP gamma 2.0 plus C_dy vertical shift averaging",
+  "caveat": "Pre-registered variant and Pareto-positive on selection plus fresh-seed synthetic, but below the pre-registered synthetic gain threshold (2 points recall or 1.5 points signed). Expanded94 is partly development-set. Pristine, unseen, and additions were not evaluated by this worker.",
+  "decline_threshold": 0.6,
+  "decode": {
+   "bar_cap": 8,
+   "bar_flat": 0.0,
+   "bar_off_gamma": 0.0,
+   "bar_pair_gamma": 2.0,
+   "bar_per": 0.0,
+   "bar_single_obs": true,
+   "bar_temp": 1.0,
+   "both_bar_gamma": 0.0,
+   "slack_mu": 0.0,
+   "slack_quad": 0.0
+  },
+  "mandatory_review": true,
+  "model": "model_v10.npz unchanged, point and bar weights frozen",
+  "recommendation": "provisional adopt, coordinator honest-cell check required",
+  "rejected_trained_heads": "T1/T2 bar retrains and post-hoc interp35 are not recommended for adoption now; synthetic empty FP returns despite large expanded94 development-set gains. See RESULTS-bar-iter11.md.",
+  "temperature": 1.12
+ },
+ "baseline_reproduction_checks": {
+  "auto_exact_11_94": true,
+  "auto_bar_nonzero_9_19": true,
+  "auto_bar_fp_1": true,
+  "manual_exact_11_94": true,
+  "manual_bar_nonzero_8_19": true,
+  "manual_bar_fp_0": true,
+  "decline_100_both": true,
+  "confident_wrong_0_both": true
+ },
+ "selection_synthetic_seed0": 1110900,
+ "confirm_synthetic_seed0": 1111900,
+ "decode_grid_summary": {
+  "gamma0": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.292021577723918
+  },
+  "gamma0.5": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.292021577723918
+  },
+  "gamma1.0": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.292021577723918
+  },
+  "gamma1.5": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.292021577723918
+  },
+  "gamma2.0": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.292021577723918
+  },
+  "gamma3.0": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.292021577723918
+  },
+  "flat-0.6": {
+   "ok": false,
+   "reasons": [
+    "synthetic empty FP rate up over 0.5 points",
+    "expanded94 auto FP up over 1",
+    "expanded94 auto macro bar strip down",
+    "expanded94 manual FP up over 1",
+    "expanded94 manual exact down"
+   ],
+   "score": 1.2707938768873588
+  },
+  "flat-0.4": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points",
+    "expanded94 auto FP up over 1",
+    "expanded94 auto macro bar strip down",
+    "expanded94 manual FP up over 1"
+   ],
+   "score": 1.2811489189769636
+  },
+  "flat-0.25": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points",
+    "expanded94 auto macro bar strip down"
+   ],
+   "score": 1.2849561780415126
+  },
+  "flat-0.15": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points"
+   ],
+   "score": 1.2899289533671425
+  },
+  "flat0.15": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.3008982907356468
+  },
+  "temp0.7": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.2910829708762201
+  },
+  "temp0.85": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.291608354583422
+  },
+  "temp1.15": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.2878979597752571
+  },
+  "temp1.3": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.2902651380515262
+  },
+  "per-0.2": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points",
+    "expanded94 manual FP up over 1"
+   ],
+   "score": 1.2879971630305496
+  },
+  "per-0.1": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold",
+    "expanded94 manual FP up over 1"
+   ],
+   "score": 1.2916364225703234
+  },
+  "per0.1": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.2918468953451188
+  },
+  "b1_0.15": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points"
+   ],
+   "score": 1.2895157302266467
+  },
+  "b1_0.3": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points",
+    "expanded94 auto macro bar strip down",
+    "expanded94 manual FP up over 1"
+   ],
+   "score": 1.284825825261074
+  },
+  "combo_flat-0.25_temp0.85": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points"
+   ],
+   "score": 1.2862857212419208
+  },
+  "combo_flat-0.25_gamma1": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points",
+    "expanded94 auto macro bar strip down"
+   ],
+   "score": 1.2849561780415126
+  },
+  "combo_flat-0.15_temp0.85_gamma1.5": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.2962318128861254
+  },
+  "C_dx": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.2965016782000975
+  },
+  "C_dy": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.3061460389851103
+  },
+  "C_cross": {
+   "ok": false,
+   "reasons": [
+    "synthetic recall/signed gain below threshold"
+   ],
+   "score": 1.304717467556539
+  }
+ },
+ "trained_candidates": {
+  "T1e2a50": {
+   "file": "model_bar_T1e2a50.npz",
+   "sha256": "d54182355d4a3d20d42044b5ae4818c8185c29d8eb9467a6630a1a8063106bd6",
+   "point_byte_equal_v10": true,
+   "loss": {
+    "bar_nonzero": 2.0,
+    "bar_empty": 1.0
+   },
+   "epoch": 2,
+   "alpha_toward_trained": 0.5,
+   "bar_diff_total_l2": 1.2787511074586397,
+   "selection_score": 1.286361006978809,
+   "guardrails_ok": false,
+   "guardrail_reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points",
+    "synthetic corrections worse over 0.02"
+   ]
+  },
+  "T1e2a100": {
+   "file": "model_bar_T1e2a100.npz",
+   "sha256": "2163920c874de19ba039a2bf7f6b01f76337147c9ee6020275d3faf75d6219ab",
+   "point_byte_equal_v10": true,
+   "loss": {
+    "bar_nonzero": 2.0,
+    "bar_empty": 1.0
+   },
+   "epoch": 2,
+   "alpha_toward_trained": 1.0,
+   "bar_diff_total_l2": 2.5575022153902673,
+   "selection_score": 1.2510727784018645,
+   "guardrails_ok": false,
+   "guardrail_reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points",
+    "synthetic exact down over 0.5 points",
+    "synthetic corrections worse over 0.02"
+   ]
+  },
+  "T1e4a50": {
+   "file": "model_bar_T1e4a50.npz",
+   "sha256": "2e81bab76d25fb91ae05a8772cd0c4622554a9696232ea8064c33b375843fa68",
+   "point_byte_equal_v10": true,
+   "loss": {
+    "bar_nonzero": 2.0,
+    "bar_empty": 1.0
+   },
+   "epoch": 4,
+   "alpha_toward_trained": 0.5,
+   "bar_diff_total_l2": 1.6858352464504203,
+   "selection_score": 1.3004341481641777,
+   "guardrails_ok": false,
+   "guardrail_reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points"
+   ]
+  },
+  "T1e4a75": {
+   "file": "model_bar_T1e4a75.npz",
+   "sha256": "b9b3359da3fb1a6a529566cc9fe7e20f8d1c71e0a99bba9cb0b9428b74988c66",
+   "point_byte_equal_v10": true,
+   "loss": {
+    "bar_nonzero": 2.0,
+    "bar_empty": 1.0
+   },
+   "epoch": 4,
+   "alpha_toward_trained": 0.75,
+   "bar_diff_total_l2": 2.5287528643029256,
+   "selection_score": 1.2881169056582558,
+   "guardrails_ok": false,
+   "guardrail_reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points",
+    "synthetic corrections worse over 0.02"
+   ]
+  },
+  "T1e4a100": {
+   "file": "model_bar_T1e4a100.npz",
+   "sha256": "6a2af9c56235f3265068f6ba598df3b84e22ae127c231dbae1ab1e3cf9fb9581",
+   "point_byte_equal_v10": true,
+   "loss": {
+    "bar_nonzero": 2.0,
+    "bar_empty": 1.0
+   },
+   "epoch": 4,
+   "alpha_toward_trained": 1.0,
+   "bar_diff_total_l2": 3.371670490467634,
+   "selection_score": 1.2549924393584035,
+   "guardrails_ok": false,
+   "guardrail_reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points",
+    "synthetic exact down over 0.5 points",
+    "synthetic corrections worse over 0.02"
+   ]
+  },
+  "T2e2a100": {
+   "file": "model_bar_T2e2a100.npz",
+   "sha256": "148187ec0469e4cc319290e8f2f80e021c005e3ca49b2550559fed741ff4ab09",
+   "point_byte_equal_v10": true,
+   "loss": {
+    "bar_nonzero": 3.0,
+    "bar_empty": 1.2
+   },
+   "epoch": 2,
+   "alpha_toward_trained": 1.0,
+   "bar_diff_total_l2": 2.542199613902565,
+   "selection_score": 1.2422360033987085,
+   "guardrails_ok": false,
+   "guardrail_reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points",
+    "synthetic exact down over 0.5 points",
+    "synthetic corrections worse over 0.02"
+   ]
+  },
+  "T2e4a50": {
+   "file": "model_bar_T2e4a50.npz",
+   "sha256": "4bf998d7c2d0fe44eb0fd12f4c62e7c711ef90b403944252165deed759e14e5c",
+   "point_byte_equal_v10": true,
+   "loss": {
+    "bar_nonzero": 3.0,
+    "bar_empty": 1.2
+   },
+   "epoch": 4,
+   "alpha_toward_trained": 0.5,
+   "bar_diff_total_l2": 1.680890360501902,
+   "selection_score": 1.3015434648052266,
+   "guardrails_ok": false,
+   "guardrail_reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points"
+   ]
+  },
+  "T2e4a100": {
+   "file": "model_bar_T2e4a100.npz",
+   "sha256": "7c779982bdaf0828e6eb9cc4ac6f5770fd4ee34561778e769bf65d137c833842",
+   "point_byte_equal_v10": true,
+   "loss": {
+    "bar_nonzero": 3.0,
+    "bar_empty": 1.2
+   },
+   "epoch": 4,
+   "alpha_toward_trained": 1.0,
+   "bar_diff_total_l2": 3.3617807029668554,
+   "selection_score": 1.239852804836265,
+   "guardrails_ok": false,
+   "guardrail_reasons": [
+    "synthetic recall/signed gain below threshold",
+    "synthetic empty FP rate up over 0.5 points",
+    "synthetic exact down over 0.5 points",
+    "synthetic corrections worse over 0.02",
+    "expanded94 manual FP up over 1"
+   ]
+  }
+ },
+ "confirm_candidates": {
+  "frozen_C_dy": {
+   "confirmation": {
+    "nonzero_recall_at_least_baseline": true,
+    "empty_fp_at_most_baseline_plus5": true,
+    "signed_at_least_baseline": true,
+    "exact_at_least_baseline_minus7": true,
+    "all": true
+   },
+   "selection_score_fresh_plus_expanded_dev": 1.3075728209777846
+  },
+  "T2e4a50_C_cross": {
+   "confirmation": {
+    "nonzero_recall_at_least_baseline": true,
+    "empty_fp_at_most_baseline_plus5": false,
+    "signed_at_least_baseline": true,
+    "exact_at_least_baseline_minus7": true,
+    "all": false
+   },
+   "selection_score_fresh_plus_expanded_dev": 1.3127493947701776
+  },
+  "interp0.35_C_cross_POSTHOC": {
+   "confirmation": {
+    "nonzero_recall_at_least_baseline": true,
+    "empty_fp_at_most_baseline_plus5": true,
+    "signed_at_least_baseline": true,
+    "exact_at_least_baseline_minus7": true,
+    "all": true
+   },
+   "selection_score_fresh_plus_expanded_dev": 1.3025009290697345
+  },
+  "interp0.5_C_dy_POSTHOC": {
+   "confirmation": {
+    "nonzero_recall_at_least_baseline": true,
+    "empty_fp_at_most_baseline_plus5": false,
+    "signed_at_least_baseline": true,
+    "exact_at_least_baseline_minus7": true,
+    "all": false
+   },
+   "selection_score_fresh_plus_expanded_dev": 1.3084060582274868
+  }
+ },
+ "files": [
+  "PREREGISTRATION.md",
+  "RESULTS-bar-iter11.md",
+  "candidate-config.json",
+  "bar_common.py",
+  "baseline.py",
+  "decode_grid.py",
+  "train_bar.py",
+  "finalize.py",
+  "posthoc_alpha.py",
+  "confirm_fresh.py",
+  "metrics-baseline.json",
+  "metrics-decode-grid.json",
+  "metrics-train-bar.json",
+  "metrics-final-cross.json",
+  "metrics-posthoc-alpha.json",
+  "metrics-confirm-fresh.json"
+ ]
+}
