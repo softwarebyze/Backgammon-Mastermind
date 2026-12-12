@@ -40,7 +40,7 @@ tags:
     id: photo-demo
 - extendedWaitUntil:
     visible:
-      id: photo-preview
+      id: photo-review
     timeout: 30000
 # Recognition starts when the image opens, without corner taps or a Read action.
 - runFlow:
@@ -50,6 +50,12 @@ tags:
       START_Y: '80%'
       END_Y: '25%'
 - takeScreenshot: photo-import-02-reconstructed
+- tapOn:
+    id: photo-original
+- assertVisible:
+    id: photo-source
+- tapOn:
+    id: photo-board
 - runFlow:
     file: ../utils/position-scroll.yaml
     env:
@@ -69,6 +75,19 @@ tags:
       END_Y: '25%'
 - tapOn:
     id: photo-recalibrate
+- assertVisible:
+    id: photo-preview
+- tapOn:
+    id: photo-draw
+- swipe:
+    start: 24%, 42%
+    end: 76%, 57%
+    duration: 800
+- takeScreenshot: photo-import-drawn-crop
+- tapOn:
+    id: photo-reset
+- tapOn:
+    id: photo-bar
 - runFlow:
     file: ../utils/position-scroll.yaml
     env:

@@ -28,7 +28,7 @@ beforeEach(() => {
 it.each(['demo', 'library', 'camera'] as const)('reads a %s image without requesting any corner taps', async (source) => {
   const { result } = renderHook(usePhotoImport);
   await act(() => result.current.load(source));
-  expect(locateBoard).toHaveBeenCalledWith(photo.image);
+  expect(locateBoard).toHaveBeenCalledWith(photo.image, expect.any(Function));
   expect(recognizeBoard).toHaveBeenCalledWith(photo.image, calibration);
   expect(result.current.observation).toBe(observation);
   expect(result.current.busy).toBe(false);
@@ -53,16 +53,40 @@ it('surfaces load failures and clears the busy state', async () => {
   expect(result.current.busy).toBe(false);
 });
 
-it('keeps the detected outline when adjusting and changes only the nearest or explicitly selected corner', async () => {
+it('preserves review and edits when cancelling and only replaces them on successful re-read', async () => {
   const { result } = renderHook(usePhotoImport);
   await act(() => result.current.load('library'));
+  const adjusted = { ...calibration, barRatio: 0.12 };
+  const revision = result.current.revision;
   act(() => result.current.recalibrate());
-  expect(result.current.observation).toBeNull();
-  expect(result.current.calibration).toBe(calibration);
-  act(() => result.current.moveCorner({ x: 93, y: 9 }, null));
-  act(() => result.current.moveCorner({ x: 48, y: 92 }, 2));
+  act(() => result.current.adjust(adjusted));
+  expect(result.current.editing).toBe(true);
+  jest.mocked(recognizeBoard).mockReturnValueOnce({ ...observation, checkers: [] });
   await act(() => result.current.recognize());
-  expect(recognizeBoard).toHaveBeenLastCalledWith(photo.image, { ...calibration, corners: [calibration.corners[0], { x: 93, y: 9 }, { x: 48, y: 92 }, calibration.corners[3]] });
+  expect(result.current.editing).toBe(true);
+  act(() => result.current.cancelAdjustment());
+  expect(result.current.calibration).toBe(calibration);
+  expect(result.current.observation).toBe(observation);
+  expect(result.current.revision).toBe(revision);
+  expect(result.current.editing).toBe(false);
+  act(() => result.current.recalibrate());
+  act(() => result.current.adjust(adjusted));
+  await act(() => result.current.recognize());
+  expect(recognizeBoard).toHaveBeenLastCalledWith(photo.image, adjusted);
+  expect(result.current.revision).toBe(revision + 1);
+  expect(result.current.editing).toBe(false);
+});
+
+it('suggests an uncertain crop without silently accepting it', async () => {
+  jest.mocked(locateBoard).mockImplementation((_, suggest) => {
+    suggest?.(calibration);
+    return undefined;
+  });
+  const { result } = renderHook(usePhotoImport);
+  await act(() => result.current.load('library'));
+  expect(result.current.calibration).toBe(calibration);
+  expect(result.current.editing).toBe(true);
+  expect(recognizeBoard).not.toHaveBeenCalled();
 });
 
 it('allows a full-frame screenshot or adjusted crop when the locator abstains', async () => {

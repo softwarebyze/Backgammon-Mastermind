@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { decode } from 'jpeg-js';
-import { locateBoard } from './locate-board';
+import { locateBoard, refineDrawnBox } from './locate-board';
 import { recognizeBoard } from './recognize';
 
 it('declines empty, malformed and excessively narrow images', () => {
@@ -21,4 +21,23 @@ it('locates the bundled board from pixels and reconstructs the same stacks as th
   expect(result.bar).toEqual(reference.bar);
   expect(result.conflicts).toEqual([]);
   expect(result.reviewRequired).toBe(true);
+}, 30000);
+
+it('recovers a distant board from a rough swipe and maps the fit to the original image', () => {
+  const photo = decode(readFileSync(path.resolve(__dirname, '../../../assets/board-vision/demo.jpg')), { useTArray: true });
+  const width = 1000;
+  const height = 1000;
+  const data = new Uint8Array(width * height * 4);
+  for (let y = 0; y < photo.height; y += 6) {
+    for (let x = 0; x < photo.width; x += 6) {
+      const offset = (y * photo.width + x) * 4;
+      data.set(photo.data.subarray(offset, offset + 4), ((365 + y / 6) * width + 300 + x / 6) * 4);
+    }
+  }
+  const image = { width, height, data };
+  expect(locateBoard(image)).toBeUndefined();
+  const fit = refineDrawnBox(image, [{ x: 310, y: 374 }, { x: 440, y: 374 }, { x: 440, y: 465 }, { x: 310, y: 465 }]);
+  expect(fit).toBeDefined();
+  expect(fit!.corners[0].x).toBeCloseTo(320, -1);
+  expect(fit!.corners[0].y).toBeCloseTo(377, -1);
 }, 30000);

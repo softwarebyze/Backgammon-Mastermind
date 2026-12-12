@@ -1,69 +1,119 @@
-import type { BoardObservation, ImagePoint, PixelImage } from '@/lib/board-vision/types';
-import { useState } from 'react';
-import { Image, Platform, Pressable, View } from 'react-native';
-import Svg, { Circle, Ellipse, Line, Polyline, Text as SvgText } from 'react-native-svg';
+import type { GestureResponderEvent } from 'react-native';
+import type { CropHandle } from './photo-crop';
+import type { BoardPhoto } from '@/lib/board-vision/load-photo';
+import type { BoardCalibration, BoardCorners, ImagePoint } from '@/lib/board-vision/types';
+import { useRef, useState } from 'react';
+import { Image, Platform, View } from 'react-native';
+import Svg, { Circle, Line, Path, Polygon } from 'react-native-svg';
 import { boardBarGuides, photoPointAtBrowserTap, photoPointAtTap } from '@/lib/board-vision/geometry';
 import { translate } from '@/lib/i18n';
+import { cropHandle, dragCrop, midpoint } from './photo-crop';
 import { photoStyles } from './photo-styles';
 
-const cornerNames = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
+type Drag = { start: ImagePoint; page: ImagePoint; corners: BoardCorners; handle: CropHandle };
+const gold = '#FFC566';
+const pad = 14;
+const sides = ['top', 'right', 'bottom', 'left'];
 
-export function PhotoPreview({ uri, image, corners, barRatio, observation, selectedCorner, busy, onCorner }: {
-  uri: string;
-  image: PixelImage;
-  corners: ImagePoint[];
-  barRatio: number;
-  observation: BoardObservation | null;
-  selectedCorner: number | null;
+export function PhotoPreview({ photo, crop, drawing, onChange, onFinish, busy }: {
+  photo: BoardPhoto;
+  crop: BoardCalibration;
+  drawing: boolean;
+  onChange: (corners: BoardCorners) => void;
+  onFinish: () => void;
   busy: boolean;
-  onCorner: (point: ImagePoint) => void;
 }) {
   const [layout, setLayout] = useState({ width: 0, height: 0 });
+  const [focus, setFocus] = useState<ImagePoint>();
+  const drag = useRef<Drag | null>(null);
+  const { image, uri } = photo;
+  const scale = Math.min((layout.width - pad * 2) / image.width, (layout.height - pad * 2) / image.height);
+  const width = image.width * scale;
+  const height = image.height * scale;
+  const start = (event: GestureResponderEvent) => {
+    const e = event.nativeEvent;
+    let point;
+    if (Platform.OS === 'web') {
+      const bounds = (event.currentTarget as unknown as HTMLElement).getBoundingClientRect();
+      const pointer = e.touches?.[0] ?? e;
+      point = photoPointAtBrowserTap({ x: pointer.pageX, y: pointer.pageY }, {
+        left: bounds.left + window.scrollX + pad,
+        top: bounds.top + window.scrollY + pad,
+        width,
+        height,
+      }, image);
+    }
+    else {
+      point = photoPointAtTap({ x: e.locationX - pad, y: e.locationY - pad }, { width, height }, image);
+    }
+    // Allow a drag to begin in the gutter around an edge-to-edge screenshot.
+    const origin = point ?? { x: (e.locationX - pad) / scale, y: (e.locationY - pad) / scale };
+    const handle = drawing ? { kind: 'draw' } as const : cropHandle(crop.corners, origin, scale);
+    drag.current = { start: origin, page: { x: e.pageX, y: e.pageY }, corners: crop.corners, handle };
+    setFocus(origin);
+  };
+  const move = (event: GestureResponderEvent) => {
+    const d = drag.current;
+    if (!d)
+      return;
+    const end = { x: d.start.x + (event.nativeEvent.pageX - d.page.x) / scale, y: d.start.y + (event.nativeEvent.pageY - d.page.y) / scale };
+    const next = dragCrop(d, end, image);
+    if (next)
+      onChange(next);
+    const corners = next ?? crop.corners;
+    setFocus(d.handle.kind === 'corner' ? corners[d.handle.index] : d.handle.kind === 'edge' ? midpoint(corners, d.handle.index) : end);
+  };
+  const stop = () => {
+    if (drag.current?.corners !== crop.corners)
+      onFinish();
+    drag.current = null;
+    setFocus(undefined);
+  };
+  const path = crop.corners.map(p => `${p.x},${p.y}`).join(' ');
   return (
-    <Pressable
-      testID="photo-preview"
-      accessibilityRole="button"
-      accessibilityLabel={translate('positions.photo.mark_corners')}
-      disabled={!!observation || busy}
-      onLayout={event => setLayout(event.nativeEvent.layout)}
-      onPress={(event) => {
-        if (Platform.OS === 'web') {
-          // React Native Web forwards a click, which has clientX/Y instead of locationX/Y.
-          const click = event.nativeEvent as unknown as MouseEvent;
-          if (click.detail === 0)
-            return;
-          const target = event.currentTarget as unknown as HTMLElement;
-          const point = photoPointAtBrowserTap({ x: click.clientX, y: click.clientY }, target.getBoundingClientRect(), image);
-          if (point)
-            onCorner(point);
-          return;
-        }
-        const point = photoPointAtTap({ x: event.nativeEvent.locationX, y: event.nativeEvent.locationY }, layout, image);
-        if (point)
-          onCorner(point);
-      }}
-      style={[photoStyles.image, { aspectRatio: image.width / image.height }]}
-    >
-      <View style={photoStyles.overlay} pointerEvents="none">
-        <Image source={{ uri }} style={photoStyles.overlay} resizeMode="stretch" accessible={false} />
-        <View style={[photoStyles.overlay, photoStyles.guides]}>
-          <Svg width="100%" height="100%" viewBox={`0 0 ${image.width} ${image.height}`}>
-            <Polyline points={[...corners, ...(corners.length === 4 ? [corners[0]!] : [])].map(p => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#FFC566" strokeWidth={3 * image.width / 400} />
-            {boardBarGuides(corners, barRatio).map(([start, end]) => (
-              <Line key={`${start.x}:${end.x}`} x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke="#FFC566" strokeWidth={2 * image.width / 400} strokeDasharray={`${6 * image.width / 400},${4 * image.width / 400}`} />
-            ))}
-            {corners.map((point, index) => (
-              <Circle key={cornerNames[index]} cx={point.x} cy={point.y} r={8 * image.width / 400} fill={index === selectedCorner ? '#FFFFFF' : '#FFC566'} stroke="#1E0C02" strokeWidth={2 * image.width / 400} />
-            ))}
-            {corners.map((point, index) => (
-              <SvgText key={`label-${cornerNames[index]}`} x={point.x} y={point.y + 3.5 * image.width / 400} textAnchor="middle" fill="#1E0C02" fontSize={11 * image.width / 400} fontWeight="bold">{index + 1}</SvgText>
-            ))}
-            {observation?.checkers.map(checker => (
-              <Ellipse key={`${checker.center.x}:${checker.center.y}`} cx={checker.center.x} cy={checker.center.y} rx={checker.radiusX} ry={checker.radiusY} fill="none" stroke="#58D6B3" strokeWidth={2 * image.width / 400} />
-            ))}
-          </Svg>
+    <View style={photoStyles.stage} onLayout={e => setLayout(e.nativeEvent.layout)}>
+      {scale > 0 && (
+        <View
+          testID="photo-preview"
+          accessibilityLabel={translate(drawing ? 'positions.photo.draw_hint' : 'positions.photo.mark_corners')}
+          style={{ padding: pad, touchAction: 'none' }}
+          onStartShouldSetResponder={() => !busy}
+          onResponderGrant={start}
+          onResponderMove={move}
+          onResponderRelease={stop}
+          onResponderTerminate={stop}
+          onResponderTerminationRequest={() => false}
+        >
+          <View style={{ width, height }} pointerEvents="none">
+            <Image source={{ uri }} style={photoStyles.overlay} resizeMode="stretch" accessible={false} />
+            <View style={{ position: 'absolute', top: -pad, left: -pad }}>
+              <Svg width={width + 2 * pad} height={height + 2 * pad} viewBox={`${-pad / scale} ${-pad / scale} ${image.width + 2 * pad / scale} ${image.height + 2 * pad / scale}`}>
+                <Path d={`M0 0H${image.width}V${image.height}H0Z M${path}Z`} fillRule="evenodd" fill="#000" opacity={0.58} />
+                <Polygon points={path} fill="none" stroke={gold} strokeWidth={2 / scale} />
+                {boardBarGuides(crop.corners, crop.barRatio).map(([a, b]) => (
+                  <Line key={a.x} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={gold} strokeWidth={1.5 / scale} strokeDasharray={`${5 / scale},${4 / scale}`} />
+                ))}
+                {!drawing && crop.corners.map((p, i) => {
+                  const m = midpoint(crop.corners, i);
+                  const dx = i % 2 ? 0 : 10 / scale;
+                  const dy = i % 2 ? 10 / scale : 0;
+                  return (
+                    <Line key={sides[i]} x1={m.x - dx} x2={m.x + dx} y1={m.y - dy} y2={m.y + dy} stroke="white" strokeWidth={6 / scale} strokeLinecap="round" />
+                  );
+                })}
+                {!drawing && crop.corners.map((p, i) => <Circle key={sides[i]} cx={p.x} cy={p.y} r={9 / scale} fill={gold} stroke="white" strokeWidth={2 / scale} />)}
+              </Svg>
+            </View>
+          </View>
         </View>
-      </View>
-    </Pressable>
+      )}
+      {focus && (
+        <View pointerEvents="none" style={[photoStyles.lens, focus.x < image.width / 2 ? { right: 0 } : { left: 0 }]}>
+          <Image source={{ uri }} resizeMode="stretch" style={{ position: 'absolute', width: 2.5 * width, height: 2.5 * height, left: 48 - focus.x * scale * 2.5, top: 48 - focus.y * scale * 2.5 }} />
+          <View style={{ width: 96, height: 1, backgroundColor: gold }} />
+          <View style={{ position: 'absolute', height: 96, width: 1, backgroundColor: gold }} />
+        </View>
+      )}
+    </View>
   );
 }

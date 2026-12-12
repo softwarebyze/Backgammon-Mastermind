@@ -31,6 +31,9 @@ it('resets confirmation after count edits and keeps the original observation imm
   render(<PhotoReview observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
   fireEvent.press(screen.getByTestId('photo-turn-white'));
   fireEvent.press(screen.getByTestId('photo-confirm'));
+  fireEvent.press(screen.getByTestId('photo-original'));
+  expect(screen.getByTestId('photo-source')).toBeTruthy();
+  fireEvent.press(screen.getByTestId('photo-board'));
   expect(screen.getByTestId('photo-use-position')).toBeEnabled();
   fireEvent.press(screen.getByTestId('photo-correct'));
   fireEvent.changeText(screen.getByTestId('photo-point-count'), '1');

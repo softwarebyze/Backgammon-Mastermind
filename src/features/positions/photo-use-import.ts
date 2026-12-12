@@ -1,5 +1,5 @@
 import type { BoardPhoto } from '@/lib/board-vision/load-photo';
-import type { BoardCalibration, BoardCorners, BoardObservation, ImagePoint } from '@/lib/board-vision/types';
+import type { BoardCalibration, BoardObservation } from '@/lib/board-vision/types';
 import { useEffect, useRef, useState } from 'react';
 import { loadDemoPhoto, pickBoardPhoto } from '@/lib/board-vision/load-photo';
 import { locateBoard } from '@/lib/board-vision/locate-board';
@@ -17,7 +17,11 @@ const paint = () => new Promise(resolve => setTimeout(resolve, 30));
 export function usePhotoImport() {
   const [photo, setPhoto] = useState<BoardPhoto | null>(null);
   const [calibration, setCalibration] = useState<BoardCalibration | null>(null);
+  const [initial, setInitial] = useState<BoardCalibration | null>(null);
   const [observation, setObservation] = useState<BoardObservation | null>(null);
+  const [previous, setPrevious] = useState<BoardCalibration | null>(null);
+  const [revision, setRevision] = useState(0);
+  const [needsBox, setNeedsBox] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const operation = useRef(0);
@@ -27,9 +31,14 @@ export function usePhotoImport() {
   const read = (input: BoardPhoto, geometry: BoardCalibration) => {
     try {
       const result = recognizeBoard(input.image, geometry);
-      if (result.checkers.length)
+      if (result.checkers.length) {
         setObservation(result);
-      else setError(translate('positions.photo.no_checkers'));
+        setPrevious(null);
+        setRevision(n => n + 1);
+      }
+      else {
+        setError(translate('positions.photo.no_checkers'));
+      }
     }
     catch { setError(translate('positions.photo.recognition_error')); }
   };
@@ -42,17 +51,22 @@ export function usePhotoImport() {
       if (token !== operation.current || !result)
         return;
       setPhoto(result);
+      setPrevious(null);
       setObservation(null);
       setCalibration(null);
       await paint();
       if (token !== operation.current)
         return;
-      setCalibration(imageFrame(result));
-      const detected = locateBoard(result.image);
-      if (detected) {
-        setCalibration(detected);
+      let suggestion: BoardCalibration | undefined;
+      const detected = locateBoard(result.image, (crop) => {
+        suggestion = crop;
+      });
+      const crop = detected ?? suggestion ?? imageFrame(result);
+      setNeedsBox(!detected && !suggestion);
+      setInitial(crop);
+      setCalibration(crop);
+      if (detected)
         read(result, detected);
-      }
     }
     catch {
       if (token === operation.current)
@@ -63,40 +77,43 @@ export function usePhotoImport() {
         setBusy(false);
     }
   };
-  const recognize = async () => {
-    if (!photo || !calibration || busy)
+  const recognize = async (crop = calibration) => {
+    if (!photo || !crop || busy)
       return;
     const token = ++operation.current;
     setBusy(true);
     setError('');
     await paint();
     if (token === operation.current) {
-      read(photo, calibration);
+      read(photo, crop);
       setBusy(false);
     }
-  };
-  const moveCorner = (point: ImagePoint, selected: number | null) => {
-    if (!calibration)
-      return;
-    const distances = calibration.corners.map(p => Math.hypot(p.x - point.x, p.y - point.y));
-    const index = selected ?? distances.indexOf(Math.min(...distances));
-    const corners: BoardCorners = [...calibration.corners];
-    corners[index] = point;
-    setCalibration({ ...calibration, corners });
-    setError('');
   };
   return {
     photo,
     calibration,
-    moveCorner,
-    setBarRatio: (barRatio: number) => calibration && setCalibration({ ...calibration, barRatio }),
+    initial,
+    needsBox,
+    adjust: (crop: BoardCalibration) => {
+      setCalibration(crop);
+      setError('');
+    },
     observation,
     busy,
     error,
     load,
     recognize,
+    editing: !!previous || !observation,
+    revision,
+    cancelAdjustment: () => {
+      if (previous) {
+        setCalibration(previous);
+        setPrevious(null);
+        setError('');
+      }
+    },
     recalibrate: () => {
-      setObservation(null);
+      setPrevious(calibration);
       setError('');
     },
   };

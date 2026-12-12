@@ -16,7 +16,7 @@ function gradients(image: PixelImage) {
       for (let c = 0; c < 3; c++) {
         const dx = data[(i + 2) * 4 + c]! - data[(i - 2) * 4 + c]!;
         const dy = data[(i + width * 2) * 4 + c]! - data[(i - width * 2) * 4 + c]!;
-        const magnitude = Math.hypot(dx, dy);
+        const magnitude = Math.sqrt(dx * dx + dy * dy);
         if (magnitude > best) {
           best = magnitude;
           gx[i] = dx / magnitude;
@@ -61,29 +61,30 @@ function findCheckers(image: PixelImage, barRatio: number): Candidate[] {
           for (let y = ry - 4; y < height - ry + 4; y += 3) {
             if (column !== 12 && y > height * 0.45 && y < height * 0.55)
               continue;
-            let positive = 0;
-            let negative = 0;
-            const quadrants = [0, 0, 0, 0];
-            let sample = 0;
-            for (const r of ring) {
+            // Each quarter must contribute at least three hits. Most centers
+            // miss the first quarter, so skip their remaining samples.
+            let hits = 0;
+            let quarter = 0;
+            for (let i = 0; i < ring.length; i++) {
+              const r = ring[i]!;
               const sampleX = Math.round(x + r.dx);
               const sampleY = Math.round(y + r.dy);
-              if (sampleX < 0 || sampleX >= width || sampleY < 0 || sampleY >= height) {
-                sample++;
-                continue;
+              if (sampleX >= 0 && sampleX < width && sampleY >= 0 && sampleY < height) {
+                const offset = sampleY * width + sampleX;
+                if (Math.abs(gx[offset]! * r.nx + gy[offset]! * r.ny) > 0.72)
+                  quarter++;
               }
-              const offset = sampleY * width + sampleX;
-              const alignment = gx[offset]! * r.nx + gy[offset]! * r.ny;
-              if (alignment > 0.72)
-                positive++;
-              if (alignment < -0.72)
-                negative++;
-              if (Math.abs(alignment) > 0.72)
-                quadrants[Math.floor(sample / 8)]!++;
-              sample++;
+              if (i % 8 === 7) {
+                if (quarter < 3) {
+                  hits = 0;
+                  break;
+                }
+                hits += quarter;
+                quarter = 0;
+              }
             }
-            const support = (positive + negative) / ring.length;
-            if (support >= 0.56 && quadrants.every(hits => hits >= 3))
+            const support = hits / ring.length;
+            if (support >= 0.56)
               candidates.push({ x, y, rx, ry, support, column, color: [] });
           }
         }

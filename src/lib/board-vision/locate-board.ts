@@ -193,7 +193,7 @@ function refineBar(edges: Edges, candidate: Match) {
   return ratio;
 }
 
-export function locateBoard(image: PixelImage): BoardCalibration | undefined {
+export function locateBoard(image: PixelImage, suggestCrop?: (crop: BoardCalibration) => void): BoardCalibration | undefined {
   if (image.width < 48 || image.height < 48 || image.data.length !== image.width * image.height * 4)
     return;
   const edges = sampleEdges(image);
@@ -229,15 +229,16 @@ export function locateBoard(image: PixelImage): BoardCalibration | undefined {
   for (const candidate of shortlist) {
     let best = { ...candidate, score: pointScore(edges, candidate) + railSupport(edges, candidate.corners) * 0.8 };
     for (const step of [2, 1, 0.5]) {
+      const rails = railSupport(edges, best.corners);
       for (const barRatio of [best.barRatio - step * 0.01, best.barRatio + step * 0.01]) {
         if (barRatio < 0 || barRatio > 0.2)
           continue;
-        const score = pointScore(edges, { ...best, barRatio }) + railSupport(edges, best.corners) * 0.8;
+        const score = pointScore(edges, { ...best, barRatio }) + rails * 0.8;
         if (score > best.score)
           best = { ...best, barRatio, score };
       }
       for (const reach of [best.reach - step * 0.015, best.reach + step * 0.015]) {
-        const score = pointScore(edges, { ...best, reach }) + railSupport(edges, best.corners) * 0.8;
+        const score = pointScore(edges, { ...best, reach }) + rails * 0.8;
         if (score > best.score)
           best = { ...best, reach, score };
       }
@@ -259,17 +260,50 @@ export function locateBoard(image: PixelImage): BoardCalibration | undefined {
   }
   // Text rows and dialogs can have strong rails. Require the converging
   // triangle edges themselves to support the outline before suggesting it.
-  if (!winner || pointScore(edges, winner) < 28)
+  if (!winner)
+    return;
+  const confidence = pointScore(edges, winner);
+  if (confidence < 28 && (!suggestCrop || confidence < 16))
     return;
   const corners = winner.corners.map(p => ({
     x: Math.min(image.width - 1, Math.max(0, p.x * (image.width - 1) / (edges.width - 1))),
     y: Math.min(image.height - 1, Math.max(0, p.y * (image.height - 1) / (edges.height - 1))),
   })) as BoardCorners;
   try {
-    return { corners, barRatio: refineBar(edges, winner) };
+    boardProjection(corners);
+    const crop = { corners, barRatio: refineBar(edges, winner) };
+    if (confidence >= 28)
+      return crop;
+    // A tentative outline can save manual work but never triggers a read.
+    suggestCrop?.(crop);
   }
   catch {
     // A non-convex outline needs manual alignment.
     return undefined;
   }
+}
+
+// A loose swipe can isolate a board surrounded by furniture or app controls.
+// Leave a margin for under-drawing, and only snap to a nearby, confident fit.
+export function refineDrawnBox(image: PixelImage, box: BoardCorners): BoardCalibration | undefined {
+  const [a, , b] = box;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const left = Math.max(0, Math.floor(a.x - dx * 0.12));
+  const top = Math.max(0, Math.floor(a.y - dy * 0.12));
+  const width = Math.min(image.width, Math.ceil(b.x + dx * 0.12) + 1) - left;
+  const height = Math.min(image.height, Math.ceil(b.y + dy * 0.12) + 1) - top;
+  if (width === image.width && height === image.height)
+    return;
+  const data = new Uint8Array(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    const offset = ((y + top) * image.width + left) * 4;
+    data.set(image.data.subarray(offset, offset + width * 4), y * width * 4);
+  }
+  const fit = locateBoard({ width, height, data });
+  if (!fit)
+    return;
+  const corners = fit.corners.map(p => ({ x: p.x + left, y: p.y + top })) as BoardCorners;
+  if (corners.every((p, i) => Math.abs(p.x - box[i]!.x) < dx * 0.2 && Math.abs(p.y - box[i]!.y) < dy * 0.2))
+    return { corners, barRatio: fit.barRatio };
 }
