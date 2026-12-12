@@ -1,0 +1,126 @@
+[
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-combined/RESULTS-iter16.md",
+  "repo": "scripts/board-vision/iter16-combined/RESULTS-iter16.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-combined/push_iter16.py",
+  "repo": "scripts/board-vision/iter16-combined/push_iter16.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-coord/RESULTS-coord-iter16.md",
+  "repo": "scripts/board-vision/iter16-coord/RESULTS-coord-iter16.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-train/PREREGISTRATION-v16.md",
+  "repo": "scripts/board-vision/iter16-train/PREREGISTRATION-v16.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-train/RESULTS-train-iter16.md",
+  "repo": "scripts/board-vision/iter16-train/RESULTS-train-iter16.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-train/metrics-v16.json",
+  "repo": "scripts/board-vision/iter16-train/metrics-v16.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-train/metrics-v16-expanded94.json",
+  "repo": "scripts/board-vision/iter16-train/metrics-v16-expanded94.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-train/train-v16-info.json",
+  "repo": "scripts/board-vision/iter16-train/train-v16-info.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-train/eval_v16.py",
+  "repo": "scripts/board-vision/iter16-train/eval_v16.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-train/select_v16.py",
+  "repo": "scripts/board-vision/iter16-train/select_v16.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-train/bar_dp.py",
+  "repo": "scripts/board-vision/iter16-train/bar_dp.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-corners/RESULTS-corners-iter16.md",
+  "repo": "scripts/board-vision/iter16-corners/RESULTS-corners-iter16.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-corners/metrics-corners-iter16.json",
+  "repo": "scripts/board-vision/iter16-corners/metrics-corners-iter16.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-corners/gate-config-iter16.json",
+  "repo": "scripts/board-vision/iter16-corners/gate-config-iter16.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-corners/sim16.py",
+  "repo": "scripts/board-vision/iter16-corners/sim16.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-corners/gen_data16.py",
+  "repo": "scripts/board-vision/iter16-corners/gen_data16.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-corners/model16.py",
+  "repo": "scripts/board-vision/iter16-corners/model16.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-corners/train16.py",
+  "repo": "scripts/board-vision/iter16-corners/train16.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-corners/eval16.py",
+  "repo": "scripts/board-vision/iter16-corners/eval16.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-data/RESULTS-data-iter16.md",
+  "repo": "scripts/board-vision/iter16-data/RESULTS-data-iter16.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-data/metrics-pristine-iter16-first-eval.json",
+  "repo": "scripts/board-vision/iter16-data/metrics-pristine-iter16-first-eval.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-data/sign-verification-iter16.json",
+  "repo": "scripts/board-vision/iter16-data/sign-verification-iter16.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-data/sign-evidence-iter16.json",
+  "repo": "scripts/board-vision/iter16-data/sign-evidence-iter16.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-data/build_additions.py",
+  "repo": "scripts/board-vision/iter16-data/build_additions.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-data/sign_verify.py",
+  "repo": "scripts/board-vision/iter16-data/sign_verify.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-flags/RESULTS-flags-iter16.md",
+  "repo": "scripts/board-vision/iter16-flags/RESULTS-flags-iter16.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-flags/metrics-flags-iter16.json",
+  "repo": "scripts/board-vision/iter16-flags/metrics-flags-iter16.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-flags/preview-iter16.html",
+  "repo": "scripts/board-vision/iter16-flags/preview-iter16.html"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-flags/eval_flags_iter16.py",
+  "repo": "scripts/board-vision/iter16-flags/eval_flags_iter16.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-flags/build_preview_iter16.py",
+  "repo": "scripts/board-vision/iter16-flags/build_preview_iter16.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter16-combined/push-manifest.json",
+  "repo": "scripts/board-vision/iter16-combined/push-manifest.json"
+ }
+]
