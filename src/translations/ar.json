@@ -778,6 +778,8 @@
       "point": "النقطة {{point}}",
       "previous_point": "النقطة السابقة",
       "processing": "جارٍ المعالجة على هذا الجهاز…",
+      "reader_classical": "Classic reader",
+      "reader_stack": "قارئ الأكوام",
       "recalibrate": "ضبط القص",
       "recognition_error": "تعذرت قراءة اللوحة. حدد الزوايا مجددًا أو استخدم صورة أوضح ملتقطة من الأعلى.",
       "review_title": "مراجعة الوضعية",

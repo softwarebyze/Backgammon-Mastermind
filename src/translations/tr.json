@@ -778,6 +778,8 @@
       "point": "{{point}}. hane",
       "previous_point": "Önceki hane",
       "processing": "Bu cihazda işleniyor…",
+      "reader_classical": "Classic reader",
+      "reader_stack": "Yığın okuyucu",
       "recalibrate": "Kırpmayı ayarla",
       "recognition_error": "Tahta okunamadı. Köşeleri yeniden işaretleyin veya yukarıdan çekilmiş daha net bir görsel kullanın.",
       "review_title": "Pozisyonu incele",

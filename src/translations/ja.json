@@ -778,6 +778,8 @@
       "point": "{{point}}ポイント",
       "previous_point": "前のポイント",
       "processing": "この端末で処理中…",
+      "reader_classical": "Classic reader",
+      "reader_stack": "積み重ね読み取り",
       "recalibrate": "範囲を調整",
       "recognition_error": "盤面を読み取れませんでした。四隅を指定し直すか、真上から撮った鮮明な画像を使ってください。",
       "review_title": "局面を確認",

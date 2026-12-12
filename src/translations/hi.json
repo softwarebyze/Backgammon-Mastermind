@@ -778,6 +778,8 @@
       "point": "पॉइंट {{point}}",
       "previous_point": "पिछला पॉइंट",
       "processing": "इस डिवाइस पर प्रोसेस हो रहा है…",
+      "reader_classical": "Classic reader",
+      "reader_stack": "स्टैक रीडर",
       "recalibrate": "क्रॉप बदलें",
       "recognition_error": "बोर्ड नहीं पढ़ा जा सका। कोने फिर चिह्नित करें या ऊपर से ली गई साफ़ तस्वीर इस्तेमाल करें।",
       "review_title": "स्थिति की समीक्षा करें",

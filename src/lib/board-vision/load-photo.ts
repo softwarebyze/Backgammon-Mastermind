@@ -1,7 +1,7 @@
 import type * as PickerModule from 'expo-image-picker';
 import type { PixelImage } from './types';
-import { Asset } from 'expo-asset';
 import { decodePhoto } from './decode-photo';
+import { demoUri } from './demo-uri';
 
 export type BoardPhoto = { uri: string; image: PixelImage };
 
@@ -25,7 +25,5 @@ export async function pickBoardPhoto(source: 'library' | 'camera', onSelected?: 
 }
 
 export async function loadDemoPhoto(): Promise<BoardPhoto> {
-  const asset = Asset.fromModule(require('../../../assets/board-vision/demo.jpg'));
-  await asset.downloadAsync();
-  return decodePhoto(asset.localUri ?? asset.uri);
+  return decodePhoto(await demoUri());
 }
