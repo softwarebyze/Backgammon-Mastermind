@@ -4,7 +4,7 @@ import type { Player } from '@/lib/game/types';
 import type { Position, PositionLocation } from '@/lib/positions/position';
 import { useMemo, useRef } from 'react';
 import { barStackLayout, MAX_BAR_VISIBLE } from '@/features/game/bar-stack-layout';
-import { hapticLight } from '@/lib/haptics';
+import { hapticLight, hapticSelection, hapticWarning } from '@/lib/haptics';
 import { setPositionStack, stackDragCount, stackPressCount } from '@/lib/positions/set-stack';
 
 type Drag = {
@@ -18,9 +18,11 @@ type Drag = {
   notified: boolean;
   /** A press on a stack taller than the point draws: applied only once the finger moves. */
   pending?: number;
+  /** Last count written for this stroke, so feedback follows each add/remove. */
+  applied: number;
 };
 
-export function usePositionStackEditor(props: {
+type EditorProps = {
   position: Position;
   color: Player;
   location: PositionLocation | null;
@@ -28,31 +30,36 @@ export function usePositionStackEditor(props: {
   onLocation: (location: PositionLocation | null) => void;
   onChange: (p: Position) => void;
   onBlocked: (color: Player | null) => void;
-}) {
+};
+
+/** A stroke's baseline: the touched stack, who owns it, and the direction that adds. */
+function beginDrag({ position: p, color, location, dimensions }: EditorProps, point: number, y?: number): Drag {
+  const touchedBar = y !== undefined && y < dimensions.boardHeight / 2 ? 'black' : 'white';
+  const barSide = y !== undefined
+    ? p.bar[touchedBar] > 0 ? touchedBar : color
+    : location === 'black-bar' ? 'black' : location === 'white-bar' ? 'white' : color;
+  const side = point === 0 ? barSide : p.points[point]!.player ?? color;
+  const count = point === 0 ? p.bar[side] : p.points[point]!.count;
+  return {
+    offset: 0,
+    rollback: p,
+    position: p,
+    color: side,
+    location: point === 0 ? `${side}-bar` : point,
+    count,
+    applied: count,
+    // Bar stacks grow outward from the hinge (Black up, White down), so a
+    // Black bar drag adds like a bottom point and a White one like a top point.
+    top: point === 0 ? side === 'white' : point >= 13,
+    notified: false,
+  };
+}
+
+export function usePositionStackEditor(props: EditorProps) {
   const latest = useRef(props);
   latest.current = props;
   const drag = useRef<Drag | null>(null);
   const editor = useMemo<StackEditHandlers>(() => {
-    const snapshot = (point: number, y?: number): Drag => {
-      const { position: p, color, location, dimensions } = latest.current;
-      const touchedBar = y !== undefined && y < dimensions.boardHeight / 2 ? 'black' : 'white';
-      const barSide = y !== undefined
-        ? p.bar[touchedBar] > 0 ? touchedBar : color
-        : location === 'black-bar' ? 'black' : location === 'white-bar' ? 'white' : color;
-      const side = point === 0 ? barSide : p.points[point]!.player ?? color;
-      return {
-        offset: 0,
-        rollback: p,
-        position: p,
-        color: side,
-        location: point === 0 ? `${side}-bar` : point,
-        count: point === 0 ? p.bar[side] : p.points[point]!.count,
-        // Bar stacks grow outward from the hinge (Black up, White down), so a
-        // Black bar drag adds like a bottom point and a White one like a top point.
-        top: point === 0 ? side === 'white' : point >= 13,
-        notified: false,
-      };
-    };
     const apply = (start: Drag, count: number, requested = count): Position => {
       const next = setPositionStack(start.position, start.location, start.color, count + start.offset);
       const placed = typeof start.location === 'number'
@@ -61,8 +68,14 @@ export function usePositionStackEditor(props: {
       if (requested > placed && next.borneOff[start.color] === 0 && !start.notified) {
         start.notified = true;
         latest.current.onBlocked(start.color);
-        hapticLight();
+        hapticWarning();
       }
+      const after = stackSize(next, start.location, start.color);
+      if (after > start.applied)
+        hapticLight();
+      else if (after < start.applied)
+        hapticSelection();
+      start.applied = after;
       latest.current.onChange(next);
       if (placed === 0 && count <= 0) {
         // Crossing zero commits an empty base for this stroke. Reversing adds
@@ -72,6 +85,7 @@ export function usePositionStackEditor(props: {
         if (typeof start.location === 'string') {
           start.location = `${start.color}-bar`;
           start.offset = next.bar[start.color];
+          start.applied = start.offset;
           latest.current.onLocation(start.location);
         }
       }
@@ -92,7 +106,7 @@ export function usePositionStackEditor(props: {
     };
     return {
       onStart: (point, y) => {
-        const start = snapshot(point, y);
+        const start = beginDrag(latest.current, point, y);
         drag.current = start;
         latest.current.onBlocked(null);
         latest.current.onLocation(start.location);
@@ -122,13 +136,20 @@ export function usePositionStackEditor(props: {
       },
       onAdjust: (point, delta) => {
         latest.current.onBlocked(null);
-        const start = snapshot(point);
+        const start = beginDrag(latest.current, point);
         latest.current.onLocation(start.location);
         apply(start, start.count + delta);
       },
     };
   }, []);
   return editor;
+}
+
+/** The checker count a location holds for `color` (0 when it belongs to the other side). */
+function stackSize(p: Position, location: PositionLocation, color: Player): number {
+  return typeof location === 'number'
+    ? p.points[location]!.player === color ? p.points[location]!.count : 0
+    : p.bar[color];
 }
 
 /**

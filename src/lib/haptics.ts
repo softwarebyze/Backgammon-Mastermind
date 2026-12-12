@@ -12,3 +12,8 @@ export function hapticLight() {
 export function hapticSelection() {
   safeHaptic(() => Haptics.selectionAsync());
 }
+
+/** A rejected action (blocked move, exhausted checkers) — stronger than a tick. */
+export function hapticWarning() {
+  safeHaptic(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning));
+}

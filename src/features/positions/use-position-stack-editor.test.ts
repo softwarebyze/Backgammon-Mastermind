@@ -1,12 +1,21 @@
 import type { Position } from '@/lib/positions/position';
 import { act, renderHook } from '@testing-library/react-native';
 import { fitBoardToViewport } from '@/features/game/hooks/use-board-dimensions';
+import { hapticLight, hapticSelection, hapticWarning } from '@/lib/haptics';
 import { newPosition } from '@/lib/positions/position';
+import { setPositionStack } from '@/lib/positions/set-stack';
 import { usePositionStackEditor } from './use-position-stack-editor';
 
-jest.mock('@/lib/haptics', () => ({ hapticLight: jest.fn() }));
+jest.mock('@/lib/haptics', () => ({ hapticLight: jest.fn(), hapticSelection: jest.fn(), hapticWarning: jest.fn() }));
 
 const dims = fitBoardToViewport(398, 470, { extraHeight: 36 });
+const spacing = Math.min(dims.checkerSize - 2, (dims.pointHeight - dims.checkerSize) / 4);
+/** The press height that grabs `count` checkers on a bottom point. */
+function pressAt(count: number) {
+  return dims.pointHeight - dims.checkerSize / 2 - (count - 1) * spacing;
+}
+
+beforeEach(() => jest.clearAllMocks());
 
 function tallStack(): Position {
   // White: 12 on the 6-point, 3 on the 8-point.
@@ -44,4 +53,70 @@ it('sizes a tall stack from the press once the finger moves', () => {
   // Dragging on from the press removes more, down to an empty point.
   act(() => result.current.onEnd(6, false, 15));
   expect(onChange.mock.lastCall![0].points[6].count).toBe(0);
+});
+
+it('clicks when a checker is added and ticks when one is removed', () => {
+  let position = newPosition(true);
+  const { result, rerender } = renderHook(
+    ({ p }: { p: Position }) => usePositionStackEditor({ position: p, color: 'white', location: null, dimensions: dims, onLocation: jest.fn(), onChange: (next) => { position = next; }, onBlocked: jest.fn() }),
+    { initialProps: { p: position } },
+  );
+  const stroke = (count: number) => {
+    act(() => {
+      result.current.onStart(6, pressAt(count));
+      result.current.onEnd(6, true);
+    });
+    rerender({ p: position });
+  };
+  // Tap an empty point: one checker lands with the solid placement click.
+  stroke(1);
+  expect(hapticLight).toHaveBeenCalledTimes(1);
+  expect(hapticSelection).not.toHaveBeenCalled();
+  // Press a higher slot to grow the stack to three: one click for the stroke.
+  stroke(3);
+  expect(hapticLight).toHaveBeenCalledTimes(2);
+  // Press a lower slot to lift checkers away: the softer removal tick.
+  stroke(1);
+  expect(hapticSelection).toHaveBeenCalledTimes(1);
+  // Accessible increments/decrements follow the same add/remove feedback.
+  act(() => result.current.onAdjust(6, 1));
+  expect(hapticLight).toHaveBeenCalledTimes(3);
+  act(() => result.current.onAdjust(6, -1));
+  expect(hapticSelection).toHaveBeenCalledTimes(2);
+  // Settling on the same count stays silent.
+  stroke(1);
+  expect(hapticLight).toHaveBeenCalledTimes(3);
+  expect(hapticSelection).toHaveBeenCalledTimes(2);
+  expect(hapticWarning).not.toHaveBeenCalled();
+});
+
+it('warns instead of clicking when a placement is blocked', () => {
+  let position = setPositionStack(newPosition(true), 6, 'white', 15);
+  const { result, rerender } = renderHook(
+    ({ p }: { p: Position }) => usePositionStackEditor({ position: p, color: 'white', location: null, dimensions: dims, onLocation: jest.fn(), onChange: (next) => { position = next; }, onBlocked: jest.fn() }),
+    { initialProps: { p: position } },
+  );
+  act(() => {
+    result.current.onStart(6, pressAt(15));
+    result.current.onDelta(6, -1);
+  });
+  rerender({ p: position });
+  // Asking for a sixteenth checker is rejected with the warning haptic, not a click.
+  expect(hapticWarning).toHaveBeenCalledTimes(1);
+  expect(hapticLight).not.toHaveBeenCalled();
+});
+
+it('switches from removal ticks back to placement clicks when a drag reverses', () => {
+  const position = setPositionStack(newPosition(true), 6, 'white', 5);
+  const { result } = renderHook(() => usePositionStackEditor({ position, color: 'white', location: null, dimensions: dims, onLocation: jest.fn(), onChange: jest.fn(), onBlocked: jest.fn() }));
+  act(() => result.current.onStart(6, pressAt(5)));
+  act(() => result.current.onDelta(6, 2));
+  expect(hapticSelection).toHaveBeenCalledTimes(1);
+  expect(hapticLight).not.toHaveBeenCalled();
+  // Back up through the original count: adding is a click, not another tick.
+  act(() => result.current.onDelta(6, 0));
+  expect(hapticLight).toHaveBeenCalledTimes(1);
+  act(() => result.current.onDelta(6, -2));
+  expect(hapticLight).toHaveBeenCalledTimes(2);
+  act(() => result.current.onCancel());
 });

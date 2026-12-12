@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { barStackLayout, MAX_BAR_VISIBLE } from '@/features/game/bar-stack-layout';
 import { fitBoardToViewport } from '@/features/game/hooks/use-board-dimensions';
-import { hapticLight } from '@/lib/haptics';
+import { hapticWarning } from '@/lib/haptics';
 import { newPosition } from '@/lib/positions/position';
 import { setPositionStack } from '@/lib/positions/set-stack';
 import { PositionBoardEditor } from './position-board-editor';
@@ -23,7 +23,7 @@ jest.mock('@/features/game/components/board/board-view', () => ({ BoardView: ({ 
   mockEditor = stackEditor;
   return null;
 } }));
-jest.mock('@/lib/haptics', () => ({ hapticLight: jest.fn(), hapticSelection: jest.fn() }));
+jest.mock('@/lib/haptics', () => ({ hapticLight: jest.fn(), hapticSelection: jest.fn(), hapticWarning: jest.fn() }));
 jest.mock('@/lib/i18n', () => ({ translate: (key: string) => key }));
 
 const dims = fitBoardToViewport(380, 310);
@@ -78,7 +78,7 @@ it('uses the touched checker slot immediately and does not add another checker o
   expect(change.mock.lastCall![0].points[13].count).toBe(6);
 });
 
-it('gives one light haptic and accessible feedback per blocked gesture, including its release', () => {
+it('gives one warning haptic and accessible feedback per blocked gesture, including its release', () => {
   const p = newPosition();
   const change = jest.fn();
   render(<Editor position={p} dimensions={dims} location={null} onLocation={jest.fn()} onChange={change} />);
@@ -86,13 +86,13 @@ it('gives one light haptic and accessible feedback per blocked gesture, includin
   act(() => mockEditor.onDelta(3, -1));
   act(() => mockEditor.onDelta(3, -2));
   act(() => mockEditor.onEnd(3, false, -2));
-  expect(hapticLight).toHaveBeenCalledTimes(1);
+  expect(hapticWarning).toHaveBeenCalledTimes(1);
   expect(change.mock.lastCall![0]).toEqual(p);
   expect(announce).toHaveBeenCalledTimes(1);
   expect(screen.queryByTestId('position-no-checkers')).toBeNull();
   act(() => mockEditor.onStart(3, yForCount(1)));
   act(() => mockEditor.onEnd(3, true, 0));
-  expect(hapticLight).toHaveBeenCalledTimes(2);
+  expect(hapticWarning).toHaveBeenCalledTimes(2);
   fireEvent.press(screen.getByTestId('position-paint-black'));
   expect(screen.queryByTestId('position-no-checkers')).toBeNull();
 });
@@ -102,16 +102,16 @@ it('only signals exhaustion when an addition is blocked, not when reducing or ma
   const change = jest.fn();
   render(<Editor position={p} dimensions={dims} location={null} onLocation={jest.fn()} onChange={change} />);
   act(() => mockEditor.onStart(6, yForCount(5)));
-  expect(hapticLight).not.toHaveBeenCalled();
+  expect(hapticWarning).not.toHaveBeenCalled();
   act(() => mockEditor.onDelta(6, -1));
-  expect(hapticLight).toHaveBeenCalledTimes(1);
+  expect(hapticWarning).toHaveBeenCalledTimes(1);
   act(() => mockEditor.onCancel());
   expect(change.mock.lastCall![0]).toBe(p);
   expect(screen.queryByTestId('position-no-checkers')).toBeNull();
-  jest.mocked(hapticLight).mockClear();
+  jest.mocked(hapticWarning).mockClear();
   act(() => mockEditor.onStart(6, yForCount(2)));
   expect(change.mock.lastCall![0].points[6].count).toBe(2);
-  expect(hapticLight).not.toHaveBeenCalled();
+  expect(hapticWarning).not.toHaveBeenCalled();
 });
 
 it('edits both bar stacks directly with press location, reversible dragging and cancellation', () => {
