@@ -1,4 +1,5 @@
 import type { Candidate } from './stack-scan';
+import { scanPoints } from './point-read';
 import { scanStacks } from './stack-scan';
 
 const ratio = 0.04;
@@ -46,4 +47,18 @@ it('does not overwrite bar checkers or guess a covered piece from totals', () =>
   expect(scanStacks(image, ratio, [...seeds, { ...seeds[0]!, column: 12 }])).toBeUndefined();
   image.data.fill(118, 128 * width * 4, 180 * width * 4);
   expect(scanStacks(image, ratio, seeds)).toBeUndefined();
+});
+
+it('reads touching stacks without relying on individual rim detections in video', () => {
+  const { image, seeds } = fixture();
+  const read = scanPoints(image, ratio, [{ ...seeds[0]!, column: 12, y: 460 }]);
+  expect(read).toHaveLength(30);
+  for (const [row, counts] of stacks.entries()) {
+    for (const [column, count] of counts.entries()) {
+      const stack = read!.filter(c => c.column === column && Number(c.y > height / 2) === row);
+      expect(stack.reduce((sum, c) => sum + (c.color[0]! > 100 ? 1 : -1), 0)).toBe(count);
+    }
+  }
+  image.data.fill(118);
+  expect(scanPoints(image, ratio, [])).toBeUndefined();
 });

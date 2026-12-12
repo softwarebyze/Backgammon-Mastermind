@@ -3,6 +3,7 @@ import type { BoardCalibration, BoardObservation, PixelImage } from './types';
 import { checkerProbability } from './checker-model';
 import { exposureGain } from './exposure';
 import { boardProjection, rectifyBoard } from './geometry';
+import { scanPoints } from './point-read';
 import { scanStacks } from './stack-scan';
 
 /** Strongest RGB-channel derivative preserves edges between equally bright colors. */
@@ -203,29 +204,37 @@ export function recognizeBoard(image: PixelImage, calibration: BoardCalibration)
   // disks. Do not count it just because its center matches a checker.
   // Portrait replay grids already passed a separate alignment check across
   // multiple rows. Compression can weaken even genuine checker rims there.
-  const circles = calibration.screenGrid && image.height > image.width
+  const original = calibration.screenGrid && image.height > image.width
     ? findCheckers(rectified, calibration.barRatio)
     : supportedDisks(rectified, calibration.barRatio);
+  const video = calibration.broadcast || image.width > image.height * 1.48;
+  const recovered = video && !calibration.screenGrid ? scanPoints(rectified, calibration.barRatio, original) : undefined;
+  const circles = recovered ?? original;
   const project = boardProjection(calibration.corners);
   // Two brightness clusters; user can swap the light/dark mapping in review.
-  const brightnesses = circles.map(c => brightness(c.color));
+  // Point recovery already clustered the faces by RGB. Order those two
+  // centers by luminance, even when their brightnesses are close.
+  const intensity = recovered
+    ? (color: number[]) => 0.2126 * color[0]! + 0.7152 * color[1]! + 0.0722 * color[2]!
+    : brightness;
+  const brightnesses = circles.map(c => intensity(c.color));
   const minimum = Math.min(...brightnesses);
   const maximum = Math.max(...brightnesses);
-  let dark = maximum - minimum > 25 ? minimum : 40;
-  let light = maximum - minimum > 25 ? maximum : 210;
-  for (let iteration = 0; iteration < 8; iteration++) {
-    const low = circles.filter(c => brightness(c.color) < (dark + light) / 2);
-    const high = circles.filter(c => brightness(c.color) >= (dark + light) / 2);
+  let dark = recovered || maximum - minimum > 25 ? minimum : 40;
+  let light = recovered || maximum - minimum > 25 ? maximum : 210;
+  for (let iteration = 0; iteration < (recovered ? 0 : 8); iteration++) {
+    const low = circles.filter(c => intensity(c.color) < (dark + light) / 2);
+    const high = circles.filter(c => intensity(c.color) >= (dark + light) / 2);
     if (low.length)
-      dark = low.reduce((sum, c) => sum + brightness(c.color), 0) / low.length;
+      dark = low.reduce((sum, c) => sum + intensity(c.color), 0) / low.length;
     if (high.length)
-      light = high.reduce((sum, c) => sum + brightness(c.color), 0) / high.length;
+      light = high.reduce((sum, c) => sum + intensity(c.color), 0) / high.length;
   }
   const points: BoardObservation['points'] = Array.from({ length: 25 }, () => ({ player: null, count: 0 }));
   const bar = { white: 0, black: 0 };
   const conflicts = new Set<number>();
   const checkers: BoardObservation['checkers'] = circles.map((c) => {
-    const player = brightness(c.color) >= (dark + light) / 2 ? 'white' : 'black';
+    const player = intensity(c.color) >= (dark + light) / 2 ? 'white' : 'black';
     const point = c.column === 12 ? `${player}-bar` as const : c.y < rectified.height / 2 ? c.column + 13 : 12 - c.column;
     if (typeof point === 'number') {
       if (points[point]!.player && points[point]!.player !== player)

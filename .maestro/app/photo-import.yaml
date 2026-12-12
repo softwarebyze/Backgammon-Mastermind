@@ -201,6 +201,8 @@ tags:
       TARGET_ID: photo-use-position
       START_Y: '80%'
       END_Y: '25%'
+- assertNotVisible:
+    id: photo-missing
 - takeScreenshot: photo-import-03-reviewed
 - tapOn:
     id: photo-use-position

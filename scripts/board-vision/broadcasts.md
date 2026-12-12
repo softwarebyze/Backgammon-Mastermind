@@ -1,72 +1,112 @@
-# YouTube match checks
+# Offline reader on tournament broadcasts
 
-The reader reconstructed **2 of 18** manually labeled video frames exactly.
-None of the 18 smaller portrait simulations matched. The stack recovery change
-for flat checkers did not alter these scores. These results are a reason to
-inspect the draft before using it for match analysis.
+| Manually labeled frames | Video size | Phone simulation |
+|---|---:|---:|
+| Previous reader, original 18 | 2/18 | 0/18 |
+| Updated reader, original 18 | 13/18 | 13/18 |
+| Additional 15 | 9/15 | 10/15 |
+| Last 7 | 4/7 | 3/7 |
+| Updated reader, combined | 26/40 | 26/40 |
 
-We ran 76 captures from 18 videos through the offline reader. Each capture
-also ran at 460 pixels wide with black padding above and below to approximate
-a portrait screenshot. Those 152 attempts include obscured boards, transitions
-and frames without a visible game. They yielded 70 drafts at video size and
-54 on padded copies. A draft means at least one detection, regardless of quality.
+These are selected readable positions across 18 YouTube videos, including
+bearoffs. This is a development benchmark. The final seven were selected
+after tuning the stack reader, before the last change to crop filtering.
+Many other frames had moving hands, transitions or no board. No broadcast
+pixels were used to train the model. This is not an estimate for arbitrary
+photos, obstructed views or unseen tournaments.
 
-For scoring we chose one distinct, readable position from each video, including
-two bearing-off positions. The links open near the capture time. Playback
-controls, compression and timing can change between viewings. The reader gets
-the entire frame, without a supplied crop. Only the 18 selected positions have
-manual labels. This small sample is unsuitable for estimating overall accuracy.
+Three of 80 attempts returned incorrect positions with 15 checkers on both
+sides. In the UBC phone case a missing checker coincided with a spurious
+bar reading. In both versions of one Japan Open position all colors were
+reversed. Always compare the points and bar with the original photo.
 
-The table counts mismatched points plus incorrect bar counts for each side.
-A conflict blocks import even if counts agree. Exact requires all 24 points,
-both bar counts and no conflicts. Color assignments follow apparent light and
-dark sides, in the orientation of the image. The test does not infer turn,
-cube, dice, match score or player perspective.
+## Method
 
-| Match and approximate time | Frames sampled | Video | Portrait copy |
-|---|---:|---|---|
-| [Keisler vs Millerd (18:49)](https://www.youtube.com/watch?v=PPu38oxZNaE&t=1129s) | 4 | 5 | 15 |
-| [Japan Open final, Ueda vs No (31:06)](https://www.youtube.com/watch?v=XiqTdC_CG4M&t=1866s) | 4 | 1 | 12 |
-| [Nordic Open final, Bang vs Kritikos (125:25)](https://www.youtube.com/watch?v=bPJNa7LZCIc&t=7525s) | 4 | 1 | 16 |
-| [UKBGF final, Turan vs Price (37:58)](https://www.youtube.com/watch?v=qconLgO2Zeo&t=2278s) | 4 | Exact | 5 |
-| [2025 world final (97:16)](https://www.youtube.com/watch?v=Ow_-WNcpLKo&t=5836s) | 4 | 4 | 16 |
-| [2024 world final (175:28)](https://www.youtube.com/watch?v=6d7-ky1bROk&t=10528s) | 5 | 3 | No draft |
-| [NY Metropolitan, Mochy vs Munitz (64:50)](https://www.youtube.com/watch?v=r_SInvij_9g&t=3890s) | 4 | 8 | 7 |
-| [Super Jackpot, Mochy vs Chirita (36:39)](https://www.youtube.com/watch?v=1wf78vprbnw&t=2199s) | 4 | 2 | 4 |
-| [UKBGF Masters, Alipour vs Barnes (62:10)](https://www.youtube.com/watch?v=5h_AvBOmyhQ&t=3730s) | 4 | 14 | 1 with conflicts |
-| [Nordic XGM, Kristensen vs Falafel (27:50)](https://www.youtube.com/watch?v=MTHtPeLo6PI&t=1670s) | 4 | 1 | 4 |
-| [LA consolation, Mochy vs Storer (24:19)](https://www.youtube.com/watch?v=VJPu-CVByI4&t=1459s) | 4 | 10 with conflicts | 16 |
-| [2026 speed world final (39:47)](https://www.youtube.com/watch?v=t6OXviuLpPM&t=2387s) | 5 | 7 | 11 |
-| [2026 main world final (56:59)](https://www.youtube.com/watch?v=4UruOwdoyu8&t=3419s) | 4 | 1 | 14 |
-| [2023 world final (113:16)](https://www.youtube.com/watch?v=1-hji8Z7stI&t=6796s) | 4 | 5 with conflicts | No draft |
-| [UBC, Mochy vs Ueda (51:25)](https://www.youtube.com/watch?v=k_85-CT6VZY&t=3085s) | 4 | 4 with conflicts | 18 |
-| [Nordic Open, Bredahl vs Zaoral (117:20)](https://www.youtube.com/watch?v=okvOglAkSno&t=7040s) | 5 | 4 | No draft |
-| [Japan Open, Mochy vs Nakasuka (20:01)](https://www.youtube.com/watch?v=d6ptH524s94&t=1201s) | 4 | 8 with conflicts | No draft |
-| [UKBGF Masters, Barnes vs Ciortan (50:56)](https://www.youtube.com/watch?v=IHl8S2m0DWc&t=3056s) | 5 | Exact | 1 |
+Captured playback frames were decoded as RGBA, limited to 1,000 pixels on
+the longest side without enlargement, or resized to width 460 with 70 black
+rows above and 670 below. Each went through overheadBoard, then locateBoard
+and recognizeBoard if needed, without supplied corners. Times are approximate.
+Streaming quality, overlays and the exact playback frame can affect results.
+The first Keisler reference was corrected on reinspection (three blue at
+point 8). Rechecking the previous outputs did not change the baseline score.
 
-## Manual reference counts
+A number counts incorrect points and bar counts. Full means both totals were
+15 despite the mismatch. Exact requires all 24 points, both bar counts and
+no conflicts. Light and dark are assigned visually. Turn, cube, roll, score
+and orientation are outside the test.
 
-Each row follows the table order. Read both board rows left to right,
-top first (13–24), then bottom (12–1). Positive numbers denote light pieces,
-negative numbers dark. The last two numbers give light and dark bar counts.
+## Additional stress checks on the original 18
 
-```text
-4 3 4 -2 -1 2 2 0 0 0 0 0 / 0 -2 -2 -3 -2 -2 0 0 0 0 0 0 / 0 1
-3 3 0 -1 -3 0 -5 0 0 0 0 0 / -4 0 0 -2 3 0 5 1 0 0 0 0 / 0 0
--2 -3 -3 1 -3 -2 2 -1 -1 0 0 1 / 0 0 2 0 4 2 2 0 0 0 0 0 / 1 0
-2 0 0 -1 0 -2 -4 -3 0 0 -2 1 / 0 1 2 1 3 0 5 0 -2 0 0 0 / 0 1
-0 0 0 2 2 -4 0 -3 1 0 -3 3 / 0 2 0 0 1 3 0 0 0 0 1 -4 / 0 1
--1 0 0 0 0 -2 -3 -3 -2 2 0 0 / -2 0 2 0 2 0 2 2 -2 1 2 2 / 0 0
-2 -1 0 -2 -2 -2 -2 -2 -2 1 2 1 / 0 -1 2 0 2 0 4 0 0 0 1 -1 / 0 0
-2 0 0 0 -2 0 -5 0 -2 -5 0 2 / 0 0 0 0 0 2 4 2 2 1 0 0 / 0 1
--2 0 0 2 3 2 4 2 0 0 -1 -2 / 0 0 0 0 -2 2 -4 -2 0 -2 0 0 / 0 0
-5 0 0 0 -2 -2 -5 -1 0 0 0 1 / -2 0 0 1 2 0 2 2 2 -1 -1 -1 / 0 0
-1 1 0 -2 1 0 -3 0 -1 -4 -2 -2 / 0 0 0 0 0 0 2 2 3 2 -1 3 / 0 0
-4 0 0 0 -2 -1 -5 0 1 0 0 0 / -2 2 0 0 3 -1 5 -2 -2 0 0 0 / 0 0
-0 1 0 0 0 -5 2 -4 0 0 -2 2 / 0 0 0 1 1 3 2 3 0 0 0 -4 / 0 0
--2 0 1 0 3 0 4 2 -2 0 0 0 / 2 -1 -2 0 -3 0 -3 0 -2 2 1 0 / 0 0
-2 0 0 0 -3 1 -4 -2 -2 0 1 0 / -2 0 -2 0 0 2 3 3 0 2 1 0 / 0 0
--2 -2 -2 -3 -3 -2 0 0 0 0 0 0 / 2 -1 5 0 0 0 0 0 0 0 0 0 / 0 0
-2 -3 -4 -2 -3 -2 0 0 0 0 0 0 / -1 0 3 2 2 2 2 2 0 0 0 0 / 0 0
-0 0 0 0 0 0 0 0 0 0 -2 -3 / 0 1 3 0 0 1 3 3 0 2 0 2 / 0 0
-```
+Each frame was re-encoded with Sharp. The cover is a synthetic rounded
+105 × 65 rectangle at (160, 34) in the resized image. It can hide real
+information. Success requires reconstructing the original position.
+
+| Change | Exact | Incorrect with both totals 15 |
+|---|---:|---:|
+| 680 px JPEG quality 55 | 10/18 | 0 |
+| 460 px quality 55 + phone padding | 9/18 | 1 |
+| 460 px quality 55 + 3° rotation | 9/18 | 0 |
+| 460 px quality 55 + cover | 0/18 | 0 |
+| 460 px quality 38 + rotation, cover and padding | 1/18 | 0 |
+
+## Frame references
+
+Read each row from left to right on the screen. The first two groups of
+six are points 13–24. The next two are 12–1. Digits give light counts,
+letters a–f mean one to six dark checkers, and the final pair gives light
+and dark bar counts.
+
+### Original frames
+
+| Match | Video | Phone | Reference |
+|---|---:|---:|---|
+| [Keisler vs Millerd (18:49)](https://www.youtube.com/watch?v=PPu38oxZNaE&t=1129s) | Exact | Exact | `434ba2 200000 0bbbcb 000000 01` |
+| [Japan Open final, Ueda vs No (31:06)](https://www.youtube.com/watch?v=XiqTdC_CG4M&t=1866s) | Exact | Exact | `330ac0 e00000 d00b30 510000 00` |
+| [Nordic Open final, Bang vs Kritikos (125:25)](https://www.youtube.com/watch?v=bPJNa7LZCIc&t=7525s) | Exact | Exact | `bcc1cb 2aa001 002042 200000 10` |
+| [UKBGF final, Turan vs Price (37:58)](https://www.youtube.com/watch?v=qconLgO2Zeo&t=2278s) | Exact | Exact | `200a0b dc00b1 012130 50b000 01` |
+| [2025 world final (97:16)](https://www.youtube.com/watch?v=Ow_-WNcpLKo&t=5836s) | Exact | Exact | `00022d 0c10c3 020013 00001d 01` |
+| [2024 world final (175:28)](https://www.youtube.com/watch?v=6d7-ky1bROk&t=10528s) | Exact | 1 | `a0000b ccb200 b02020 22b122 00` |
+| [NY Metropolitan, Mochy vs Munitz (64:50)](https://www.youtube.com/watch?v=r_SInvij_9g&t=3890s) | Exact | 1 | `2a0bbb bbb121 0a2020 40001a 00` |
+| [Super Jackpot, Mochy vs Chirita (36:39)](https://www.youtube.com/watch?v=1wf78vprbnw&t=2199s) | Exact | Exact | `2000b0 e0be02 000002 422100 01` |
+| [UKBGF Masters, Alipour vs Barnes (62:10)](https://www.youtube.com/watch?v=5h_AvBOmyhQ&t=3730s) | 13 | Exact | `b00232 4200ab 0000b2 db0b00 00` |
+| [Nordic XGM, Kristensen vs Falafel (27:50)](https://www.youtube.com/watch?v=MTHtPeLo6PI&t=1670s) | 2 | 4 | `5000bb ea0001 b00120 222aaa 00` |
+| [LA consolation, Mochy vs Storer (24:19)](https://www.youtube.com/watch?v=VJPu-CVByI4&t=1459s) | 1 | Exact | `110b10 c0adbb 000000 2232a3 00` |
+| [2026 speed world final (39:47)](https://www.youtube.com/watch?v=t6OXviuLpPM&t=2387s) | 1 | Exact | `4000ba e01000 b2003a 5bb000 00` |
+| [2026 main world final (56:59)](https://www.youtube.com/watch?v=4UruOwdoyu8&t=3419s) | Exact | 2 | `01000e 2d00b2 000113 23000d 00` |
+| [2023 world final (113:16)](https://www.youtube.com/watch?v=1-hji8Z7stI&t=6796s) | Exact | Exact | `b01030 42b000 2ab0c0 c0b210 00` |
+| [UBC, Mochy vs Ueda (51:25)](https://www.youtube.com/watch?v=k_85-CT6VZY&t=3085s) | Exact | Exact | `2000c1 dbb010 b0b002 330210 00` |
+| [Nordic Open, Bredahl vs Zaoral (117:20)](https://www.youtube.com/watch?v=okvOglAkSno&t=7040s) | 1 | 1 | `bbbccb 000000 2a5000 000000 00` |
+| [Japan Open, Mochy vs Nakasuka (20:01)](https://www.youtube.com/watch?v=d6ptH524s94&t=1201s) | Exact | Exact | `2cdbcb 000000 a03222 220000 00` |
+| [UKBGF Masters, Barnes vs Ciortan (50:56)](https://www.youtube.com/watch?v=IHl8S2m0DWc&t=3056s) | Exact | Exact | `000000 0000bc 013001 330202 00` |
+
+### Additional frames
+
+| Match | Video | Phone | Reference |
+|---|---:|---:|---|
+| [Keisler vs Millerd (50:58)](https://www.youtube.com/watch?v=PPu38oxZNaE&t=3058s) | Exact | Exact | `0ba222 200a0b 00013d cb1002 00` |
+| [Japan Open final, Ueda vs No (51:46)](https://www.youtube.com/watch?v=XiqTdC_CG4M&t=3106s) | Exact | Exact | `000000 00b1fb 001222 232000 00` |
+| [Nordic Open final, Bang vs Kritikos (104:35)](https://www.youtube.com/watch?v=bPJNa7LZCIc&t=6275s) | Exact | Exact | `0cb0bb 0a0002 2a00b5 32000b 00` |
+| [UKBGF final, Turan vs Price (63:13)](https://www.youtube.com/watch?v=qconLgO2Zeo&t=3793s) | Exact | Exact | `000010 100acc 001000 232230 00` |
+| [2025 world final (79:49)](https://www.youtube.com/watch?v=Ow_-WNcpLKo&t=4789s) | 2 | 2 | `010bdb bb1001 00b233 22a000 00` |
+| [2024 world final (82:37)](https://www.youtube.com/watch?v=6d7-ky1bROk&t=4957s) | 1 | Exact | `200db0 d02c01 b00020 220202 00` |
+| [NY Metropolitan, Mochy vs Munitz (54:06)](https://www.youtube.com/watch?v=r_SInvij_9g&t=3246s) | 1 | Exact | `2000bc e01001 e00032 222000 00` |
+| [UKBGF Masters, Alipour vs Barnes (103:33)](https://www.youtube.com/watch?v=5h_AvBOmyhQ&t=6213s) | 16 | 7 | `c00000 322021 2a00cc cb0201 00` |
+| [LA consolation, Mochy vs Storer (19:58)](https://www.youtube.com/watch?v=VJPu-CVByI4&t=1198s) | Exact | Exact | `2b0c00 d2b0b0 00202b 410200 00` |
+| [2026 speed world final (22:49)](https://www.youtube.com/watch?v=t6OXviuLpPM&t=1369s) | Exact | Exact | `0000a0 cdcb0b 000000 002402 00` |
+| [2023 world final (92:57)](https://www.youtube.com/watch?v=1-hji8Z7stI&t=5577s) | Exact | Exact | `b20a20 3b2220 00001b c1ab0b 00` |
+| [UBC, Mochy vs Ueda (29:28)](https://www.youtube.com/watch?v=k_85-CT6VZY&t=1768s) | 1 | 2 full | `2a0a00 bbbb01 c00230 6b1000 00` |
+| [Nordic Open, Bredahl vs Zaoral (55:16)](https://www.youtube.com/watch?v=okvOglAkSno&t=3316s) | 16 | 6 | `00b0cd 0b1002 0a2c33 020200 00` |
+| [Japan Open, Mochy vs Nakasuka (26:45)](https://www.youtube.com/watch?v=d6ptH524s94&t=1605s) | Exact | Exact | `fec000 000000 122223 200010 01` |
+| [UKBGF Masters, Barnes vs Ciortan (20:59)](https://www.youtube.com/watch?v=IHl8S2m0DWc&t=1259s) | Exact | 1 | `4000da e00000 b0002b 50a220 00` |
+
+### Last seven frames
+
+| Match | Video | Phone | Reference |
+|---|---:|---:|---|
+| [Japan Open final, Ueda vs No (25:32)](https://www.youtube.com/watch?v=XiqTdC_CG4M&t=1532s) | Exact | Exact | `000000 0bc0ab 000010 313313 00` |
+| [UKBGF final, Turan vs Price (31:10)](https://www.youtube.com/watch?v=qconLgO2Zeo&t=1870s) | Exact | 1 | `000a00 cbbbbb a00000 330220 00` |
+| [LA consolation, Mochy vs Storer (40:27)](https://www.youtube.com/watch?v=VJPu-CVByI4&t=2427s) | Exact | Exact | `000c0a c20bcb 010010 22222a 10` |
+| [2026 speed world final (46:14)](https://www.youtube.com/watch?v=t6OXviuLpPM&t=2774s) | 1 | 1 | `0a0100 bbb000 020223 2db3aa 00` |
+| [Nordic Open, Bredahl vs Zaoral (112:10)](https://www.youtube.com/watch?v=okvOglAkSno&t=6730s) | 2 | 2 | `b0b00c 0a1002 aa02c4 22020b 00` |
+| [Japan Open, Mochy vs Nakasuka (54:14)](https://www.youtube.com/watch?v=d6ptH524s94&t=3254s) | 13 full | 13 full | `b0003e bb0101 222002 0000d2 00` |
+| [UKBGF Masters, Barnes vs Ciortan (42:31)](https://www.youtube.com/watch?v=IHl8S2m0DWc&t=2551s) | Exact | Exact | `000000 aebbac 000000 443120 00` |

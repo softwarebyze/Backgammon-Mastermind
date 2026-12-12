@@ -3,6 +3,7 @@ import type { BoardCalibration, BoardCorners, ImagePoint, PixelImage } from './t
 import { exposureGain } from './exposure';
 import { boardProjection } from './geometry';
 import { screenGrid } from './screen-grid';
+import { videoBand } from './video-band';
 
 type Line = { at: number; slope: number; strength: number };
 type Pair = { a: Line; b: Line; strength: number };
@@ -203,6 +204,14 @@ function refineBar(edges: Edges, candidate: Match) {
 export function locateBoard(image: PixelImage, suggestCrop?: (crop: BoardCalibration) => void): BoardCalibration | undefined {
   if (image.width < 48 || image.height < 48 || image.data.length !== image.width * image.height * 4)
     return;
+  const band = videoBand(image);
+  if (band) {
+    const fit = locateBoard(band.frame);
+    if (fit && fit.corners[1].x - fit.corners[0].x >= (fit.corners[3].y - fit.corners[0].y) * 0.85) {
+      const corners = fit.corners.map(p => ({ x: p.x, y: p.y + band.top })) as BoardCorners;
+      return { ...fit, corners, broadcast: true };
+    }
+  }
   const edges = sampleEdges(image);
   if (Math.min(edges.width, edges.height) < 24)
     return;
