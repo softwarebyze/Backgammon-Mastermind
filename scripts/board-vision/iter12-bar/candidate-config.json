@@ -1,0 +1,34 @@
+{
+ "candidate_name": "v10 point head frozen plus bar head F2e2a275 plus bar DP gamma 2.0",
+ "model_file": "model_bar_F2e2a275.npz",
+ "model_sha256": "b0c25cbb2d397f9dc4b653f180ac4d7ea3f8bf1bc828e4bf25ae54445b7e9db2",
+ "point_weights": "byte-equal to v10, verified",
+ "bar_head": {
+  "training": "fixed mix empty 45 percent, heights 4 to 5 total 10 percent, close-pair themes, warm start v10 bar head",
+  "loss": {
+   "bar_nonzero": 2.2,
+   "bar_empty": 1.8
+  },
+  "epoch": 2,
+  "alpha_toward_trained": 0.275,
+  "alpha_toward_frozen_v10": 0.725,
+  "bar_diff_total_l2_vs_v10": 0.7921285595517839
+ },
+ "decode": {
+  "bar_flat": 0.0,
+  "bar_per": 0.0,
+  "bar_temp": 1.0,
+  "bar_cap": 8,
+  "both_bar_gamma": 0.0,
+  "slack_mu": 0.0,
+  "slack_quad": 0.0,
+  "bar_off_gamma": 0.0,
+  "bar_single_obs": true,
+  "bar_pair_gamma": 2.0
+ },
+ "temperature": 1.12,
+ "decline_threshold": 0.6,
+ "mandatory_review": true,
+ "recommendation": "provisional adopt, coordinator honest-cell check required; this worker never evaluated pristine, unseen, or additions",
+ "caveat": "Selection on fresh synthetic plus expanded94 macro/LOSO only; expanded94 is partly development-set. Synthetic numbers are not real-photo accuracy."
+}

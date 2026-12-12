@@ -1,0 +1,191 @@
+Patch proposal only, iteration 12. Not applied, not tested in the repo.
+Repo execution was blocked (no node_modules, install runs fetch scripts and
+huge deps, fresh clone execution-risk flagged). Coordinator decides if and
+when this lands. Mandatory review is retained: reviewRequired stays the
+literal true, flags only order attention, decline routes into review, and
+no numeric confidence reaches the UI.
+
+Thresholds below are the v10 plus bar DP auto pair (priority 0.47,
+needs-check 0.79, leave-one-source-out on expanded94, development set,
+iteration 12). Manual-corner pair is 0.48 / 0.77. They MUST be
+re-derived again for the shipped corner convention and DP variant
+before use. Do not reuse across model changes.
+
+Base note: feat/offline-board-import moved to b22a81f (angled
+alignment) after this proposal was drafted against 89c8567. Local repo
+text inspected here is still at 89c8567, so no conflict was found in
+the inspected types.ts shape, but that is not verification against
+b22a81f. Angled alignment most likely touches geometry, locate-board,
+or decode paths rather than types.ts plus a new review-flags.ts, yet a
+rebase check against b22a81f is required before applying, in
+particular for BoardObservation, conflicts, transforms, and the
+shipped corner convention. Manual corners are the default for
+landscape or diagonal handheld photos; auto corners there are
+decline or warn only.
+
+diff --git a/src/lib/board-vision/types.ts b/src/lib/board-vision/types.ts
+--- a/src/lib/board-vision/types.ts
++++ b/src/lib/board-vision/types.ts
+@@
++export type ReviewFlagTier = 'priority-check' | 'needs-check';
++export type ReviewFlagTarget = number | 'white-bar' | 'black-bar';
++export type ReviewFlag = {
++  target: ReviewFlagTarget;
++  tier: ReviewFlagTier;
++  /** 0-based correction order: priority first, least confident first. */
++  queueRank: number;
++};
++export type ReaderInfo = {
++  /** For example 'strip-v10-bardp'. */
++  id: string;
++  /** True when min strip score is below the decline cut (0.6 today).
++   *  Decline is a routing state into mandatory review, never an error
++   *  and never an acceptance. Decline rate is currently 100%. */
++  declined: boolean;
++  /** False for readers that cannot flag (geometric, overhead). Absent
++   *  flags must never render as high confidence. */
++  flagsAvailable: boolean;
++  /** Both bar halves always need explicit confirmation, flagged or not.
++   *  Nonzero bar recall was 16/46 on all196 auto, so an empty bar read is
++   *  not trusted. */
++  barReviewRequired: true;
++};
+ export type BoardObservation = {
+   points: BoardPoint[];
+   bar: Record<Player, number>;
+   checkers: CheckerDetection[];
+   conflicts?: number[];
++  /** Absent means flags unavailable. Empty means the strip reader ran
++   *  and flagged nothing. Unflagged never means verified. */
++  reviewFlags?: ReviewFlag[];
++  reader?: ReaderInfo;
+   /** A photo never establishes off counts, turn, roll, or match context. */
+   reviewRequired: true;
+ };
+
+diff --git a/src/lib/board-vision/review-flags.ts b/src/lib/board-vision/review-flags.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/board-vision/review-flags.ts
+@@ -0,0 +1,86 @@
++import type { ReviewFlag, ReviewFlagTarget } from './types';
++
++// Pure flag assignment for the strip reader. Scores are internal
++// chosen-label probabilities at the shipped temperature. They are
++// underconfident (mean score 0.61 against 79% strip accuracy at
++// T=1.12, expanded94 auto) and must never be displayed as a chance of correctness,
++// and sum(1 - p) must never be displayed as expected corrections.
++// Only tier and queue rank cross into the UI.
++
++export const DECLINE_CUT = 0.6;
++// v10 plus bar DP auto pair, development-set derived (iter12 LOSO
++// expanded94). Manual pair 0.48 / 0.77. Re-derive for the shipped
++// reader and corner convention before use. See patch header.
++export const PRIORITY_CUT = 0.47;
++export const NEEDS_CHECK_CUT = 0.79;
++
++export type StripScore = {
++  target: ReviewFlagTarget;
++  /** Internal only. Never render this number. */
++  chosenScore: number;
++  /** True when decode forced this stack far from its argmax, or a
++   *  sign/luminance near-tie makes the color call doubtful. Merges
++   *  into the priority tier regardless of score. */
++  forcedPriority?: boolean;
++};
++
++export function assignReviewFlags(strips: StripScore[]): ReviewFlag[] {
++  const flagged = strips
++    .filter((s) => s.forcedPriority || s.chosenScore < NEEDS_CHECK_CUT)
++    .map((s) => ({
++      target: s.target,
++      tier: (s.forcedPriority || s.chosenScore < PRIORITY_CUT
++        ? 'priority-check'
++        : 'needs-check') as ReviewFlag['tier'],
++      score: s.chosenScore,
++    }))
++    .sort((a, b) =>
++      a.tier === b.tier ? a.score - b.score : a.tier === 'priority-check' ? -1 : 1,
++    );
++  return flagged.map((f, i) => ({ target: f.target, tier: f.tier, queueRank: i }));
++}
++
++export function readerDeclined(strips: StripScore[]): boolean {
++  return strips.length === 0 || Math.min(...strips.map((s) => s.chosenScore)) < DECLINE_CUT;
++}
++
++export type MissingCheckers = { white: number; black: number; overfull: boolean };
++
++/** Missing checkers are borne off only after the existing explicit
++ *  confirm naming these counts. Overfull (a side above 15) blocks
++ *  confirm until the user fixes a stack. */
++export function missingCheckers(totals: { white: number; black: number }): MissingCheckers {
++  return {
++    white: Math.max(0, 15 - totals.white),
++    black: Math.max(0, 15 - totals.black),
++    overfull: totals.white > 15 || totals.black > 15,
++  };
++}
++
++// Review flow contract (photo-review.tsx, photo-count-editor.tsx,
++// photo-reconstructed.tsx, photo-preview.tsx):
++// 1. Initial selection is queueRank 0 when flags exist, else the
++//    current conflicts[0] ?? 1 behavior.
++// 2. Banner: check flagged first, then glance at every other stack.
++//    No flag is not verified. About 1 in 12 unflagged stacks was
++//    still wrong on unseen31 at v10 thresholds (91.4% unflagged
++//    accuracy, check-only cell). Re-measure this
++//    figure on every model or threshold change; never soften by feel.
++// 3. Priority is a queue (mark checked, advance). Needs-check is a
++//    highlighted scan. The only check mark on screen is checked-by-you.
++//    No green anywhere. Tier is never color alone: priority solid
++//    ring plus "!", needs-check dashed ring plus "?".
++// 4. Both bar halves are tappable, always show the standing bar
++//    confirm note, and stay in the queue even when unflagged.
++// 5. Declined boards show recrop / retake / hand-correct in the same
++//    review. Decline never blocks review, never imports, and is
++//    never presented as a user error. A truly empty read keeps the
++//    current no_checkers error.
++// 6. Queue completion never checks the confirm box and never enables
++//    Use. Existing gates stay: valid totals, explicit confirm naming
++//    borne-off counts, on-roll choice. Dice, cube, turn, and match
++//    context are never inferred from the photo.
++// 7. Mirror/rotate remap flag targets like conflicts. Swap-colors
++//    swaps bar targets. Any transform clears checked-by-you marks.
++// 8. Photo tab overlays the same rings through boardProjection so a
++//    flag compares against actual checkers. Selection is shared.
++// 9. Flags absent (geometric or overhead read) shows check-every-stack
++//    copy with no queue. It must not look like a clean read.
+
+diff --git a/src/lib/board-vision/review-flags.test.ts b/src/lib/board-vision/review-flags.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/board-vision/review-flags.test.ts
+@@ -0,0 +1,34 @@
++// Sketch only. Repo definition of done also requires a Maestro flow
++// for the review screen, PR evidence, and pnpm check-all green.
++import { assignReviewFlags, missingCheckers, readerDeclined } from './review-flags';
++
++describe('assignReviewFlags', () => {
++  it('tiers at the cuts and orders priority first, least confident first', () => {
++    const flags = assignReviewFlags([
++      { target: 1, chosenScore: 0.9 },
++      { target: 2, chosenScore: 0.6 },
++      { target: 3, chosenScore: 0.3 },
++      { target: 'white-bar', chosenScore: 0.95, forcedPriority: true },
++    ]);
++    expect(flags.map((f) => f.target)).toEqual([3, 'white-bar', 2]);
++    expect(flags.map((f) => f.queueRank)).toEqual([0, 1, 2]);
++  });
++  it('declines below 0.6 and on empty input', () => {
++    expect(readerDeclined([{ target: 1, chosenScore: 0.59 }])).toBe(true);
++    expect(readerDeclined([{ target: 1, chosenScore: 0.9 }])).toBe(false);
++    expect(readerDeclined([])).toBe(true);
++  });
++  it('reports missing and overfull checkers', () => {
++    expect(missingCheckers({ white: 13, black: 15 })).toEqual({
++      white: 2, black: 0, overfull: false,
++    });
++    expect(missingCheckers({ white: 16, black: 0 }).overfull).toBe(true);
++  });
++});
