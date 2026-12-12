@@ -15,9 +15,12 @@ export function photoTotals(draft: PhotoDraft): Record<Player, number> {
 }
 
 /** Orientation changes point numbering, never the ownership of a bar checker. */
+export function mapPhotoPoint(point: number, transform: PhotoTransform) {
+  return transform === 'rotate' ? (point <= 12 ? point + 12 : point - 12) : transform === 'mirror' ? (point <= 12 ? 13 : 37) - point : point;
+}
 export function transformPhotoDraft(draft: PhotoDraft, transform: PhotoTransform): PhotoDraft {
   const points = draft.points.map(point => ({ ...point }));
-  const targetPoint = (point: number) => transform === 'rotate' ? (point <= 12 ? point + 12 : point - 12) : transform === 'mirror' ? (point <= 12 ? 13 : 37) - point : point;
+  const targetPoint = (point: number) => mapPhotoPoint(point, transform);
   for (let point = 1; point <= 24; point++) {
     const target = targetPoint(point);
     const original = draft.points[point]!;

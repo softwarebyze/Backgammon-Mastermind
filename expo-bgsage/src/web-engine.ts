@@ -171,3 +171,8 @@ export async function analyzePosition(board: number[], dice: number[], ply: numb
     mod._free(contextPtr);
   }
 }
+
+/** Keep engine assets in memory when the position workspace goes offline. */
+export async function prepareWebAnalysis() {
+  await getWasm();
+}

@@ -342,3 +342,8 @@ export async function sageCubeDecision(
     equityDoublePass: +j.equity_dp,
   };
 }
+
+export async function preparePositionAnalysis() {
+  if (Platform.OS === 'web')
+    await webEngine.prepareWebAnalysis();
+}
