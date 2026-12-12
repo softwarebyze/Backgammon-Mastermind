@@ -13,6 +13,7 @@ import { newPosition, positionGame, validatePosition } from '@/lib/positions/pos
 import { loadSavedPositions } from '@/lib/positions/saved-positions';
 import { contentEdgePadding, useLayoutMetrics } from '@/lib/ui/layout-metrics';
 import { WEB_SETTINGS_TOP_PADDING } from '@/lib/ui/web-layout';
+import { PhotoImport } from './photo-import';
 import { PositionBoardEditor, PositionEditorToolbar } from './position-board-editor';
 import { PositionAction } from './position-controls';
 import { positionError } from './position-errors';
@@ -141,6 +142,7 @@ function PositionWorkspace({ data }: { data?: string }) {
   );
   const panel = (
     <>
+      <PhotoImport onImport={replace} />
       <PositionScoreboard position={position} onChange={change} />
       {!!invalid && <Text accessibilityRole="alert" testID="position-invalid" style={styles.error}>{invalid}</Text>}
       {!!error && <Text accessibilityRole="alert" testID="position-error" style={styles.error}>{error}</Text>}

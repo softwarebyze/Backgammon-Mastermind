@@ -1,0 +1,883 @@
+{
+  "dataset": {
+    "seed": 83000,
+    "split": "test",
+    "count": 40,
+    "command": "pnpm vision:generate --count 40 --seed 83000 --split test --out /tmp/board-vision-holdout-83000"
+  },
+  "exactBoards": 19,
+  "unoccludedNonOverlappingBoards": 11,
+  "exactUnoccludedNonOverlappingBoards": 11,
+  "sourceHashes": {
+    "src/lib/board-vision/recognize.ts": "72fb135861edd76f4b96d63d0dd02c596e7e366f5a4e6ee4688c5bb58cfb2579",
+    "src/lib/board-vision/checker-model.ts": "6a377332b337c08f375bab2768deebb07f56653cd4f002a458c011fa0fd8b9a4",
+    "assets/board-vision/checker-model.json": "27b78a340c40950a4bf0bbce4b0e510c92d997d2317ea9fa6468e6dc92c5c912",
+    "scripts/board-vision/render.ts": "666bffea3265dc58ea5fc719271794dcc4fe8114655796fb4f4077b44f7d38f6"
+  },
+  "results": [
+    {
+      "file": "test-00000-83059.json",
+      "recoverable": true,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 16,
+      "expected": 16,
+      "ms": 624,
+      "wrong": []
+    },
+    {
+      "file": "test-00001-83067.json",
+      "recoverable": true,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 17,
+      "expected": 17,
+      "ms": 395,
+      "wrong": []
+    },
+    {
+      "file": "test-00002-83069.json",
+      "recoverable": true,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 12,
+      "expected": 12,
+      "ms": 753,
+      "wrong": []
+    },
+    {
+      "file": "test-00003-83085.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 22,
+      "barCorrect": true,
+      "detected": 20,
+      "expected": 30,
+      "ms": 341,
+      "wrong": [
+        {
+          "point": 1,
+          "expected": {
+            "player": "white",
+            "count": 11
+          },
+          "actual": {
+            "player": "white",
+            "count": 3
+          }
+        },
+        {
+          "point": 22,
+          "expected": {
+            "player": "white",
+            "count": 3
+          },
+          "actual": {
+            "player": "white",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00004-83088.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 12,
+      "expected": 16,
+      "ms": 173,
+      "wrong": [
+        {
+          "point": 24,
+          "expected": {
+            "player": "black",
+            "count": 6
+          },
+          "actual": {
+            "player": "black",
+            "count": 2
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00005-83151.json",
+      "recoverable": true,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 16,
+      "expected": 16,
+      "ms": 465,
+      "wrong": []
+    },
+    {
+      "file": "test-00006-83156.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 21,
+      "expected": 26,
+      "ms": 505,
+      "wrong": [
+        {
+          "point": 2,
+          "expected": {
+            "player": "white",
+            "count": 10
+          },
+          "actual": {
+            "player": "white",
+            "count": 5
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00007-83196.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 13,
+      "expected": 17,
+      "ms": 241,
+      "wrong": [
+        {
+          "point": 2,
+          "expected": {
+            "player": "white",
+            "count": 7
+          },
+          "actual": {
+            "player": "white",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00008-83238.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 14,
+      "expected": 16,
+      "ms": 225,
+      "wrong": [
+        {
+          "point": 22,
+          "expected": {
+            "player": "black",
+            "count": 8
+          },
+          "actual": {
+            "player": "black",
+            "count": 6
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00009-83272.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 20,
+      "barCorrect": true,
+      "detected": 13,
+      "expected": 27,
+      "ms": 183,
+      "wrong": [
+        {
+          "point": 1,
+          "expected": {
+            "player": "white",
+            "count": 11
+          },
+          "actual": {
+            "player": "white",
+            "count": 2
+          }
+        },
+        {
+          "point": 21,
+          "expected": {
+            "player": "black",
+            "count": 2
+          },
+          "actual": {
+            "player": null,
+            "count": 0
+          }
+        },
+        {
+          "point": 22,
+          "expected": {
+            "player": "black",
+            "count": 1
+          },
+          "actual": {
+            "player": null,
+            "count": 0
+          }
+        },
+        {
+          "point": 23,
+          "expected": {
+            "player": "black",
+            "count": 2
+          },
+          "actual": {
+            "player": null,
+            "count": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00010-83289.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 6,
+      "expected": 14,
+      "ms": 141,
+      "wrong": [
+        {
+          "point": 24,
+          "expected": {
+            "player": "black",
+            "count": 9
+          },
+          "actual": {
+            "player": "black",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00011-83442.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 20,
+      "expected": 30,
+      "ms": 205,
+      "wrong": [
+        {
+          "point": 23,
+          "expected": {
+            "player": "black",
+            "count": 10
+          },
+          "actual": {
+            "player": null,
+            "count": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00012-83539.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 16,
+      "expected": 16,
+      "ms": 144,
+      "wrong": []
+    },
+    {
+      "file": "test-00013-83584.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 11,
+      "expected": 16,
+      "ms": 189,
+      "wrong": [
+        {
+          "point": 1,
+          "expected": {
+            "player": "white",
+            "count": 8
+          },
+          "actual": {
+            "player": "white",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00014-83647.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 16,
+      "expected": 16,
+      "ms": 189,
+      "wrong": []
+    },
+    {
+      "file": "test-00015-83681.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 13,
+      "expected": 16,
+      "ms": 198,
+      "wrong": [
+        {
+          "point": 23,
+          "expected": {
+            "player": "black",
+            "count": 8
+          },
+          "actual": {
+            "player": "black",
+            "count": 5
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00016-83716.json",
+      "recoverable": true,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 16,
+      "expected": 16,
+      "ms": 187,
+      "wrong": []
+    },
+    {
+      "file": "test-00017-83726.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 12,
+      "expected": 12,
+      "ms": 146,
+      "wrong": []
+    },
+    {
+      "file": "test-00018-83750.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 19,
+      "barCorrect": true,
+      "detected": 15,
+      "expected": 16,
+      "ms": 179,
+      "wrong": [
+        {
+          "point": 1,
+          "expected": {
+            "player": "white",
+            "count": 1
+          },
+          "actual": {
+            "player": null,
+            "count": 0
+          }
+        },
+        {
+          "point": 18,
+          "expected": {
+            "player": "black",
+            "count": 1
+          },
+          "actual": {
+            "player": "white",
+            "count": 1
+          }
+        },
+        {
+          "point": 21,
+          "expected": {
+            "player": "black",
+            "count": 1
+          },
+          "actual": {
+            "player": "white",
+            "count": 1
+          }
+        },
+        {
+          "point": 23,
+          "expected": {
+            "player": "black",
+            "count": 4
+          },
+          "actual": {
+            "player": "white",
+            "count": 4
+          }
+        },
+        {
+          "point": 24,
+          "expected": {
+            "player": "black",
+            "count": 6
+          },
+          "actual": {
+            "player": "white",
+            "count": 6
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00019-83773.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 20,
+      "barCorrect": true,
+      "detected": 10,
+      "expected": 16,
+      "ms": 218,
+      "wrong": [
+        {
+          "point": 20,
+          "expected": {
+            "player": "black",
+            "count": 1
+          },
+          "actual": {
+            "player": null,
+            "count": 0
+          }
+        },
+        {
+          "point": 21,
+          "expected": {
+            "player": "black",
+            "count": 2
+          },
+          "actual": {
+            "player": null,
+            "count": 0
+          }
+        },
+        {
+          "point": 22,
+          "expected": {
+            "player": "black",
+            "count": 1
+          },
+          "actual": {
+            "player": null,
+            "count": 0
+          }
+        },
+        {
+          "point": 23,
+          "expected": {
+            "player": "black",
+            "count": 3
+          },
+          "actual": {
+            "player": "black",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00020-83791.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 16,
+      "expected": 16,
+      "ms": 169,
+      "wrong": []
+    },
+    {
+      "file": "test-00021-83870.json",
+      "recoverable": true,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 7,
+      "expected": 7,
+      "ms": 222,
+      "wrong": []
+    },
+    {
+      "file": "test-00022-83990.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 14,
+      "expected": 16,
+      "ms": 220,
+      "wrong": [
+        {
+          "point": 23,
+          "expected": {
+            "player": "black",
+            "count": 8
+          },
+          "actual": {
+            "player": "black",
+            "count": 6
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00023-84042.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 16,
+      "expected": 16,
+      "ms": 163,
+      "wrong": []
+    },
+    {
+      "file": "test-00024-84049.json",
+      "recoverable": true,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 16,
+      "expected": 16,
+      "ms": 163,
+      "wrong": []
+    },
+    {
+      "file": "test-00025-84102.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 25,
+      "expected": 30,
+      "ms": 190,
+      "wrong": [
+        {
+          "point": 23,
+          "expected": {
+            "player": "black",
+            "count": 10
+          },
+          "actual": {
+            "player": "black",
+            "count": 5
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00026-84197.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 16,
+      "expected": 16,
+      "ms": 177,
+      "wrong": []
+    },
+    {
+      "file": "test-00027-84201.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 16,
+      "expected": 16,
+      "ms": 126,
+      "wrong": []
+    },
+    {
+      "file": "test-00028-84219.json",
+      "recoverable": true,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 16,
+      "expected": 16,
+      "ms": 237,
+      "wrong": []
+    },
+    {
+      "file": "test-00029-84239.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 6,
+      "expected": 12,
+      "ms": 127,
+      "wrong": [
+        {
+          "point": 1,
+          "expected": {
+            "player": "white",
+            "count": 9
+          },
+          "actual": {
+            "player": "white",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00030-84312.json",
+      "recoverable": true,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 17,
+      "expected": 17,
+      "ms": 251,
+      "wrong": []
+    },
+    {
+      "file": "test-00031-84380.json",
+      "recoverable": true,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 16,
+      "expected": 16,
+      "ms": 211,
+      "wrong": []
+    },
+    {
+      "file": "test-00032-84465.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 23,
+      "expected": 30,
+      "ms": 196,
+      "wrong": [
+        {
+          "point": 2,
+          "expected": {
+            "player": "white",
+            "count": 10
+          },
+          "actual": {
+            "player": "white",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00033-84472.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 22,
+      "barCorrect": true,
+      "detected": 12,
+      "expected": 29,
+      "ms": 163,
+      "wrong": [
+        {
+          "point": 1,
+          "expected": {
+            "player": "white",
+            "count": 7
+          },
+          "actual": {
+            "player": "white",
+            "count": 2
+          }
+        },
+        {
+          "point": 24,
+          "expected": {
+            "player": "black",
+            "count": 13
+          },
+          "actual": {
+            "player": "black",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00034-84481.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 19,
+      "expected": 25,
+      "ms": 183,
+      "wrong": [
+        {
+          "point": 1,
+          "expected": {
+            "player": "white",
+            "count": 10
+          },
+          "actual": {
+            "player": "white",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00035-84517.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 23,
+      "expected": 30,
+      "ms": 192,
+      "wrong": [
+        {
+          "point": 1,
+          "expected": {
+            "player": "white",
+            "count": 10
+          },
+          "actual": {
+            "player": "white",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00036-84552.json",
+      "recoverable": true,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 16,
+      "expected": 16,
+      "ms": 151,
+      "wrong": []
+    },
+    {
+      "file": "test-00037-84556.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 22,
+      "expected": 30,
+      "ms": 127,
+      "wrong": [
+        {
+          "point": 2,
+          "expected": {
+            "player": "white",
+            "count": 12
+          },
+          "actual": {
+            "player": "white",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00038-84607.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": false,
+      "correctPoints": 23,
+      "barCorrect": true,
+      "detected": 25,
+      "expected": 30,
+      "ms": 161,
+      "wrong": [
+        {
+          "point": 2,
+          "expected": {
+            "player": "white",
+            "count": 10
+          },
+          "actual": {
+            "player": "white",
+            "count": 5
+          }
+        }
+      ]
+    },
+    {
+      "file": "test-00039-84653.json",
+      "recoverable": false,
+      "source": "legal-simulation",
+      "exact": true,
+      "correctPoints": 24,
+      "barCorrect": true,
+      "detected": 12,
+      "expected": 12,
+      "ms": 119,
+      "wrong": []
+    }
+  ]
+}

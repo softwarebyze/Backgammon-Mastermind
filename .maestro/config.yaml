@@ -19,6 +19,7 @@ flows:
   - app/settings-no-fast-mode.yaml
   - app/android-back-closes-settings.yaml
   - app/position-setup.yaml
+  - app/photo-import.yaml
   - app/undo-redo.yaml
   - app/tap-opponent-point.yaml
   - app/center-bar-checkers.yaml

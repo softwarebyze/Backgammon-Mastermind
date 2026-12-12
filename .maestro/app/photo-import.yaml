@@ -1,0 +1,235 @@
+# Bundled pixels go through the same offline recognizer as a picked photo.
+# The review remains mandatory; importing never starts/replaces an active game.
+appId: ${APP_ID}
+tags:
+  - photo-import
+  - pull-request
+---
+- runFlow:
+    file: ../utils/launch-app.yaml
+    env:
+      CLEAR_STATE: 'true'
+      HOME_TEXT: Play against the computer
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: position-setup-button
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: position-setup-button
+- extendedWaitUntil:
+    visible:
+      id: position-screen
+    timeout: 30000
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-demo
+      START_Y: '80%'
+      END_Y: '25%'
+# Sources are available immediately, without opening a second menu.
+- assertVisible:
+    id: photo-library
+- assertVisible:
+    id: photo-camera
+- takeScreenshot: photo-import-00-sources
+- tapOn:
+    id: photo-demo
+- extendedWaitUntil:
+    visible:
+      id: photo-review
+    timeout: 30000
+# Recognition starts when the image opens, without corner taps or a Read action.
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-reconstructed
+      START_Y: '80%'
+      END_Y: '25%'
+- takeScreenshot: photo-import-02-reconstructed
+- tapOn:
+    id: photo-original
+- assertVisible:
+    id: photo-source
+- tapOn:
+    id: photo-plus
+- takeScreenshot: photo-import-zoom
+- tapOn:
+    id: photo-full
+- tapOn:
+    id: photo-fit
+- tapOn:
+    id: photo-board
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-totals
+      START_Y: '80%'
+      END_Y: '25%'
+- assertVisible:
+    id: photo-totals
+    text: 'On board and bar: White 15/15 · Black 15/15'
+- takeScreenshot: photo-import-02-detected
+# Verify the white stack itself. Matching totals could hide a misplaced checker.
+- tapOn:
+    id: point-13
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-point-count
+      START_Y: '80%'
+      END_Y: '25%'
+- assertVisible:
+    id: photo-point-count
+    text: '5'
+- takeScreenshot: photo-import-white-stack
+- tapOn:
+    id: photo-point-count
+- eraseText
+- inputText: '4'
+- hideKeyboard
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-missing
+      START_Y: '80%'
+      END_Y: '25%'
+- assertVisible:
+    id: photo-missing
+- takeScreenshot: photo-import-missing
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-point-count
+      START_Y: '25%'
+      END_Y: '80%'
+- tapOn:
+    id: photo-point-count
+- eraseText
+- inputText: '5'
+- hideKeyboard
+- assertNotVisible:
+    id: photo-missing
+# Also verify a dark stack before returning to the photo.
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: point-12
+      START_Y: '25%'
+      END_Y: '80%'
+- tapOn:
+    id: point-12
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-point-count
+      START_Y: '80%'
+      END_Y: '25%'
+- assertVisible:
+    id: photo-point-count
+    text: '4'
+- takeScreenshot: photo-import-dark-stack
+# Keep manual alignment and re-reading available after automatic detection.
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-recalibrate
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-recalibrate
+- assertVisible:
+    id: photo-preview
+- tapOn:
+    id: photo-plus
+- tapOn:
+    id: photo-fit
+- tapOn:
+    id: photo-draw
+- swipe:
+    start: 24%, 42%
+    end: 76%, 57%
+    duration: 800
+- takeScreenshot: photo-import-drawn-crop
+- tapOn:
+    id: photo-reset
+- tapOn:
+    id: photo-bar
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-widen-bar
+      START_Y: '25%'
+      END_Y: '80%'
+- tapOn:
+    id: photo-widen-bar
+- tapOn:
+    id: photo-narrow-bar
+- takeScreenshot: photo-import-03-calibration
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-detect
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-detect
+- extendedWaitUntil:
+    visible:
+      id: photo-review
+    timeout: 30000
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-totals
+      START_Y: '80%'
+      END_Y: '25%'
+- assertVisible:
+    id: photo-totals
+    text: 'On board and bar: White 15/15 · Black 15/15'
+- takeScreenshot: photo-import-rescan
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-turn-white
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-turn-white
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-confirm
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-confirm
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-use-position
+      START_Y: '80%'
+      END_Y: '25%'
+- assertNotVisible:
+    id: photo-missing
+- takeScreenshot: photo-import-03-reviewed
+- tapOn:
+    id: photo-use-position
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-imported
+      START_Y: '25%'
+      END_Y: '80%'
+- assertVisible:
+    id: photo-imported
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: position-standard
+      START_Y: '25%'
+      END_Y: '80%'
+- assertVisible:
+    id: position-screen
+- takeScreenshot: photo-import-04-editor
