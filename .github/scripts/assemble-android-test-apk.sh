@@ -19,7 +19,7 @@ if [[ -z "$posthog_key" && -f app/build.gradle ]]; then
   rm -f app/build.gradle.bak
 fi
 # Avoid a second Kotlin JVM inheriting the old 512 MiB metaspace ceiling.
-./gradlew assembleRelease --no-daemon --build-cache --stacktrace --max-workers=2 \
+./gradlew assembleMobileRelease --no-daemon --build-cache --stacktrace --max-workers=2 \
   -Pkotlin.compiler.execution.strategy=in-process \
   '-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m -XX:+UseParallelGC -Dfile.encoding=UTF-8' 
-cp app/build/outputs/apk/release/app-release.apk "$WORKSPACE/android-test.apk"
+cp app/build/outputs/apk/mobile/release/app-mobile-release.apk "$WORKSPACE/android-test.apk"

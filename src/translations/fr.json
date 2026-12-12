@@ -858,5 +858,12 @@
     "waiting": "En attente",
     "white": "Blancs"
   },
+  "vr": {
+    "body": "Vous naviguez en VR. Entrez dans une vue immersive expérimentale du plateau.",
+    "dismiss": "Pas maintenant",
+    "enter": "Entrer en VR",
+    "error": "Impossible de démarrer la VR. Vérifiez que votre casque autorise les sessions immersives, puis réessayez.",
+    "title": "Jouer en VR"
+  },
   "welcome": "Bienvenue dans Backgammon Mastermind"
 }

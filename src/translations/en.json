@@ -858,5 +858,12 @@
     "waiting": "Waiting",
     "white": "White"
   },
+  "vr": {
+    "body": "You are browsing in VR. Enter an experimental immersive board view.",
+    "dismiss": "Not now",
+    "enter": "Enter VR",
+    "error": "Could not start VR. Check that your headset allows immersive sessions, then try again.",
+    "title": "Play in VR"
+  },
   "welcome": "Welcome to Backgammon Mastermind"
 }

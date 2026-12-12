@@ -9,12 +9,12 @@ it('builds and copies the Release APK without a Metro-dependent debug runtime', 
   try {
     mkdirSync(join(fixture, 'android'));
     writeFileSync(join(fixture, 'android/gradlew'), `#!/bin/sh
-[ "$1" = assembleRelease ] || exit 42
+[ "$1" = assembleMobileRelease ] || exit 42
 case "$*" in *kotlin.compiler.execution.strategy=in-process*) ;; *) exit 43 ;; esac
 case "$*" in *MaxMetaspaceSize=1024m*) ;; *) exit 44 ;; esac
 case "$*" in *--max-workers=2*) ;; *) exit 45 ;; esac
-mkdir -p app/build/outputs/apk/release
-printf 'release bundle' > app/build/outputs/apk/release/app-release.apk
+mkdir -p app/build/outputs/apk/mobile/release
+printf 'release bundle' > app/build/outputs/apk/mobile/release/app-mobile-release.apk
 `, { mode: 0o755 });
     const result = spawnSync('bash', [script, fixture], { encoding: 'utf8' });
     expect(result.status).toBe(0);
@@ -45,8 +45,8 @@ android {
       if (dotenv !== undefined)
         writeFileSync(join(fixture, '.env'), dotenv);
       writeFileSync(join(fixture, 'android/gradlew'), `#!/bin/sh
-mkdir -p app/build/outputs/apk/release
-printf 'apk' > app/build/outputs/apk/release/app-release.apk
+mkdir -p app/build/outputs/apk/mobile/release
+printf 'apk' > app/build/outputs/apk/mobile/release/app-mobile-release.apk
 `, { mode: 0o755 });
       const { POSTHOG_CLI_API_KEY: _ignored, ...baseEnv } = process.env;
       const result = spawnSync('bash', [script, fixture], { encoding: 'utf8', env: { ...baseEnv, ...env } });

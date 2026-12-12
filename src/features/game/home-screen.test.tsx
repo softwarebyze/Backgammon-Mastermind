@@ -49,6 +49,8 @@ it('offers one opponent choice and a clear default single-game start', () => {
   expect(screen.getByTestId('home-opponent-vs-computer').props.accessibilityState).toEqual({ checked: true });
   expect(screen.getByTestId('home-format-single').props.accessibilityState).toEqual({ checked: true });
   expect(screen.queryByTestId('home-match-length-3')).toBeNull();
+  // The WebXR offer is web-only and never renders on native home.
+  expect(screen.queryByTestId('webxr-enter')).toBeNull();
   expect(useGame().startGame).not.toHaveBeenCalled();
   fireEvent.press(screen.getByRole('button', { name: 'Start game' }));
   expect(useGame().startFromPosition).toHaveBeenCalledWith(createMatchGame(0, 'vs-computer', true));

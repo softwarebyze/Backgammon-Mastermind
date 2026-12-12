@@ -858,5 +858,12 @@
     "waiting": "Bekliyor",
     "white": "Beyaz"
   },
+  "vr": {
+    "body": "VR içinde geziniyorsun. Deneysel, sürükleyici bir tahta görünümüne gir.",
+    "dismiss": "Şimdi değil",
+    "enter": "VR'a gir",
+    "error": "VR başlatılamadı. Başlığın sürükleyici oturumlara izin verdiğini kontrol edip tekrar dene.",
+    "title": "VR'da oyna"
+  },
   "welcome": "Backgammon Mastermind'a hoş geldiniz"
 }

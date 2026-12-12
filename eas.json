@@ -22,7 +22,8 @@
       },
       "android": {
         "buildType": "app-bundle",
-        "image": "latest"
+        "image": "latest",
+        "gradleCommand": ":app:bundleMobileRelease"
       },
       "env": {
         "EXPO_PUBLIC_APP_ENV": "production",
@@ -30,6 +31,14 @@
         "POSTHOG_HOST": "https://us.i.posthog.com",
         "POSTHOG_CLI_PROJECT_ID": "507969",
         "POSTHOG_CLI_HOST": "https://us.posthog.com"
+      }
+    },
+    "production-quest": {
+      "extends": "production",
+      "channel": "production-quest",
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleQuestRelease"
       }
     },
     "preview": {
@@ -41,7 +50,8 @@
       },
       "android": {
         "buildType": "apk",
-        "image": "latest"
+        "image": "latest",
+        "gradleCommand": ":app:assembleMobileRelease"
       },
       "environment": "preview",
       "env": {
@@ -50,6 +60,14 @@
         "POSTHOG_HOST": "https://us.i.posthog.com",
         "POSTHOG_CLI_PROJECT_ID": "507969",
         "POSTHOG_CLI_HOST": "https://us.posthog.com"
+      }
+    },
+    "preview-quest": {
+      "extends": "preview",
+      "channel": "preview-quest",
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleQuestRelease"
       }
     },
     "development": {
@@ -61,13 +79,22 @@
         "image": "latest"
       },
       "android": {
-        "image": "latest"
+        "image": "latest",
+        "gradleCommand": ":app:assembleMobileDebug"
       },
       "env": {
         "EXPO_PUBLIC_APP_ENV": "development",
         "POSTHOG_HOST": "https://us.i.posthog.com",
         "POSTHOG_CLI_PROJECT_ID": "507969",
         "POSTHOG_CLI_HOST": "https://us.posthog.com"
+      }
+    },
+    "development-quest": {
+      "extends": "development",
+      "channel": "preview-quest",
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleQuestDebug"
       }
     },
     "development-simulator": {
@@ -80,7 +107,8 @@
         "image": "latest"
       },
       "android": {
-        "image": "latest"
+        "image": "latest",
+        "gradleCommand": ":app:assembleMobileDebug"
       },
       "env": {
         "EXPO_PUBLIC_APP_ENV": "development",
@@ -99,7 +127,8 @@
       },
       "android": {
         "buildType": "apk",
-        "image": "latest"
+        "image": "latest",
+        "gradleCommand": ":app:assembleMobileDebug"
       },
       "env": {
         "EXPO_PUBLIC_APP_ENV": "development",
@@ -115,7 +144,8 @@
         "image": "latest"
       },
       "android": {
-        "image": "latest"
+        "image": "latest",
+        "gradleCommand": ":app:assembleMobileRelease"
       },
       "env": {
         "EXPO_PUBLIC_APP_ENV": "development"

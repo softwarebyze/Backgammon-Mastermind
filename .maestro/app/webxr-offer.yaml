@@ -1,0 +1,14 @@
+# The WebXR offer is web-only: on native home it must never appear, so the
+# home layout is unchanged on iOS/Android (including the Quest panel).
+appId: ${APP_ID}
+tags:
+  - pull-request
+---
+- runFlow:
+    file: ../utils/launch-app.yaml
+    env:
+      CLEAR_STATE: 'true'
+      HOME_TEXT: Play against the computer
+- assertNotVisible:
+    id: webxr-enter
+- takeScreenshot: home-without-webxr-offer
