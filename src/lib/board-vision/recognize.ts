@@ -1,9 +1,9 @@
+import type { Candidate } from './stack-scan';
 import type { BoardCalibration, BoardObservation, PixelImage } from './types';
 import { checkerProbability } from './checker-model';
 import { exposureGain } from './exposure';
 import { boardProjection, rectifyBoard } from './geometry';
-
-type Candidate = { x: number; y: number; rx: number; ry: number; support: number; color: number[]; column: number };
+import { scanStacks } from './stack-scan';
 
 /** Strongest RGB-channel derivative preserves edges between equally bright colors. */
 function gradients(image: PixelImage) {
@@ -175,6 +175,11 @@ function hasInnerRim(image: PixelImage, c: Candidate) {
 
 function supportedDisks(image: PixelImage, barRatio: number) {
   const disks = findCheckers(image, barRatio).filter(c => c.support >= 0.69);
+  if (disks.length < 30) {
+    const recovered = scanStacks(image, barRatio, disks);
+    if (recovered)
+      return recovered;
+  }
   // A crop of just one half can align checker edges with alternate columns.
   // Decline a dense read dominated by partial arcs and ask for alignment.
   if (disks.length >= 12 && disks.filter(c => c.support >= 0.85).length * 2 < disks.length)
