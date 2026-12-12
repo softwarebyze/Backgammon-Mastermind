@@ -33,6 +33,15 @@ export function PhotoImport({ onImport }: { onImport: (position: Position) => vo
   );
 }
 
+function ReaderSelector({ busy, reader, chooseReader }: Pick<ReturnType<typeof usePhotoImport>, 'busy' | 'reader' | 'chooseReader'>) {
+  return (
+    <View style={photoStyles.row}>
+      <PositionAction compact label={translate('positions.photo.reader_classical')} selected={reader === 'classical'} disabled={busy} onPress={() => chooseReader('classical')} testID="photo-reader-classical" />
+      <PositionAction compact label={translate('positions.photo.reader_stack')} selected={reader === 'stack'} disabled={busy} onPress={() => chooseReader('stack')} testID="photo-reader-stack" />
+    </View>
+  );
+}
+
 function PhotoSources({ busy, load, reader, chooseReader }: Pick<ReturnType<typeof usePhotoImport>, 'busy' | 'load' | 'reader' | 'chooseReader'>) {
   return (
     <View>
@@ -53,10 +62,7 @@ function PhotoSources({ busy, load, reader, chooseReader }: Pick<ReturnType<type
         )}
         <PositionAction compact label={translate('positions.photo.demo')} disabled={busy} onPress={() => void load('demo')} testID="photo-demo" />
       </View>
-      <View style={photoStyles.row}>
-        <PositionAction compact label={translate('positions.photo.reader_classical')} selected={reader === 'classical'} disabled={busy} onPress={() => chooseReader('classical')} testID="photo-reader-classical" />
-        <PositionAction compact label={translate('positions.photo.reader_stack')} selected={reader === 'stack'} disabled={busy} onPress={() => chooseReader('stack')} testID="photo-reader-stack" />
-      </View>
+      <ReaderSelector busy={busy} reader={reader} chooseReader={chooseReader} />
     </View>
   );
 }
@@ -138,6 +144,7 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
                   <PositionAction iconOnly symbol="plus" label={translate('positions.photo.widen_bar')} testID="photo-widen-bar" disabled={busy || percent >= 20} onPress={() => changeBar(percent + 1)} />
                 </View>
               )}
+              {!observation && !busy && <ReaderSelector busy={busy} reader={state.reader} chooseReader={state.chooseReader} />}
               {error}
               {progress}
               <PositionAction primary label={translate('positions.photo.detect')} disabled={busy} onPress={() => void state.recognize()} testID="photo-detect" />

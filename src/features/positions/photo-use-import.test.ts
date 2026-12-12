@@ -143,4 +143,9 @@ it('keeps the crop editable after a stack recognition error', async () => {
   expect(result.current.observation).toBeNull();
   expect(result.current.editing).toBe(true);
   expect(result.current.busy).toBe(false);
+  act(() => result.current.chooseReader('classical'));
+  await act(() => result.current.recognize());
+  expect(recognizeWithReader).toHaveBeenLastCalledWith('classical', photo.image, calibration);
+  expect(result.current.observation).toBe(observation);
+  expect(loadDemoPhoto).toHaveBeenCalledTimes(1);
 });
