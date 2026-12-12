@@ -5,6 +5,11 @@ not call a service or download assets. It uses the existing game rules for legal
 random-game positions and an independent SVG renderer, then applies a perspective
 homography, bilinear sampling, lighting gradients, texture, blur and seeded noise.
 
+A **parallel** offline VLM experiment (constrained XGID board-field targets, same
+review UI, classical remains default) lives in
+[`scripts/board-vision-vlm`](../board-vision-vlm/README.md). It reuses this
+renderer and does not replace the classical reader.
+
 ```sh
 pnpm exec tsx scripts/board-vision/generate.ts --count 100 --seed 4100 --split test --out /tmp/board-vision --fixtures
 pnpm exec tsx --test scripts/board-vision/render-checks.ts

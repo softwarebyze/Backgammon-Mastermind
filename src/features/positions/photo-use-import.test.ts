@@ -3,13 +3,14 @@ import type { BoardCalibration } from '@/lib/board-vision/types';
 import { act, renderHook } from '@testing-library/react-native';
 import { loadDemoPhoto, pickBoardPhoto } from '@/lib/board-vision/load-photo';
 import { locateBoard } from '@/lib/board-vision/locate-board';
-import { recognizeBoard } from '@/lib/board-vision/recognize';
+import { recognizeWithReader } from '@/lib/board-vision/reader';
+import { VlmUnavailableError } from '@/lib/board-vision/vlm/recognize';
 import { newPosition } from '@/lib/positions/position';
 import { usePhotoImport } from './photo-use-import';
 
 jest.mock('@/lib/board-vision/load-photo', () => ({ loadDemoPhoto: jest.fn(), pickBoardPhoto: jest.fn() }));
 jest.mock('@/lib/board-vision/locate-board', () => ({ locateBoard: jest.fn() }));
-jest.mock('@/lib/board-vision/recognize', () => ({ recognizeBoard: jest.fn() }));
+jest.mock('@/lib/board-vision/reader', () => ({ recognizeWithReader: jest.fn() }));
 jest.mock('@/lib/i18n', () => ({ translate: (key: string) => key }));
 
 const photo: BoardPhoto = { uri: 'file:///photo.jpg', image: { width: 100, height: 100, data: new Uint8Array(40000) } };
@@ -22,14 +23,14 @@ beforeEach(() => {
   jest.mocked(loadDemoPhoto).mockResolvedValue(photo);
   jest.mocked(pickBoardPhoto).mockResolvedValue(photo);
   jest.mocked(locateBoard).mockReturnValue(calibration);
-  jest.mocked(recognizeBoard).mockReturnValue(observation);
+  jest.mocked(recognizeWithReader).mockResolvedValue(observation);
 });
 
 it.each(['demo', 'library', 'camera'] as const)('reads a %s image without requesting any corner taps', async (source) => {
   const { result } = renderHook(usePhotoImport);
   await act(() => result.current.load(source));
   expect(locateBoard).toHaveBeenCalledWith(photo.image, expect.any(Function));
-  expect(recognizeBoard).toHaveBeenCalledWith(photo.image, calibration);
+  expect(recognizeWithReader).toHaveBeenCalledWith('classical', photo.image, calibration);
   expect(result.current.observation).toBe(observation);
   expect(result.current.busy).toBe(false);
 });
@@ -61,7 +62,7 @@ it('preserves review and edits when cancelling and only replaces them on success
   act(() => result.current.recalibrate());
   act(() => result.current.adjust(adjusted));
   expect(result.current.editing).toBe(true);
-  jest.mocked(recognizeBoard).mockReturnValueOnce({ ...observation, checkers: [] });
+  jest.mocked(recognizeWithReader).mockResolvedValueOnce({ ...observation, checkers: [] });
   await act(() => result.current.recognize());
   expect(result.current.editing).toBe(true);
   act(() => result.current.cancelAdjustment());
@@ -72,7 +73,7 @@ it('preserves review and edits when cancelling and only replaces them on success
   act(() => result.current.recalibrate());
   act(() => result.current.adjust(adjusted));
   await act(() => result.current.recognize());
-  expect(recognizeBoard).toHaveBeenLastCalledWith(photo.image, adjusted);
+  expect(recognizeWithReader).toHaveBeenLastCalledWith('classical', photo.image, adjusted);
   expect(result.current.revision).toBe(revision + 1);
   expect(result.current.editing).toBe(false);
 });
@@ -86,7 +87,7 @@ it('suggests an uncertain crop without silently accepting it', async () => {
   await act(() => result.current.load('library'));
   expect(result.current.calibration).toBe(calibration);
   expect(result.current.editing).toBe(true);
-  expect(recognizeBoard).not.toHaveBeenCalled();
+  expect(recognizeWithReader).not.toHaveBeenCalled();
 });
 
 it('allows a full-frame screenshot or adjusted crop when the locator abstains', async () => {
@@ -95,15 +96,26 @@ it('allows a full-frame screenshot or adjusted crop when the locator abstains', 
   await act(() => result.current.load('library'));
   expect(result.current.observation).toBeNull();
   expect(result.current.calibration!.corners).toEqual([{ x: 0, y: 0 }, { x: 99, y: 0 }, { x: 99, y: 99 }, { x: 0, y: 99 }]);
-  expect(recognizeBoard).not.toHaveBeenCalled();
+  expect(recognizeWithReader).not.toHaveBeenCalled();
   await act(() => result.current.recognize());
   expect(result.current.observation).toBe(observation);
 });
 
 it('reports a blank reading instead of importing an empty board', async () => {
-  jest.mocked(recognizeBoard).mockReturnValue({ ...observation, checkers: [] });
+  jest.mocked(recognizeWithReader).mockResolvedValue({ ...observation, checkers: [] });
   const { result } = renderHook(usePhotoImport);
   await act(() => result.current.load('demo'));
   expect(result.current.observation).toBeNull();
   expect(result.current.error).toBe('positions.photo.no_checkers');
+});
+
+it('keeps classical as the default and surfaces a missing VLM runtime', async () => {
+  const { result } = renderHook(usePhotoImport);
+  expect(result.current.reader).toBe('classical');
+  act(() => result.current.chooseReader('vlm'));
+  jest.mocked(recognizeWithReader).mockRejectedValueOnce(new VlmUnavailableError());
+  await act(() => result.current.load('demo'));
+  expect(recognizeWithReader).toHaveBeenCalledWith('vlm', photo.image, calibration);
+  expect(result.current.error).toBe('positions.photo.vlm_unavailable');
+  expect(result.current.observation).toBeNull();
 });

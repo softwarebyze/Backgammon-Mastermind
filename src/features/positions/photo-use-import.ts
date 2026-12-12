@@ -1,30 +1,8 @@
 import type { BoardPhoto } from '@/lib/board-vision/load-photo';
+import type { BoardReaderId } from '@/lib/board-vision/reader';
 import type { BoardCalibration, BoardObservation } from '@/lib/board-vision/types';
 import { useEffect, useRef, useState } from 'react';
-import { loadDemoPhoto, pickBoardPhoto } from '@/lib/board-vision/load-photo';
-import { locateBoard } from '@/lib/board-vision/locate-board';
-import { overheadBoard } from '@/lib/board-vision/overhead';
-import { recognizeBoard } from '@/lib/board-vision/recognize';
-import { translate } from '@/lib/i18n';
-
-function imageFrame(photo: BoardPhoto): BoardCalibration {
-  const x = photo.image.width - 1;
-  const y = photo.image.height - 1;
-  return { corners: [{ x: 0, y: 0 }, { x, y: 0 }, { x, y }, { x: 0, y }], barRatio: 0.08 };
-}
-
-function scanPhoto(photo: BoardPhoto) {
-  const overhead = overheadBoard(photo.image);
-  if (overhead)
-    return { crop: overhead.calibration, observation: overhead.observation, needsBox: false, detected: true };
-  let suggestion: BoardCalibration | undefined;
-  const detected = locateBoard(photo.image, (crop) => {
-    suggestion = crop;
-  });
-  return { crop: detected ?? suggestion ?? imageFrame(photo), needsBox: !detected && !suggestion, detected: !!detected, observation: null };
-}
-
-const paint = () => new Promise(resolve => setTimeout(resolve, 30));
+import { createPhotoImportActions } from './photo-import-actions';
 
 export function usePhotoImport() {
   const [photo, setPhoto] = useState<BoardPhoto | null>(null);
@@ -36,89 +14,40 @@ export function usePhotoImport() {
   const [needsBox, setNeedsBox] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [reader, setReader] = useState<BoardReaderId>('classical');
   const operation = useRef(0);
+  const state = useRef({ photo, calibration, previous, busy, reader });
+  state.current = { photo, calibration, previous, busy, reader };
+  const actions = useRef<ReturnType<typeof createPhotoImportActions> | null>(null);
+  actions.current ??= createPhotoImportActions(
+    operation,
+    () => state.current,
+    { setPhoto, setCalibration, setInitial, setObservation, setPrevious, setRevision, setNeedsBox, setBusy, setError },
+  );
   useEffect(() => () => {
     operation.current++;
   }, []);
-  const read = (input: BoardPhoto, geometry: BoardCalibration) => {
-    try {
-      const result = recognizeBoard(input.image, geometry);
-      if (result.checkers.length) {
-        setObservation(result);
-        setPrevious(null);
-        setRevision(n => n + 1);
-      }
-      else {
-        setError(translate('positions.photo.no_checkers'));
-      }
-    }
-    catch { setError(translate('positions.photo.recognition_error')); }
-  };
-  const load = async (source: 'library' | 'camera' | 'demo') => {
-    const token = ++operation.current;
-    setError('');
-    // Browser dismissal may never resolve. Only lock the editor after selection.
-    const processing = () => token === operation.current && setBusy(true);
-    setBusy(source === 'demo');
-    try {
-      const result = await (source === 'demo' ? loadDemoPhoto() : pickBoardPhoto(source, processing));
-      if (token !== operation.current || !result)
-        return;
-      setPhoto(result);
-      setPrevious(null);
-      setObservation(null);
-      setCalibration(null);
-      await paint();
-      if (token !== operation.current)
-        return;
-      const { crop, needsBox, detected, observation } = scanPhoto(result);
-      setNeedsBox(needsBox);
-      setInitial(crop);
-      setCalibration(crop);
-      if (observation)
-        setObservation(observation);
-      else if (detected)
-        read(result, crop);
-    }
-    catch {
-      if (token === operation.current)
-        setError(translate('positions.photo.load_error'));
-    }
-    finally {
-      if (token === operation.current)
-        setBusy(false);
-    }
-  };
-  const recognize = async (crop = calibration) => {
-    if (!photo || !crop || busy)
-      return;
-    const token = ++operation.current;
-    setBusy(true);
-    setError('');
-    await paint();
-    if (token === operation.current) {
-      if (crop === previous)
-        setPrevious(null);
-      else read(photo, crop);
-      setBusy(false);
-    }
-  };
   return {
     photo,
     calibration,
     initial,
     needsBox,
+    observation,
+    busy,
+    error,
+    load: actions.current.load,
+    recognize: actions.current.recognize,
+    reader,
+    revision,
+    editing: !!previous || !observation,
     adjust: (crop: BoardCalibration) => {
       setCalibration(crop);
       setError('');
     },
-    observation,
-    busy,
-    error,
-    load,
-    recognize,
-    editing: !!previous || !observation,
-    revision,
+    chooseReader: (next: BoardReaderId) => {
+      setReader(next);
+      setError('');
+    },
     cancelAdjustment: () => {
       if (previous) {
         setCalibration(previous);

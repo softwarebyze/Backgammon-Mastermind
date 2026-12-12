@@ -33,6 +33,11 @@ tags:
     id: photo-library
 - assertVisible:
     id: photo-camera
+# Classical stays the default; the experimental VLM toggle is optional.
+- assertVisible:
+    id: photo-reader-classical
+- assertVisible:
+    id: photo-reader-vlm
 - takeScreenshot: photo-import-00-sources
 - tapOn:
     id: photo-demo

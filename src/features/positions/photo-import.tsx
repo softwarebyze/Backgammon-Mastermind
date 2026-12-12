@@ -33,24 +33,31 @@ export function PhotoImport({ onImport }: { onImport: (position: Position) => vo
   );
 }
 
-function PhotoSources({ busy, load }: Pick<ReturnType<typeof usePhotoImport>, 'busy' | 'load'>) {
+function PhotoSources({ busy, load, reader, chooseReader }: Pick<ReturnType<typeof usePhotoImport>, 'busy' | 'load' | 'reader' | 'chooseReader'>) {
   return (
-    <View style={photoStyles.row}>
-      <View style={photoStyles.importButton}>
-        <PositionAction
-          compact
-          symbol="image"
-          label={translate(Platform.OS === 'web' ? 'positions.photo.title' : 'positions.photo.library')}
-          disabled={busy}
-          onPress={() => void load('library')}
-          testID="photo-library"
-        />
+    <View>
+      <View style={photoStyles.row}>
+        <View style={photoStyles.importButton}>
+          <PositionAction
+            compact
+            symbol="image"
+            label={translate(Platform.OS === 'web' ? 'positions.photo.title' : 'positions.photo.library')}
+            disabled={busy}
+            onPress={() => void load('library')}
+            testID="photo-library"
+          />
+        </View>
+        {/* Mobile browsers already offer the camera in their image picker. */}
+        {Platform.OS !== 'web' && (
+          <PositionAction iconOnly symbol="camera" label={translate('positions.photo.camera')} disabled={busy} onPress={() => void load('camera')} testID="photo-camera" />
+        )}
+        <PositionAction compact label={translate('positions.photo.demo')} disabled={busy} onPress={() => void load('demo')} testID="photo-demo" />
       </View>
-      {/* Mobile browsers already offer the camera in their image picker. */}
-      {Platform.OS !== 'web' && (
-        <PositionAction iconOnly symbol="camera" label={translate('positions.photo.camera')} disabled={busy} onPress={() => void load('camera')} testID="photo-camera" />
-      )}
-      <PositionAction compact label={translate('positions.photo.demo')} disabled={busy} onPress={() => void load('demo')} testID="photo-demo" />
+      {/* Parallel experiment: classical stays default; VLM is optional and fails closed without weights. */}
+      <View style={photoStyles.row}>
+        <PositionAction compact label={translate('positions.photo.reader_classical')} selected={reader === 'classical'} disabled={busy} onPress={() => chooseReader('classical')} testID="photo-reader-classical" />
+        <PositionAction compact label={translate('positions.photo.reader_vlm')} selected={reader === 'vlm'} disabled={busy} onPress={() => chooseReader('vlm')} testID="photo-reader-vlm" />
+      </View>
     </View>
   );
 }
@@ -70,7 +77,7 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
   if (!photo || !calibration) {
     return (
       <View style={photoStyles.panel} testID="photo-workspace">
-        <PhotoSources busy={busy} load={state.load} />
+        <PhotoSources busy={busy} load={state.load} reader={state.reader} chooseReader={state.chooseReader} />
         {progress}
         {error}
       </View>
