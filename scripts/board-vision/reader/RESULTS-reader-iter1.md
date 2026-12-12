@@ -52,13 +52,41 @@ empty 89.5%. The model is good at "empty" and poor at reading real stacks.
   checkers/points/textures are still too different from broadcast frames.
 - Blur/JPEG stress does not explain it (occupancy stays ~99% under 1.6 px blur).
 
+## Iteration 2: pseudo-label distillation
+
+The synthetic-only model does not transfer, so real broadcast frames were added
+as pseudo-labels rather than hand labels:
+
+- `reader/make_pseudo.py` locates the board in each frame
+  (`iter4-corners`), warps it, runs the iteration-11 teacher (v10 strips +
+  bar-aware totals DP, 80.1% per-point), and stores the DP counts, the
+  remapped 31-way strip probabilities and a confidence score.
+- `reader/finetune.py` trains on synthetic batches (CE) plus real batches
+  (KL to teacher probabilities, or CE to DP counts with label smoothing), with
+  20% of real frames held out as a teacher-agreement dev split.
+- Frames whose detected corners are far from the source camera, or whose corner
+  score is low, are skipped (camera cuts, replays, gaps).
+
+| real frames | model | objective | exact | per-point | occupancy | corrections | bar |
+|---|---|---|---|---|---|---|---|
+| 81 | reader-v4 | KL soft targets | 0/22 | 72.2% | 85.4% | 6.86 | 90.9% |
+| 209 | reader-v5 | KL soft targets | 0/22 | 73.7% | 85.2% | 6.45 | 93.2% |
+| 209 | reader-v6-hard | CE to DP counts, smoothing 0.1 | 0/22 | **78.2%** | **92.4%** | **5.36** | **93.2%** |
+
+Hard DP targets clearly beat KL distillation: the teacher's strip
+distributions are overconfident and calibrated to a different crop geometry,
+while the DP counts encode the 15/15 constraint.
+
+The 78.2% is still below the teacher's 80.1% on the same frames, but the gap is
+now small enough that more real frames and a second training pass are the
+obvious next lever rather than architecture changes.
+
 ## Next
 
-1. Pseudo-label distillation: fetch extra timestamps from the five known
-   sources, run the v10 heuristic (80.1% per-point) with per-source corners,
-   keep confident labels, fine-tune the CNN on synthetic + real frames.
-2. Or a manual real dev/train set (30–60 frames) to break the appearance gap
-   directly; pristine22 stays frozen.
+1. Keep expanding the pseudo-labeled real set (the three long broadcast streams
+   still have unused timestamps) and retrain from `reader-v6-hard`.
+2. Add a small *hand-labeled* real dev set to measure true accuracy against a
+   less biased target than the teacher; pristine22 stays frozen.
 3. Only then revisit renderer realism (field textures, boards with logos,
    broadcast overlays, oblique cameras).
 
@@ -68,5 +96,8 @@ empty 89.5%. The model is good at "empty" and poor at reading real stacks.
 python scripts/board-vision/datasets/materialize.py synth --jobs 8
 python scripts/board-vision/datasets/materialize.py pristine --jobs 4
 python scripts/board-vision/reader/train.py --name reader-v3 --steps 8000
-python scripts/board-vision/reader/eval_real.py --ckpt data/board-vision/models/reader-v3.pt
+python scripts/board-vision/reader/make_pseudo.py
+python scripts/board-vision/reader/finetune.py --init reader-v4 --name reader-v6-hard \
+    --steps 3000 --lr 7e-5 --real-weight 1.5 --hard
+python scripts/board-vision/reader/eval_real.py --ckpt data/board-vision/models/reader-v6-hard.pt
 ```
