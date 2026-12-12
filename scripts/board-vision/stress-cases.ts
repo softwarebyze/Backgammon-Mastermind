@@ -5,6 +5,7 @@ import sharp from 'sharp';
 import { locateBoard } from '../../src/lib/board-vision/locate-board';
 import { overheadBoard } from '../../src/lib/board-vision/overhead';
 import { recognizeBoard } from '../../src/lib/board-vision/recognize';
+import { readStacks } from '../../src/lib/board-vision/stack-reader';
 import { renderSample, surfaces } from './render';
 
 const pairs = {
@@ -21,7 +22,7 @@ const views = ['square', 'natural', 'roll', 'tilt'] as const;
 const conditions = ['clean', 'dim', 'glare', 'hand', 'arrow', 'broadcast'];
 
 function score(expected: BoardPosition, read?: BoardObservation) {
-  if (!read?.checkers.length)
+  if (!read || (!read.checkers.length && !read.points.some(p => p.count)))
     return 'declined';
   if (read.conflicts?.length)
     return 'conflict';
@@ -52,7 +53,7 @@ export function* stressCases(finish: 'polished' | 'flat' | 'ridged') {
 
 type Sample = ReturnType<typeof stressCases> extends Generator<infer T> ? T : never;
 
-export async function evaluateCase({ seed, finish, surface, pair, white, black, view, condition }: Sample) {
+export async function evaluateCase({ seed, finish, surface, pair, white, black, view, condition }: Sample, compareStacks = false) {
   const { png, metadata: m } = await renderSample(seed, 'test', condition === 'hand' ? 'occlusion' : 'midgame', undefined, { surface, white, black, view, finish });
   let frame = sharp(png);
   if (condition === 'dim')
@@ -73,5 +74,15 @@ export async function evaluateCase({ seed, finish, surface, pair, white, black, 
   const crop = overhead ? undefined : locateBoard(image);
   const read = overhead?.observation ?? (crop && recognizeBoard(image, crop));
   const result = score(m.position, read);
-  return { jpeg, report: { seed, finish, surface: surface.name, pair, view, condition, overlap: m.checkers.some(c => c.overlaps), bar: m.position.bar.white + m.position.bar.black, result, found: read?.checkers.length ?? 0 } };
+  let stackResult;
+  if (compareStacks) {
+    const alignment = overhead ? locateBoard(image) : crop;
+    try {
+      stackResult = score(m.position, alignment && readStacks(image, alignment));
+    }
+    catch {
+      stackResult = 'declined';
+    }
+  }
+  return { jpeg, stackResult, report: { seed, finish, surface: surface.name, pair, view, condition, overlap: m.checkers.some(c => c.overlaps), bar: m.position.bar.white + m.position.bar.black, result, found: read?.checkers.length ?? 0 } };
 }

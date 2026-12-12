@@ -53,10 +53,9 @@ function PhotoSources({ busy, load, reader, chooseReader }: Pick<ReturnType<type
         )}
         <PositionAction compact label={translate('positions.photo.demo')} disabled={busy} onPress={() => void load('demo')} testID="photo-demo" />
       </View>
-      {/* Parallel experiment: classical stays default; VLM is optional and fails closed without weights. */}
       <View style={photoStyles.row}>
         <PositionAction compact label={translate('positions.photo.reader_classical')} selected={reader === 'classical'} disabled={busy} onPress={() => chooseReader('classical')} testID="photo-reader-classical" />
-        <PositionAction compact label={translate('positions.photo.reader_vlm')} selected={reader === 'vlm'} disabled={busy} onPress={() => chooseReader('vlm')} testID="photo-reader-vlm" />
+        <PositionAction compact label={translate('positions.photo.reader_stack')} selected={reader === 'stack'} disabled={busy} onPress={() => chooseReader('stack')} testID="photo-reader-stack" />
       </View>
     </View>
   );

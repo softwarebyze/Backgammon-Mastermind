@@ -5,10 +5,38 @@ not call a service or download assets. It uses the existing game rules for legal
 random-game positions and an independent SVG renderer, then applies a perspective
 homography, bilinear sampling, lighting gradients, texture, blur and seeded noise.
 
-A **parallel** offline VLM experiment (constrained XGID board-field targets, same
-review UI, classical remains default) lives in
-[`scripts/board-vision-vlm`](../board-vision-vlm/README.md). It reuses this
-renderer and does not replace the classical reader.
+## Optional Stack reader
+
+In Positions, select **Stack reader** before picking a photo. Classic remains
+the default for each new import. Both require review. Pick the player on roll
+before confirming counts; changing the player clears confirmation.
+
+The 12,278-parameter convolutional network reads one entire point at a time
+from a rectified 12×72 grayscale strip. It predicts counts 0–9, not colors.
+The reader splits stacks by face brightness, uses Classic's bar detections,
+and checks suspected dice against empty points and disk evidence. Ambiguous
+counts can be declined. Scores are not calibrated probabilities. Tall stacks
+above nine, similar colors, blocked checkers, poor alignment and missing bar
+pieces can still produce a plausible wrong position. Always verify off counts.
+
+Training uses 640,000 procedural strips with random spacing, contrast, rails,
+dice and noise. No third-party footage in the weights. The TypeScript reader
+uses bundled weights without a runtime download. To retrain (CPU PyTorch
+2.15.0, Python 3.12) or compare the two automatic paths:
+
+```sh
+python3 scripts/board-vision/train-stacks.py assets/board-vision/stacks.json
+pnpm exec tsx scripts/board-vision/compare-stacks.ts 0
+pnpm exec tsx scripts/board-vision/compare-stacks.ts 1
+```
+
+Each offset 0–12 takes every thirteenth polished position and runs all six
+conditions. Offset 0 informed development. These are repeated synthetic
+positions, not independent tournament images. Public preview stills from
+[Millerd vs Keisler](https://youtu.be/PPu38oxZNaE) informed the dice check;
+they are development examples, not a held-out accuracy estimate.
+
+## Generate fixtures
 
 ```sh
 pnpm exec tsx scripts/board-vision/generate.ts --count 100 --seed 4100 --split test --out /tmp/board-vision --fixtures

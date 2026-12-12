@@ -1,16 +1,15 @@
 import type { BoardCalibration, BoardObservation, PixelImage } from './types';
 import { recognizeBoard } from './recognize';
-import { recognizeBoardVlm } from './vlm/recognize';
+import { readStacks } from './stack-reader';
 
-/** Classical CV (default) or experimental offline VLM. Both stay in the tree. */
-export type BoardReaderId = 'classical' | 'vlm';
+export type BoardReaderId = 'classical' | 'stack';
 
-export async function recognizeWithReader(
+export function recognizeWithReader(
   reader: BoardReaderId,
   image: PixelImage,
   calibration: BoardCalibration,
-): Promise<BoardObservation> {
-  if (reader === 'vlm')
-    return recognizeBoardVlm(image, calibration);
+): BoardObservation {
+  if (reader === 'stack')
+    return readStacks(image, calibration);
   return recognizeBoard(image, calibration);
 }

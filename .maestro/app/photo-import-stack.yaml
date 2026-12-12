@@ -1,9 +1,7 @@
-# Parallel experimental VLM path. Classical photo-import.yaml stays the default.
-# Without installed weights the VLM reader must fail closed and keep the workspace usable.
 appId: ${APP_ID}
 tags:
   - photo-import
-  - photo-import-vlm
+  - photo-import-stack
   - pull-request
 ---
 - runFlow:
@@ -26,25 +24,29 @@ tags:
 - runFlow:
     file: ../utils/position-scroll.yaml
     env:
-      TARGET_ID: photo-reader-vlm
+      TARGET_ID: photo-reader-stack
       START_Y: '80%'
       END_Y: '25%'
 - assertVisible:
     id: photo-reader-classical
 - assertVisible:
-    id: photo-reader-vlm
-- takeScreenshot: photo-import-vlm-00-readers
+    id: photo-reader-stack
+- takeScreenshot: photo-import-stack-00-readers
 - tapOn:
-    id: photo-reader-vlm
+    id: photo-reader-stack
 - tapOn:
     id: photo-demo
 - extendedWaitUntil:
     visible:
-      id: photo-error
+      id: photo-review
     timeout: 30000
-- assertVisible:
-    id: photo-error
-- takeScreenshot: photo-import-vlm-01-unavailable
+- takeScreenshot: photo-import-stack-01-review
+- tapOn:
+    id: photo-cancel
+- extendedWaitUntil:
+    visible:
+      id: photo-reader-classical
+    timeout: 10000
 - tapOn:
     id: photo-reader-classical
 - tapOn:
@@ -55,4 +57,4 @@ tags:
     timeout: 30000
 - assertVisible:
     id: photo-review
-- takeScreenshot: photo-import-vlm-02-classical-fallback
+- takeScreenshot: photo-import-stack-02-classical-fallback

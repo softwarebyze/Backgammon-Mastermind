@@ -1,30 +1,52 @@
-import type { BoardCalibration } from './types';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { decode } from 'jpeg-js';
+import { demoUri } from './demo-uri.web';
+import { locateBoard } from './locate-board';
 import { recognizeWithReader } from './reader';
-import { recognizeBoard } from './recognize';
-import { recognizeBoardVlm } from './vlm/recognize';
 
-jest.mock('./recognize', () => ({ recognizeBoard: jest.fn() }));
-jest.mock('./vlm/recognize', () => ({ recognizeBoardVlm: jest.fn() }));
-
-const image = { width: 1, height: 1, data: new Uint8Array(4) };
-const calibration: BoardCalibration = {
-  corners: [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 }],
-  barRatio: 0.08,
-};
-const observation = { points: [], bar: { white: 0, black: 0 }, checkers: [], reviewRequired: true as const };
-
-beforeEach(() => {
-  jest.clearAllMocks();
+it('reads all points and the bar from the bundled example with offline Stack weights', async () => {
+  const photo = readFileSync(path.resolve(__dirname, '../../../assets/board-vision/demo.jpg'));
+  expect(await demoUri()).toBe(`data:image/jpeg;base64,${photo.toString('base64')}`);
+  const image = decode(photo, { useTArray: true });
+  const crop = locateBoard(image)!;
+  const result = recognizeWithReader('stack', image, crop);
+  expect(result.points.slice(1).map(p => p.player === 'black' ? -p.count : p.count)).toEqual([
+    -1,
+    3,
+    1,
+    2,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -4,
+    5,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    -2,
+    0,
+    -3,
+    2,
+    -3,
+  ]);
+  expect(result.bar).toEqual({ white: 0, black: 0 });
+  expect(result.reviewRequired).toBe(true);
+  expect(result.checkers).toEqual([]);
+  expect(result).not.toHaveProperty('borneOff');
 });
 
-it('dispatches to the classical recognizer by default path', async () => {
-  jest.mocked(recognizeBoard).mockReturnValue(observation);
-  await expect(recognizeWithReader('classical', image, calibration)).resolves.toBe(observation);
-  expect(recognizeBoardVlm).not.toHaveBeenCalled();
-});
-
-it('dispatches to the parallel VLM recognizer without replacing classical', async () => {
-  jest.mocked(recognizeBoardVlm).mockResolvedValue(observation);
-  await expect(recognizeWithReader('vlm', image, calibration)).resolves.toBe(observation);
-  expect(recognizeBoard).not.toHaveBeenCalled();
+it('declines blank frames instead of constructing a position', () => {
+  const image = { width: 100, height: 100, data: new Uint8Array(40000) };
+  expect(() => recognizeWithReader('stack', image, {
+    corners: [{ x: 0, y: 0 }, { x: 99, y: 0 }, { x: 99, y: 99 }, { x: 0, y: 99 }],
+    barRatio: 0.08,
+  })).toThrow('Cannot separate checker colors');
 });
