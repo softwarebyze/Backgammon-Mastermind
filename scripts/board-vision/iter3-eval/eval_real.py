@@ -99,7 +99,7 @@ FIELD_DST = [(24, 20), (312, 20), (312, 250), (24, 250)]  # TL TR BR BL
 CANVAS_FILL = (110, 96, 74)
 N_STRIPS = 28
 LABEL_OFFSET = 8
-LIGHT_POSITIVE = {"white", "red", "green"}  # iteration 2 eval_v2.py rule
+LIGHT_POSITIVE = {"white", "red", "green", "cream", "mint", "yellow"}  # iter8 fix: positive_color is the lighter set by labeling convention; cream/mint/yellow were flipped (Danish n4vUXc_UE6k, DZvi938AG-k)
 
 # Per-source manual corners from iter2/real_eval.py, verbatim. Used only
 # for labeled rows without board_corners_px. Wikimedia keyed by filename.

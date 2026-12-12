@@ -1,0 +1,180 @@
+{
+ "thresholds": {
+  "priority": 0.49,
+  "needs_check": 0.74,
+  "corner_mode": "auto",
+  "source": "iter7 LOSO on expanded93, fixed for all sets here"
+ },
+ "inputs": [
+  "iter6-combined/per-frame-v6-auto-108.jsonl",
+  "iter7-data/per-frame-pristine-iter7-v6-auto.jsonl"
+ ],
+ "note": "all124 mixes development expanded93 with pristine15 and new16; quote pristine15/new16/unseen31 for transfer, expanded93 as development-set.",
+ "sets": {
+  "expanded93_dev": {
+   "boards": 93,
+   "wrong_strips": 568,
+   "corr_per_board": 6.11,
+   "exact_original": "9/93",
+   "priority": {
+    "flags_per_board": 9.37,
+    "precision_pct": 43.1,
+    "recall_pct": 66.0
+   },
+   "needs_band": {
+    "flags_per_board": 9.6,
+    "precision_pct": 15.7,
+    "recall_added_pct": 24.6
+   },
+   "combined": {
+    "flags_per_board": 18.97,
+    "precision_pct": 29.2,
+    "recall_pct": 90.7
+   },
+   "unflagged": {
+    "per_board": 7.03,
+    "accuracy_pct": 91.9,
+    "residual_per_board": 0.57
+   },
+   "exact_after_priority_only": "24/93",
+   "exact_after_combined": "61/93",
+   "bar": {
+    "flags_per_board": 1.97,
+    "precision_pct": 12.6,
+    "recall_pct": 95.8
+   }
+  },
+  "pristine15": {
+   "boards": 15,
+   "wrong_strips": 113,
+   "corr_per_board": 7.53,
+   "exact_original": "0/15",
+   "priority": {
+    "flags_per_board": 9.4,
+    "precision_pct": 44.7,
+    "recall_pct": 55.8
+   },
+   "needs_band": {
+    "flags_per_board": 8.8,
+    "precision_pct": 23.5,
+    "recall_added_pct": 27.4
+   },
+   "combined": {
+    "flags_per_board": 18.2,
+    "precision_pct": 34.4,
+    "recall_pct": 83.2
+   },
+   "unflagged": {
+    "per_board": 7.8,
+    "accuracy_pct": 83.8,
+    "residual_per_board": 1.27
+   },
+   "exact_after_priority_only": "4/15",
+   "exact_after_combined": "5/15",
+   "bar": {
+    "flags_per_board": 1.73,
+    "precision_pct": 26.9,
+    "recall_pct": 87.5
+   }
+  },
+  "new16_first_eval": {
+   "boards": 16,
+   "wrong_strips": 102,
+   "corr_per_board": 6.38,
+   "exact_original": "1/16",
+   "priority": {
+    "flags_per_board": 10.44,
+    "precision_pct": 39.5,
+    "recall_pct": 64.7
+   },
+   "needs_band": {
+    "flags_per_board": 9.5,
+    "precision_pct": 17.8,
+    "recall_added_pct": 26.5
+   },
+   "combined": {
+    "flags_per_board": 19.94,
+    "precision_pct": 29.2,
+    "recall_pct": 91.2
+   },
+   "unflagged": {
+    "per_board": 6.06,
+    "accuracy_pct": 90.7,
+    "residual_per_board": 0.56
+   },
+   "exact_after_priority_only": "4/16",
+   "exact_after_combined": "12/16",
+   "bar": {
+    "flags_per_board": 2.0,
+    "precision_pct": 21.9,
+    "recall_pct": 100.0
+   }
+  },
+  "unseen31_pristine15_plus_new16": {
+   "boards": 31,
+   "wrong_strips": 215,
+   "corr_per_board": 6.94,
+   "exact_original": "1/31",
+   "priority": {
+    "flags_per_board": 9.94,
+    "precision_pct": 41.9,
+    "recall_pct": 60.0
+   },
+   "needs_band": {
+    "flags_per_board": 9.16,
+    "precision_pct": 20.4,
+    "recall_added_pct": 27.0
+   },
+   "combined": {
+    "flags_per_board": 19.1,
+    "precision_pct": 31.6,
+    "recall_pct": 87.0
+   },
+   "unflagged": {
+    "per_board": 6.9,
+    "accuracy_pct": 86.9,
+    "residual_per_board": 0.9
+   },
+   "exact_after_priority_only": "8/31",
+   "exact_after_combined": "17/31",
+   "bar": {
+    "flags_per_board": 1.87,
+    "precision_pct": 24.1,
+    "recall_pct": 93.3
+   }
+  },
+  "all124_mixed": {
+   "boards": 124,
+   "wrong_strips": 783,
+   "corr_per_board": 6.31,
+   "exact_original": "10/124",
+   "priority": {
+    "flags_per_board": 9.51,
+    "precision_pct": 42.7,
+    "recall_pct": 64.4
+   },
+   "needs_band": {
+    "flags_per_board": 9.49,
+    "precision_pct": 16.8,
+    "recall_added_pct": 25.3
+   },
+   "combined": {
+    "flags_per_board": 19.0,
+    "precision_pct": 29.8,
+    "recall_pct": 89.7
+   },
+   "unflagged": {
+    "per_board": 7.0,
+    "accuracy_pct": 90.7,
+    "residual_per_board": 0.65
+   },
+   "exact_after_priority_only": "32/124",
+   "exact_after_combined": "78/124",
+   "bar": {
+    "flags_per_board": 1.94,
+    "precision_pct": 15.4,
+    "recall_pct": 94.9
+   }
+  }
+ }
+}
