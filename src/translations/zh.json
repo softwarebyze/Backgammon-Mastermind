@@ -858,5 +858,12 @@
     "waiting": "等待中",
     "white": "白方"
   },
+  "vr": {
+    "body": "你正在 VR 中浏览。进入实验性的沉浸式棋盘视图。",
+    "dismiss": "暂不",
+    "enter": "进入 VR",
+    "error": "无法启动 VR。请检查头显是否允许沉浸式会话，然后重试。",
+    "title": "在 VR 中游玩"
+  },
   "welcome": "欢迎来到 Backgammon Mastermind"
 }

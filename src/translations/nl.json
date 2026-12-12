@@ -858,5 +858,12 @@
     "waiting": "Wacht",
     "white": "Wit"
   },
+  "vr": {
+    "body": "Je browst in VR. Betreed een experimentele, immersieve bordweergave.",
+    "dismiss": "Niet nu",
+    "enter": "VR betreden",
+    "error": "VR kon niet worden gestart. Controleer of je headset immersieve sessies toestaat en probeer het opnieuw.",
+    "title": "Speel in VR"
+  },
   "welcome": "Welkom bij Backgammon Mastermind"
 }

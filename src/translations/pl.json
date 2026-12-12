@@ -858,5 +858,12 @@
     "waiting": "Czeka",
     "white": "Białe"
   },
+  "vr": {
+    "body": "Przeglądasz w VR. Wejdź do eksperymentalnego, immersyjnego widoku planszy.",
+    "dismiss": "Nie teraz",
+    "enter": "Wejdź do VR",
+    "error": "Nie udało się uruchomić VR. Sprawdź, czy headset pozwala na sesje immersyjne, i spróbuj ponownie.",
+    "title": "Graj w VR"
+  },
   "welcome": "Witaj w Backgammon Mastermind"
 }

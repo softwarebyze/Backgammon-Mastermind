@@ -122,3 +122,13 @@ jest.mock('expo-audio', () => ({
   setAudioModeAsync: jest.fn(() => Promise.resolve()),
   useAudioPlayer: jest.fn(),
 }));
+
+// Mock the Horizon native module; its real flags only exist on Quest builds.
+jest.mock('expo-horizon-core', () => ({
+  __esModule: true,
+  default: {
+    isHorizonDevice: false,
+    isHorizonBuild: false,
+    horizonAppId: null,
+  },
+}));
