@@ -53,12 +53,12 @@ export function boardProjection(corners: BoardCorners): (x: number, y: number) =
   });
 }
 
-export function rectifyBoard(image: PixelImage, corners: BoardCorners): PixelImage {
+export function rectifyBoard(image: PixelImage, corners: BoardCorners, allowPadding = false): PixelImage {
   if (!Number.isInteger(image.width) || !Number.isInteger(image.height) || image.width < 32 || image.height < 32
     || image.width * image.height > 16000000 || image.data.length !== image.width * image.height * 4) {
     throw new Error('Invalid image');
   }
-  if (corners.some(p => p.x < 0 || p.y < 0 || p.x >= image.width || p.y >= image.height))
+  if (!allowPadding && corners.some(p => p.x < 0 || p.y < 0 || p.x >= image.width || p.y >= image.height))
     throw new Error('Board corners must be inside the image');
   const project = boardProjection(corners);
   const width = 600;

@@ -182,6 +182,16 @@ tags:
 - runFlow:
     file: ../utils/position-scroll.yaml
     env:
+      TARGET_ID: photo-totals
+      START_Y: '80%'
+      END_Y: '25%'
+- assertVisible:
+    id: photo-totals
+    text: 'On board and bar: White 15/15 · Black 15/15'
+- takeScreenshot: photo-import-rescan
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
       TARGET_ID: photo-turn-white
       START_Y: '80%'
       END_Y: '25%'

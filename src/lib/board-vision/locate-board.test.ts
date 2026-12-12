@@ -1,8 +1,10 @@
+import type { BoardCorners } from './types';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { decode } from 'jpeg-js';
 import { locateBoard, refineDrawnBox } from './locate-board';
 import { recognizeBoard } from './recognize';
+import { angledPhoto, refineRimGrid } from './rim-grid';
 
 it('declines empty, malformed and excessively narrow images', () => {
   expect(locateBoard({ width: 100, height: 100, data: new Uint8Array(40000) })).toBeUndefined();
@@ -41,3 +43,14 @@ it('recovers a distant board from a rough swipe and maps the fit to the original
   expect(fit!.corners[0].x).toBeCloseTo(320, -1);
   expect(fit!.corners[0].y).toBeCloseTo(377, -1);
 }, 30000);
+
+it('keeps perspective recovery off for flat views and rejects a tilted crop without disks', () => {
+  const image = { width: 600, height: 500, data: new Uint8Array(600 * 500 * 4) };
+  const corners: BoardCorners = [{ x: 100, y: 15 }, { x: 500, y: 15 }, { x: 590, y: 470 }, { x: 10, y: 470 }];
+  const crop = { corners, barRatio: 0.08 };
+  expect(angledPhoto(image, crop)).toBe(true);
+  expect(angledPhoto(image, { ...crop, broadcast: true })).toBe(false);
+  expect(refineRimGrid(image, crop)).toBeUndefined();
+  const flat: BoardCorners = [{ x: 10, y: 15 }, { x: 590, y: 15 }, corners[2], corners[3]];
+  expect(angledPhoto(image, { ...crop, corners: flat })).toBe(false);
+});
