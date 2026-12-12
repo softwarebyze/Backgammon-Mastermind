@@ -1,0 +1,33 @@
+{
+ "bar_head": "F2e2a275 frozen byte-equal, verified per-array in all 18 candidates",
+ "bar_head_sha256_arrays": "287be1e4b0c501f96bf4adbc2fb5dba2b0cbb83b00ed7a8d5de9b3307a99c52c",
+ "candidate_name": "v14 G36e1a10 point head plus bar head F2e2a275 plus bar DP gamma 2.0 plus bar margin tau 0.55",
+ "decline_threshold": 0.6,
+ "decode": {
+  "bar_margin_tau": 0.55,
+  "bar_pair_gamma": 2.0,
+  "bar_single_obs": true
+ },
+ "expanded94_auto_development_set": {
+  "bar_empty_to_occupied": 0,
+  "bar_nonzero": "10/19",
+  "confident_wrong": 0,
+  "decline_rate": 1.0,
+  "empty_accuracy": 0.9166666666666666,
+  "exact": "11/94",
+  "macro_occupied_accuracy": 0.6004199541764159,
+  "macro_per_point": 0.747603785103785,
+  "mean_corrections": 5.276595744680851,
+  "occupied_accuracy": 0.6571180555555556,
+  "per_point": 0.7841312056737588,
+  "loso_macro_pp_min": 0.7313938198553582,
+  "loso_macro_pp_max": 0.7618425378040763
+ },
+ "mandatory_review": true,
+ "model_file": "model_v14_candidateG36e1a10.npz",
+ "model_file_sha256": "844adc8fbd7deb070057cfb89ba2bd1274d3023075b5b019d65628d2c23884a3",
+ "point_head": "warm start v13 B1e2a20, shadow and low-contrast themes plus cast-shadow style, occupied-height emphasis, geometric-mean board loss lambda_geo 36, teacher-exact replay with v13 teacher, lr 0.00012 epoch1, epoch1 alpha 0.1 toward trained",
+ "recommendation": "provisional adopt pending coordinator honest-cell check; synthetic and development-set gains are not real-photo accuracy",
+ "selection": "held-out synthetic fresh seeds plus expanded94 macro/LOSO only; expanded94 partly development-set; pristine38/unseen/additions/tilted/all221/new iter14 sources never used by this worker",
+ "temperature": 1.12
+}
