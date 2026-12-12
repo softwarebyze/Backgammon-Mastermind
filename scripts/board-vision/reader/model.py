@@ -52,7 +52,13 @@ class RegionReader(nn.Module):
         ix1 = max(ix0 + 1, min(w, int(round(x1))))
         iy1 = max(iy0 + 1, min(h, int(round(y1))))
         crop = f[:, :, iy0:iy1, ix0:ix1]
-        return F.adaptive_avg_pool2d(crop, (self.bands, 1)).flatten(1)
+        h = crop.shape[2]
+        outs = []
+        for i in range(self.bands):
+            start = i * h // self.bands
+            end = -((-(i + 1) * h) // self.bands)
+            outs.append(crop[:, :, start:end, :].mean(dim=(2, 3)))
+        return torch.stack(outs, dim=2).flatten(1)
 
     def forward(self, x):
         f = self.trunk(x)

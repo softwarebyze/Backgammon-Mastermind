@@ -37,6 +37,8 @@ def main():
     ap.add_argument("--split", default="all", help="campaign tag or 'all'")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--tta", type=int, default=0,
+                    help="average logits over +-N px corner shifts (0 = off)")
     args = ap.parse_args()
 
     ckpt = torch.load(args.ckpt, map_location="cpu")
@@ -45,6 +47,10 @@ def main():
     ds = PristineDataset(manifest=args.manifest, campaign=campaign)
     loader = DataLoader(ds, batch_size=4, shuffle=False, num_workers=0)
 
+    if args.tta:
+        jitters = [(0, 0), (args.tta, 0), (-args.tta, 0), (0, args.tta), (0, -args.tta)]
+    else:
+        jitters = [(0, 0)]
     n = correct = occupied_ok = occ_n = 0
     abs_err = 0.0
     corrections = 0
@@ -52,7 +58,30 @@ def main():
     bar_ok_n = bar_total = 0
     rows = []
     for i, (x, points, bar, valid, bar_ok) in enumerate(loader):
-        pl, bl = model(x.to(args.device))
+        if args.tta:
+            pl = None
+            bl = None
+            for j in range(x.shape[0]):
+                row, path = ds.items[i * loader.batch_size + j]
+                corners = [list(map(float, c)) for c in row["corners"]]
+                acc_p = acc_b = None
+                for dx, dy in jitters:
+                    cj = [[c[0] + dx, c[1] + dy] for c in corners]
+                    img = warp_field(path, cj)
+                    xj = torch.from_numpy(
+                        __import__("numpy").asarray(img, dtype="float32") / 255.0
+                    ).permute(2, 0, 1).unsqueeze(0).to(args.device)
+                    pj, bj = model(xj)
+                    pj = torch.softmax(pj, -1)
+                    bj = torch.softmax(bj, -1)
+                    acc_p = pj if acc_p is None else acc_p + pj
+                    acc_b = bj if acc_b is None else acc_b + bj
+                acc_p = acc_p / len(jitters)
+                acc_b = acc_b / len(jitters)
+                pl = acc_p if pl is None else torch.cat([pl, acc_p], 0)
+                bl = acc_b if bl is None else torch.cat([bl, acc_b], 0)
+        else:
+            pl, bl = model(x.to(args.device))
         pred = pl.argmax(-1).cpu()
         bpred = bl.argmax(-1).cpu()
         for j in range(x.shape[0]):

@@ -78,7 +78,7 @@ def load_model(path, device):
     model = RegionReader(width=cfg.get("width", 64), bands=cfg.get("bands", 6),
                          hidden=cfg.get("hidden", 128)).to(device)
     model.load_state_dict(ckpt["model"])
-    return model
+    return model, cfg
 
 
 @torch.no_grad()
@@ -109,6 +109,9 @@ def main():
     ap.add_argument("--weight-decay", type=float, default=1e-4)
     ap.add_argument("--real-weight", type=float, default=1.0)
     ap.add_argument("--real-bar-weight", type=float, default=0.25)
+    ap.add_argument("--width", type=int, default=64)
+    ap.add_argument("--bands", type=int, default=6)
+    ap.add_argument("--hidden", type=int, default=128)
     ap.add_argument("--hard", action="store_true",
                     help="CE to the DP counts instead of KL to strip probs")
     ap.add_argument("--label-smoothing", type=float, default=0.1)
@@ -137,7 +140,14 @@ def main():
                              num_workers=0, drop_last=True)
     dev_loader = DataLoader(real_dev, batch_size=args.real_batch)
 
-    model = load_model(os.path.join(args.out_dir, args.init + ".pt"), device)
+    if args.init == "none":
+        model = RegionReader(width=args.width, bands=args.bands,
+                             hidden=args.hidden).to(device)
+    else:
+        model, cfg = load_model(os.path.join(args.out_dir, args.init + ".pt"), device)
+        args.width = cfg.get("width", args.width)
+        args.bands = cfg.get("bands", args.bands)
+        args.hidden = cfg.get("hidden", args.hidden)
     print("params:", sum(p.numel() for p in model.parameters()), flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     warmup = min(100, args.steps // 10)
@@ -216,7 +226,8 @@ def main():
             acc = dev_agreement(model, dev_loader, device)
             print(f"  real-dev teacher agreement {acc:.4f}", flush=True)
             torch.save({"model": model.state_dict(),
-                        "config": {"width": 64, "bands": 6, "hidden": 128},
+                        "config": {"width": args.width, "bands": args.bands,
+                                   "hidden": args.hidden},
                         "step": step}, out_path)
 
     print("saved", out_path, flush=True)

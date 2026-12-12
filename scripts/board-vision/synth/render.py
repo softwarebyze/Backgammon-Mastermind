@@ -43,6 +43,10 @@ PALETTES = [
     ("#0e1526", "#222a3a", "#3b6fb0", "#d9c28f", "#f0ede4", "#181c24"),  # navy field, blue/gold
     ("#141414", "#3a3a3a", "#7a1f2b", "#c9c4b8", "#f5f1e5", "#101012"),  # black field, burgundy/silver
     ("#22303a", "#5a4632", "#c56a3a", "#3d7a78", "#f2ede0", "#242018"),  # slate field, orange/teal
+    ("#efe3cf", "#5a3a24", "#8a2f2f", "#20242b", "#f4efe2", "#7a2330"),  # cream field, white/burgundy
+    ("#efe3cf", "#6b4a2e", "#2f5d8a", "#c9bda0", "#d8362a", "#17171b"),  # cream field, red/black
+    ("#1b1b20", "#3a2a22", "#2f6b4f", "#d8cfbc", "#efe9dd", "#b02a34"),  # black field, ivory/red
+    ("#e9dfcc", "#4a3324", "#9c3b2e", "#27312f", "#f2ede0", "#c03a2c"),  # cream field, ivory/red-on-rust
 ]
 
 RIMS = ["#f4f2ea", "#c9c9c9", "#d6b25e", "#8c8c8c", "#ffffff", "#3a3a3a"]
@@ -152,7 +156,22 @@ def make_theme(rng):
         base[i] = shade(hexrgb(base[i]), rng.uniform(0.75, 1.25))
     base[2] = ensure_contrast(base[0], base[2])
     base[3] = ensure_contrast(base[0], base[3])
-    return {
+    # Low-contrast checker themes. Real broadcasts put burgundy on burgundy
+    # points or red on a red field; the reader must use shape and small colour
+    # deltas there. Blend one checker set toward the field or a triangle while
+    # keeping a floor on the visible colour difference.
+    blended = None
+    if rng.random() < 0.55:
+        anchor = rng.choice([base[0], base[0], base[2], base[3]])
+        which = rng.choice([4, 5])
+        t = rng.uniform(0.45, 0.90)
+        cand = mix(base[which], anchor, t)
+        while t > 0.15 and sum(abs(cand[i] - anchor[i]) for i in range(3)) < 20:
+            t -= 0.1
+            cand = mix(base[which], anchor, t)
+        base[which] = cand
+        blended = which
+    theme = {
         "field": base[0], "frame": base[1], "tri": [base[2], base[3]],
         "light": base[4], "dark": base[5],
         "rim_light": (hexrgb(rng.choice(RIMS)) if rng.random() < 0.15
@@ -165,6 +184,12 @@ def make_theme(rng):
         "point_len": rng.uniform(0.62, 0.86),
         "light_dir": rng.uniform(0, 2 * math.pi),
     }
+    if blended is not None:
+        color_key, rim_key = ("light", "rim_light") if blended == 4 else ("dark", "rim_dark")
+        color = theme[color_key]
+        if abs(luma(theme[rim_key]) - luma(color)) < 22:
+            theme[rim_key] = ensure_contrast(color, theme[rim_key], 22)
+    return theme
 
 
 def checker_sprite(r, color, rim, material, rng):
