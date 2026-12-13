@@ -15,8 +15,9 @@ available for QA.
   addition warns once per stroke with an accessible message when that colour
   has no checkers left. Sounds follow the app's sound setting; fast drags are
   spaced so they read as feedback rather than a rattle. Web uses the browser
-  Vibration API (iOS Safari falls back to its switch haptic), so desktop
-  browsers without a vibration motor stay silent. The stroke
+  Vibration API on Android. iOS Safari has no mid-drag haptic API (its scripted
+  switch tick stopped working in iOS 26.5), so the sounds carry feedback there.
+  Desktop browsers without a vibration motor stay silent. The stroke
   stays on its starting point even when the pointer crosses another point;
   cancellation restores the starting position.
 - Tap or drag directly on the bar for the selected colour. Stacks support up to

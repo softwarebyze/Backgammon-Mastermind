@@ -1,7 +1,8 @@
 /**
- * Web haptics: the Vibration API on Android/desktop Chrome, plus iOS Safari's
- * switch-control haptic where the Vibration API is missing. Desktop browsers
- * without a vibration motor stay silent; that cannot be emulated.
+ * Web haptics: the Vibration API on Android/desktop Chrome. iOS Safari has no
+ * Vibration API, and since iOS 26.5 its switch control only ticks for a real
+ * tap, not a scripted click, so the switch fallback is best-effort there.
+ * Desktop browsers without a vibration motor stay silent.
  */
 
 /**
@@ -34,8 +35,9 @@ function isIOS(): boolean {
 }
 
 /**
- * iOS Safari has no Vibration API. Toggling a hidden switch control produces
- * the system switch haptic, which is the only web haptic iOS exposes.
+ * iOS Safari has no Vibration API. Scripted toggles of a hidden switch produce
+ * the system tick through iOS 26.4; 26.5+ ignores them, so this is only a
+ * best-effort fallback (the placement sounds cover those devices).
  */
 function iosSwitchHaptic() {
   try {
