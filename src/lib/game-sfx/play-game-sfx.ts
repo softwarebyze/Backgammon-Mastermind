@@ -211,7 +211,7 @@ export function primeGameSfxFromUserGesture(): void {
   window.addEventListener('keydown', kick, { once: true, capture: true });
 }
 
-function playWebBuffer(kind: GameSfxKind): boolean {
+function playWebBuffer(kind: GameSfxKind, volumeScale: number): boolean {
   const ctx = webAudioContext();
   const buffer = webBuffers.get(kind);
   if (!ctx || !buffer) {
@@ -223,30 +223,31 @@ function playWebBuffer(kind: GameSfxKind): boolean {
   const source = ctx.createBufferSource();
   source.buffer = buffer;
   const gain = ctx.createGain();
-  gain.gain.value = VOLUME[kind];
+  gain.gain.value = VOLUME[kind] * volumeScale;
   source.connect(gain);
   gain.connect(ctx.destination);
   source.start(0);
   return true;
 }
 
-function playWebHtmlAudio(kind: GameSfxKind): boolean {
+function playWebHtmlAudio(kind: GameSfxKind, volumeScale: number): boolean {
   const uri = webUris.get(kind);
   if (!uri || typeof globalThis.Audio === 'undefined') {
     return false;
   }
   const el = new globalThis.Audio(uri);
   el.preload = 'auto';
-  el.volume = VOLUME[kind];
+  el.volume = VOLUME[kind] * volumeScale;
   void el.play();
   return true;
 }
 
-function playNative(kind: GameSfxKind): void {
+function playNative(kind: GameSfxKind, volumeScale: number): void {
   const player = nativePlayers.get(kind);
   if (!player) {
     return;
   }
+  player.volume = VOLUME[kind] * volumeScale;
   const atStart = player.currentTime === 0 && !player.playing;
   if (atStart) {
     player.play();
@@ -260,15 +261,15 @@ function playNative(kind: GameSfxKind): void {
   });
 }
 
-async function playNow(kind: GameSfxKind): Promise<void> {
+async function playNow(kind: GameSfxKind, volumeScale: number): Promise<void> {
   try {
     await ensureGameSfxReady();
     if (Platform.OS === 'web') {
-      if (playWebBuffer(kind) || playWebHtmlAudio(kind)) {
+      if (playWebBuffer(kind, volumeScale) || playWebHtmlAudio(kind, volumeScale)) {
         return;
       }
     }
-    playNative(kind);
+    playNative(kind, volumeScale);
   }
   catch {
     // Mirror haptics — never throw into gameplay.
@@ -277,16 +278,17 @@ async function playNow(kind: GameSfxKind): Promise<void> {
 
 /**
  * Soft one-shot SFX. No-ops when sound is disabled or audio fails to load.
+ * `volumeScale` lets a screen use a quieter mix than normal gameplay.
  * Safe to call from game logic (fire-and-forget).
  */
-export function playGameSfx(kind: GameSfxKind): void {
+export function playGameSfx(kind: GameSfxKind, volumeScale = 1): void {
   const { soundEnabled } = loadGamePreferences();
   if (!soundEnabled) {
     return;
   }
 
   try {
-    void playNow(kind);
+    void playNow(kind, volumeScale);
   }
   catch {
     // Mirror haptics — never throw into gameplay.

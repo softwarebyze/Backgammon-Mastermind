@@ -75,22 +75,22 @@ it('clicks when a checker is added and ticks when one is removed', () => {
   stroke(1);
   expect(hapticLight).toHaveBeenCalledTimes(1);
   expect(hapticSelection).not.toHaveBeenCalled();
-  expect(playGameSfx).toHaveBeenLastCalledWith('place');
+  expect(playGameSfx).toHaveBeenLastCalledWith('place', 0.35);
   // Press a higher slot to grow the stack to three: one click for the stroke.
   stroke(3);
   expect(hapticLight).toHaveBeenCalledTimes(2);
-  expect(playGameSfx).toHaveBeenLastCalledWith('place');
+  expect(playGameSfx).toHaveBeenLastCalledWith('place', 0.35);
   // Press a lower slot to lift checkers away: the softer removal tick.
   stroke(1);
   expect(hapticSelection).toHaveBeenCalledTimes(1);
-  expect(playGameSfx).toHaveBeenLastCalledWith('bearOff');
+  expect(playGameSfx).toHaveBeenLastCalledWith('bearOff', 0.35);
   // Accessible increments/decrements follow the same add/remove feedback.
   act(() => result.current.onAdjust(6, 1));
   expect(hapticLight).toHaveBeenCalledTimes(3);
-  expect(playGameSfx).toHaveBeenLastCalledWith('place');
+  expect(playGameSfx).toHaveBeenLastCalledWith('place', 0.35);
   act(() => result.current.onAdjust(6, -1));
   expect(hapticSelection).toHaveBeenCalledTimes(2);
-  expect(playGameSfx).toHaveBeenLastCalledWith('bearOff');
+  expect(playGameSfx).toHaveBeenLastCalledWith('bearOff', 0.35);
   // Settling on the same count stays silent.
   const sounds = jest.mocked(playGameSfx).mock.calls.length;
   stroke(1);
@@ -115,7 +115,7 @@ it('warns instead of clicking when a placement is blocked', () => {
   expect(hapticWarning).toHaveBeenCalledTimes(1);
   expect(hapticLight).not.toHaveBeenCalled();
   expect(playGameSfx).toHaveBeenCalledTimes(1);
-  expect(playGameSfx).toHaveBeenCalledWith('blocked');
+  expect(playGameSfx).toHaveBeenCalledWith('blocked', 0.35);
 });
 
 it('warns without clicking when a placement is only partly possible', () => {
@@ -132,7 +132,7 @@ it('warns without clicking when a placement is only partly possible', () => {
   expect(hapticLight).not.toHaveBeenCalled();
   expect(hapticSelection).not.toHaveBeenCalled();
   expect(playGameSfx).toHaveBeenCalledTimes(1);
-  expect(playGameSfx).toHaveBeenCalledWith('blocked');
+  expect(playGameSfx).toHaveBeenCalledWith('blocked', 0.35);
 });
 
 it('switches from removal ticks back to placement clicks when a drag reverses', () => {
@@ -150,21 +150,31 @@ it('switches from removal ticks back to placement clicks when a drag reverses', 
   act(() => result.current.onCancel());
 });
 
-it('spaces drag sounds without dropping a deliberate reverse', () => {
+it('plays one quiet sound per stroke based on the net change', () => {
   const position = setPositionStack(newPosition(true), 6, 'white', 5);
-  const now = jest.spyOn(Date, 'now').mockReturnValue(1000);
   const { result } = renderHook(() => usePositionStackEditor({ position, color: 'white', location: null, dimensions: dims, onLocation: jest.fn(), onChange: jest.fn(), onBlocked: jest.fn() }));
-  act(() => result.current.onStart(6, pressAt(5)));
-  act(() => result.current.onDelta(6, 2));
+  act(() => {
+    result.current.onStart(6, pressAt(5));
+    result.current.onDelta(6, 2);
+    result.current.onDelta(6, 0);
+    result.current.onDelta(6, -2);
+    result.current.onEnd(6, false, -2);
+  });
+  // Several haptic ticks, but only one sound for the whole stroke.
+  expect(hapticSelection).toHaveBeenCalled();
+  expect(hapticLight).toHaveBeenCalled();
   expect(playGameSfx).toHaveBeenCalledTimes(1);
-  expect(playGameSfx).toHaveBeenLastCalledWith('bearOff');
-  // A quick reverse inside the gap is haptically acknowledged but stays quiet.
-  now.mockReturnValue(1050);
-  act(() => result.current.onDelta(6, 0));
-  expect(hapticLight).toHaveBeenCalledTimes(1);
-  expect(playGameSfx).toHaveBeenCalledTimes(1);
-  now.mockReturnValue(1200);
-  act(() => result.current.onDelta(6, -2));
-  expect(playGameSfx).toHaveBeenCalledTimes(2);
-  expect(playGameSfx).toHaveBeenLastCalledWith('place');
+  expect(playGameSfx).toHaveBeenLastCalledWith('place', 0.35);
+});
+
+it('stays silent when a stroke returns to its starting count', () => {
+  const position = setPositionStack(newPosition(true), 6, 'white', 5);
+  const { result } = renderHook(() => usePositionStackEditor({ position, color: 'white', location: null, dimensions: dims, onLocation: jest.fn(), onChange: jest.fn(), onBlocked: jest.fn() }));
+  act(() => {
+    result.current.onStart(6, pressAt(5));
+    result.current.onDelta(6, 2);
+    result.current.onDelta(6, 0);
+    result.current.onEnd(6, false, 0);
+  });
+  expect(playGameSfx).not.toHaveBeenCalled();
 });

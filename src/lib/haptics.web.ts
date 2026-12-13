@@ -1,8 +1,9 @@
 /**
  * Web haptics: the Vibration API on Android/desktop Chrome. iOS Safari has no
  * Vibration API, and since iOS 26.5 its switch control only ticks for a real
- * tap, not a scripted click, so the switch fallback is best-effort there.
- * Desktop browsers without a vibration motor stay silent.
+ * tap, not a scripted click. Tappable surfaces can use a visible label over a
+ * hidden switch (see the position editor); this fallback remains best-effort
+ * for callers without one. Desktop browsers without a motor stay silent.
  */
 
 /**
@@ -36,8 +37,8 @@ function isIOS(): boolean {
 
 /**
  * iOS Safari has no Vibration API. Scripted toggles of a hidden switch produce
- * the system tick through iOS 26.4; 26.5+ ignores them, so this is only a
- * best-effort fallback (the placement sounds cover those devices).
+ * the system tick through iOS 26.4; 26.5+ ignores them. Position stacks use a
+ * real-tap label overlay instead, so this is only a best-effort fallback.
  */
 function iosSwitchHaptic() {
   try {

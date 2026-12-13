@@ -352,7 +352,7 @@ export function PointColumn({
   );
 
   if (stackEditor)
-    return <StackEditTarget point={pointIndex} checkerSize={checkerSize} editor={stackEditor}>{pressable}</StackEditTarget>;
+    return <StackEditTarget point={pointIndex} checkerSize={checkerSize} width={colWidth} height={pointHeight} editor={stackEditor}>{pressable}</StackEditTarget>;
   return dragEnabled && columnGesture
     ? <GestureDetector gesture={columnGesture}>{pressable}</GestureDetector>
     : pressable;

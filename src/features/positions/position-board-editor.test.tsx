@@ -89,7 +89,7 @@ it('gives one warning haptic and accessible feedback per blocked gesture, includ
   act(() => mockEditor.onDelta(3, -2));
   act(() => mockEditor.onEnd(3, false, -2));
   expect(hapticWarning).toHaveBeenCalledTimes(1);
-  expect(playGameSfx).toHaveBeenCalledWith('blocked');
+  expect(playGameSfx).toHaveBeenCalledWith('blocked', 0.35);
   expect(change.mock.lastCall![0]).toEqual(p);
   expect(announce).toHaveBeenCalledTimes(1);
   expect(screen.queryByTestId('position-no-checkers')).toBeNull();

@@ -220,7 +220,7 @@ export function BarArea({
   );
 
   if (stackEditor) {
-    return <StackEditTarget point={BAR_POINT} checkerSize={checkerSize} editor={stackEditor}>{pressable}</StackEditTarget>;
+    return <StackEditTarget point={BAR_POINT} checkerSize={checkerSize} width={barWidth} height={boardHeight} editor={stackEditor}>{pressable}</StackEditTarget>;
   }
 
   if (dragEnabled && barGesture) {
