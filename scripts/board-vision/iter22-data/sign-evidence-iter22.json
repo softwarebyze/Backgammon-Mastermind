@@ -1,0 +1,594 @@
+{
+  "iteration": 21,
+  "convention": "positive_is_lighter, positive is the higher luminance checker set",
+  "sources": {
+    "5PO2LqCYwUQ": {
+      "source_id": "5PO2LqCYwUQ",
+      "positive_color": "white",
+      "negative_color": "black",
+      "method": "median RGB of center disk (radius 10px) on first checker of every occupied point in every labeled frame, bilinear quad position at physical column centers (12 columns plus one bar column), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 34,
+        "median_y709": 254.22,
+        "mean_y709": 253.45,
+        "min_y709": 236.08,
+        "max_y709": 255.0,
+        "median_rgb": [
+          252.0,
+          255.0,
+          255.0
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 37,
+        "median_y709": 67.08,
+        "mean_y709": 71.62,
+        "min_y709": 10.5,
+        "max_y709": 253.05,
+        "median_rgb": [
+          66.0,
+          67.0,
+          71.0
+        ]
+      },
+      "per_frame": {
+        "3600": {
+          "positive_y709": [
+            254.8,
+            254.5,
+            254.1,
+            254.1,
+            254.4,
+            253.0,
+            254.4,
+            251.9
+          ],
+          "negative_y709": [
+            115.7,
+            31.1,
+            84.4,
+            139.0,
+            70.6,
+            41.9,
+            23.0
+          ]
+        },
+        "4500": {
+          "positive_y709": [
+            253.9,
+            254.4,
+            254.1,
+            254.4,
+            254.1,
+            254.6,
+            253.5
+          ],
+          "negative_y709": [
+            15.1,
+            83.9,
+            134.1,
+            117.7,
+            99.0,
+            67.1,
+            40.6,
+            19.9
+          ]
+        },
+        "7200": {
+          "positive_y709": [
+            254.4,
+            254.4,
+            253.4,
+            251.9
+          ],
+          "negative_y709": [
+            138.0,
+            102.4,
+            63.6,
+            78.2,
+            45.9,
+            27.6,
+            17.1
+          ]
+        },
+        "9000": {
+          "positive_y709": [
+            255.0,
+            254.3,
+            254.1,
+            254.8,
+            251.4,
+            255.0,
+            253.9,
+            255.0
+          ],
+          "negative_y709": [
+            95.6,
+            69.6,
+            37.1,
+            19.9,
+            16.1,
+            21.3,
+            28.5
+          ]
+        },
+        "9900": {
+          "positive_y709": [
+            254.4,
+            236.1,
+            254.1,
+            254.8
+          ],
+          "negative_y709": [
+            76.4,
+            253.1,
+            31.4,
+            10.5
+          ]
+        },
+        "10800": {
+          "positive_y709": [
+            254.4,
+            252.9,
+            253.1
+          ],
+          "negative_y709": [
+            154.9,
+            116.9,
+            97.9,
+            64.5
+          ]
+        }
+      },
+      "median_gap_y709": 187.14,
+      "positive_is_lighter": true
+    },
+    "-aKMAhjf-jE": {
+      "source_id": "-aKMAhjf-jE",
+      "positive_color": "white",
+      "negative_color": "black",
+      "method": "median RGB of center disk (radius 10px) on first checker of every occupied point in every labeled frame, bilinear quad position at physical column centers (12 columns plus one bar column), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 10,
+        "median_y709": 253.13,
+        "mean_y709": 253.09,
+        "min_y709": 250.62,
+        "max_y709": 254.13,
+        "median_rgb": [
+          255.0,
+          254.0,
+          240.5
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 9,
+        "median_y709": 33.28,
+        "mean_y709": 44.2,
+        "min_y709": 17.0,
+        "max_y709": 93.91,
+        "median_rgb": [
+          36.0,
+          33.0,
+          28.0
+        ]
+      },
+      "per_frame": {
+        "3600": {
+          "positive_y709": [
+            253.9,
+            253.1,
+            250.6
+          ],
+          "negative_y709": [
+            92.6,
+            17.0,
+            31.1
+          ]
+        },
+        "4200": {
+          "positive_y709": [
+            254.1,
+            254.1,
+            253.1,
+            254.0,
+            253.1,
+            253.1,
+            251.8
+          ],
+          "negative_y709": [
+            39.1,
+            93.9,
+            26.5,
+            29.9,
+            34.4,
+            33.3
+          ]
+        }
+      },
+      "median_gap_y709": 219.85,
+      "positive_is_lighter": true
+    },
+    "MTHtPeLo6PI": {
+      "source_id": "MTHtPeLo6PI",
+      "positive_color": "gold",
+      "negative_color": "red",
+      "method": "median RGB of center disk (radius 10px) on first checker of every occupied point in every labeled frame, bilinear quad position at physical column centers (12 columns plus one bar column), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 15,
+        "median_y709": 125.68,
+        "mean_y709": 111.49,
+        "min_y709": 27.41,
+        "max_y709": 133.68,
+        "median_rgb": [
+          154.0,
+          124.0,
+          61.0
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 21,
+        "median_y709": 60.89,
+        "mean_y709": 57.94,
+        "min_y709": 23.06,
+        "max_y709": 79.04,
+        "median_rgb": [
+          118.0,
+          47.0,
+          24.0
+        ]
+      },
+      "per_frame": {
+        "1500": {
+          "positive_y709": [
+            132.3,
+            27.4,
+            129.6,
+            127.0,
+            124.4
+          ],
+          "negative_y709": [
+            47.7,
+            40.5,
+            39.6,
+            74.5,
+            70.1,
+            63.6
+          ]
+        },
+        "2400": {
+          "positive_y709": [
+            131.4,
+            119.9,
+            125.7,
+            112.1,
+            55.7
+          ],
+          "negative_y709": [
+            66.9,
+            63.6,
+            57.0,
+            60.9,
+            79.0,
+            56.6,
+            70.4
+          ]
+        },
+        "3600": {
+          "positive_y709": [
+            132.2,
+            68.2,
+            133.7,
+            131.1,
+            121.6
+          ],
+          "negative_y709": [
+            68.8,
+            59.6,
+            44.7,
+            67.2,
+            30.4,
+            23.1,
+            76.9,
+            55.6
+          ]
+        }
+      },
+      "median_gap_y709": 64.79,
+      "positive_is_lighter": true
+    },
+    "hATV3x6dm9s": {
+      "source_id": "hATV3x6dm9s",
+      "positive_color": "white",
+      "negative_color": "blue",
+      "method": "median RGB of center disk (radius 7px) on first checker of every occupied point in every labeled frame, bilinear quad position at physical column centers (12 columns plus one bar column), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 34,
+        "median_y709": 55.25,
+        "mean_y709": 70.01,
+        "min_y709": 2.64,
+        "max_y709": 198.01,
+        "median_rgb": [
+          26.5,
+          57.5,
+          100.5
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 35,
+        "median_y709": 20.0,
+        "mean_y709": 27.56,
+        "min_y709": 0.71,
+        "max_y709": 169.15,
+        "median_rgb": [
+          18.0,
+          19.0,
+          20.0
+        ]
+      },
+      "per_frame": {
+        "600": {
+          "positive_y709": [
+            56.3,
+            180.2,
+            130.6,
+            198.0,
+            28.9,
+            24.3
+          ],
+          "negative_y709": [
+            32.7,
+            21.1,
+            1.6,
+            0.7,
+            5.6,
+            9.0,
+            61.3,
+            169.2,
+            37.3
+          ]
+        },
+        "1500": {
+          "positive_y709": [
+            31.1,
+            17.4,
+            21.9,
+            56.0,
+            7.6,
+            114.9
+          ],
+          "negative_y709": [
+            24.4,
+            10.7,
+            20.0,
+            1.6,
+            16.3,
+            29.7
+          ]
+        },
+        "3300": {
+          "positive_y709": [
+            2.8,
+            85.2,
+            93.4,
+            8.3,
+            186.5,
+            139.6,
+            66.6,
+            40.3
+          ],
+          "negative_y709": [
+            4.9,
+            6.1,
+            9.1,
+            20.1,
+            22.5,
+            56.0
+          ]
+        },
+        "4800": {
+          "positive_y709": [
+            22.6,
+            2.6,
+            59.8,
+            59.0,
+            133.5,
+            10.4,
+            178.9,
+            74.8,
+            51.3
+          ],
+          "negative_y709": [
+            18.6,
+            5.6,
+            9.9,
+            16.3,
+            61.4,
+            62.7
+          ]
+        },
+        "5700": {
+          "positive_y709": [
+            32.4,
+            29.4,
+            54.5,
+            5.9,
+            175.5
+          ],
+          "negative_y709": [
+            21.4,
+            14.9,
+            2.2,
+            6.7,
+            20.6,
+            73.9,
+            51.9,
+            38.5
+          ]
+        }
+      },
+      "median_gap_y709": 35.25,
+      "positive_is_lighter": true
+    },
+    "6jwxF4zf03Y": {
+      "source_id": "6jwxF4zf03Y",
+      "positive_color": "yellow",
+      "negative_color": "red",
+      "method": "median RGB of center disk (radius 10px) on first checker of every occupied point in every labeled frame, bilinear quad position at physical column centers (12 columns plus one bar column), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 16,
+        "median_y709": 27.46,
+        "mean_y709": 41.59,
+        "min_y709": 5.06,
+        "max_y709": 174.3,
+        "median_rgb": [
+          31.0,
+          27.5,
+          27.5
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 12,
+        "median_y709": 4.93,
+        "mean_y709": 12.43,
+        "min_y709": 0.65,
+        "max_y709": 84.14,
+        "median_rgb": [
+          17.0,
+          0.0,
+          4.5
+        ]
+      },
+      "per_frame": {
+        "4200": {
+          "positive_y709": [
+            11.8,
+            5.1,
+            174.3,
+            32.8,
+            30.1,
+            26.4,
+            28.4,
+            20.6
+          ],
+          "negative_y709": [
+            0.6,
+            84.1,
+            9.9,
+            2.1,
+            2.6,
+            6.2,
+            17.4
+          ]
+        },
+        "4800": {
+          "positive_y709": [
+            99.8,
+            54.0,
+            48.5,
+            32.7,
+            25.6,
+            26.6,
+            23.6,
+            25.1
+          ],
+          "negative_y709": [
+            3.7,
+            6.5,
+            11.7,
+            2.3,
+            2.1
+          ]
+        }
+      },
+      "median_gap_y709": 22.53,
+      "positive_is_lighter": true
+    },
+    "GffZVwuYlW4": {
+      "source_id": "GffZVwuYlW4",
+      "positive_color": "white",
+      "negative_color": "black",
+      "method": "median RGB of center disk (radius 10px) on first checker of every occupied point in every labeled frame, bilinear quad position at physical column centers (12 columns plus one bar column), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 20,
+        "median_y709": 173.01,
+        "mean_y709": 174.05,
+        "min_y709": 146.19,
+        "max_y709": 194.12,
+        "median_rgb": [
+          178.5,
+          173.0,
+          157.0
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 15,
+        "median_y709": 22.42,
+        "mean_y709": 24.3,
+        "min_y709": 20.42,
+        "max_y709": 31.42,
+        "median_rgb": [
+          23.0,
+          23.0,
+          15.0
+        ]
+      },
+      "per_frame": {
+        "1500": {
+          "positive_y709": [
+            163.5,
+            186.8,
+            167.3,
+            194.1
+          ],
+          "negative_y709": [
+            22.4,
+            20.4,
+            20.4,
+            25.4
+          ]
+        },
+        "2100": {
+          "positive_y709": [
+            155.1,
+            189.9,
+            187.3,
+            146.2,
+            180.9,
+            161.7,
+            177.2,
+            164.9,
+            184.0,
+            187.3
+          ],
+          "negative_y709": [
+            31.4,
+            31.4,
+            24.4,
+            27.3
+          ]
+        },
+        "2700": {
+          "positive_y709": [
+            160.3,
+            167.8,
+            168.3,
+            192.4,
+            172.8,
+            173.2
+          ],
+          "negative_y709": [
+            20.4,
+            21.4,
+            21.4,
+            22.4,
+            26.9,
+            27.4,
+            21.4
+          ]
+        }
+      },
+      "median_gap_y709": 150.59,
+      "positive_is_lighter": true
+    }
+  }
+}
