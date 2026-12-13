@@ -1,5 +1,6 @@
 import type { Position } from '@/lib/positions/position';
-import { useState } from 'react';
+import { preparePositionAnalysis } from 'expo-bgsage';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '@/components/ui/text';
@@ -14,6 +15,10 @@ import { PositionAction } from './position-controls';
 import { styles } from './position-styles';
 
 export function PhotoImport({ onImport }: { onImport: (position: Position) => void }) {
+  useEffect(() => {
+    if (Platform.OS === 'web')
+      void preparePositionAnalysis().catch(() => { /* Hint can retry. Reading a photo needs no engine. */ });
+  }, []);
   const [session, setSession] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const close = () => setSession(n => n + 1);
@@ -83,7 +88,7 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
   return (
     <Modal visible onRequestClose={busy ? undefined : back} supportedOrientations={['portrait', 'landscape']}>
       <SafeAreaView style={photoStyles.screen}>
-        <View style={photoStyles.body}>
+        <View style={[photoStyles.body, !editing && { maxWidth: 1180 }]}>
           <View style={photoStyles.header}>
             <Text style={photoStyles.heading}>{translate(editing ? 'positions.photo.recalibrate' : 'positions.photo.review_title')}</Text>
             <PositionAction iconOnly symbol="x" label={translate(editing && observation ? 'positions.photo.cancel_crop' : 'positions.photo.cancel')} disabled={busy} onPress={back} testID="photo-cancel" />
@@ -138,7 +143,7 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
             </ScrollView>
           )}
           {observation && (
-            <ScrollView style={editing && { display: 'none' }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+            <View style={{ flex: 1, display: editing ? 'none' : 'flex' }}>
               <PhotoReview
                 key={state.revision}
                 source={{ photo, crop: calibration }}
@@ -150,7 +155,7 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
                   state.recalibrate();
                 }}
               />
-            </ScrollView>
+            </View>
           )}
         </View>
       </SafeAreaView>

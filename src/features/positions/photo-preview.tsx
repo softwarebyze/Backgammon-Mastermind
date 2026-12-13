@@ -1,5 +1,6 @@
 import type { GestureResponderEvent } from 'react-native';
 import type { CropHandle } from './photo-crop';
+import type { Markers } from './photo-markers';
 import type { BoardPhoto } from '@/lib/board-vision/load-photo';
 import type { BoardCalibration, BoardCorners, ImagePoint } from '@/lib/board-vision/types';
 import { useRef, useState } from 'react';
@@ -8,6 +9,7 @@ import Svg, { Circle, Line, Path, Polygon } from 'react-native-svg';
 import { boardBarGuides, photoPointAtBrowserTap, photoPointAtTap } from '@/lib/board-vision/geometry';
 import { translate } from '@/lib/i18n';
 import { cropHandle, dragCrop, midpoint } from './photo-crop';
+import { PhotoMarkers } from './photo-markers';
 import { photoStyles } from './photo-styles';
 import { fitPhoto, panPhoto } from './photo-zoom';
 import { PositionAction } from './position-controls';
@@ -19,14 +21,17 @@ const pad = 14;
 const gestureStyle = Platform.OS === 'web' ? { padding: pad, touchAction: 'none' } : { padding: pad };
 const sides = ['top', 'right', 'bottom', 'left'];
 
-export function PhotoPreview({ photo, crop, drawing, onChange, onFinish, busy }: {
+type PreviewProps = {
   photo: BoardPhoto;
   crop: BoardCalibration;
   drawing?: boolean;
   onChange?: (corners: BoardCorners) => void;
   onFinish?: () => void;
   busy?: boolean;
-}) {
+  markers?: Markers;
+};
+
+export function PhotoPreview({ photo, crop, drawing, onChange, onFinish, busy, markers }: PreviewProps) {
   const [layout, setLayout] = useState({ width: 0, height: 0 });
   const [focus, setFocus] = useState<ImagePoint>();
   const drag = useRef<Drag | null>(null);
@@ -92,11 +97,11 @@ export function PhotoPreview({ photo, crop, drawing, onChange, onFinish, busy }:
   };
   return (
     <>
-      <View style={[photoStyles.stage, { overflow: 'hidden' }]} onLayout={e => setLayout(e.nativeEvent.layout)}>
+      <View style={[photoStyles.stage, { overflow: 'hidden' }, markers && { minHeight: 0 }]} onLayout={e => setLayout(e.nativeEvent.layout)}>
         {scale > 0 && (
           <View
             testID={onChange ? 'photo-preview' : 'photo-source'}
-            accessibilityLabel={translate(drawing ? 'positions.photo.draw_hint' : 'positions.photo.mark_corners')}
+            accessibilityLabel={markers ? undefined : translate(drawing ? 'positions.photo.draw_hint' : 'positions.photo.mark_corners')}
             style={[gestureStyle, { position: 'absolute', left, top, width: width + pad * 2, height: height + pad * 2 }]}
             onStartShouldSetResponder={() => !busy}
             onResponderGrant={start}
@@ -109,6 +114,7 @@ export function PhotoPreview({ photo, crop, drawing, onChange, onFinish, busy }:
               <Image source={{ uri }} style={photoStyles.overlay} resizeMode="stretch" accessible={false} />
               {!!onChange && <Guides crop={crop} image={image} scale={scale} drawing={drawing} />}
             </View>
+            {markers && <View pointerEvents="box-none" style={{ position: 'absolute', top: pad, left: pad, width, height }}><PhotoMarkers markers={markers} scale={scale} crop={crop} /></View>}
           </View>
         )}
         {focus && (

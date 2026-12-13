@@ -91,3 +91,29 @@ it('explains incomplete counts until the missing stack is restored', () => {
   fireEvent.changeText(screen.getByTestId('photo-point-count'), '5');
   expect(screen.queryByTestId('photo-missing')).toBeNull();
 });
+
+it('requires complete dice and a cube owner before applying a corrected roll and stakes', () => {
+  const onImport = jest.fn();
+  render(<PhotoReview source={source} observation={observation()} onImport={onImport} onRecalibrate={jest.fn()} />);
+  const tap = (id: string) => fireEvent.press(screen.getByTestId(`photo-${id}`));
+  tap('turn-black');
+  tap('dice');
+  tap('die-0-1');
+  expect(screen.queryByTestId('photo-confirm')).toBeNull();
+  tap('die-1-6');
+  tap('options-done');
+  tap('confirm');
+  expect(screen.getByTestId('photo-analyze')).toBeEnabled();
+  tap('cube');
+  tap('cube-2');
+  expect(screen.queryByTestId('photo-confirm')).toBeNull();
+  tap('owner-black');
+  tap('options-done');
+  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
+  tap('confirm');
+  tap('use-position');
+  expect(onImport).toHaveBeenCalledWith(expect.objectContaining({
+    dice: [1, 6],
+    context: expect.objectContaining({ cubeOwner: 'black', turnOwner: 'black', cubeExponent: 2 }),
+  }));
+});

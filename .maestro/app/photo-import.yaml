@@ -40,7 +40,14 @@ tags:
     visible:
       id: photo-review
     timeout: 30000
-# Recognition starts when the image opens, without corner taps or a Read action.
+# Review directly on the image before checking the reconstruction.
+- extendedWaitUntil:
+    visible:
+      id: photo-stack-13
+    timeout: 20000
+- takeScreenshot: photo-import-stack-labels
+- tapOn:
+    id: photo-board
 - runFlow:
     file: ../utils/position-scroll.yaml
     env:
@@ -73,7 +80,11 @@ tags:
 - takeScreenshot: photo-import-02-detected
 # Verify the white stack itself. Matching totals could hide a misplaced checker.
 - tapOn:
-    id: point-13
+    id: photo-original
+- tapOn:
+    id: photo-stack-13
+- tapOn:
+    id: photo-board
 - runFlow:
     file: ../utils/position-scroll.yaml
     env:
@@ -85,10 +96,10 @@ tags:
     text: '5'
 - takeScreenshot: photo-import-white-stack
 - tapOn:
+    id: photo-decrement
+- assertVisible:
     id: photo-point-count
-- eraseText
-- inputText: '4'
-- hideKeyboard
+    text: '4'
 - runFlow:
     file: ../utils/position-scroll.yaml
     env:
@@ -105,10 +116,10 @@ tags:
       START_Y: '25%'
       END_Y: '80%'
 - tapOn:
+    id: photo-increment
+- assertVisible:
     id: photo-point-count
-- eraseText
-- inputText: '5'
-- hideKeyboard
+    text: '5'
 - assertNotVisible:
     id: photo-missing
 # Also verify a dark stack before returning to the photo.
@@ -189,6 +200,38 @@ tags:
     id: photo-totals
     text: 'On board and bar: White 15/15 · Black 15/15'
 - takeScreenshot: photo-import-rescan
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-dice
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-dice
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-die-0-1
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-die-0-1
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-die-1-6
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-die-1-6
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-options-done
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-options-done
 - runFlow:
     file: ../utils/position-scroll.yaml
     env:

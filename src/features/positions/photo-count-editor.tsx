@@ -39,7 +39,11 @@ export function PhotoCountEditor({ draft, onChange, point, setPoint }: { draft: 
         <PositionAction label={translate('positions.photo.previous_point')} symbol="chevron-left" iconOnly disabled={point === 1} onPress={() => setPoint(point - 1)} testID="photo-point-previous" />
         <Text style={photoStyles.label}>{translate('positions.photo.point', { point })}</Text>
         <PositionAction label={translate('positions.photo.next_point')} symbol="chevron-right" iconOnly disabled={point === 24} onPress={() => setPoint(point + 1)} testID="photo-point-next" />
+      </View>
+      <View style={photoStyles.row}>
+        <PositionAction iconOnly symbol="minus" label={`${translate('positions.photo.count')} −`} disabled={!stack.count} onPress={() => changeStack(stack.count - 1)} testID="photo-decrement" />
         <CountInput value={stack.count} label={translate('positions.photo.count')} testID="photo-point-count" onChange={count => changeStack(count)} />
+        <PositionAction iconOnly symbol="plus" label={`${translate('positions.photo.count')} +`} disabled={stack.count >= 15} onPress={() => changeStack(stack.count + 1)} testID="photo-increment" />
       </View>
       <View style={photoStyles.row}>
         {(['white', 'black'] as const).map(player => (
