@@ -1,5 +1,70 @@
 # Offline reader on tournament broadcasts
 
+## Bright inset board and replay regression
+
+For [YCogjGD4E1A](https://www.youtube.com/watch?v=YCogjGD4E1A) I sampled
+30 timestamps from browser playback and manually labeled the right-hand board
+in 20 frames. Ten frames with hands obstructing the board were excluded.
+Each frame was tested at playback size and at 460 pixels wide with 70 pixels
+of padding above and 670 below. Exact requires every point and both bars
+to match without a conflict. Yellow maps to White, pink to Black.
+
+| Frames | Playback | Phone | Playback JPEG | Phone JPEG |
+|---|---:|---:|---:|---:|
+| First eight | 8/8 | 8/8 | 8/8 | 8/8 |
+| Second four | 4/4 | 4/4 | 4/4 | 4/4 |
+| Last eight | 7/8 | 7/8 | 6/8 | 7/8 |
+
+The earlier reader scored 0/16 on the first eight uncompressed tests.
+Before further tuning, the second group scored 6/8 and the last group
+scored 12/16. All groups informed development. One position appears twice.
+The JPEG columns simulate quality 95 recompression with Sharp and decoding
+with jpeg-js. These are not device tests. No model was trained on the video.
+The reader still mistakes a point near dice for a checker at 1010.8 s.
+The full-size JPEG at 1608.8 s also missed the bearoff position.
+
+The labels below list seconds, top left, top right, bottom left, bottom right
+and the two bar counts. Read each quadrant from left to right. Digits
+represent White, letters a through e represent one through five Black.
+
+```text
+ 189.9 2000bb e00b01 b10002 52020b 00
+ 487.8 10a0bb e10b00 110002 52a20b 00
+1085.8 00000b cbcb11 020032 222a0b 00
+1384.8 00000a bbbbba 020a32 222b00 20
+1682.8 4000c0 e00002 e0a040 41000a 00
+2281.1 4a00c0 b0bb01 c00a30 500a00 20
+2877.8 300bcc cc2001 00000a 222300 00
+3176.8 2ba0d0 c0b101 b11030 42000a 00
+
+1533.8 000a00 bbbbbc 020032 222a00 20
+2130.8 4a00c0 c00b01 d00030 50aa00 20
+2728.8 2000cb cc2002 d00002 230200 00
+3325.8 2001c0 c0bb1a b01030 2320aa 00
+
+ 263.8 2000bb e00b01 b10002 52a20a 00
+ 637.8 0000aa ca0bbb 100022 52b30a 00
+1010.8 4000a1 cbbb01 b01020 22200c 00
+1309.8 00000a bbbbba 020a32 222b00 20
+1608.8 000000 100dbc 020032 222000 10
+2205.8 4a0ac0 c00b01 c00a30 500a00 20
+2504.8 4a00b0 c0bc02 c00030 500a00 10
+3400.8 2000ba b0bb1b b10030 233b00 00
+```
+
+The 40 earlier positions across 18 other videos still scored 30/40 and
+32/40. On the tilted green replay, 141/144 variants matched, up from
+129/144 before the duplicate and half-board checks. Those variants combined
+widths 450, 455 through 465 and 470 except 460, brightness multipliers
+0.96, 1 and 1.04, and JPEG qualities 70, 85, 95 or no recompression.
+
+A separate [synthetic stress test](stress-results.md) sample used shard 3 of
+41 for all three checker finishes. Of 108 trials, 36 were exact, 65 wrong
+and seven declined. No wrong result had both totals at 15. All 18 localized
+glare trials failed, as did all 18 hand trials. Light washing over an entire
+video and a bright reflection hiding individual faces remain different cases.
+Check every stack and the bar before analyzing a photo.
+
 ## Rail and bar recovery
 
 On the same 40 labeled positions from 18 videos, the reader matched every point and both bar counts in 30 video frames and 32 phone simulations. All 52 previously exact reads remained exact. None of the 18 incorrect reads returned 15 checkers for both players. These are development results. Always check the board before analysis.

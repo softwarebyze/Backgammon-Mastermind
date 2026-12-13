@@ -224,6 +224,17 @@ export function locateBoard(image: PixelImage, suggestCrop?: (crop: BoardCalibra
   const band = videoBand(image);
   if (band) {
     const fit = replayFit(image, band.frame, band.top);
+    // The hinge can outscore a dark outer rail and produce a half-board.
+    // Resample the search pyramid inside the letterbox, never the checkers.
+    if (!fit || (!fit.hingeGrid && fit.barRatio >= 0.14)) {
+      for (const inset of [1, 2, 4]) {
+        const cut = inset * image.width * 4;
+        const frame = { ...band.frame, height: band.frame.height - 2 * inset, data: band.frame.data.subarray(cut, -cut) };
+        const retry = replayFit(image, frame, band.top + inset);
+        if (retry?.hingeGrid && !inconsistentRails(retry.corners) && completeRead(image, retry))
+          return retry;
+      }
+    }
     if (fit?.hingeGrid && inconsistentRails(fit.corners)) {
       // Smooth only the rail search. Read checker faces from the original.
       const stride = image.width * 4;

@@ -1,4 +1,5 @@
 import type { BoardCalibration, BoardObservation, PixelImage } from './types';
+import { warmBoard } from './warm-board';
 
 type Disk = { x: number; y: number; r: number; value: number; score: number };
 
@@ -124,6 +125,9 @@ function search(pos: { x: number; y: number }, pitch: number, { image, light }: 
 // A straight overhead view may have a tray, clock and scoreboards outside
 // the playing surface. Resolve stacks on the two six-point halves.
 export function overheadBoard(image: PixelImage) {
+  const warm = warmBoard(image);
+  if (warm)
+    return warm;
   if (image.height < image.width * 1.3)
     return;
   const { result, light } = disks(image);

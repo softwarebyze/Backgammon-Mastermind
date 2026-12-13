@@ -76,3 +76,16 @@ it('distinguishes rotation from a replay crop that clips one end of the rail', (
   rotated[3].y += 60;
   expect(inconsistentRails(rotated)).toBe(true);
 });
+
+it('does not promote a split video panel without a verified board and both checker colors', () => {
+  const width = 240;
+  const height = 520;
+  const data = new Uint8Array(width * height * 4);
+  for (let y = 140; y < 300; y++) {
+    for (let x = 22; x < 218; x++) {
+      if (Math.abs(x - 120) > 6)
+        data.set([155, 120, 110, 255], 4 * (y * width + x));
+    }
+  }
+  expect(locateBoard({ width, height, data })?.hingeGrid).toBeFalsy();
+}, 30000);
