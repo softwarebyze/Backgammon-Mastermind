@@ -72,12 +72,13 @@ export function usePositionStackEditor(props: EditorProps) {
         hapticWarning();
       }
       const after = stackSize(next, start.location, start.color);
-      if (blocked)
-        /* A partial placement still warns; it must not also click. */;
-      else if (after > start.applied)
-        hapticLight();
-      else if (after < start.applied)
-        hapticSelection();
+      // A partial placement still warns; it must not also click.
+      if (!blocked) {
+        if (after > start.applied)
+          hapticLight();
+        else if (after < start.applied)
+          hapticSelection();
+      }
       start.applied = after;
       latest.current.onChange(next);
       if (placed === 0 && count <= 0) {
