@@ -1,0 +1,33 @@
+# The review and crop scroll views sit inside a 16dp margin.
+# Start inside the panel, away from the center of the photo and number inputs.
+appId: ${APP_ID}
+tags:
+  - util
+---
+- repeat:
+    times: 12
+    commands:
+      - runFlow:
+          when:
+            notVisible:
+              id: ${TARGET_ID}
+          commands:
+            # Maestro parses coordinates before evaluating runFlow variables.
+            - runFlow:
+                when:
+                  true: ${START_Y === '80%'}
+                commands:
+                  - swipe:
+                      start: 92%, 80%
+                      end: 92%, 25%
+                      duration: 350
+            - runFlow:
+                when:
+                  true: ${START_Y === '25%'}
+                commands:
+                  - swipe:
+                      start: 92%, 25%
+                      end: 92%, 80%
+                      duration: 350
+- assertVisible:
+    id: ${TARGET_ID}
