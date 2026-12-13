@@ -184,3 +184,76 @@ export function hingeGrid(image: PixelImage, crop: BoardCalibration): BoardCalib
     return;
   return { corners, barRatio: 0.06, broadcast: true, hingeGrid: true };
 }
+
+// Find the transition from a long rail to the field. Average across the
+// board so a checker, clock or isolated caption cannot define that edge.
+type Rail = { lo: number; hi: number; start: number; direction: number; vertical: boolean; tray?: boolean };
+
+function railTransition(image: PixelImage, { lo, hi, start, direction, vertical, tray }: Rail) {
+  const span = hi - lo;
+  const delta = Math.max(2, Math.round(span * 0.013));
+  const stride = vertical ? 1 : image.width;
+  let best = 0;
+  let edge = start;
+  const reach = tray ? 0.23 : vertical ? 0.045 : 0.1;
+  for (let i = tray ? delta : -delta; i <= span * reach; i++) {
+    const v = Math.round(start) + i * direction;
+    if (v <= delta || v + delta + 1 >= (vertical ? image.width : image.height))
+      continue;
+    let score = 0;
+    for (let u = Math.ceil(lo + 0.08 * span); u < hi - 0.08 * span; u++) {
+      const k = vertical ? u * image.width + v : v * image.width + u;
+      const inside = 4 * (k + delta * stride * direction);
+      const outside = 4 * (k - delta * stride * direction);
+      // Weight light felt more than dark trim next to a black video gutter.
+      const light = image.data[inside + 1]!;
+      score += Math.min(110, light - image.data[outside + 1]!) * light / 140;
+    }
+    // On a sharp boundary prefer the innermost equally strong sample.
+    if (score >= best) {
+      best = score;
+      edge = v;
+    }
+  }
+  // Retain the shadow inside the tray rail so it does not clip the
+  // first checker column.
+  if (best > span * 21)
+    return Math.max(0, Math.min((vertical ? image.width : image.height) - 1, edge - delta * direction * (tray ? 2 : 1)));
+}
+
+// A clock tray can add one false column to an otherwise square overhead
+// board. Refit all four rails, then verify the center against the hinge.
+export function trimReplayTray(image: PixelImage, crop: BoardCalibration): BoardCalibration | undefined {
+  if (crop.rimGrid || crop.screenGrid || crop.barRatio < 0.08)
+    return;
+  const [a, b, c, d] = crop.corners;
+  const near = c.x - d.x;
+  const far = b.x - a.x;
+  if (Math.max(near, far) > 1.1 * Math.min(near, far))
+    return;
+  const axis = barAxis(rectifyBoard(image, crop.corners));
+  if (!axis)
+    return;
+  const top = axis(0) / 599;
+  const bottom = axis(499) / 599;
+  // A tray moves the midpoint by about half a checker. Require
+  // consistent displacement at both ends of the bar.
+  if (Math.abs(top - bottom) > 0.02 || [top, bottom].some(x => Math.abs(x - 0.5) < 0.022 || Math.abs(x - 0.5) > 0.09))
+    return;
+  const project = boardProjection(crop.corners);
+  const mid = project((top + bottom) / 2, 0.5).x;
+  const x0 = (a.x + d.x) / 2;
+  const x1 = (b.x + c.x) / 2;
+  const y0 = (a.y + b.y) / 2;
+  const y1 = (c.y + d.y) / 2;
+  const sides = { lo: y0, hi: y1, vertical: true };
+  const ends = { lo: x0, hi: x1, vertical: false };
+  const left = railTransition(image, { ...sides, start: x0, direction: 1, tray: top > 0.5 });
+  const right = railTransition(image, { ...sides, start: x1, direction: -1, tray: top < 0.5 });
+  const upper = railTransition(image, { ...ends, start: y0, direction: 1 });
+  const lower = railTransition(image, { ...ends, start: y1, direction: -1 });
+  if (left == null || right == null || upper == null || lower == null || Math.abs((left + right) / 2 - mid) > 0.025 * far)
+    return;
+  const corners: BoardCorners = [{ x: left, y: upper }, { x: right, y: upper }, { x: right, y: lower }, { x: left, y: lower }];
+  return { corners, barRatio: 0.06, broadcast: true };
+}

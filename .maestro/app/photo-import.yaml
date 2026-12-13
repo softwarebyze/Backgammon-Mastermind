@@ -54,6 +54,11 @@ tags:
     visible:
       id: photo-stack-13
     timeout: 20000
+# Check the occupied point beside the bar and the empty one opposite it.
+- assertVisible:
+    id: photo-stack-6
+- assertNotVisible:
+    id: photo-stack-19
 - takeScreenshot: photo-import-stack-labels
 - tapOn:
     id: photo-plus

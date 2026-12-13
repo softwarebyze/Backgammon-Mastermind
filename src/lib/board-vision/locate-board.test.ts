@@ -4,7 +4,7 @@ import path from 'node:path';
 import { decode } from 'jpeg-js';
 import { inconsistentRails, locateBoard, refineDrawnBox } from './locate-board';
 import { recognizeBoard } from './recognize';
-import { angledPhoto, hingeGrid, refineRimGrid } from './rim-grid';
+import { angledPhoto, hingeGrid, refineRimGrid, trimReplayTray } from './rim-grid';
 
 it('declines empty, malformed and excessively narrow images', () => {
   expect(locateBoard({ width: 100, height: 100, data: new Uint8Array(40000) })).toBeUndefined();
@@ -88,4 +88,33 @@ it('does not promote a split video panel without a verified board and both check
     }
   }
   expect(locateBoard({ width, height, data })?.hingeGrid).toBeFalsy();
+}, 30000);
+
+it.each(['left', 'right'])('excludes the %s clock tray and realigns both rows with the visible hinge', (tray) => {
+  const width = 520;
+  const height = 320;
+  const data = new Uint8Array(width * height * 4).fill(32);
+  const image = { width, height, data };
+  // The initial rails include a caption above the board and one extra
+  // column beside it. Neither the caption nor the tray is a playable point.
+  const left = tray === 'left' ? 70 : 100;
+  const right = tray === 'right' ? 430 : 400;
+  const corners: BoardCorners = [{ x: left, y: 6 }, { x: right, y: 6 }, { x: right, y: 295 }, { x: left, y: 295 }];
+  const crop = { corners, barRatio: 0.11, broadcast: true };
+  for (let y = 25; y < 295; y++)
+    data.fill(202, (y * width + 100) * 4, (y * width + 400) * 4);
+  expect(trimReplayTray(image, crop)).toBeUndefined();
+  for (let y = 25; y < 295; y++)
+    data.fill(30, (y * width + 241) * 4, (y * width + 259) * 4);
+  const aligned = trimReplayTray(image, crop);
+  expect(aligned).toBeDefined();
+  const [a, b, c, d] = aligned!.corners;
+  expect(Math.abs(a.x - 100)).toBeLessThan(12);
+  expect(Math.abs(b.x - 400)).toBeLessThan(12);
+  expect(Math.abs(a.y - 25)).toBeLessThan(10);
+  expect(Math.abs(c.y - 295)).toBeLessThan(10);
+  expect((a.x + b.x) / 2).toBeCloseTo(250, -1);
+  expect((c.x + d.x) / 2).toBeCloseTo(250, -1);
+  expect(trimReplayTray(image, { ...crop, screenGrid: true })).toBeUndefined();
+  expect(trimReplayTray(image, { ...crop, barRatio: 0.06 })).toBeUndefined();
 }, 30000);

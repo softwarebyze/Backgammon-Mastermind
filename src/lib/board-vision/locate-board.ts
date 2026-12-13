@@ -3,7 +3,7 @@ import type { BoardCalibration, BoardCorners, ImagePoint, PixelImage } from './t
 import { exposureGain } from './exposure';
 import { boardProjection } from './geometry';
 import { recognizeBoard } from './recognize';
-import { angledPhoto, hingeGrid, refineRimGrid } from './rim-grid';
+import { angledPhoto, hingeGrid, refineRimGrid, trimReplayTray } from './rim-grid';
 import { screenGrid } from './screen-grid';
 import { videoBand } from './video-band';
 
@@ -250,8 +250,14 @@ export function locateBoard(image: PixelImage, suggestCrop?: (crop: BoardCalibra
       return fit;
   }
   const crop = locateRails(image, 12, suggestCrop);
-  if (!crop || crop.screenGrid || crop.rimGrid || image.width > image.height * 1.48)
+  if (!crop || crop.screenGrid || crop.rimGrid)
     return crop;
+  if (image.width > image.height * 1.48) {
+    const trimmed = trimReplayTray(image, crop);
+    if (trimmed && completeRead(image, trimmed) && !completeRead(image, crop))
+      return trimmed;
+    return crop;
+  }
   // Rotation plus perspective can push a side rail beyond the ordinary
   // slope search. Keep the first fit unless the wider search is verified
   // by the hinge, both rows of checker rims and the checker reader.
