@@ -15,6 +15,10 @@ const LIGHT = 24;
 const SELECTION = 16;
 const WARNING = [32, 60, 32];
 
+/** Space repeated pulses so a fast drag reads as separate checkers, not one buzz. */
+const PULSE_GAP_MS = 30;
+const MAX_PULSES = 15;
+
 function canVibrate(): boolean {
   return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
 }
@@ -58,7 +62,7 @@ function iosSwitchHaptic() {
   }
 }
 
-function pulse(pattern: number | number[]) {
+function pulseOnce(pattern: number | number[]) {
   if (canVibrate()) {
     vibrate(pattern);
     return;
@@ -67,12 +71,24 @@ function pulse(pattern: number | number[]) {
     iosSwitchHaptic();
 }
 
-export function hapticLight() {
-  pulse(LIGHT);
+function pulse(pattern: number | number[], times = 1) {
+  const count = Math.min(MAX_PULSES, Math.max(1, Math.floor(times)));
+  for (let index = 0; index < count; index++) {
+    if (index === 0)
+      pulseOnce(pattern);
+    else
+      setTimeout(() => pulseOnce(pattern), index * PULSE_GAP_MS);
+  }
 }
 
-export function hapticSelection() {
-  pulse(SELECTION);
+/** One light pulse per checker added. */
+export function hapticLight(times = 1) {
+  pulse(LIGHT, times);
+}
+
+/** One selection pulse per checker removed. */
+export function hapticSelection(times = 1) {
+  pulse(SELECTION, times);
 }
 
 /** A rejected action (blocked move, exhausted checkers) — stronger than a tick. */

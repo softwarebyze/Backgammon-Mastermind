@@ -76,20 +76,24 @@ it('clicks when a checker is added and ticks when one is removed', () => {
   expect(hapticLight).toHaveBeenCalledTimes(1);
   expect(hapticSelection).not.toHaveBeenCalled();
   expect(playGameSfx).toHaveBeenLastCalledWith('place', 0.35);
-  // Press a higher slot to grow the stack to three: one click for the stroke.
+  // Press a higher slot to grow the stack to three: one click per checker.
   stroke(3);
   expect(hapticLight).toHaveBeenCalledTimes(2);
+  expect(hapticLight).toHaveBeenLastCalledWith(2);
   expect(playGameSfx).toHaveBeenLastCalledWith('place', 0.35);
-  // Press a lower slot to lift checkers away: the softer removal tick.
+  // Press a lower slot to lift checkers away: one softer tick per checker.
   stroke(1);
   expect(hapticSelection).toHaveBeenCalledTimes(1);
+  expect(hapticSelection).toHaveBeenLastCalledWith(2);
   expect(playGameSfx).toHaveBeenLastCalledWith('bearOff', 0.35);
   // Accessible increments/decrements follow the same add/remove feedback.
   act(() => result.current.onAdjust(6, 1));
   expect(hapticLight).toHaveBeenCalledTimes(3);
+  expect(hapticLight).toHaveBeenLastCalledWith(1);
   expect(playGameSfx).toHaveBeenLastCalledWith('place', 0.35);
   act(() => result.current.onAdjust(6, -1));
   expect(hapticSelection).toHaveBeenCalledTimes(2);
+  expect(hapticSelection).toHaveBeenLastCalledWith(1);
   expect(playGameSfx).toHaveBeenLastCalledWith('bearOff', 0.35);
   // Settling on the same count stays silent.
   const sounds = jest.mocked(playGameSfx).mock.calls.length;
@@ -141,12 +145,15 @@ it('switches from removal ticks back to placement clicks when a drag reverses', 
   act(() => result.current.onStart(6, pressAt(5)));
   act(() => result.current.onDelta(6, 2));
   expect(hapticSelection).toHaveBeenCalledTimes(1);
+  expect(hapticSelection).toHaveBeenLastCalledWith(2);
   expect(hapticLight).not.toHaveBeenCalled();
   // Back up through the original count: adding is a click, not another tick.
   act(() => result.current.onDelta(6, 0));
   expect(hapticLight).toHaveBeenCalledTimes(1);
+  expect(hapticLight).toHaveBeenLastCalledWith(2);
   act(() => result.current.onDelta(6, -2));
   expect(hapticLight).toHaveBeenCalledTimes(2);
+  expect(hapticLight).toHaveBeenLastCalledWith(2);
   act(() => result.current.onCancel());
 });
 

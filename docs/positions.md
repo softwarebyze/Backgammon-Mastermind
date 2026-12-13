@@ -10,9 +10,9 @@ available for QA.
 - Choose White or Black above the board. Press a point and drag toward the
   centre to increase its stack, or toward the edge to decrease it. The initial
   press sets the stack size from the checker slot touched (nearest the outer
-  edge means one checker). Adding a checker clicks and removing one ticks as
-  the count changes; one quiet placement or bear-off sound plays when the
-  stroke ends. A blocked addition warns once per stroke with an accessible
+  edge means one checker). Every checker added or removed gets its own click
+  or tick, even when a fast drag jumps several at once; one quiet placement or
+  bear-off sound plays when the stroke ends. A blocked addition warns once per stroke with an accessible
   message when that colour has no checkers left. Sounds follow the app's sound
   setting, and the position editor uses a quieter mix than normal gameplay.
   Web uses the browser Vibration API on Android. iOS Safari cannot tick during

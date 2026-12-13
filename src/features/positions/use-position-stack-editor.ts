@@ -91,12 +91,14 @@ export function usePositionStackEditor(props: EditorProps) {
         playGameSfx('blocked', SFX_VOLUME);
       }
       const after = stackSize(next, start.location, start.color);
-      // A partial placement still warns; it must not also click.
-      if (!blocked) {
-        if (after > start.applied)
-          hapticLight();
-        else if (after < start.applied)
-          hapticSelection();
+      // A partial placement still warns; it must not also click. Every checker
+      // added or removed gets its own pulse, even when a fast drag jumps several.
+      const delta = after - start.applied;
+      if (!blocked && delta !== 0) {
+        if (delta > 0)
+          hapticLight(delta);
+        else
+          hapticSelection(-delta);
       }
       start.applied = after;
       latest.current.onChange(next);
