@@ -1,0 +1,142 @@
+[
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-combined/RESULTS-iter17.md",
+  "repo": "scripts/board-vision/iter17-combined/RESULTS-iter17.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-combined/push_iter17.py",
+  "repo": "scripts/board-vision/iter17-combined/push_iter17.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-train/PREREGISTRATION-v17.md",
+  "repo": "scripts/board-vision/iter17-train/PREREGISTRATION-v17.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-train/RESULTS-train-iter17.md",
+  "repo": "scripts/board-vision/iter17-train/RESULTS-train-iter17.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-train/diagnosis-pristine32.txt",
+  "repo": "scripts/board-vision/iter17-train/diagnosis-pristine32.txt"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-train/metrics-v17-expanded94.json",
+  "repo": "scripts/board-vision/iter17-train/metrics-v17-expanded94.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-pseudo/PROTOCOL-pseudo-iter17.md",
+  "repo": "scripts/board-vision/iter17-pseudo/PROTOCOL-pseudo-iter17.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-pseudo/RESULTS-pseudo-iter17.md",
+  "repo": "scripts/board-vision/iter17-pseudo/RESULTS-pseudo-iter17.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-pseudo/metrics-pseudo-iter17.json",
+  "repo": "scripts/board-vision/iter17-pseudo/metrics-pseudo-iter17.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-pseudo/pseudo_iter17.py",
+  "repo": "scripts/board-vision/iter17-pseudo/pseudo_iter17.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-ts/RESULTS-ts-iter17.md",
+  "repo": "scripts/board-vision/iter17-ts/RESULTS-ts-iter17.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-ts/board-vision-v14.ts",
+  "repo": "scripts/board-vision/iter17-ts/board-vision-v14.ts"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-ts/board-vision-v14.test.ts",
+  "repo": "scripts/board-vision/iter17-ts/board-vision-v14.test.ts"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-ts/export_weights.py",
+  "repo": "scripts/board-vision/iter17-ts/export_weights.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-ts/parity_reference.py",
+  "repo": "scripts/board-vision/iter17-ts/parity_reference.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-ts/parity-check.ts",
+  "repo": "scripts/board-vision/iter17-ts/parity-check.ts"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-ts/patch-proposal-iter17.md",
+  "repo": "scripts/board-vision/iter17-ts/patch-proposal-iter17.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-data/RESULTS-data-iter17.md",
+  "repo": "scripts/board-vision/iter17-data/RESULTS-data-iter17.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-data/metrics-pristine-iter17-first-eval.json",
+  "repo": "scripts/board-vision/iter17-data/metrics-pristine-iter17-first-eval.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-data/sign-verify-iter17.json",
+  "repo": "scripts/board-vision/iter17-data/sign-verify-iter17.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-data/sign-evidence-iter17.json",
+  "repo": "scripts/board-vision/iter17-data/sign-evidence-iter17.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-data/build_additions.py",
+  "repo": "scripts/board-vision/iter17-data/build_additions.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-data/sign_verify.py",
+  "repo": "scripts/board-vision/iter17-data/sign_verify.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-data/eval_pristine_iter17.py",
+  "repo": "scripts/board-vision/iter17-data/eval_pristine_iter17.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-corners/PREREG-iter17.md",
+  "repo": "scripts/board-vision/iter17-corners/PREREG-iter17.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-corners/RESULTS-corners-iter17.md",
+  "repo": "scripts/board-vision/iter17-corners/RESULTS-corners-iter17.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-corners/metrics-corners-iter17.json",
+  "repo": "scripts/board-vision/iter17-corners/metrics-corners-iter17.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-corners/gate-config-iter17.json",
+  "repo": "scripts/board-vision/iter17-corners/gate-config-iter17.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-corners/common17.py",
+  "repo": "scripts/board-vision/iter17-corners/common17.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-corners/gen17.py",
+  "repo": "scripts/board-vision/iter17-corners/gen17.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-corners/verifier17.py",
+  "repo": "scripts/board-vision/iter17-corners/verifier17.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-corners/gate17.py",
+  "repo": "scripts/board-vision/iter17-corners/gate17.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-corners/train17.py",
+  "repo": "scripts/board-vision/iter17-corners/train17.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-corners/eval17.py",
+  "repo": "scripts/board-vision/iter17-corners/eval17.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter17-combined/push-manifest.json",
+  "repo": "scripts/board-vision/iter17-combined/push-manifest.json"
+ }
+]
