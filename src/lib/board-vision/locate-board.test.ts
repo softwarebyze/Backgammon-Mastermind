@@ -2,7 +2,7 @@ import type { BoardCorners } from './types';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { decode } from 'jpeg-js';
-import { locateBoard, refineDrawnBox } from './locate-board';
+import { inconsistentRails, locateBoard, refineDrawnBox } from './locate-board';
 import { recognizeBoard } from './recognize';
 import { angledPhoto, hingeGrid, refineRimGrid } from './rim-grid';
 
@@ -68,4 +68,11 @@ it('centers a tilted replay on a visible hinge when a tray hides one rail', () =
   expect(Math.abs((a.x + b.x) / 2 - 300)).toBeLessThan(5);
   expect(Math.abs((c.x + d.x) / 2 - 300)).toBeLessThan(5);
   expect(hingeGrid(image, { ...crop, barRatio: 0.06 })).toBeUndefined();
+});
+
+it('distinguishes rotation from a replay crop that clips one end of the rail', () => {
+  const rotated: BoardCorners = [{ x: 120, y: 50 }, { x: 360, y: 98 }, { x: 400, y: 376 }, { x: 70, y: 310 }];
+  expect(inconsistentRails(rotated)).toBe(false);
+  rotated[3].y += 60;
+  expect(inconsistentRails(rotated)).toBe(true);
 });
