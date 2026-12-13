@@ -106,6 +106,21 @@ it('warns instead of clicking when a placement is blocked', () => {
   expect(hapticLight).not.toHaveBeenCalled();
 });
 
+it('warns without clicking when a placement is only partly possible', () => {
+  const position = tallStack();
+  position.borneOff.white = 2;
+  position.points[6] = { player: 'white', count: 1 };
+  position.points[8] = { player: 'white', count: 12 };
+  const { result } = renderHook(() => usePositionStackEditor({ position, color: 'white', location: null, dimensions: dims, onLocation: jest.fn(), onChange: jest.fn(), onBlocked: jest.fn() }));
+  act(() => result.current.onStart(6, pressAt(1)));
+  // Ask for five while only two checkers remain off-tray: the stack grows,
+  // but the write is still a rejection, so it warns and never clicks.
+  act(() => result.current.onDelta(6, -4));
+  expect(hapticWarning).toHaveBeenCalledTimes(1);
+  expect(hapticLight).not.toHaveBeenCalled();
+  expect(hapticSelection).not.toHaveBeenCalled();
+});
+
 it('switches from removal ticks back to placement clicks when a drag reverses', () => {
   const position = setPositionStack(newPosition(true), 6, 'white', 5);
   const { result } = renderHook(() => usePositionStackEditor({ position, color: 'white', location: null, dimensions: dims, onLocation: jest.fn(), onChange: jest.fn(), onBlocked: jest.fn() }));

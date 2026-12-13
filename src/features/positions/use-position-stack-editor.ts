@@ -65,13 +65,16 @@ export function usePositionStackEditor(props: EditorProps) {
       const placed = typeof start.location === 'number'
         ? next.points[start.location]!.player === start.color ? next.points[start.location]!.count : 0
         : next.bar[start.color] - start.offset;
-      if (requested > placed && next.borneOff[start.color] === 0 && !start.notified) {
+      const blocked = requested > placed && next.borneOff[start.color] === 0;
+      if (blocked && !start.notified) {
         start.notified = true;
         latest.current.onBlocked(start.color);
         hapticWarning();
       }
       const after = stackSize(next, start.location, start.color);
-      if (after > start.applied)
+      if (blocked)
+        /* A partial placement still warns; it must not also click. */;
+      else if (after > start.applied)
         hapticLight();
       else if (after < start.applied)
         hapticSelection();
