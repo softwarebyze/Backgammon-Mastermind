@@ -37,7 +37,7 @@ it.each([false, true])('caps local image dimensions and releases native buffers 
   else jest.mocked(decode).mockReturnValue(pixels as never);
   if (failure)
     await expect(pickBoardPhoto('library')).rejects.toThrow('Invalid JPEG');
-  else expect(await pickBoardPhoto('library')).toEqual({ uri: 'file:///normalized.jpg', image: pixels });
+  else expect(await pickBoardPhoto('library')).toEqual({ uri: 'file:///normalized.jpg', capturedAt: expect.any(Number), jpeg: 'data:image/jpeg;base64,AQID', image: pixels });
   expect(resized.resize).toHaveBeenCalledWith({ width: 1000, height: 750 });
   expect(decode).toHaveBeenCalledWith(new Uint8Array([1, 2, 3]), { useTArray: true, maxResolutionInMP: 2, maxMemoryUsageInMB: 64 });
   for (const resource of [source, original, resized, rendered]) expect(resource.release).toHaveBeenCalledTimes(1);
