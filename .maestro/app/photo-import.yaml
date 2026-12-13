@@ -40,25 +40,21 @@ tags:
     visible:
       id: photo-review
     timeout: 30000
-# Review directly on the image before checking the reconstruction.
-- extendedWaitUntil:
-    visible:
-      id: photo-stack-13
-    timeout: 20000
-- takeScreenshot: photo-import-stack-labels
-- tapOn:
-    id: photo-board
-- runFlow:
-    file: ../utils/photo-scroll.yaml
-    env:
-      TARGET_ID: photo-reconstructed
-      START_Y: '80%'
-      END_Y: '25%'
+# The reconstructed game board is the default, even with detected checkers.
+- assertVisible:
+    id: photo-reconstructed
+- assertNotVisible:
+    id: photo-source
 - takeScreenshot: photo-import-02-reconstructed
 - tapOn:
     id: photo-original
 - assertVisible:
     id: photo-source
+- extendedWaitUntil:
+    visible:
+      id: photo-stack-13
+    timeout: 20000
+- takeScreenshot: photo-import-stack-labels
 - tapOn:
     id: photo-plus
 - takeScreenshot: photo-import-zoom

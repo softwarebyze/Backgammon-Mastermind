@@ -49,9 +49,9 @@ export function PhotoMarkers({ markers, scale, crop}: { markers: Markers; scale:
       testID={`photo-tag-${field}`}
       hitSlop={7}
       onPress={() => markers.edit(field)}
-      style={{ position: 'absolute', left: center.x * scale - 19, top: center.y * scale - 33, minWidth: 38, paddingHorizontal: 4, height: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: field === 'dice' ? '#ffcc73' : '#235bb0', borderColor: '#fff8', borderWidth: 1, borderRadius: 6 }}
+      style={{ position: 'absolute', left: center.x * scale - 19, top: center.y * scale - 33, minWidth: 38, paddingHorizontal: 4, height: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.control, borderColor: '#fff8', borderWidth: 1, borderRadius: 6 }}
     >
-      <Text style={{ color: field === 'dice' ? palette.bg : 'white', fontSize: 13, ...interFont('semibold') }}>{content}</Text>
+      <Text style={{ color: palette.controlInk, fontSize: 13, ...interFont('semibold') }}>{content}</Text>
     </Pressable>
   );
   return (
@@ -70,7 +70,7 @@ export function PhotoMarkers({ markers, scale, crop}: { markers: Markers; scale:
             accessibilityLabel={[translate('positions.photo.point', { point }), stack.player ? translate(`positions.photo.${stack.player}`) : '', stack.count].join(' ')}
             onPress={() => markers.select(point)}
             hitSlop={{ top: 7, bottom: 7, left: 1, right: 1 }}
-            style={{ position: 'absolute', left: anchor.x * scale - size / 2, top: anchor.y * scale - size / 2, width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: selected || conflict ? '#ffac53' : !stack.count ? '#20170988' : dark ? '#192339' : '#fffaf0', borderWidth: 1.5, borderColor: dark || !stack.count ? '#f7e8d1' : '#382317' }}
+            style={{ position: 'absolute', left: anchor.x * scale - size / 2, top: anchor.y * scale - size / 2, width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: selected || conflict ? palette.accent : !stack.count ? '#20170988' : dark ? palette.surface : '#fffaf0', borderWidth: 1.5, borderColor: dark || !stack.count ? '#f7e8d1' : '#382317' }}
           >
             <Text maxFontSizeMultiplier={1.2} style={{ fontSize: size * (stack.count > 9 ? 0.43 : 0.59), ...interFont('semibold'), color: (dark || !stack.count) && !selected && !conflict ? 'white' : '#201709' }}>{conflict ? '!' : stack.count || '+'}</Text>
           </Pressable>
@@ -91,7 +91,7 @@ export function PhotoMarkers({ markers, scale, crop}: { markers: Markers; scale:
             accessibilityLabel={`${translate(`positions.photo.bar_${side}`)} ${count}`}
             onPress={markers.selectBar}
             hitSlop={8}
-            style={{ position: 'absolute', left: anchor.x * scale - 11, top: anchor.y * scale - 11, backgroundColor: side === 'white' ? 'white' : '#192339', borderRadius: 11, width: 22, height: 22, borderWidth: 1, borderColor: palette.accent, alignItems: 'center', justifyContent: 'center' }}
+            style={{ position: 'absolute', left: anchor.x * scale - 11, top: anchor.y * scale - 11, backgroundColor: side === 'white' ? 'white' : palette.surface, borderRadius: 11, width: 22, height: 22, borderWidth: 1, borderColor: palette.accent, alignItems: 'center', justifyContent: 'center' }}
           >
             <Text style={{ color: side === 'white' ? palette.bg : 'white' }}>{count}</Text>
           </Pressable>

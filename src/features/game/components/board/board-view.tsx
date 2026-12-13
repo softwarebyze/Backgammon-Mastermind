@@ -219,7 +219,9 @@ export function BoardView({
       return;
     }
     if (editMode) {
-      if (geometricIndex >= 1 && geometricIndex <= 24)
+      if (geometricIndex === BAR_POINT)
+        onBarPress();
+      else if (geometricIndex >= 1 && geometricIndex <= 24)
         onPointPress(geometricIndex);
       return;
     }

@@ -18,7 +18,7 @@ export const photoStyles = StyleSheet.create({
   overlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
   check: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingVertical: 8 },
-  checkText: { flex: 1, fontSize: 14, lineHeight: 21, color: palette.text },
+  checkText: { ...interFont('medium'), flex: 1, fontSize: 14, lineHeight: 21, color: palette.text },
   checkbox: { width: 24, height: 24, borderRadius: 5, borderWidth: 1, borderColor: palette.accent, alignItems: 'center', justifyContent: 'center' },
   checked: { backgroundColor: palette.control },
   input: { minWidth: 60, minHeight: 48, padding: 10, textAlign: 'center', color: palette.text, borderRadius: 8, borderWidth: 1, borderColor: palette.surfaceBorder, ...interFont('medium'), fontSize: 16 },
