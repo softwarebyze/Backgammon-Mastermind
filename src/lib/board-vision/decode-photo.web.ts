@@ -19,7 +19,11 @@ export async function decodePhoto(uri: string): Promise<BoardPhoto> {
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(photo, 0, 0, canvas.width, canvas.height);
-    return { uri, image: ctx.getImageData(0, 0, canvas.width, canvas.height) };
+    const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    try {
+      return { uri, image, capturedAt: Date.now(), jpeg: canvas.toDataURL('image/jpeg', 0.9) };
+    }
+    catch { return { uri, image }; }
   }
   finally {
     canvas.width = canvas.height = 0;

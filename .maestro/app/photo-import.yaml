@@ -105,6 +105,12 @@ tags:
 - assertVisible:
     id: photo-bar-black
     text: '1'
+- runFlow:
+    file: ../utils/photo-scroll.yaml
+    env:
+      TARGET_ID: photo-extra-black
+      START_Y: '80%'
+      END_Y: '25%'
 - takeScreenshot: photo-import-bar-correction
 - tapOn:
     id: photo-bar-minus-black
@@ -298,3 +304,36 @@ tags:
 - assertVisible:
     id: position-screen
 - takeScreenshot: photo-import-04-editor
+
+# Reopening restores changes but requires fresh review before use.
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-history
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-history
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-reopen-0
+      START_Y: '80%'
+      END_Y: '25%'
+- takeScreenshot: photo-history
+- tapOn:
+    id: photo-reopen-0
+- extendedWaitUntil:
+    visible:
+      id: photo-reconstructed
+    timeout: 30000
+- runFlow:
+    file: ../utils/photo-scroll.yaml
+    env:
+      TARGET_ID: photo-dice
+      START_Y: '80%'
+      END_Y: '25%'
+- assertVisible:
+    id: photo-dice
+    text: Dice 1 · 6
+- takeScreenshot: photo-history-reopened

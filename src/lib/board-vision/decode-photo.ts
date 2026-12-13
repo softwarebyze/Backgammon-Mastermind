@@ -23,7 +23,7 @@ export async function decodePhoto(uri: string): Promise<BoardPhoto> {
     const raw = globalThis.atob(result.base64);
     const bytes = Uint8Array.from(raw, char => char.charCodeAt(0));
     const image = decode(bytes, { useTArray: true, maxResolutionInMP: 2, maxMemoryUsageInMB: 64 });
-    return { uri: result.uri, image };
+    return { uri: result.uri, capturedAt: Date.now(), jpeg: `data:image/jpeg;base64,${result.base64}`, image };
   }
   finally {
     // Native full-resolution buffers should not linger between repeated imports.

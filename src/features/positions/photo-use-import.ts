@@ -1,3 +1,4 @@
+import type { PhotoEntry } from './photo-history';
 import type { BoardPhoto } from '@/lib/board-vision/load-photo';
 import type { BoardCalibration, BoardObservation } from '@/lib/board-vision/types';
 import { useEffect, useRef, useState } from 'react';
@@ -6,6 +7,7 @@ import { locateBoard } from '@/lib/board-vision/locate-board';
 import { overheadBoard } from '@/lib/board-vision/overhead';
 import { recognizeBoard } from '@/lib/board-vision/recognize';
 import { translate } from '@/lib/i18n';
+import { restorePhoto } from './photo-history';
 
 function imageFrame(photo: BoardPhoto): BoardCalibration {
   const x = photo.image.width - 1;
@@ -36,6 +38,7 @@ export function usePhotoImport() {
   const [needsBox, setNeedsBox] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [saved, setSaved] = useState<PhotoEntry>();
   const operation = useRef(0);
   useEffect(() => () => {
     operation.current++;
@@ -54,16 +57,18 @@ export function usePhotoImport() {
     }
     catch { setError(translate('positions.photo.recognition_error')); }
   };
-  const load = async (source: 'library' | 'camera' | 'demo') => {
+  const load = async (source: 'library' | 'camera' | 'demo' | PhotoEntry) => {
     const token = ++operation.current;
     setError('');
     // Browser dismissal may never resolve. Only lock the editor after selection.
     const processing = () => token === operation.current && setBusy(true);
-    setBusy(source === 'demo');
+    setBusy(source === 'demo' || typeof source !== 'string');
     try {
-      const result = await (source === 'demo' ? loadDemoPhoto() : pickBoardPhoto(source, processing));
+      const result = typeof source === 'string' ? await (source === 'demo' ? loadDemoPhoto() : pickBoardPhoto(source, processing)) : restorePhoto(source);
       if (token !== operation.current || !result)
         return;
+      const entry = typeof source === 'string' ? undefined : source;
+      setSaved(entry);
       setPhoto(result);
       setPrevious(null);
       setObservation(null);
@@ -71,7 +76,7 @@ export function usePhotoImport() {
       await paint();
       if (token !== operation.current)
         return;
-      const { crop, needsBox, detected, observation } = scanPhoto(result);
+      const { crop, needsBox, detected, observation } = entry ? { ...entry, detected: false } : scanPhoto(result);
       setNeedsBox(needsBox);
       setInitial(crop);
       setCalibration(crop);
@@ -115,6 +120,7 @@ export function usePhotoImport() {
     observation,
     busy,
     error,
+    saved,
     load,
     recognize,
     editing: !!previous || !observation,

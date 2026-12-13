@@ -3,7 +3,7 @@ import type { PixelImage } from './types';
 import { Asset } from 'expo-asset';
 import { decodePhoto } from './decode-photo';
 
-export type BoardPhoto = { uri: string; image: PixelImage };
+export type BoardPhoto = { uri: string; jpeg?: string; capturedAt?: number; image: PixelImage };
 
 export async function pickBoardPhoto(source: 'library' | 'camera', onSelected?: () => void): Promise<BoardPhoto | null> {
   // Existing builds can receive a JS preview before rebuilding with the photo module.

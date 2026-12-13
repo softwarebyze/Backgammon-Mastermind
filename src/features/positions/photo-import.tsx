@@ -1,12 +1,15 @@
+import type { SavedReview } from './photo-history';
 import type { Position } from '@/lib/positions/position';
 import { preparePositionAnalysis } from 'expo-bgsage';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '@/components/ui/text';
 import { GAME_PALETTE } from '@/features/game/game-palette';
 import { refineDrawnBox } from '@/lib/board-vision/locate-board';
 import { translate } from '@/lib/i18n';
+import { savePhoto } from './photo-history';
+import { PhotoHistoryList } from './photo-history-list';
 import { PhotoPreview } from './photo-preview';
 import { PhotoReview } from './photo-review';
 import { photoStyles } from './photo-styles';
@@ -60,8 +63,33 @@ function PhotoSources({ busy, load }: Pick<ReturnType<typeof usePhotoImport>, 'b
   );
 }
 
+function usePhotoHistory({ saved, photo, calibration, observation, needsBox, editing, busy }: ReturnType<typeof usePhotoImport>) {
+  const [failed, setFailed] = useState(false);
+  const [created] = useState(Date.now);
+  const id = saved?.id ?? photo?.capturedAt ?? created;
+  const remember = useCallback((review?: SavedReview) => {
+    if (!calibration || !photo || busy || (observation && editing))
+      return;
+    try {
+      if (!photo.jpeg)
+        throw new Error('Missing photo copy');
+      savePhoto({ id, width: photo.image.width, height: photo.image.height, jpeg: photo.jpeg, crop: calibration, needsBox, observation, review });
+      setFailed(false);
+    }
+    catch { setFailed(true); }
+  }, [id, photo, calibration, needsBox, observation, busy, editing]);
+  useEffect(() => {
+    if (photo && calibration && !observation && !busy) {
+      const timer = setTimeout(remember, 150);
+      return () => clearTimeout(timer);
+    }
+  }, [photo, calibration, observation, busy, remember]);
+  return { failed, remember };
+}
+
 function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Position) => void; onClose: () => void }) {
   const state = usePhotoImport();
+  const { failed, remember } = usePhotoHistory(state);
   const { width, height } = useWindowDimensions();
   const wide = width >= 740 && height < 660;
   const [drawMode, setDrawing] = useState<boolean>();
@@ -78,6 +106,7 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
     return (
       <View style={photoStyles.panel} testID="photo-workspace">
         <PhotoSources busy={busy} load={state.load} />
+        <PhotoHistoryList busy={busy} reopen={state.load} />
         {progress}
         {error}
       </View>
@@ -95,6 +124,7 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
             <Text style={photoStyles.heading}>{translate(editing ? 'positions.photo.recalibrate' : 'positions.photo.review_title')}</Text>
             <PositionAction iconOnly symbol="x" label={translate(editing && observation ? 'positions.photo.cancel_crop' : 'positions.photo.cancel')} disabled={busy} onPress={back} testID="photo-cancel" />
           </View>
+          {failed && <Text style={styles.error}>{translate('positions.photo.history_error')}</Text>}
           {editing && (
             <ScrollView contentContainerStyle={photoStyles.grow}>
               <Text style={styles.caption}>{translate(drawing ? 'positions.photo.draw_hint' : 'positions.photo.mark_corners')}</Text>
@@ -149,6 +179,8 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
               <PhotoReview
                 key={state.revision}
                 wide={wide}
+                saved={state.revision === 0 ? state.saved?.review : undefined}
+                remember={remember}
                 source={{ photo, crop: calibration }}
                 observation={observation}
                 onImport={onImport}

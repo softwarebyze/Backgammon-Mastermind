@@ -1,11 +1,12 @@
 import type { PhotoDraft, PhotoTransform } from './photo-draft';
+import type { SavedReview } from './photo-history';
 import type { Field } from './photo-options';
 import type { BoardPhoto } from '@/lib/board-vision/load-photo';
 import type { BoardCalibration, BoardObservation } from '@/lib/board-vision/types';
 import type { Player } from '@/lib/game/types';
 import type { Position } from '@/lib/positions/position';
 import Feather from '@expo/vector-icons/Feather';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { GAME_PALETTE } from '@/features/game/game-palette';
@@ -22,25 +23,30 @@ import { photoStyles } from './photo-styles';
 import { PositionAction } from './position-controls';
 import { styles } from './position-styles';
 
-type ReviewProps = { wide?: boolean; source: { photo: BoardPhoto; crop: BoardCalibration }; observation: BoardObservation; onImport: (position: Position) => void; onRecalibrate: () => void };
+type ReviewProps = { saved?: SavedReview; remember?: (review: SavedReview) => void; wide?: boolean; source: { photo: BoardPhoto; crop: BoardCalibration }; observation: BoardObservation; onImport: (position: Position) => void; onRecalibrate: () => void };
 
-function useReview({ source, observation }: ReviewProps) {
+function useReview({ source, observation, saved, remember }: ReviewProps) {
   const [details] = useState(() => photoDetails(source.photo.image, source.crop));
   const [options, setOptions] = useState(() => {
+    if (saved)
+      return saved.options;
     const position = newPosition(true);
     if (details.dice)
       position.dice = [details.dice[0].value, details.dice[1].value];
     return position;
   });
-  const [swapped, setSwapped] = useState(false);
-  const [mapping, setMapping] = useState(() => observation.points.map((_, i) => i));
+  const [swapped, setSwapped] = useState(saved?.swapped ?? false);
+  const [mapping, setMapping] = useState(() => saved?.mapping ?? observation.points.map((_, i) => i));
   const [field, open] = useState<Field>(null);
   const [compare, setCompare] = useState(false);
-  const [draft, setDraft] = useState<PhotoDraft>(observation);
+  const [draft, setDraft] = useState<PhotoDraft>(saved?.draft ?? observation);
   const [reviewed, setReviewed] = useState(false);
-  const [player, setPlayer] = useState<Player | null>(null);
+  const [player, setPlayer] = useState<Player | null>(saved?.player ?? null);
   const [corrections, setCorrections] = useState(false);
   const [point, setPoint] = useState(observation.conflicts?.[0] ?? 1);
+  useEffect(() => {
+    remember?.({ draft, swapped, mapping, player, options });
+  }, [remember, draft, swapped, mapping, player, options]);
   const totals = photoTotals(draft);
   const unresolved = draft.conflicts?.length ?? 0;
   const valid = !unresolved && totals.white <= 15 && totals.black <= 15 && totals.white + totals.black > 0;
@@ -87,7 +93,13 @@ export function PhotoReview(props: ReviewProps) {
       )}
       {corrections && <PhotoCountEditor draft={draft} onChange={change} point={point} setPoint={setPoint} />}
       {!!unresolved && <Text accessibilityRole="alert" style={styles.error} testID="photo-conflicts">{translate('positions.photo.conflicts', { points: draft.conflicts!.join(', ') })}</Text>}
-      <Text style={photoStyles.label} testID="photo-totals">{translate('positions.photo.totals', { white: totals.white, black: totals.black })}</Text>
+      {(['white', 'black'] as const).map(side => totals[side] > 15 && (
+        <Text key={side} testID={`photo-extra-${side}`} accessibilityRole="alert" style={[photoStyles.label, styles.error]}>
+          {translate('positions.photo.total_error', { side: translate(`positions.photo.${side}`), extra: totals[side] - 15 })}
+        </Text>
+      ))}
+      {!totals.white && !totals.black && <Text style={styles.error}>{translate('positions.photo.no_checkers')}</Text>}
+      {totals.white <= 15 && totals.black <= 15 && <Text style={photoStyles.label} testID="photo-totals">{translate('positions.photo.totals', { white: totals.white, black: totals.black })}</Text>}
       {valid && (totals.white < 15 || totals.black < 15) && (
         <Text style={[photoStyles.label, photoStyles.selected, { lineHeight: 21 }]} testID="photo-missing">{translate('positions.photo.missing')}</Text>
       )}
@@ -115,7 +127,6 @@ export function PhotoReview(props: ReviewProps) {
           </View>
         </>
       )}
-      {!valid && <Text accessibilityRole="alert" style={styles.error}>{translate('positions.photo.total_error')}</Text>}
       <View style={photoStyles.row}>
         <Text style={photoStyles.label}>{translate('positions.photo.on_roll')}</Text>
         {(['white', 'black'] as const).map(side => (
