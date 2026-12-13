@@ -79,7 +79,23 @@ function recoverStrips(image: PixelImage, barRatio: number, centered: Peak[][]) 
       }
     }
   }
-  return stacks;
+  return distinctStacks(stacks, image.width * (1 - barRatio) / 12);
+}
+
+// Opposing offsets can put adjacent strips on the same stack. Only drop
+// a stack if every face overlaps a stronger match on its neighbor.
+export function distinctStacks(stacks: Peak[][], pitch: number) {
+  return stacks.map((stack, i) => {
+    const duplicate = (neighbor: Peak[]) => neighbor.length >= stack.length
+      && distance(stack[0]!.color, neighbor[0]!.color) < 95
+      && stack.every(p => neighbor.some(q =>
+        Math.abs(p.x - q.x) < pitch * 0.7 && Math.abs(p.y - q.y) < 21 && q.score > p.score));
+    if (stack.length >= 2 && ((i % 12 > 0 && duplicate(stacks[i - 1]!))
+      || (i % 12 < 11 && duplicate(stacks[i + 1] ?? [])))) {
+      return [];
+    }
+    return stack;
+  });
 }
 
 export function scanPoints(image: PixelImage, { barRatio, broadcast = false, hingeGrid }: { barRatio: number; broadcast?: boolean; hingeGrid?: boolean }, previous: Candidate[]) {
@@ -103,7 +119,7 @@ export function scanPoints(image: PixelImage, { barRatio, broadcast = false, hin
     // Repeated triangles can produce peaks too. Require a matching face.
     if (!stack.some(p => distance(p.color, color) < 95))
       continue;
-    if (stack.length === 1 && (distance(stack[0]!.color, color) > 85 || stack[0]!.depth > 60 || stack[0]!.score < 0.38))
+    if (stack.length === 1 && (distance(stack[0]!.color, color) > 85 || stack[0]!.depth > 60 || stack[0]!.score < (hingeGrid ? 0.5 : 0.38)))
       continue;
     for (const p of stack) {
       result.push({ x: p.x, y: p.y, rx, ry: 19, color, support: p.score, column: n % 12 });
