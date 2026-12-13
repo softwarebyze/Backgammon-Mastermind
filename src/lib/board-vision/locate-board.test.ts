@@ -4,7 +4,7 @@ import path from 'node:path';
 import { decode } from 'jpeg-js';
 import { locateBoard, refineDrawnBox } from './locate-board';
 import { recognizeBoard } from './recognize';
-import { angledPhoto, refineRimGrid } from './rim-grid';
+import { angledPhoto, hingeGrid, refineRimGrid } from './rim-grid';
 
 it('declines empty, malformed and excessively narrow images', () => {
   expect(locateBoard({ width: 100, height: 100, data: new Uint8Array(40000) })).toBeUndefined();
@@ -53,4 +53,19 @@ it('keeps perspective recovery off for flat views and rejects a tilted crop with
   expect(refineRimGrid(image, crop)).toBeUndefined();
   const flat: BoardCorners = [{ x: 10, y: 15 }, { x: 590, y: 15 }, corners[2], corners[3]];
   expect(angledPhoto(image, { ...crop, corners: flat })).toBe(false);
+});
+
+it('centers a tilted replay on a visible hinge when a tray hides one rail', () => {
+  const image = { width: 600, height: 500, data: new Uint8Array(600 * 500 * 4).fill(220) };
+  const corners: BoardCorners = [{ x: 125, y: 60 }, { x: 445, y: 60 }, { x: 505, y: 440 }, { x: 65, y: 440 }];
+  const crop = { corners, barRatio: 0.01 };
+  expect(hingeGrid(image, crop)).toBeUndefined();
+  for (let y = 0; y < 500; y++)
+    image.data.fill(20, (y * 600 + 289) * 4, (y * 600 + 311) * 4);
+  const aligned = hingeGrid(image, crop);
+  expect(aligned?.hingeGrid).toBe(true);
+  const [a, b, c, d] = aligned!.corners;
+  expect(Math.abs((a.x + b.x) / 2 - 300)).toBeLessThan(5);
+  expect(Math.abs((c.x + d.x) / 2 - 300)).toBeLessThan(5);
+  expect(hingeGrid(image, { ...crop, barRatio: 0.06 })).toBeUndefined();
 });

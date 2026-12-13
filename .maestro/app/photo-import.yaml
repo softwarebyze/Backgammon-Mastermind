@@ -66,6 +66,9 @@ tags:
     id: photo-full
 - tapOn:
     id: photo-fit
+- assertVisible:
+    id: photo-stack-13
+- takeScreenshot: photo-import-refit
 - tapOn:
     id: photo-board
 - runFlow:

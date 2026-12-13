@@ -3,7 +3,7 @@ import type { BoardCalibration, BoardCorners, ImagePoint, PixelImage } from './t
 import { exposureGain } from './exposure';
 import { boardProjection } from './geometry';
 import { recognizeBoard } from './recognize';
-import { angledPhoto, refineRimGrid } from './rim-grid';
+import { angledPhoto, hingeGrid, refineRimGrid } from './rim-grid';
 import { screenGrid } from './screen-grid';
 import { videoBand } from './video-band';
 
@@ -211,7 +211,8 @@ export function locateBoard(image: PixelImage, suggestCrop?: (crop: BoardCalibra
     const fit = locateBoard(band.frame);
     if (fit && fit.corners[1].x - fit.corners[0].x >= (fit.corners[3].y - fit.corners[0].y) * 0.85) {
       const corners = fit.corners.map(p => ({ x: p.x, y: p.y + band.top })) as BoardCorners;
-      return { ...fit, corners, broadcast: true };
+      const crop = { ...fit, corners, broadcast: true };
+      return hingeGrid(image, crop) ?? crop;
     }
   }
   const crop = locateRails(image, 12, suggestCrop);

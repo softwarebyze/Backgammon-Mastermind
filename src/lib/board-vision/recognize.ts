@@ -221,7 +221,7 @@ function readBoard(image: PixelImage, calibration: BoardCalibration): BoardObser
     : supportedDisks(rectified, calibration.barRatio, calibration.rimGrid ? 0.34 : undefined);
   const video = calibration.broadcast || image.width > image.height * 1.48;
   const retry = calibration.rimGrid && original.length !== 30;
-  let recovered = (video || retry) && !calibration.screenGrid ? scanPoints(rectified, { barRatio: calibration.barRatio, broadcast: !!video }, original) : undefined;
+  let recovered = (video || retry) && !calibration.screenGrid ? scanPoints(rectified, { barRatio: calibration.barRatio, broadcast: !!video, hingeGrid: calibration.hingeGrid }, original) : undefined;
   // A second pass can fill gaps but must not move a strong rim to the
   // neighboring point. A covered checker and an extra peak can cancel
   // each other out in the final totals.

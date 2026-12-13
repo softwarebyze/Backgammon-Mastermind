@@ -63,11 +63,11 @@ function convolve(input: ReturnType<typeof strip>, layer: typeof layers[number])
   return { width, height, data };
 }
 
-export function pointPeaks(image: PixelImage, barRatio: number) {
+export function pointPeaks(image: PixelImage, barRatio: number, offset = 0) {
   const cell = image.width * (1 - barRatio) / 12;
   return Array.from({ length: 24 }, (_, n) => {
     const column = n % 12;
-    const x = (column + 0.5) * cell + (column >= 6 ? barRatio * image.width : 0);
+    const x = offset + (column + 0.5) * cell + (column >= 6 ? barRatio * image.width : 0);
     const bottom = n >= 12;
     const scores = layers.reduce(convolve, strip(image, { x, cell, bottom })).data;
     const peaks = [];

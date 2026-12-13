@@ -52,8 +52,39 @@ function sequence(peaks: Peak[], broadcast: boolean) {
   return result;
 }
 
-export function scanPoints(image: PixelImage, { barRatio, broadcast = false }: { barRatio: number; broadcast?: boolean }, previous: Candidate[]) {
-  const stacks = pointPeaks(image, barRatio).map(peaks => sequence(peaks, broadcast));
+// Off-center strips can avoid a reflection. A candidate must start at
+// the rail and follow the checker spacing, even in the lifted shadows.
+function recoverStrips(image: PixelImage, barRatio: number, centered: Peak[][]) {
+  const stacks = centered.map(peaks => sequence(peaks, true));
+  const lifted = { ...image, data: image.data.map(v => Math.sqrt(255 * v)) };
+  const quality = (stack: Peak[]) => {
+    if (!stack.length || stack[0]!.depth > 42)
+      return 0;
+    let score = 0;
+    for (const [i, p] of stack.entries()) {
+      if (i && Math.abs(p.depth - stack[i - 1]!.depth - 42) > 13)
+        return 0;
+      score += p.score;
+    }
+    return score;
+  };
+  for (const offset of [0, -8, 8, -12, 12, -15, 15]) {
+    const strips = pointPeaks(offset === 0 ? lifted : image, barRatio, offset);
+    for (const [i, peaks] of strips.entries()) {
+      const stack = sequence(peaks, true);
+      if (offset && stack.length < 4 && !centered[i]!.some(p => stack.some(q => Math.abs(q.depth - p.depth) < 14)) && !stacks[i]!.length)
+        continue;
+      if (stack.length >= 2 && quality(stack) > quality(stacks[i]!) + 0.15) {
+        stacks[i] = offset ? stack : stack.map(p => ({ ...p, color: [0, 1, 2].map(k => image.data[(Math.round(p.y) * image.width + Math.round(p.x)) * 4 + k]!) }));
+      }
+    }
+  }
+  return stacks;
+}
+
+export function scanPoints(image: PixelImage, { barRatio, broadcast = false, hingeGrid }: { barRatio: number; broadcast?: boolean; hingeGrid?: boolean }, previous: Candidate[]) {
+  const centered = pointPeaks(image, barRatio);
+  const stacks = hingeGrid ? recoverStrips(image, barRatio, centered) : centered.map(peaks => sequence(peaks, broadcast));
   const samples = stacks.flat().filter(p => p.score > 0.65);
   if (samples.length < 10)
     return;
