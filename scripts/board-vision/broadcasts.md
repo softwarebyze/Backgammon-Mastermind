@@ -1,5 +1,13 @@
 # Offline reader on tournament broadcasts
 
+## Rail and bar recovery
+
+On the same 40 labeled positions from 18 videos, the reader matched every point and both bar counts in 30 video frames and 32 phone simulations. All 52 previously exact reads remained exact. None of the 18 incorrect reads returned 15 checkers for both players. These are development results. Always check the board before analysis.
+
+An additional phone screenshot with six adjacent white stacks, a clipped single and a blue checker on the bar matched in 72 of 72 variations. The test combined six widths (360, 400, 420, 440, 460 and 588 pixels), three brightness factors (0.86, 1 and 1.1) and four JPEG settings (no extra compression or quality 50, 75 and 95). All variants come from one photo and use a cached automatic crop for each variant.
+
+## Previous reader and original reference labels
+
 | Manually labeled frames | Video size | Phone simulation |
 |---|---:|---:|
 | Previous reader, original 18 | 2/18 | 0/18 |

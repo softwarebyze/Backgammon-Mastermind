@@ -1,6 +1,7 @@
 import type { Candidate } from './stack-scan';
 import type { PixelImage } from './types';
 import { pointPeaks } from './point-model';
+import { checkRails } from './rail-check';
 
 type Peak = ReturnType<typeof pointPeaks>[number][number];
 const distance = (a: number[], b: number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
@@ -27,15 +28,23 @@ function palette(samples: Peak[]) {
   return [a, b];
 }
 
-function sequence(peaks: Peak[]) {
+function sequence(peaks: Peak[], broadcast: boolean) {
   const result: Peak[] = [];
   for (const p of peaks) {
     const last = result[result.length - 1];
-    if (p.depth < 11 || p.score < 0.28 || p.depth > (last ? last.depth + 62 : 90))
+    if (p.depth < (broadcast && p.score >= 0.8 ? 7 : 11) || p.score < 0.28 || p.depth > (last ? last.depth + 62 : 90))
       continue;
     if (last && p.depth < last.depth + 24) {
       if (p.score > last.score)
         result[result.length - 1] = p;
+      continue;
+    }
+    // Small dice at a stack tip can register as a fourth checker. Require
+    // both the spacing and the face color to disagree before rejecting it.
+    const prior = result.at(-2);
+    if (broadcast && prior && last && p.score < 0.8
+      && p.depth - last.depth < (last.depth - prior.depth) * 0.88
+      && distance(last.color, p.color) > 45 && distance(last.color, prior.color) < 28) {
       continue;
     }
     result.push(p);
@@ -43,8 +52,8 @@ function sequence(peaks: Peak[]) {
   return result;
 }
 
-export function scanPoints(image: PixelImage, barRatio: number, previous: Candidate[]) {
-  const stacks = pointPeaks(image, barRatio).map(sequence);
+export function scanPoints(image: PixelImage, { barRatio, broadcast = false }: { barRatio: number; broadcast?: boolean }, previous: Candidate[]) {
+  const stacks = pointPeaks(image, barRatio).map(peaks => sequence(peaks, broadcast));
   const samples = stacks.flat().filter(p => p.score > 0.65);
   if (samples.length < 10)
     return;
@@ -72,8 +81,14 @@ export function scanPoints(image: PixelImage, barRatio: number, previous: Candid
   for (const disk of previous) {
     // Hinges and cube faces near the rail can resemble a bar checker.
     const nearRail = Math.min(disk.y, image.height - disk.y) < 60;
-    if (disk.column === 12 && disk.support >= (nearRail ? 0.9 : 0.76) && distance(nearest(disk.color), disk.color) < 100)
-      result.push({ ...disk, color: nearest(disk.color) });
+    if (disk.column !== 12)
+      continue;
+    const color = nearest(disk.color);
+    const minimum = nearRail ? (broadcast ? 0.95 : 0.9) : 0.76;
+    if (disk.support >= minimum && distance(color, disk.color) < (broadcast && nearRail ? 40 : 100))
+      result.push({ ...disk, color });
   }
-  return result.length >= 10 ? result : undefined;
+  if (result.length < 10)
+    return;
+  return broadcast ? checkRails(image, barRatio, result) : result;
 }

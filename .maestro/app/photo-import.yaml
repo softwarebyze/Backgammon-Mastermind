@@ -95,6 +95,29 @@ tags:
     id: photo-point-count
     text: '5'
 - takeScreenshot: photo-import-white-stack
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-bar-plus-black
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-bar-plus-black
+- assertVisible:
+    id: photo-bar-black
+    text: '1'
+- takeScreenshot: photo-import-bar-correction
+- tapOn:
+    id: photo-bar-minus-black
+- assertVisible:
+    id: photo-bar-black
+    text: '0'
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-decrement
+      START_Y: '25%'
+      END_Y: '80%'
 - tapOn:
     id: photo-decrement
 - assertVisible:

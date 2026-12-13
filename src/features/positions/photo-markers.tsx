@@ -2,7 +2,7 @@ import type { PhotoDraft } from './photo-draft';
 import type { Details } from '@/lib/board-vision/photo-details';
 import type { BoardCalibration, BoardObservation, ImagePoint } from '@/lib/board-vision/types';
 import type { Position } from '@/lib/positions/position';
-import { Pressable, View } from 'react-native';
+import { Pressable } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { GAME_PALETTE as palette } from '@/features/game/game-palette';
 import { boardProjection } from '@/lib/board-vision/geometry';
@@ -13,6 +13,8 @@ export type Markers = {
   observation: BoardObservation;
   draft: PhotoDraft;
   mapping: number[];
+  swapped: boolean;
+  selectBar: () => void;
   point: number | null;
   select: (point: number) => void;
   details: Details;
@@ -58,7 +60,7 @@ export function PhotoMarkers({ markers, scale, crop}: { markers: Markers; scale:
         const selected = point === markers.point;
         const dark = stack.player === 'black';
         const conflict = markers.draft.conflicts?.includes(point);
-        if (!stack.count && !selected && !conflict)
+        if (!stack.count && markers.point === null && !conflict)
           return null;
         return (
           <Pressable
@@ -68,15 +70,32 @@ export function PhotoMarkers({ markers, scale, crop}: { markers: Markers; scale:
             accessibilityLabel={[translate('positions.photo.point', { point }), stack.player ? translate(`positions.photo.${stack.player}`) : '', stack.count].join(' ')}
             onPress={() => markers.select(point)}
             hitSlop={{ top: 7, bottom: 7, left: 1, right: 1 }}
-            style={{ position: 'absolute', left: anchor.x * scale - size / 2, top: anchor.y * scale - size / 2, width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: selected || conflict ? '#ffac53' : dark ? '#192339' : '#fffaf0', borderWidth: 1.5, borderColor: dark ? '#f7e8d1' : '#382317' }}
+            style={{ position: 'absolute', left: anchor.x * scale - size / 2, top: anchor.y * scale - size / 2, width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: selected || conflict ? '#ffac53' : !stack.count ? '#20170988' : dark ? '#192339' : '#fffaf0', borderWidth: 1.5, borderColor: dark || !stack.count ? '#f7e8d1' : '#382317' }}
           >
-            <Text maxFontSizeMultiplier={1.2} style={{ fontSize: size * (stack.count > 9 ? 0.43 : 0.59), ...interFont('semibold'), color: dark && !selected && !conflict ? 'white' : '#201709' }}>{conflict ? '!' : stack.count}</Text>
+            <Text maxFontSizeMultiplier={1.2} style={{ fontSize: size * (stack.count > 9 ? 0.43 : 0.59), ...interFont('semibold'), color: (dark || !stack.count) && !selected && !conflict ? 'white' : '#201709' }}>{conflict ? '!' : stack.count || '+'}</Text>
           </Pressable>
         );
       })}
       {(['black', 'white'] as const).map((side) => {
-        const anchor = project(0.5, side === 'black' ? 0.33 : 0.67);
-        return markers.draft.bar[side] > 0 && <View key={side} pointerEvents="none" style={{ position: 'absolute', left: anchor.x * scale - 11, top: anchor.y * scale - 11, backgroundColor: side === 'white' ? 'white' : '#192339', borderRadius: 11, width: 22, height: 22, borderWidth: 1, borderColor: palette.accent, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: side === 'white' ? palette.bg : 'white' }}>{markers.draft.bar[side]}</Text></View>;
+        const count = markers.draft.bar[side];
+        if (!count)
+          return null;
+        const source = markers.swapped ? (side === 'white' ? 'black' : 'white') : side;
+        const found = markers.observation.checkers.find(c => c.point === `${source}-bar`);
+        const anchor = found?.center ?? project(0.5, source === 'black' ? 0.33 : 0.67);
+        return (
+          <Pressable
+            key={side}
+            testID={`photo-bar-marker-${side}`}
+            accessibilityRole="button"
+            accessibilityLabel={`${translate(`positions.photo.bar_${side}`)} ${count}`}
+            onPress={markers.selectBar}
+            hitSlop={8}
+            style={{ position: 'absolute', left: anchor.x * scale - 11, top: anchor.y * scale - 11, backgroundColor: side === 'white' ? 'white' : '#192339', borderRadius: 11, width: 22, height: 22, borderWidth: 1, borderColor: palette.accent, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <Text style={{ color: side === 'white' ? palette.bg : 'white' }}>{count}</Text>
+          </Pressable>
+        );
       })}
       {details.dice && dice[0] > 0 && dice[1] > 0 && badge({ x: (details.dice[0].x + details.dice[1].x) / 2, y: Math.min(...details.dice.map(d => d.y)) }, dice.join('  '), 'dice')}
       {details.cube && badge(details.cube, String(details.cube.value), 'cube')}

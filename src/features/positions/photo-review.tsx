@@ -12,7 +12,7 @@ import { GAME_PALETTE } from '@/features/game/game-palette';
 import { photoDetails } from '@/lib/board-vision/photo-details';
 import { translate } from '@/lib/i18n';
 import { newPosition, validatePosition } from '@/lib/positions/position';
-import { PhotoCountEditor } from './photo-count-editor';
+import { PhotoBarEditor, PhotoCountEditor } from './photo-count-editor';
 import { mapPhotoPoint, photoDraftPosition, photoTotals, transformPhotoDraft } from './photo-draft';
 import { PhotoHint } from './photo-hint';
 import { PhotoOptions } from './photo-options';
@@ -32,6 +32,7 @@ function useReview({ source, observation }: ReviewProps) {
       position.dice = [details.dice[0].value, details.dice[1].value];
     return position;
   });
+  const [swapped, setSwapped] = useState(false);
   const [mapping, setMapping] = useState(() => observation.points.map((_, i) => i));
   const [field, open] = useState<Field>(null);
   const [compare, setCompare] = useState(observation.checkers.length > 0);
@@ -48,6 +49,8 @@ function useReview({ source, observation }: ReviewProps) {
     setReviewed(false);
   };
   const transform = (kind: PhotoTransform) => {
+    if (kind === 'colors')
+      setSwapped(value => !value);
     setMapping(mapping.map(p => p ? mapPhotoPoint(p, kind) : 0));
     setPoint(mapPhotoPoint(point, kind));
     change(transformPhotoDraft(draft, kind));
@@ -65,12 +68,12 @@ function useReview({ source, observation }: ReviewProps) {
   const partial = !!options.dice[0] !== !!options.dice[1];
   const ready = valid && !missingOwner && !partial && reviewed && player;
   const position = ready ? validatePosition({ ...photoDraftPosition(draft, ready, reviewed), dice: options.dice, context: { ...options.context, turnOwner: ready } }) : null;
-  return { details, options, setOptions, mapping, field, compare, setCompare, draft, reviewed, setReviewed, player, setPlayer, corrections, setCorrections, point, setPoint, totals, unresolved, valid, change, transform, select, edit, partial, missingOwner, position, open };
+  return { details, swapped, options, setOptions, mapping, field, compare, setCompare, draft, reviewed, setReviewed, player, setPlayer, corrections, setCorrections, point, setPoint, totals, unresolved, valid, change, transform, select, edit, partial, missingOwner, position, open };
 }
 
 export function PhotoReview(props: ReviewProps) {
   const { source, observation, onImport, onRecalibrate } = props;
-  const { details, options, setOptions, mapping, field, compare, setCompare, draft, reviewed, setReviewed, player, setPlayer, corrections, setCorrections, point, setPoint, totals, unresolved, valid, change, transform, select, edit, partial, missingOwner, position, open } = useReview(props);
+  const { details, swapped, options, setOptions, mapping, field, compare, setCompare, draft, reviewed, setReviewed, player, setPlayer, corrections, setCorrections, point, setPoint, totals, unresolved, valid, change, transform, select, edit, partial, missingOwner, position, open } = useReview(props);
   const { width } = useWindowDimensions();
   const wide = width >= 740;
   const visual = (
@@ -81,7 +84,7 @@ export function PhotoReview(props: ReviewProps) {
         <PositionAction segment symbol="image" label={translate('positions.photo.original')} selected={compare} onPress={() => setCompare(true)} testID="photo-original" />
       </View>
       {compare
-        ? <View style={[photoStyles.comparison, { ...(wide ? { flex: 1, maxHeight: 660 } : { height: Math.min(500, Math.max(286, width * 0.88)) }), overflow: 'hidden' }]}><PhotoPreview {...source} markers={{ observation, draft, mapping, details, dice: options.dice, point: corrections ? point : null, select, edit }} /></View>
+        ? <View style={[photoStyles.comparison, { ...(wide ? { flex: 1, maxHeight: 660 } : { height: Math.min(500, Math.max(286, width * 0.88)) }), overflow: 'hidden' }]}><PhotoPreview {...source} markers={{ swapped, selectBar: () => edit('bar'), observation, draft, mapping, details, dice: options.dice, point: corrections ? point : null, select, edit }} /></View>
         : (
             <PhotoReconstructed
               draft={draft}
@@ -93,6 +96,7 @@ export function PhotoReview(props: ReviewProps) {
   );
   const controls = (
     <>
+      {field === 'bar' && <PhotoBarEditor draft={draft} onChange={change} />}
       {corrections && <PhotoCountEditor draft={draft} onChange={change} point={point} setPoint={setPoint} />}
       {!!unresolved && <Text accessibilityRole="alert" style={styles.error} testID="photo-conflicts">{translate('positions.photo.conflicts', { points: draft.conflicts!.join(', ') })}</Text>}
       <Text style={photoStyles.label} testID="photo-totals">{translate('positions.photo.totals', { white: totals.white, black: totals.black })}</Text>

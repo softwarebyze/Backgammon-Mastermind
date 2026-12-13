@@ -20,7 +20,7 @@ function CountInput({ value, label, testID, onChange }: { value: number; label: 
         if (/^\d{0,2}$/.test(text))
           onChange(Math.min(15, Number(text)));
       }}
-      style={photoStyles.input}
+      style={[photoStyles.input, { width: 64 }]}
     />
   );
 }
@@ -60,12 +60,27 @@ export function PhotoCountEditor({ draft, onChange, point, setPoint }: { draft: 
           />
         ))}
       </View>
-      {(['white', 'black'] as const).map(player => (
-        <View key={player} style={photoStyles.row}>
-          <Text style={photoStyles.label}>{translate(`positions.photo.bar_${player}`)}</Text>
-          <CountInput value={draft.bar[player]} label={translate(`positions.photo.bar_${player}`)} testID={`photo-bar-${player}`} onChange={count => onChange({ ...draft, bar: { ...draft.bar, [player]: count } })} />
-        </View>
-      ))}
+      <PhotoBarEditor draft={draft} onChange={onChange} />
     </View>
+  );
+}
+
+export function PhotoBarEditor({ draft, onChange }: { draft: PhotoDraft; onChange: (draft: PhotoDraft) => void }) {
+  return (
+    <>
+      {(['white', 'black'] as const).map((player) => {
+        const count = draft.bar[player];
+        const label = translate(`positions.photo.bar_${player}`);
+        const set = (n: number) => onChange({ ...draft, bar: { ...draft.bar, [player]: n } });
+        return (
+          <View key={player} style={photoStyles.row}>
+            <Text style={[photoStyles.label, { flex: 1 }]}>{label}</Text>
+            <PositionAction iconOnly symbol="minus" label={`${label} −`} disabled={!count} onPress={() => set(count - 1)} testID={`photo-bar-minus-${player}`} />
+            <CountInput value={count} label={label} testID={`photo-bar-${player}`} onChange={set} />
+            <PositionAction iconOnly symbol="plus" label={`${label} +`} disabled={count >= 15} onPress={() => set(count + 1)} testID={`photo-bar-plus-${player}`} />
+          </View>
+        );
+      })}
+    </>
   );
 }

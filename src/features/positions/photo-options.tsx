@@ -8,7 +8,7 @@ import { PositionAction } from './position-controls';
 import { PositionScoreboard } from './position-scoreboard';
 import { styles } from './position-styles';
 
-export type Field = 'dice' | 'cube' | 'match' | null;
+export type Field = 'bar' | 'dice' | 'cube' | 'match' | null;
 export function PhotoOptions({ position, onChange, field, open}: { position: Position; onChange: (p: Position) => void; field: Field; open: (field: Field) => void }) {
   const { dice, context: c } = position;
   const toggle = (key: Field) => open(field === key ? null : key);
