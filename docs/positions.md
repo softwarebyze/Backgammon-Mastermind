@@ -10,11 +10,13 @@ available for QA.
 - Choose White or Black above the board. Press a point and drag toward the
   centre to increase its stack, or toward the edge to decrease it. The initial
   press sets the stack size from the checker slot touched (nearest the outer
-  edge means one checker). Adding a checker clicks, removing one ticks, and a
-  blocked addition warns once per stroke with an accessible message when that
-  colour has no checkers left. Web uses the browser Vibration API (iOS Safari
-  falls back to its switch haptic), so desktop browsers without a vibration
-  motor stay silent. The stroke
+  edge means one checker). Adding a checker clicks and plays the placement
+  sound, removing one ticks and plays the bear-off sound, and a blocked
+  addition warns once per stroke with an accessible message when that colour
+  has no checkers left. Sounds follow the app's sound setting; fast drags are
+  spaced so they read as feedback rather than a rattle. Web uses the browser
+  Vibration API (iOS Safari falls back to its switch haptic), so desktop
+  browsers without a vibration motor stay silent. The stroke
   stays on its starting point even when the pointer crosses another point;
   cancellation restores the starting position.
 - Tap or drag directly on the bar for the selected colour. Stacks support up to

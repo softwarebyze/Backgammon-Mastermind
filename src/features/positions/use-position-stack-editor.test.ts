@@ -1,12 +1,14 @@
 import type { Position } from '@/lib/positions/position';
 import { act, renderHook } from '@testing-library/react-native';
 import { fitBoardToViewport } from '@/features/game/hooks/use-board-dimensions';
+import { playGameSfx } from '@/lib/game-sfx/play-game-sfx';
 import { hapticLight, hapticSelection, hapticWarning } from '@/lib/haptics';
 import { newPosition } from '@/lib/positions/position';
 import { setPositionStack } from '@/lib/positions/set-stack';
 import { usePositionStackEditor } from './use-position-stack-editor';
 
 jest.mock('@/lib/haptics', () => ({ hapticLight: jest.fn(), hapticSelection: jest.fn(), hapticWarning: jest.fn() }));
+jest.mock('@/lib/game-sfx/play-game-sfx', () => ({ playGameSfx: jest.fn() }));
 
 const dims = fitBoardToViewport(398, 470, { extraHeight: 36 });
 const spacing = Math.min(dims.checkerSize - 2, (dims.pointHeight - dims.checkerSize) / 4);
@@ -16,6 +18,7 @@ function pressAt(count: number) {
 }
 
 beforeEach(() => jest.clearAllMocks());
+afterEach(() => jest.restoreAllMocks());
 
 function tallStack(): Position {
   // White: 12 on the 6-point, 3 on the 8-point.
@@ -72,21 +75,28 @@ it('clicks when a checker is added and ticks when one is removed', () => {
   stroke(1);
   expect(hapticLight).toHaveBeenCalledTimes(1);
   expect(hapticSelection).not.toHaveBeenCalled();
+  expect(playGameSfx).toHaveBeenLastCalledWith('place');
   // Press a higher slot to grow the stack to three: one click for the stroke.
   stroke(3);
   expect(hapticLight).toHaveBeenCalledTimes(2);
+  expect(playGameSfx).toHaveBeenLastCalledWith('place');
   // Press a lower slot to lift checkers away: the softer removal tick.
   stroke(1);
   expect(hapticSelection).toHaveBeenCalledTimes(1);
+  expect(playGameSfx).toHaveBeenLastCalledWith('bearOff');
   // Accessible increments/decrements follow the same add/remove feedback.
   act(() => result.current.onAdjust(6, 1));
   expect(hapticLight).toHaveBeenCalledTimes(3);
+  expect(playGameSfx).toHaveBeenLastCalledWith('place');
   act(() => result.current.onAdjust(6, -1));
   expect(hapticSelection).toHaveBeenCalledTimes(2);
+  expect(playGameSfx).toHaveBeenLastCalledWith('bearOff');
   // Settling on the same count stays silent.
+  const sounds = jest.mocked(playGameSfx).mock.calls.length;
   stroke(1);
   expect(hapticLight).toHaveBeenCalledTimes(3);
   expect(hapticSelection).toHaveBeenCalledTimes(2);
+  expect(playGameSfx).toHaveBeenCalledTimes(sounds);
   expect(hapticWarning).not.toHaveBeenCalled();
 });
 
@@ -104,6 +114,8 @@ it('warns instead of clicking when a placement is blocked', () => {
   // Asking for a sixteenth checker is rejected with the warning haptic, not a click.
   expect(hapticWarning).toHaveBeenCalledTimes(1);
   expect(hapticLight).not.toHaveBeenCalled();
+  expect(playGameSfx).toHaveBeenCalledTimes(1);
+  expect(playGameSfx).toHaveBeenCalledWith('blocked');
 });
 
 it('warns without clicking when a placement is only partly possible', () => {
@@ -119,6 +131,8 @@ it('warns without clicking when a placement is only partly possible', () => {
   expect(hapticWarning).toHaveBeenCalledTimes(1);
   expect(hapticLight).not.toHaveBeenCalled();
   expect(hapticSelection).not.toHaveBeenCalled();
+  expect(playGameSfx).toHaveBeenCalledTimes(1);
+  expect(playGameSfx).toHaveBeenCalledWith('blocked');
 });
 
 it('switches from removal ticks back to placement clicks when a drag reverses', () => {
@@ -134,4 +148,23 @@ it('switches from removal ticks back to placement clicks when a drag reverses', 
   act(() => result.current.onDelta(6, -2));
   expect(hapticLight).toHaveBeenCalledTimes(2);
   act(() => result.current.onCancel());
+});
+
+it('spaces drag sounds without dropping a deliberate reverse', () => {
+  const position = setPositionStack(newPosition(true), 6, 'white', 5);
+  const now = jest.spyOn(Date, 'now').mockReturnValue(1000);
+  const { result } = renderHook(() => usePositionStackEditor({ position, color: 'white', location: null, dimensions: dims, onLocation: jest.fn(), onChange: jest.fn(), onBlocked: jest.fn() }));
+  act(() => result.current.onStart(6, pressAt(5)));
+  act(() => result.current.onDelta(6, 2));
+  expect(playGameSfx).toHaveBeenCalledTimes(1);
+  expect(playGameSfx).toHaveBeenLastCalledWith('bearOff');
+  // A quick reverse inside the gap is haptically acknowledged but stays quiet.
+  now.mockReturnValue(1050);
+  act(() => result.current.onDelta(6, 0));
+  expect(hapticLight).toHaveBeenCalledTimes(1);
+  expect(playGameSfx).toHaveBeenCalledTimes(1);
+  now.mockReturnValue(1200);
+  act(() => result.current.onDelta(6, -2));
+  expect(playGameSfx).toHaveBeenCalledTimes(2);
+  expect(playGameSfx).toHaveBeenLastCalledWith('place');
 });

@@ -24,7 +24,7 @@ describe('web haptics', () => {
     hapticLight();
     hapticSelection();
     hapticWarning();
-    expect(vibrate.mock.calls).toEqual([[12], [8], [[24, 60, 24]]]);
+    expect(vibrate.mock.calls).toEqual([[24], [16], [[32, 60, 32]]]);
   });
 
   it('clicks the iOS switch when the Vibration API is missing', () => {

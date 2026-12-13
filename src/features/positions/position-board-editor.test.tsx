@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { barStackLayout, MAX_BAR_VISIBLE } from '@/features/game/bar-stack-layout';
 import { fitBoardToViewport } from '@/features/game/hooks/use-board-dimensions';
+import { playGameSfx } from '@/lib/game-sfx/play-game-sfx';
 import { hapticWarning } from '@/lib/haptics';
 import { newPosition } from '@/lib/positions/position';
 import { setPositionStack } from '@/lib/positions/set-stack';
@@ -24,6 +25,7 @@ jest.mock('@/features/game/components/board/board-view', () => ({ BoardView: ({ 
   return null;
 } }));
 jest.mock('@/lib/haptics', () => ({ hapticLight: jest.fn(), hapticSelection: jest.fn(), hapticWarning: jest.fn() }));
+jest.mock('@/lib/game-sfx/play-game-sfx', () => ({ playGameSfx: jest.fn() }));
 jest.mock('@/lib/i18n', () => ({ translate: (key: string) => key }));
 
 const dims = fitBoardToViewport(380, 310);
@@ -87,6 +89,7 @@ it('gives one warning haptic and accessible feedback per blocked gesture, includ
   act(() => mockEditor.onDelta(3, -2));
   act(() => mockEditor.onEnd(3, false, -2));
   expect(hapticWarning).toHaveBeenCalledTimes(1);
+  expect(playGameSfx).toHaveBeenCalledWith('blocked');
   expect(change.mock.lastCall![0]).toEqual(p);
   expect(announce).toHaveBeenCalledTimes(1);
   expect(screen.queryByTestId('position-no-checkers')).toBeNull();

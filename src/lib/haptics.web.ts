@@ -4,10 +4,14 @@
  * without a vibration motor stay silent; that cannot be emulated.
  */
 
-/** Short patterns keep rapid stack drags crisp instead of one long buzz. */
-const LIGHT = 12;
-const SELECTION = 8;
-const WARNING = [24, 60, 24];
+/**
+ * Short patterns keep rapid stack drags crisp instead of one long buzz. Phones
+ * need roughly 20ms before a motor is felt at all; the old 8–12ms ticks were
+ * imperceptible on Android, so web sits slightly above the native impulse.
+ */
+const LIGHT = 24;
+const SELECTION = 16;
+const WARNING = [32, 60, 32];
 
 function canVibrate(): boolean {
   return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';

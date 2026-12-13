@@ -4,6 +4,7 @@ import type { Player } from '@/lib/game/types';
 import type { Position, PositionLocation } from '@/lib/positions/position';
 import { useMemo, useRef } from 'react';
 import { barStackLayout, MAX_BAR_VISIBLE } from '@/features/game/bar-stack-layout';
+import { playGameSfx } from '@/lib/game-sfx/play-game-sfx';
 import { hapticLight, hapticSelection, hapticWarning } from '@/lib/haptics';
 import { setPositionStack, stackDragCount, stackPressCount } from '@/lib/positions/set-stack';
 
@@ -20,7 +21,12 @@ type Drag = {
   pending?: number;
   /** Last count written for this stroke, so feedback follows each add/remove. */
   applied: number;
+  /** When this stroke last played a sound, so fast drags don't machine-gun. */
+  lastSoundAt: number;
 };
+
+/** Leave a little air between placement clips during a fast drag. */
+const SFX_GAP_MS = 90;
 
 type EditorProps = {
   position: Position;
@@ -48,11 +54,20 @@ function beginDrag({ position: p, color, location, dimensions }: EditorProps, po
     location: point === 0 ? `${side}-bar` : point,
     count,
     applied: count,
+    lastSoundAt: 0,
     // Bar stacks grow outward from the hinge (Black up, White down), so a
     // Black bar drag adds like a bottom point and a White one like a top point.
     top: point === 0 ? side === 'white' : point >= 13,
     notified: false,
   };
+}
+
+function playStackSfx(start: Drag, kind: 'place' | 'bearOff') {
+  const now = Date.now();
+  if (now - start.lastSoundAt < SFX_GAP_MS)
+    return;
+  start.lastSoundAt = now;
+  playGameSfx(kind);
 }
 
 export function usePositionStackEditor(props: EditorProps) {
@@ -70,14 +85,19 @@ export function usePositionStackEditor(props: EditorProps) {
         start.notified = true;
         latest.current.onBlocked(start.color);
         hapticWarning();
+        playGameSfx('blocked');
       }
       const after = stackSize(next, start.location, start.color);
       // A partial placement still warns; it must not also click.
       if (!blocked) {
-        if (after > start.applied)
+        if (after > start.applied) {
           hapticLight();
-        else if (after < start.applied)
+          playStackSfx(start, 'place');
+        }
+        else if (after < start.applied) {
           hapticSelection();
+          playStackSfx(start, 'bearOff');
+        }
       }
       start.applied = after;
       latest.current.onChange(next);
