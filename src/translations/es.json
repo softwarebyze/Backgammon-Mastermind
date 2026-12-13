@@ -778,6 +778,8 @@
       "point": "Punto {{point}}",
       "previous_point": "Punto anterior",
       "processing": "Procesando en este dispositivo…",
+      "reader_classical": "Lector clásico",
+      "reader_stack": "Lector de pilas",
       "recalibrate": "Ajustar recorte",
       "recognition_error": "No se pudo leer el tablero. Marca las esquinas de nuevo o usa una imagen cenital más clara.",
       "review_title": "Revisar posición",

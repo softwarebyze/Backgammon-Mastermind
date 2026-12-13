@@ -25,7 +25,7 @@ tags:
 - runFlow:
     file: ../utils/position-scroll.yaml
     env:
-      TARGET_ID: photo-demo
+      TARGET_ID: photo-reader-stack
       START_Y: '80%'
       END_Y: '25%'
 # Sources are available immediately, without opening a second menu.
@@ -33,6 +33,10 @@ tags:
     id: photo-library
 - assertVisible:
     id: photo-camera
+- assertVisible:
+    id: photo-reader-classical
+- assertVisible:
+    id: photo-reader-stack
 - takeScreenshot: photo-import-00-sources
 - tapOn:
     id: photo-demo

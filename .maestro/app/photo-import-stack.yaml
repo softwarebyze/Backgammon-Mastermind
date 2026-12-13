@@ -1,0 +1,60 @@
+appId: ${APP_ID}
+tags:
+  - photo-import
+  - photo-import-stack
+  - pull-request
+---
+- runFlow:
+    file: ../utils/launch-app.yaml
+    env:
+      CLEAR_STATE: 'true'
+      HOME_TEXT: Play against the computer
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: position-setup-button
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: position-setup-button
+- extendedWaitUntil:
+    visible:
+      id: position-screen
+    timeout: 30000
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-reader-stack
+      START_Y: '80%'
+      END_Y: '25%'
+- assertVisible:
+    id: photo-reader-classical
+- assertVisible:
+    id: photo-reader-stack
+- takeScreenshot: photo-import-stack-00-readers
+- tapOn:
+    id: photo-reader-stack
+- tapOn:
+    id: photo-demo
+- extendedWaitUntil:
+    visible:
+      id: photo-review
+    timeout: 30000
+- takeScreenshot: photo-import-stack-01-review
+- tapOn:
+    id: photo-cancel
+- extendedWaitUntil:
+    visible:
+      id: photo-reader-classical
+    timeout: 10000
+- tapOn:
+    id: photo-reader-classical
+- tapOn:
+    id: photo-demo
+- extendedWaitUntil:
+    visible:
+      id: photo-review
+    timeout: 30000
+- assertVisible:
+    id: photo-review
+- takeScreenshot: photo-import-stack-02-classical-fallback

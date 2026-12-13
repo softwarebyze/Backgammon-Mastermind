@@ -778,6 +778,8 @@
       "point": "{{point}}번 포인트",
       "previous_point": "이전 포인트",
       "processing": "이 기기에서 처리 중…",
+      "reader_classical": "Classic reader",
+      "reader_stack": "쌓인 말 인식",
       "recalibrate": "영역 조정",
       "recognition_error": "보드를 읽을 수 없습니다. 모서리를 다시 표시하거나 위에서 찍은 선명한 이미지를 사용하세요.",
       "review_title": "포지션 확인",

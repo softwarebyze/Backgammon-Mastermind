@@ -778,6 +778,8 @@
       "point": "Punt {{point}}",
       "previous_point": "Vorig punt",
       "processing": "Verwerken op dit apparaat…",
+      "reader_classical": "Classic reader",
+      "reader_stack": "Stapellezer",
       "recalibrate": "Bijsnijden",
       "recognition_error": "Bord niet gelezen. Markeer de hoeken opnieuw of gebruik een duidelijker beeld van boven.",
       "review_title": "Positie controleren",

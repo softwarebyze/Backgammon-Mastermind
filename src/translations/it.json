@@ -778,6 +778,8 @@
       "point": "Punta {{point}}",
       "previous_point": "Punta precedente",
       "processing": "Elaborazione sul dispositivo…",
+      "reader_classical": "Classic reader",
+      "reader_stack": "Lettore di pile",
       "recalibrate": "Ritaglia",
       "recognition_error": "Tavoliere non leggibile. Segna di nuovo gli angoli o usa una foto dall’alto più nitida.",
       "review_title": "Verifica posizione",

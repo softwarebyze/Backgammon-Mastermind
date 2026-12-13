@@ -778,6 +778,8 @@
       "point": "Punkt {{point}}",
       "previous_point": "Poprzedni punkt",
       "processing": "Przetwarzanie na urządzeniu…",
+      "reader_classical": "Classic reader",
+      "reader_stack": "Czytnik stosów",
       "recalibrate": "Kadruj",
       "recognition_error": "Nie można odczytać planszy. Zaznacz rogi ponownie lub użyj wyraźniejszego zdjęcia z góry.",
       "review_title": "Sprawdź pozycję",

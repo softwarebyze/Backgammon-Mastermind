@@ -778,6 +778,8 @@
       "point": "Пункт {{point}}",
       "previous_point": "Предыдущий пункт",
       "processing": "Обработка на устройстве…",
+      "reader_classical": "Classic reader",
+      "reader_stack": "Сканер стопок",
       "recalibrate": "Обрезать",
       "recognition_error": "Не удалось распознать доску. Снова отметьте углы или используйте более чёткий снимок сверху.",
       "review_title": "Проверьте позицию",

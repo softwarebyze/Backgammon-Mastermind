@@ -778,6 +778,8 @@
       "point": "Punkt {{point}}",
       "previous_point": "Vorheriger Punkt",
       "processing": "Verarbeitung auf diesem Gerät…",
+      "reader_classical": "Klassischer Leser",
+      "reader_stack": "Stapelleser",
       "recalibrate": "Zuschnitt",
       "recognition_error": "Brett nicht erkannt. Markiere die Ecken erneut oder verwende ein klareres Bild von oben.",
       "review_title": "Position prüfen",

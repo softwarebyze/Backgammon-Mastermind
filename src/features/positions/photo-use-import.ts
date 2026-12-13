@@ -1,10 +1,11 @@
 import type { BoardPhoto } from '@/lib/board-vision/load-photo';
+import type { BoardReaderId } from '@/lib/board-vision/reader';
 import type { BoardCalibration, BoardObservation } from '@/lib/board-vision/types';
 import { useEffect, useRef, useState } from 'react';
 import { loadDemoPhoto, pickBoardPhoto } from '@/lib/board-vision/load-photo';
 import { locateBoard } from '@/lib/board-vision/locate-board';
 import { overheadBoard } from '@/lib/board-vision/overhead';
-import { recognizeBoard } from '@/lib/board-vision/recognize';
+import { recognizeWithReader } from '@/lib/board-vision/reader';
 import { translate } from '@/lib/i18n';
 
 function imageFrame(photo: BoardPhoto): BoardCalibration {
@@ -13,8 +14,8 @@ function imageFrame(photo: BoardPhoto): BoardCalibration {
   return { corners: [{ x: 0, y: 0 }, { x, y: 0 }, { x, y }, { x: 0, y }], barRatio: 0.08 };
 }
 
-function scanPhoto(photo: BoardPhoto) {
-  const overhead = overheadBoard(photo.image);
+function scanPhoto(photo: BoardPhoto, reader: BoardReaderId) {
+  const overhead = reader === 'classical' && overheadBoard(photo.image);
   if (overhead)
     return { crop: overhead.calibration, observation: overhead.observation, needsBox: false, detected: true };
   let suggestion: BoardCalibration | undefined;
@@ -36,21 +37,19 @@ export function usePhotoImport() {
   const [needsBox, setNeedsBox] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [reader, setReader] = useState<BoardReaderId>('classical');
   const operation = useRef(0);
   useEffect(() => () => {
     operation.current++;
   }, []);
   const read = (input: BoardPhoto, geometry: BoardCalibration) => {
     try {
-      const result = recognizeBoard(input.image, geometry);
-      if (result.checkers.length) {
-        setObservation(result);
-        setPrevious(null);
-        setRevision(n => n + 1);
-      }
-      else {
-        setError(translate('positions.photo.no_checkers'));
-      }
+      const result = recognizeWithReader(reader, input.image, geometry);
+      if (reader === 'classical' && !result.checkers.length)
+        return setError(translate('positions.photo.no_checkers'));
+      setObservation(result);
+      setPrevious(null);
+      setRevision(n => n + 1);
     }
     catch { setError(translate('positions.photo.recognition_error')); }
   };
@@ -71,7 +70,7 @@ export function usePhotoImport() {
       await paint();
       if (token !== operation.current)
         return;
-      const { crop, needsBox, detected, observation } = scanPhoto(result);
+      const { crop, needsBox, detected, observation } = scanPhoto(result, reader);
       setNeedsBox(needsBox);
       setInitial(crop);
       setCalibration(crop);
@@ -115,6 +114,11 @@ export function usePhotoImport() {
     observation,
     busy,
     error,
+    reader,
+    chooseReader: (next: BoardReaderId) => {
+      setReader(next);
+      setError('');
+    },
     load,
     recognize,
     editing: !!previous || !observation,

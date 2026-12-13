@@ -778,6 +778,8 @@
       "point": "Point {{point}}",
       "previous_point": "Previous point",
       "processing": "Processing on this device…",
+      "reader_classical": "Classic reader",
+      "reader_stack": "Stack reader",
       "recalibrate": "Adjust crop",
       "recognition_error": "Could not read this board. Mark its corners again or use a clearer, overhead image.",
       "review_title": "Review the position",

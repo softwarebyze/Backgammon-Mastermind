@@ -778,6 +778,8 @@
       "point": "Θέση {{point}}",
       "previous_point": "Προηγούμενη θέση",
       "processing": "Επεξεργασία σε αυτή τη συσκευή…",
+      "reader_classical": "Classic reader",
+      "reader_stack": "Ανάγνωση στοίβας",
       "recalibrate": "Περικοπή",
       "recognition_error": "Δεν ήταν δυνατή η ανάγνωση του ταμπλό. Σημειώστε ξανά τις γωνίες ή χρησιμοποιήστε καθαρότερη εικόνα από πάνω.",
       "review_title": "Έλεγχος θέσης",

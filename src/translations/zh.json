@@ -778,6 +778,8 @@
       "point": "第{{point}}点",
       "previous_point": "上一点",
       "processing": "正在此设备上处理…",
+      "reader_classical": "Classic reader",
+      "reader_stack": "棋子堆叠识别",
       "recalibrate": "调整裁剪",
       "recognition_error": "无法识别此棋盘。请重新标记四角，或使用更清晰的俯视图片。",
       "review_title": "检查局面",
