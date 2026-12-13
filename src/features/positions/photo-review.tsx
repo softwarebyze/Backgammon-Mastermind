@@ -5,7 +5,7 @@ import type { BoardCalibration, BoardObservation } from '@/lib/board-vision/type
 import type { Player } from '@/lib/game/types';
 import type { Position } from '@/lib/positions/position';
 import Feather from '@expo/vector-icons/Feather';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { GAME_PALETTE } from '@/features/game/game-palette';
@@ -74,6 +74,7 @@ function useReview({ source, observation }: ReviewProps) {
 export function PhotoReview(props: ReviewProps) {
   const { source, observation, onImport, onRecalibrate, wide = false } = props;
   const review = useReview(props);
+  const scroll = useRef<ScrollView>(null);
   const { options, setOptions, field, draft, reviewed, setReviewed, player, setPlayer, corrections, setCorrections, point, setPoint, totals, unresolved, valid, change, transform, edit, partial, missingOwner, position, open } = review;
   const visual = <ReviewVisual source={source} observation={observation} wide={wide} review={review} />;
   const controls = (
@@ -160,10 +161,10 @@ export function PhotoReview(props: ReviewProps) {
             onImport(position);
         }}
       />
-      {position && totals.white > 0 && totals.black > 0 && <PhotoHint position={position} />}
+      {position && totals.white > 0 && totals.black > 0 && <PhotoHint position={position} onAnswerLayout={() => scroll.current?.scrollToEnd()} />}
     </>
   );
-  return <ReviewLayout wide={wide} controls={controls} visual={visual} />;
+  return <ReviewLayout scroll={scroll} wide={wide} controls={controls} visual={visual} />;
 }
 
 function ReviewVisual({ source, observation, wide, review }: Pick<ReviewProps, 'source' | 'observation' | 'wide'> & { review: ReturnType<typeof useReview> }) {
@@ -190,20 +191,20 @@ function ReviewVisual({ source, observation, wide, review }: Pick<ReviewProps, '
   );
 }
 
-function ReviewLayout({ wide, controls, visual }: { wide: boolean; controls: React.ReactNode; visual: React.ReactNode }) {
+function ReviewLayout({ scroll, wide, controls, visual }: { scroll: React.RefObject<ScrollView | null>; wide: boolean; controls: React.ReactNode; visual: React.ReactNode }) {
   return (
     <View style={{ flex: 1 }} testID="photo-review">
       {wide
         ? (
             <View style={{ flexDirection: 'row', gap: 16, flex: 1, paddingTop: 6 }}>
               {visual}
-              <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets style={{ flexGrow: 0, width: '43%', maxWidth: 410 }} contentContainerStyle={photoStyles.review}>
+              <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets style={{ flexGrow: 0, width: '43%', maxWidth: 410 }} contentContainerStyle={photoStyles.review}>
                 {controls}
               </ScrollView>
             </View>
           )
         : (
-            <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={photoStyles.review}>
+            <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={photoStyles.review}>
               {visual}
               {controls}
             </ScrollView>
