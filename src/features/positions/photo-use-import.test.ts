@@ -57,7 +57,6 @@ it('preserves review and edits when cancelling and only replaces them on success
   const { result } = renderHook(usePhotoImport);
   await act(() => result.current.load('library'));
   const adjusted = { ...calibration, barRatio: 0.12 };
-  const revision = result.current.revision;
   act(() => result.current.recalibrate());
   act(() => result.current.adjust(adjusted));
   expect(result.current.editing).toBe(true);
@@ -67,13 +66,13 @@ it('preserves review and edits when cancelling and only replaces them on success
   act(() => result.current.cancelAdjustment());
   expect(result.current.calibration).toBe(calibration);
   expect(result.current.observation).toBe(observation);
-  expect(result.current.revision).toBe(revision);
+  expect(result.current.applied).toBe(calibration);
   expect(result.current.editing).toBe(false);
   act(() => result.current.recalibrate());
   act(() => result.current.adjust(adjusted));
   await act(() => result.current.recognize());
   expect(recognizeBoard).toHaveBeenLastCalledWith(photo.image, adjusted);
-  expect(result.current.revision).toBe(revision + 1);
+  expect(result.current.applied).toBe(adjusted);
   expect(result.current.editing).toBe(false);
 });
 

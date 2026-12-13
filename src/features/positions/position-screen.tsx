@@ -1,7 +1,7 @@
 import type { Player } from '@/lib/game/types';
 import type { Position, PositionLocation } from '@/lib/positions/position';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Keyboard, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { FocusAwareStatusBar } from '@/components/ui';
 import { cubeCornerClearance } from '@/features/game/bear-off-layout';
@@ -13,7 +13,11 @@ import { newPosition, positionGame, validatePosition } from '@/lib/positions/pos
 import { loadSavedPositions } from '@/lib/positions/saved-positions';
 import { contentEdgePadding, useLayoutMetrics } from '@/lib/ui/layout-metrics';
 import { WEB_SETTINGS_TOP_PADDING } from '@/lib/ui/web-layout';
+import { alignPhotoBoard } from './photo-alignment';
+import { PhotoBlend, PhotoLayer } from './photo-blend';
+import { PhotoHint } from './photo-hint';
 import { PhotoImport } from './photo-import';
+import { PhotoReconstructed } from './photo-reconstructed';
 import { PositionBoardEditor, PositionEditorToolbar } from './position-board-editor';
 import { PositionAction } from './position-controls';
 import { positionError } from './position-errors';
@@ -25,6 +29,7 @@ import { PositionSaved } from './position-saved';
 import { PositionScoreboard } from './position-scoreboard';
 import { styles } from './position-styles';
 import { usePositionHistory } from './use-position-history';
+import { usePositionPhoto } from './use-position-photo';
 
 /** Toolbar, strip, tool row and gaps around the board on a phone. */
 function initialPosition(data: string | string[] | undefined): { position: Position; error: string } {
@@ -64,6 +69,15 @@ function PositionWorkspace({ data }: { data?: string }) {
   const [color, setColor] = useState<Player>('white');
   const [saved, setSaved] = useState(loadSavedPositions);
   const [tool, setTool] = useState<'saved' | 'exchange' | null>(null);
+  const scroll = useRef<ScrollView>(null);
+  const [point, setPoint] = useState(1);
+  const session = usePositionPhoto(history, (first) => {
+    setLocation(null);
+    setTool(null);
+    setError('');
+    setPoint(first);
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  });
   // Same default as Home: most people practise a position against the computer.
   const [mode, setMode] = useState<'vs-human' | 'vs-computer'>('vs-computer');
   const viewport = useWindowDimensions();
@@ -73,7 +87,8 @@ function PositionWorkspace({ data }: { data?: string }) {
   const { height } = viewport;
   const { insets } = useLayoutMetrics();
   const layout = positionLayout(width, height, insets.left + insets.right);
-  const fitted = fitBoardToViewport(layout.boardWidth, layout.boardHeight, { extraHeight: 36, checkerCap: 64 });
+  const base = fitBoardToViewport(layout.boardWidth, layout.boardHeight, { extraHeight: 36, checkerCap: 64 });
+  const fitted = alignPhotoBoard(base, session.scan.applied, session.scan.observation);
   // The cube's corners are reserved in the tray, as in a match game.
   const dims = { ...fitted, bearOffCubeClearance: cubeCornerClearance(fitted.pointHeight) };
 
@@ -84,11 +99,13 @@ function PositionWorkspace({ data }: { data?: string }) {
   }, [navigation, history.canUndo, history.canRedo, history.undo, history.redo]);
 
   const change = (p: Position) => {
-    history.change(p);
+    session.change(p);
     setError('');
   };
   const replace = (p: Position) => {
-    change(p);
+    session.close();
+    history.change(p);
+    setError('');
     setLocation(null);
   };
   const selectLocation = (next: PositionLocation | null) => setLocation(next);
@@ -124,54 +141,66 @@ function PositionWorkspace({ data }: { data?: string }) {
       <PositionAction label={translate('positions.empty')} testID="position-empty" compact iconOnly={layout.side || dims.boardOuterWidth < 420} symbol="trash-2" onPress={() => replace(newPosition(true))} />
     </>
   );
-  const editor = (
-    <PositionBoardEditor
-      position={position}
-      dimensions={dims}
-      location={location}
-      color={color}
-      onColor={setColor}
-      onLocation={selectLocation}
-      onChange={change}
-      onStrokeStart={history.strokeStart}
-      onStrokeEnd={history.strokeEnd}
-      actions={setupActions}
-      showToolbar={!layout.side}
-      showStrips={!layout.side}
-    />
-  );
-  const panel = (
-    <>
-      <PhotoImport onImport={replace} />
-      <PositionScoreboard position={position} onChange={change} />
-      {!!invalid && <Text accessibilityRole="alert" testID="position-invalid" style={styles.error}>{invalid}</Text>}
-      {!!error && <Text accessibilityRole="alert" testID="position-error" style={styles.error}>{error}</Text>}
-      <View style={styles.segmented} accessibilityRole="radiogroup">
-        <PositionAction segment label={translate('positions.computer')} symbol="cpu" testID="position-mode-computer" selected={mode === 'vs-computer'} onPress={() => setMode('vs-computer')} />
-        <PositionAction segment label={translate('positions.pass_play')} symbol="users" testID="position-mode-human" selected={mode === 'vs-human'} onPress={() => setMode('vs-human')} />
-      </View>
-      <View style={styles.workspaceActions}>
-        <PositionAction compact symbol="share-2" label={translate('positions.exchange_short')} iconOnly={width < 360} testID="position-exchange-toggle" selected={tool === 'exchange'} onPress={() => openTool('exchange')} />
-        <PositionAction compact symbol="bookmark" label={translate('positions.saved_short')} testID="position-saved-toggle" selected={tool === 'saved'} onPress={() => openTool('saved')} />
-        <View style={styles.toolbarSpacer} />
-        <PositionAction compact label={translate('positions.play_short')} symbol="play" testID="position-play" primary inline disabled={!!invalid || finished} onPress={play} />
-      </View>
-      <PositionExchange open={tool === 'exchange'} position={position} onImport={replace} />
-      {tool === 'saved' && (
-        <PositionSaved
+  const layer = session.review ? <PhotoLayer dimensions={dims} session={session} /> : null;
+  const blend = session.review && <PhotoBlend opacity={session.opacity} />;
+  const editor = session.pending
+    ? (
+        <PhotoReconstructed draft={session.pending.draft} dimensions={dims} layer={layer} point={point} onPoint={setPoint} onBar={() => scroll.current?.scrollToEnd()} />
+      )
+    : (
+        <PositionBoardEditor
+          layer={layer}
           position={position}
-          valid={!invalid}
-          saved={saved}
-          onSaved={setSaved}
-          onOpen={entry => replace(entry.position)}
+          dimensions={dims}
+          location={location}
+          color={color}
+          onColor={setColor}
+          onLocation={selectLocation}
+          onChange={change}
+          onStrokeStart={history.strokeStart}
+          onStrokeEnd={history.strokeEnd}
+          actions={setupActions}
+          showToolbar={!layout.side}
+          showStrips={!layout.side}
         />
-      )}
-    </>
-  );
+      );
+  const photo = <PhotoImport key={session.scan.photo?.capturedAt ?? session.scan.saved?.id ?? 0} session={session} point={point} setPoint={setPoint} />;
+  const panel = session.pending
+    ? photo
+    : (
+        <>
+          {photo}
+          <PositionScoreboard position={position} onChange={change} />
+          {!!invalid && <Text accessibilityRole="alert" testID="position-invalid" style={styles.error}>{invalid}</Text>}
+          {!!error && <Text accessibilityRole="alert" testID="position-error" style={styles.error}>{error}</Text>}
+          <View style={styles.segmented} accessibilityRole="radiogroup">
+            <PositionAction segment label={translate('positions.computer')} symbol="cpu" testID="position-mode-computer" selected={mode === 'vs-computer'} onPress={() => setMode('vs-computer')} />
+            <PositionAction segment label={translate('positions.pass_play')} symbol="users" testID="position-mode-human" selected={mode === 'vs-human'} onPress={() => setMode('vs-human')} />
+          </View>
+          <View style={styles.workspaceActions}>
+            <PositionAction compact symbol="share-2" label={translate('positions.exchange_short')} iconOnly={width < 360} testID="position-exchange-toggle" selected={tool === 'exchange'} onPress={() => openTool('exchange')} />
+            <PositionAction compact symbol="bookmark" label={translate('positions.saved_short')} testID="position-saved-toggle" selected={tool === 'saved'} onPress={() => openTool('saved')} />
+            <View style={styles.toolbarSpacer} />
+            <PositionAction compact label={translate('positions.play_short')} symbol="play" testID="position-play" primary inline disabled={!!invalid || finished} onPress={play} />
+          </View>
+          {session.review && !invalid && !finished && <PhotoHint key={JSON.stringify(position)} position={position} onAnswerLayout={() => scroll.current?.scrollToEnd()} />}
+          <PositionExchange open={tool === 'exchange'} position={position} onImport={replace} />
+          {tool === 'saved' && (
+            <PositionSaved
+              position={position}
+              valid={!invalid}
+              saved={saved}
+              onSaved={setSaved}
+              onOpen={entry => replace(entry.position)}
+            />
+          )}
+        </>
+      );
   return (
     <>
       <FocusAwareStatusBar />
       <ScrollView
+        ref={scroll}
         testID="position-screen"
         style={styles.root}
         onLayout={e => setFrameWidth(e.nativeEvent.layout.width)}
@@ -187,9 +216,14 @@ function PositionWorkspace({ data }: { data?: string }) {
               <View style={styles.sideLayout}>
                 {editor}
                 <View style={[styles.sidePanel, { width: layout.panelWidth }]}>
-                  <PositionPlayerStrip position={position} player="black" onChange={change} />
-                  <PositionPlayerStrip position={position} player="white" onChange={change} />
-                  <PositionEditorToolbar color={color} onColor={setColor} onLocation={selectLocation} actions={setupActions} />
+                  {blend}
+                  {!session.pending && (
+                    <>
+                      <PositionPlayerStrip position={position} player="black" onChange={change} />
+                      <PositionPlayerStrip position={position} player="white" onChange={change} />
+                      <PositionEditorToolbar color={color} onColor={setColor} onLocation={selectLocation} actions={setupActions} />
+                    </>
+                  )}
                   {panel}
                 </View>
               </View>
@@ -197,6 +231,7 @@ function PositionWorkspace({ data }: { data?: string }) {
           : (
               <>
                 {editor}
+                {blend}
                 {panel}
               </>
             )}

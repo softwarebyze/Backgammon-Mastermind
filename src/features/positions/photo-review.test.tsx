@@ -1,157 +1,81 @@
-import type { BoardCorners, BoardObservation } from '@/lib/board-vision/types';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import type { BoardObservation } from '@/lib/board-vision/types';
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native';
+import { Animated } from 'react-native';
+import { loadDemoPhoto } from '@/lib/board-vision/load-photo';
+import { overheadBoard } from '@/lib/board-vision/overhead';
 import { newPosition } from '@/lib/positions/position';
+import { PhotoBlend } from './photo-blend';
 import { PhotoReview } from './photo-review';
+import { usePositionHistory } from './use-position-history';
+import { usePositionPhoto } from './use-position-photo';
 
 jest.mock('@expo/vector-icons/Feather', () => () => null);
-
 jest.mock('@/lib/i18n', () => ({ translate: (key: string) => key, getLayoutIsRTL: () => false }));
+jest.mock('@/lib/board-vision/load-photo', () => ({ loadDemoPhoto: jest.fn() }));
+jest.mock('@/lib/board-vision/overhead', () => ({ overheadBoard: jest.fn() }));
+jest.mock('@/lib/board-vision/photo-details', () => ({ photoDetails: () => ({ dice: [{ value: 1 }, { value: 6 }] }) }));
 
-const source = { photo: { uri: 'file:///board.jpg', image: { width: 100, height: 100, data: new Uint8Array(40000) } }, crop: { corners: [{ x: 0, y: 0 }, { x: 99, y: 0 }, { x: 99, y: 99 }, { x: 0, y: 99 }] as BoardCorners, barRatio: 0.08 } };
-
-function observation(): BoardObservation {
-  const p = newPosition();
-  return { points: p.points, bar: p.bar, checkers: [], reviewRequired: true };
+async function setup(overrides: Partial<BoardObservation> = {}) {
+  const { points, bar } = newPosition();
+  const observation = { points, bar, reviewRequired: true as const, checkers: [], ...overrides };
+  jest.mocked(loadDemoPhoto).mockResolvedValue({ uri: 'demo', image: { width: 64, height: 64, data: new Uint8Array(64 * 64 * 4) } });
+  jest.mocked(overheadBoard).mockReturnValue({ observation, calibration: { corners: [{ x: 0, y: 0 }, { x: 63, y: 0 }, { x: 63, y: 63 }, { x: 0, y: 63 }], barRatio: 0.1 } });
+  const { result } = renderHook(() => {
+    const history = usePositionHistory(() => ({ ...newPosition(true), currentPlayer: 'black' as const, context: { ...newPosition().context, turnOwner: 'black' as const, matchLength: 7 } }));
+    const session = usePositionPhoto(history, jest.fn());
+    return { session, history };
+  });
+  await act(() => result.current.session.scan.load('demo'));
+  return result;
 }
 
-it('requires an explicit turn selection and confirmation before importing', () => {
-  const onImport = jest.fn();
-  render(<PhotoReview source={source} observation={observation()} onImport={onImport} onRecalibrate={jest.fn()} />);
-  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
-  fireEvent.press(screen.getByTestId('photo-confirm'));
-  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
-  fireEvent.press(screen.getByTestId('photo-turn-black'));
-  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
-  fireEvent.press(screen.getByTestId('photo-confirm'));
-  fireEvent.press(screen.getByTestId('photo-use-position'));
-  expect(onImport).toHaveBeenCalledWith(expect.objectContaining({ currentPlayer: 'black', dice: [0, 0], borneOff: { white: 0, black: 0 } }));
+it('uses the existing turn and match, reads dice, and undoes the import as one edit', async () => {
+  const result = await setup();
+  expect(result.current.history.position).toMatchObject({ currentPlayer: 'black', dice: [1, 6], context: { matchLength: 7 }, borneOff: { white: 0, black: 0 } });
+  render(<PhotoReview session={result.current.session} onCrop={jest.fn()} point={1} setPoint={jest.fn()} />);
+  expect(screen.queryByTestId('photo-confirm')).toBeNull();
+  expect(screen.queryByTestId('photo-cube')).toBeNull();
+  fireEvent.press(screen.getByTestId('photo-more'));
+  fireEvent.press(screen.getByTestId('photo-mirror'));
+  expect(result.current.session.review?.mapping[13]).toBe(24);
+  expect(result.current.history.position.points[24]).toEqual(newPosition().points[13]);
+  act(() => result.current.history.undo());
+  expect(result.current.session.review?.mapping[13]).toBe(13);
+  act(() => result.current.history.undo());
+  expect(result.current.history.position.borneOff.white).toBe(15);
+  expect(result.current.session.scan.photo).toBeNull();
 });
 
-it('resets confirmation after count edits and keeps the original observation immutable', () => {
-  const original = observation();
-  const snapshot = JSON.stringify(original);
-  render(<PhotoReview source={source} observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
-  fireEvent.press(screen.getByTestId('photo-turn-white'));
-  fireEvent.press(screen.getByTestId('photo-confirm'));
+it('keeps excess and conflicting counts out of the live editor until corrected', async () => {
+  const result = await setup({ conflicts: [6], bar: { white: 1, black: 0 } });
+  expect(result.current.history.canUndo).toBe(false);
+  const draft = result.current.session.pending!.draft;
+  act(() => result.current.session.correct({ ...draft, conflicts: [] }));
+  expect(result.current.history.canUndo).toBe(false);
+  act(() => result.current.session.correct({ ...draft, conflicts: [], bar: { white: 0, black: 0 } }));
+  expect(result.current.session.pending).toBeUndefined();
+  expect(result.current.history.position.points).toEqual(newPosition().points);
+});
+
+it('blends continuously and supports accessible adjustments and both endpoints', () => {
+  const opacity = new Animated.Value(0);
+  render(<PhotoBlend opacity={opacity} />);
+  const slider = screen.getByTestId('photo-slider');
+  fireEvent(slider, 'layout', { nativeEvent: { layout: { width: 124 } } });
+  fireEvent(slider, 'responderGrant', { nativeEvent: { pageX: 162, locationX: 62 } });
+  expect(slider.props.accessibilityValue.now).toBe(50);
+  fireEvent(slider, 'responderMove', { nativeEvent: { pageX: 187 } });
+  expect(slider.props.accessibilityValue.now).toBe(75);
   fireEvent.press(screen.getByTestId('photo-original'));
-  expect(screen.getByTestId('photo-plus')).toBeTruthy();
+  expect(slider.props.accessibilityValue.now).toBe(100);
+  fireEvent(slider, 'accessibilityAction', { nativeEvent: { actionName: 'decrement' } });
+  expect(slider.props.accessibilityValue.now).toBe(90);
   fireEvent.press(screen.getByTestId('photo-board'));
-  expect(screen.getByTestId('photo-use-position')).toBeEnabled();
-  fireEvent.press(screen.getByTestId('photo-correct'));
-  fireEvent.changeText(screen.getByTestId('photo-point-count'), '1');
-  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
-  expect(JSON.stringify(original)).toBe(snapshot);
+  expect(slider.props.accessibilityValue.now).toBe(0);
 });
 
-it('blocks extra checkers and lets the user correct the count', () => {
-  const original = observation();
-  original.bar.white = 2;
-  render(<PhotoReview source={source} observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
-  expect(screen.queryByTestId('photo-confirm')).toBeNull();
-  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
-  fireEvent.press(screen.getByTestId('photo-correct'));
-  fireEvent.changeText(screen.getByTestId('photo-bar-white'), '0');
-  expect(screen.getByTestId('photo-confirm')).toBeTruthy();
-});
-
-it('requires explicit correction of every conflicting point, even when totals are valid', () => {
-  const original = { ...observation(), conflicts: [1, 2] };
-  render(<PhotoReview source={source} observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
-  expect(screen.getByTestId('photo-conflicts')).toBeTruthy();
-  expect(screen.queryByTestId('photo-confirm')).toBeNull();
-  fireEvent.press(screen.getByTestId('photo-correct'));
-  fireEvent.changeText(screen.getByTestId('photo-point-count'), '2');
-  expect(screen.queryByTestId('photo-confirm')).toBeNull();
-  fireEvent.press(screen.getByTestId('photo-point-next'));
-  fireEvent.changeText(screen.getByTestId('photo-point-count'), '0');
-  expect(screen.queryByTestId('photo-conflicts')).toBeNull();
-  expect(screen.getByTestId('photo-confirm')).toBeTruthy();
-});
-
-it('opens the tapped stack for correction and updates only that point', () => {
-  const onImport = jest.fn();
-  render(<PhotoReview source={source} observation={observation()} onImport={onImport} onRecalibrate={jest.fn()} />);
-  fireEvent.press(screen.getByTestId('point-13'));
-  expect(screen.getByTestId('photo-point-count').props.value).toBe('5');
-  fireEvent.changeText(screen.getByTestId('photo-point-count'), '4');
-  fireEvent.press(screen.getByTestId('photo-turn-white'));
-  fireEvent.press(screen.getByTestId('photo-confirm'));
-  fireEvent.press(screen.getByTestId('photo-use-position'));
-  const expected = observation().points;
-  expected[13] = { player: 'white', count: 4 };
-  expect(onImport).toHaveBeenCalledWith(expect.objectContaining({ points: expected }));
-});
-
-it('explains incomplete counts until the missing stack is restored', () => {
-  const original = observation();
-  original.points[13]!.count--;
-  render(<PhotoReview source={source} observation={original} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
-  expect(screen.getByTestId('photo-missing')).toBeTruthy();
-  fireEvent.press(screen.getByTestId('point-13'));
-  fireEvent.changeText(screen.getByTestId('photo-point-count'), '5');
-  expect(screen.queryByTestId('photo-missing')).toBeNull();
-});
-
-it('requires complete dice and a cube owner before applying a corrected roll and stakes', () => {
-  const onImport = jest.fn();
-  render(<PhotoReview source={source} observation={observation()} onImport={onImport} onRecalibrate={jest.fn()} />);
-  const tap = (id: string) => fireEvent.press(screen.getByTestId(`photo-${id}`));
-  tap('turn-black');
-  tap('dice');
-  tap('die-0-1');
-  expect(screen.queryByTestId('photo-confirm')).toBeNull();
-  tap('die-1-6');
-  tap('options-done');
-  tap('confirm');
-  expect(screen.getByTestId('photo-analyze')).toBeEnabled();
-  tap('cube');
-  tap('cube-2');
-  expect(screen.queryByTestId('photo-confirm')).toBeNull();
-  tap('owner-black');
-  tap('options-done');
-  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
-  tap('confirm');
-  tap('use-position');
-  expect(onImport).toHaveBeenCalledWith(expect.objectContaining({
-    dice: [1, 6],
-    context: expect.objectContaining({ cubeOwner: 'black', turnOwner: 'black', cubeExponent: 2 }),
-  }));
-});
-
-it('updates the bar from the stepper and requires another review after a correction', () => {
-  render(<PhotoReview source={source} observation={observation()} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
-  const tap = (id: string) => fireEvent.press(screen.getByTestId(`photo-${id}`));
-  tap('turn-white');
-  tap('confirm');
-  tap('correct');
-  expect(screen.getByTestId('photo-bar-minus-black')).toBeDisabled();
-  tap('bar-plus-black');
-  expect(screen.queryByTestId('photo-confirm')).toBeNull();
-  tap('bar-minus-black');
-  expect(screen.getByTestId('photo-confirm')).toBeTruthy();
-  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
-});
-
-it('opens detected positions on the game board and keeps edits when comparing the photo', () => {
-  const detected = observation();
-  detected.checkers.push({ point: 13, center: { x: 5, y: 5 }, radiusX: 4, radiusY: 4, support: 1, player: 'white' });
-  render(<PhotoReview source={source} observation={detected} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
-  expect(screen.getByTestId('photo-reconstructed')).toBeVisible();
-  expect(screen.queryByTestId('photo-source')).toBeNull();
-  fireEvent.press(screen.getByTestId('point-13'));
-  fireEvent.press(screen.getByTestId('photo-decrement'));
-  fireEvent.press(screen.getByTestId('photo-original'));
-  expect(screen.getByTestId('photo-source')).toBeTruthy();
-  fireEvent.press(screen.getByTestId('photo-board'));
-  expect(screen.getByTestId('photo-point-count').props.value).toBe('4');
-});
-
-it('opens the bar editor directly on the board and closes it without leaving review', () => {
-  render(<PhotoReview source={source} observation={observation()} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
-  fireEvent.press(screen.getByTestId('board-bar'));
-  fireEvent.press(screen.getByTestId('photo-bar-plus-black'));
-  expect(screen.getByTestId('photo-bar-black').props.value).toBe('1');
-  fireEvent.press(screen.getByTestId('photo-bar-done'));
-  expect(screen.queryByTestId('photo-bar-black')).toBeNull();
-  expect(screen.getByTestId('photo-reconstructed')).toBeVisible();
+it('keeps the slider in sync after rotating the device during comparison', () => {
+  const opacity = new Animated.Value(0.6);
+  render(<PhotoBlend opacity={opacity} />);
+  expect(screen.getByTestId('photo-slider').props.accessibilityValue.now).toBe(60);
 });

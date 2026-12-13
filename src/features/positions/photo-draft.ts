@@ -32,9 +32,9 @@ export function transformPhotoDraft(draft: PhotoDraft, transform: PhotoTransform
   return { points, conflicts: draft.conflicts?.map(targetPoint), bar: transform === 'colors' ? { white: draft.bar.black, black: draft.bar.white } : { ...draft.bar } };
 }
 
-/** Missing checkers become off ONLY after the caller's explicit review acknowledgement. */
-export function photoDraftPosition(draft: PhotoDraft, player: Player, reviewed: boolean) {
-  if (!reviewed || draft.conflicts?.length)
+/** Only unambiguous counts can enter the editor. Shortfalls remain visible in the tray. */
+export function photoDraftPosition(draft: PhotoDraft, player: Player) {
+  if (draft.conflicts?.length)
     throw new Error('Photo review is required');
   const totals = photoTotals(draft);
   if (totals.white + totals.black === 0)

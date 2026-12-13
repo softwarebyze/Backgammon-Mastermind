@@ -45,7 +45,7 @@ export function PhotoHint({ position, onAnswerLayout }: { position: Position; on
     <>
       <View style={photoStyles.row}>
         {rolled && <PositionAction compact symbol="zap" label={translate('game.tutor.reveal')} testID="photo-analyze" disabled={busy} onPress={() => void analyze(true)} />}
-        <PositionAction compact symbol="box" label={translate('game.money.cube_hint')} testID="photo-analyze-cube" disabled={busy || position.context.crawford} onPress={() => void analyze(false)} />
+        <PositionAction compact label={translate('game.money.cube_hint')} testID="photo-analyze-cube" disabled={busy || position.context.crawford} onPress={() => void analyze(false)} />
       </View>
       {busy && <Text style={photoStyles.label}>{translate('game.hint.finding')}</Text>}
       {!!answer && <Text onLayout={onAnswerLayout} selectable accessibilityLiveRegion="polite" testID="photo-answer" style={[photoStyles.label, photoStyles.selected, { textAlign: 'center', fontSize: 19 }]}>{answer}</Text>}

@@ -28,13 +28,22 @@ function scanPhoto(photo: BoardPhoto) {
 
 const paint = () => new Promise(resolve => setTimeout(resolve, 30));
 
-export function usePhotoImport() {
+function readBoard(input: BoardPhoto, geometry: BoardCalibration) {
+  try {
+    const result = recognizeBoard(input.image, geometry);
+    return result.checkers.length ? result : translate('positions.photo.no_checkers');
+  }
+  catch { return translate('positions.photo.recognition_error'); }
+}
+
+type OnScan = (scan: { photo: BoardPhoto; calibration: BoardCalibration; observation: BoardObservation; saved?: PhotoEntry }) => void;
+
+function useScanState(onScan?: OnScan) {
   const [photo, setPhoto] = useState<BoardPhoto | null>(null);
   const [calibration, setCalibration] = useState<BoardCalibration | null>(null);
   const [initial, setInitial] = useState<BoardCalibration | null>(null);
   const [observation, setObservation] = useState<BoardObservation | null>(null);
   const [previous, setPrevious] = useState<BoardCalibration | null>(null);
-  const [revision, setRevision] = useState(0);
   const [needsBox, setNeedsBox] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -43,20 +52,26 @@ export function usePhotoImport() {
   useEffect(() => () => {
     operation.current++;
   }, []);
-  const read = (input: BoardPhoto, geometry: BoardCalibration) => {
-    try {
-      const result = recognizeBoard(input.image, geometry);
-      if (result.checkers.length) {
-        setObservation(result);
-        setPrevious(null);
-        setRevision(n => n + 1);
-      }
-      else {
-        setError(translate('positions.photo.no_checkers'));
-      }
-    }
-    catch { setError(translate('positions.photo.recognition_error')); }
+  const reset = (input: BoardPhoto | null, entry?: PhotoEntry) => {
+    setSaved(entry);
+    setPhoto(input);
+    setPrevious(null);
+    setObservation(null);
+    setCalibration(null);
   };
+  const read = (input: BoardPhoto, geometry: BoardCalibration) => {
+    const result = readBoard(input, geometry);
+    if (typeof result === 'string')
+      return setError(result);
+    onScan?.({ photo: input, calibration: geometry, observation: result });
+    setObservation(result);
+    setPrevious(null);
+  };
+  return { photo, calibration, setCalibration, initial, setInitial, observation, setObservation, read, previous, setPrevious, needsBox, setNeedsBox, busy, setBusy, error, setError, saved, operation, reset };
+}
+
+export function usePhotoImport(onScan?: OnScan) {
+  const { photo, calibration, setCalibration, initial, setInitial, observation, setObservation, read, previous, setPrevious, needsBox, setNeedsBox, busy, setBusy, error, setError, saved, operation, reset } = useScanState(onScan);
   const load = async (source: 'library' | 'camera' | 'demo' | PhotoEntry) => {
     const token = ++operation.current;
     setError('');
@@ -68,11 +83,7 @@ export function usePhotoImport() {
       if (token !== operation.current || !result)
         return;
       const entry = typeof source === 'string' ? undefined : source;
-      setSaved(entry);
-      setPhoto(result);
-      setPrevious(null);
-      setObservation(null);
-      setCalibration(null);
+      reset(result, entry);
       await paint();
       if (token !== operation.current)
         return;
@@ -80,10 +91,13 @@ export function usePhotoImport() {
       setNeedsBox(needsBox);
       setInitial(crop);
       setCalibration(crop);
-      if (observation)
+      if (observation) {
+        onScan?.({ photo: result, calibration: crop, observation, saved: entry });
         setObservation(observation);
-      else if (detected)
+      }
+      else if (detected) {
         read(result, crop);
+      }
     }
     catch {
       if (token === operation.current)
@@ -113,6 +127,7 @@ export function usePhotoImport() {
     calibration,
     initial,
     needsBox,
+    applied: previous ?? calibration,
     adjust: (crop: BoardCalibration) => {
       setCalibration(crop);
       setError('');
@@ -124,7 +139,12 @@ export function usePhotoImport() {
     load,
     recognize,
     editing: !!previous || !observation,
-    revision,
+    close: () => {
+      operation.current++;
+      reset(null);
+      setBusy(false);
+      setError('');
+    },
     cancelAdjustment: () => {
       if (previous) {
         setCalibration(previous);

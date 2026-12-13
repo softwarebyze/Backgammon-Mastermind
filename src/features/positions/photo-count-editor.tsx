@@ -68,7 +68,7 @@ export function PhotoCountEditor({ draft, onChange, point, setPoint }: { draft: 
   );
 }
 
-export function PhotoBarEditor({ draft, onChange }: { draft: PhotoDraft; onChange: (draft: PhotoDraft) => void }) {
+function PhotoBarEditor({ draft, onChange }: { draft: PhotoDraft; onChange: (draft: PhotoDraft) => void }) {
   return (
     <>
       {(['white', 'black'] as const).map((player) => {

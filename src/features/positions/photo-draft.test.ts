@@ -30,11 +30,10 @@ it('mirrors columns within a row and swaps ownership without changing locations'
   expect(swapped.conflicts).toEqual([1]);
 });
 
-it('requires review, preserves checker totals and never infers roll or match settings', () => {
+it('preserves checker totals and never infers roll or match settings', () => {
   const draft = newPosition();
-  expect(() => photoDraftPosition(draft, 'black', false)).toThrow();
   expect(photoTotals(draft)).toEqual({ white: 15, black: 15 });
-  const position = photoDraftPosition(draft, 'black', true);
+  const position = photoDraftPosition(draft, 'black');
   expect(position.currentPlayer).toBe('black');
   expect(position.context.turnOwner).toBe('black');
   expect(position.dice).toEqual([0, 0]);
@@ -43,8 +42,8 @@ it('requires review, preserves checker totals and never infers roll or match set
 
 it('rejects impossible totals, empty readings and unresolved mixed-color points', () => {
   const draft = newPosition();
-  expect(() => photoDraftPosition({ ...draft, conflicts: [6] }, 'white', true)).toThrow();
-  expect(() => photoDraftPosition(newPosition(true), 'white', true)).toThrow();
+  expect(() => photoDraftPosition({ ...draft, conflicts: [6] }, 'white')).toThrow();
+  expect(() => photoDraftPosition(newPosition(true), 'white')).toThrow();
   draft.bar.white = 1;
-  expect(() => photoDraftPosition(draft, 'white', true)).toThrow();
+  expect(() => photoDraftPosition(draft, 'white')).toThrow();
 });
