@@ -70,3 +70,38 @@ printf 'apk' > app/build/outputs/apk/release/app-release.apk
     expect(build({}, 'POSTHOG_CLI_API_KEY="phx_test"\n')).toBe(appGradle);
   });
 });
+
+it.each([
+  { error: 'Could not GET \'https://repo.maven.apache.org/maven2/test.jar\'. Received status code 429', succeeds: true },
+  { error: 'Execution failed for task compileReleaseKotlin', succeeds: false },
+])('retries only Maven Central throttling ($succeeds)', ({ error, succeeds }) => {
+  const fixture = mkdtempSync(join(tmpdir(), 'android-apk-retry-'));
+  const script = join(__dirname, '../../.github/scripts/assemble-android-test-apk.sh');
+  try {
+    mkdirSync(join(fixture, 'android'));
+    writeFileSync(join(fixture, 'sleep'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
+    writeFileSync(join(fixture, 'android/gradlew'), `#!/bin/sh
+if [ ! -f attempted ]; then
+  touch attempted
+  printf '%s\\n' "$GRADLE_TEST_ERROR" >&2
+  exit 3
+fi
+touch retried
+mkdir -p app/build/outputs/apk/release
+printf 'apk' > app/build/outputs/apk/release/app-release.apk
+`, { mode: 0o755 });
+    const result = spawnSync('bash', [script, fixture], {
+      encoding: 'utf8',
+      env: { ...process.env, PATH: `${fixture}:${process.env.PATH}`, GRADLE_TEST_ERROR: error },
+    });
+    expect(result.status).toBe(succeeds ? 0 : 1);
+    expect(result.stdout).toContain(error);
+    if (succeeds)
+      expect(readFileSync(join(fixture, 'android-test.apk'), 'utf8')).toBe('apk');
+    else
+      expect(result.stdout).not.toContain('Retrying attempt');
+  }
+  finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
+});

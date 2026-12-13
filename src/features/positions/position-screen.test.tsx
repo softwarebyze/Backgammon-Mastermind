@@ -7,6 +7,7 @@ import { newPosition } from '@/lib/positions/position';
 import { setRawString } from '@/lib/storage';
 import { PositionScreen } from './position-screen';
 
+jest.mock('@/lib/board-vision/load-photo', () => ({ pickBoardPhoto: jest.fn(), loadDemoPhoto: jest.fn() }));
 jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn(() => Promise.resolve(true)) }));
 const mockSetOptions = jest.fn();
 jest.mock('expo-router', () => ({ useLocalSearchParams: jest.fn(() => ({})), useNavigation: jest.fn(() => ({ setOptions: mockSetOptions })), router: { replace: jest.fn() } }));
