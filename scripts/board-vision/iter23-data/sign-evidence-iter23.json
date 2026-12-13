@@ -1,0 +1,968 @@
+{
+  "iteration": 23,
+  "convention": "positive_is_lighter, positive is the higher luminance checker set",
+  "sources": {
+    "kBUd8sV7Wfc": {
+      "source_id": "kBUd8sV7Wfc",
+      "positive_color": "yellow",
+      "negative_color": "blue",
+      "method": "median RGB of center disk (radius 10px) on first checker of every occupied point in every labeled frame, at physical column centers read from tick overlays (sign_x and sign_y in build_additions.py, used because several boards have a bar narrower or wider than a point column so equal column model centers drift), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 15,
+        "median_y709": 210.73,
+        "mean_y709": 207.99,
+        "min_y709": 170.58,
+        "max_y709": 221.82,
+        "median_rgb": [
+          243.0,
+          211.0,
+          123.0
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 17,
+        "median_y709": 105.34,
+        "mean_y709": 102.59,
+        "min_y709": 76.74,
+        "max_y709": 131.72,
+        "median_rgb": [
+          77.0,
+          107.0,
+          149.0
+        ]
+      },
+      "per_frame": {
+        "600": {
+          "positive_y709": [
+            216.7,
+            210.7,
+            217.8,
+            191.6,
+            221.8,
+            201.8
+          ],
+          "negative_y709": [
+            118.7,
+            86.7,
+            90.6,
+            89.0,
+            93.6,
+            108.4
+          ]
+        },
+        "1500": {
+          "positive_y709": [
+            217.7,
+            215.8,
+            217.9,
+            203.2,
+            197.1
+          ],
+          "negative_y709": [
+            113.9,
+            97.4,
+            105.3,
+            108.1,
+            131.7,
+            79.2,
+            114.5
+          ]
+        },
+        "5100": {
+          "positive_y709": [
+            210.5,
+            220.5,
+            170.6,
+            206.1
+          ],
+          "negative_y709": [
+            118.6,
+            113.0,
+            98.7,
+            76.7
+          ]
+        }
+      },
+      "median_gap_y709": 105.39,
+      "positive_is_lighter": true
+    },
+    "pCYNx71Fibg": {
+      "source_id": "pCYNx71Fibg",
+      "positive_color": "white",
+      "negative_color": "red",
+      "method": "median RGB of center disk (radius 7px) on first checker of every occupied point in every labeled frame, at physical column centers read from tick overlays (sign_x and sign_y in build_additions.py, used because several boards have a bar narrower or wider than a point column so equal column model centers drift), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 29,
+        "median_y709": 186.72,
+        "mean_y709": 155.56,
+        "min_y709": 21.48,
+        "max_y709": 213.79,
+        "median_rgb": [
+          209.0,
+          184.0,
+          148.0
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 32,
+        "median_y709": 26.14,
+        "mean_y709": 41.89,
+        "min_y709": 13.95,
+        "max_y709": 170.66,
+        "median_rgb": [
+          99.0,
+          8.5,
+          16.5
+        ]
+      },
+      "per_frame": {
+        "600": {
+          "positive_y709": [
+            190.1,
+            199.2,
+            118.0,
+            111.0,
+            27.3,
+            168.4,
+            115.2
+          ],
+          "negative_y709": [
+            14.0,
+            36.0,
+            95.1,
+            86.6,
+            17.8,
+            27.6,
+            26.0
+          ]
+        },
+        "2400": {
+          "positive_y709": [
+            199.9,
+            162.2,
+            205.3,
+            194.8,
+            213.8,
+            91.2
+          ],
+          "negative_y709": [
+            15.4,
+            26.2,
+            106.4,
+            15.1,
+            28.3,
+            25.9,
+            25.5
+          ]
+        },
+        "3300": {
+          "positive_y709": [
+            186.7,
+            161.5,
+            22.0,
+            168.2,
+            200.1,
+            205.3
+          ],
+          "negative_y709": [
+            16.9,
+            25.9,
+            103.5,
+            32.1,
+            170.7,
+            28.5,
+            15.7,
+            22.7
+          ]
+        },
+        "4200": {
+          "positive_y709": [
+            199.1,
+            159.4,
+            22.2,
+            206.7
+          ],
+          "negative_y709": [
+            15.4,
+            32.1,
+            109.9,
+            19.2
+          ]
+        },
+        "5700": {
+          "positive_y709": [
+            198.9,
+            160.9,
+            208.8,
+            200.2,
+            21.5,
+            193.4
+          ],
+          "negative_y709": [
+            19.7,
+            29.6,
+            80.3,
+            16.9,
+            23.3,
+            32.3
+          ]
+        }
+      },
+      "median_gap_y709": 160.58,
+      "positive_is_lighter": true
+    },
+    "G8qS99EQJE8": {
+      "source_id": "G8qS99EQJE8",
+      "positive_color": "cream",
+      "negative_color": "brown",
+      "method": "median RGB of center disk (radius 7px) on first checker of every occupied point in every labeled frame, at physical column centers read from tick overlays (sign_x and sign_y in build_additions.py, used because several boards have a bar narrower or wider than a point column so equal column model centers drift), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 25,
+        "median_y709": 142.47,
+        "mean_y709": 104.08,
+        "min_y709": 18.62,
+        "max_y709": 184.75,
+        "median_rgb": [
+          148.0,
+          143.0,
+          118.0
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 28,
+        "median_y709": 26.47,
+        "mean_y709": 41.95,
+        "min_y709": 7.57,
+        "max_y709": 145.26,
+        "median_rgb": [
+          42.5,
+          22.0,
+          22.5
+        ]
+      },
+      "per_frame": {
+        "1800": {
+          "positive_y709": [
+            18.6,
+            28.4,
+            156.2,
+            127.4,
+            38.4,
+            147.7,
+            147.7
+          ],
+          "negative_y709": [
+            96.5,
+            19.3,
+            111.1,
+            21.4,
+            26.6,
+            10.7
+          ]
+        },
+        "3000": {
+          "positive_y709": [
+            80.9,
+            184.8,
+            164.0,
+            162.3,
+            36.4,
+            149.5
+          ],
+          "negative_y709": [
+            16.4,
+            17.6,
+            27.7,
+            40.9,
+            145.3,
+            31.5
+          ]
+        },
+        "4200": {
+          "positive_y709": [
+            154.4,
+            144.0,
+            154.1,
+            124.2,
+            38.5,
+            28.8,
+            145.5,
+            142.5
+          ],
+          "negative_y709": [
+            76.7,
+            18.5,
+            18.7,
+            31.1,
+            28.8,
+            26.3,
+            137.5
+          ]
+        },
+        "9000": {
+          "positive_y709": [
+            27.1,
+            20.5,
+            147.2,
+            33.0
+          ],
+          "negative_y709": [
+            77.4,
+            56.0,
+            13.9,
+            7.6,
+            26.3,
+            25.2,
+            24.7,
+            31.6,
+            9.4
+          ]
+        }
+      },
+      "median_gap_y709": 116.0,
+      "positive_is_lighter": true
+    },
+    "16lsMW4pZnI": {
+      "source_id": "16lsMW4pZnI",
+      "positive_color": "gold",
+      "negative_color": "green",
+      "method": "median RGB of center disk (radius 7px) on first checker of every occupied point in every labeled frame, at physical column centers read from tick overlays (sign_x and sign_y in build_additions.py, used because several boards have a bar narrower or wider than a point column so equal column model centers drift), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 40,
+        "median_y709": 128.58,
+        "mean_y709": 126.37,
+        "min_y709": 12.65,
+        "max_y709": 251.78,
+        "median_rgb": [
+          162.5,
+          128.0,
+          37.0
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 38,
+        "median_y709": 67.27,
+        "mean_y709": 72.71,
+        "min_y709": 12.86,
+        "max_y709": 250.49,
+        "median_rgb": [
+          48.5,
+          75.5,
+          41.0
+        ]
+      },
+      "per_frame": {
+        "600": {
+          "positive_y709": [
+            131.2,
+            108.5,
+            103.3,
+            113.9,
+            141.4
+          ],
+          "negative_y709": [
+            108.8,
+            12.9,
+            66.5,
+            51.7,
+            63.5,
+            63.9,
+            71.6,
+            29.8
+          ]
+        },
+        "1500": {
+          "positive_y709": [
+            134.3,
+            112.1,
+            17.4,
+            116.6,
+            129.6,
+            130.4,
+            117.4,
+            143.0
+          ],
+          "negative_y709": [
+            250.5,
+            20.8,
+            59.2,
+            56.9,
+            73.8,
+            35.5,
+            85.7
+          ]
+        },
+        "2400": {
+          "positive_y709": [
+            144.2,
+            175.3,
+            123.9,
+            116.4,
+            110.4,
+            106.9,
+            110.9,
+            27.7,
+            126.6,
+            138.6
+          ],
+          "negative_y709": [
+            57.7,
+            70.7,
+            72.6,
+            29.9,
+            66.3
+          ]
+        },
+        "3300": {
+          "positive_y709": [
+            147.7,
+            251.8,
+            108.2,
+            17.4,
+            12.6
+          ],
+          "negative_y709": [
+            115.0,
+            83.7,
+            87.0,
+            68.4,
+            66.3,
+            59.9
+          ]
+        },
+        "4200": {
+          "positive_y709": [
+            153.5,
+            162.9,
+            233.7,
+            206.3,
+            174.4,
+            126.9,
+            113.3
+          ],
+          "negative_y709": [
+            98.7,
+            71.4,
+            92.4,
+            76.2,
+            67.5,
+            63.3
+          ]
+        },
+        "5100": {
+          "positive_y709": [
+            130.6,
+            133.8,
+            127.5,
+            131.4,
+            142.7
+          ],
+          "negative_y709": [
+            129.1,
+            134.5,
+            21.6,
+            67.0,
+            30.0,
+            82.9
+          ]
+        }
+      },
+      "median_gap_y709": 61.31,
+      "positive_is_lighter": true
+    },
+    "tUsR6JB8V1U": {
+      "source_id": "tUsR6JB8V1U",
+      "positive_color": "white",
+      "negative_color": "red",
+      "method": "median RGB of center disk (radius 7px) on first checker of every occupied point in every labeled frame, at physical column centers read from tick overlays (sign_x and sign_y in build_additions.py, used because several boards have a bar narrower or wider than a point column so equal column model centers drift), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 30,
+        "median_y709": 248.9,
+        "mean_y709": 197.92,
+        "min_y709": 34.91,
+        "max_y709": 254.21,
+        "median_rgb": [
+          254.0,
+          251.5,
+          204.5
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 34,
+        "median_y709": 72.09,
+        "mean_y709": 91.27,
+        "min_y709": 40.68,
+        "max_y709": 255.0,
+        "median_rgb": [
+          233.5,
+          31.0,
+          19.5
+        ]
+      },
+      "per_frame": {
+        "600": {
+          "positive_y709": [
+            38.0,
+            251.5,
+            246.3,
+            246.9,
+            248.7,
+            236.4
+          ],
+          "negative_y709": [
+            75.2,
+            100.2,
+            73.0,
+            66.5,
+            40.7,
+            62.4
+          ]
+        },
+        "1500": {
+          "positive_y709": [
+            80.0,
+            128.9,
+            249.1,
+            253.3,
+            251.3,
+            250.1,
+            249.7
+          ],
+          "negative_y709": [
+            135.2,
+            84.5,
+            72.1,
+            69.7,
+            71.0,
+            72.1
+          ]
+        },
+        "2400": {
+          "positive_y709": [
+            134.3,
+            69.0,
+            87.4,
+            253.6,
+            253.6
+          ],
+          "negative_y709": [
+            75.8,
+            98.8,
+            83.8,
+            74.2,
+            44.8,
+            152.3,
+            255.0,
+            64.0
+          ]
+        },
+        "4200": {
+          "positive_y709": [
+            34.9,
+            241.0,
+            251.4,
+            253.0,
+            66.0,
+            249.7
+          ],
+          "negative_y709": [
+            181.8,
+            117.2,
+            71.6,
+            71.5,
+            95.6,
+            68.8
+          ]
+        },
+        "5700": {
+          "positive_y709": [
+            251.6,
+            62.8,
+            254.2,
+            252.9,
+            240.9,
+            251.2
+          ],
+          "negative_y709": [
+            249.6,
+            59.5,
+            61.1,
+            61.3,
+            84.0,
+            71.5,
+            68.5,
+            69.9
+          ]
+        }
+      },
+      "median_gap_y709": 176.81,
+      "positive_is_lighter": true
+    },
+    "GBpNytwp8Mw": {
+      "source_id": "GBpNytwp8Mw",
+      "positive_color": "white",
+      "negative_color": "red",
+      "method": "median RGB of center disk (radius 10px) on first checker of every occupied point in every labeled frame, at physical column centers read from tick overlays (sign_x and sign_y in build_additions.py, used because several boards have a bar narrower or wider than a point column so equal column model centers drift), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 13,
+        "median_y709": 197.45,
+        "mean_y709": 162.73,
+        "min_y709": 29.45,
+        "max_y709": 253.51,
+        "median_rgb": [
+          188.0,
+          200.0,
+          200.0
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 19,
+        "median_y709": 49.35,
+        "mean_y709": 53.1,
+        "min_y709": 1.86,
+        "max_y709": 165.66,
+        "median_rgb": [
+          58.0,
+          47.0,
+          50.0
+        ]
+      },
+      "per_frame": {
+        "3600": {
+          "positive_y709": [
+            61.5,
+            81.8,
+            236.8,
+            253.5,
+            157.0,
+            252.0
+          ],
+          "negative_y709": [
+            55.1,
+            53.3,
+            58.5,
+            63.4,
+            44.6,
+            41.1,
+            146.3
+          ]
+        },
+        "9000": {
+          "positive_y709": [
+            50.5,
+            68.0,
+            250.8
+          ],
+          "negative_y709": [
+            48.0,
+            60.3,
+            31.3,
+            30.4,
+            22.5,
+            51.9,
+            49.3,
+            54.0
+          ]
+        },
+        "10800": {
+          "positive_y709": [
+            29.4,
+            223.3,
+            197.4,
+            253.4
+          ],
+          "negative_y709": [
+            22.8,
+            8.4,
+            1.9,
+            165.7
+          ]
+        }
+      },
+      "median_gap_y709": 148.1,
+      "positive_is_lighter": true
+    },
+    "iQutJCLMeA8": {
+      "source_id": "iQutJCLMeA8",
+      "positive_color": "cream",
+      "negative_color": "dark red",
+      "method": "median RGB of center disk (radius 10px) on first checker of every occupied point in every labeled frame, at physical column centers read from tick overlays (sign_x and sign_y in build_additions.py, used because several boards have a bar narrower or wider than a point column so equal column model centers drift), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 22,
+        "median_y709": 205.85,
+        "mean_y709": 175.7,
+        "min_y709": 20.44,
+        "max_y709": 221.22,
+        "median_rgb": [
+          207.5,
+          205.0,
+          200.5
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 20,
+        "median_y709": 54.5,
+        "mean_y709": 92.2,
+        "min_y709": 8.92,
+        "max_y709": 219.87,
+        "median_rgb": [
+          74.5,
+          50.0,
+          53.5
+        ]
+      },
+      "per_frame": {
+        "1500": {
+          "positive_y709": [
+            198.3,
+            192.3
+          ],
+          "negative_y709": [
+            51.8,
+            60.3
+          ]
+        },
+        "2400": {
+          "positive_y709": [
+            216.4,
+            213.1,
+            214.1,
+            211.5,
+            97.8,
+            195.9,
+            194.9
+          ],
+          "negative_y709": [
+            211.0,
+            177.7,
+            48.5,
+            34.9,
+            30.8,
+            57.2,
+            47.0,
+            65.7
+          ]
+        },
+        "3300": {
+          "positive_y709": [
+            205.9,
+            213.3,
+            206.4,
+            176.6,
+            20.4
+          ],
+          "negative_y709": [
+            219.9,
+            205.9,
+            197.0,
+            106.8,
+            8.9
+          ]
+        },
+        "4200": {
+          "positive_y709": [
+            221.2,
+            220.2,
+            212.9,
+            211.1,
+            205.8,
+            186.9,
+            23.0,
+            27.3
+          ],
+          "negative_y709": [
+            194.1,
+            33.0,
+            41.8,
+            35.3,
+            16.3
+          ]
+        }
+      },
+      "median_gap_y709": 151.35,
+      "positive_is_lighter": true
+    },
+    "J-A0izBS-tk": {
+      "source_id": "J-A0izBS-tk",
+      "positive_color": "white",
+      "negative_color": "black",
+      "method": "median RGB of center disk (radius 7px) on first checker of every occupied point in every labeled frame, at physical column centers read from tick overlays (sign_x and sign_y in build_additions.py, used because several boards have a bar narrower or wider than a point column so equal column model centers drift), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 20,
+        "median_y709": 157.31,
+        "mean_y709": 157.92,
+        "min_y709": 15.28,
+        "max_y709": 249.84,
+        "median_rgb": [
+          199.5,
+          155.5,
+          59.0
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 18,
+        "median_y709": 101.62,
+        "mean_y709": 90.4,
+        "min_y709": 38.92,
+        "max_y709": 164.36,
+        "median_rgb": [
+          141.0,
+          98.0,
+          43.0
+        ]
+      },
+      "per_frame": {
+        "900": {
+          "positive_y709": [
+            158.4,
+            156.2,
+            154.3,
+            156.3,
+            55.4,
+            119.4
+          ],
+          "negative_y709": [
+            160.7,
+            126.0,
+            50.1,
+            46.6,
+            42.4,
+            49.3
+          ]
+        },
+        "2400": {
+          "positive_y709": [
+            164.9,
+            162.2,
+            159.5,
+            155.6,
+            158.5,
+            15.3,
+            190.7,
+            143.0
+          ],
+          "negative_y709": [
+            164.4,
+            141.4,
+            52.3,
+            48.8,
+            44.1,
+            38.9
+          ]
+        },
+        "5400": {
+          "positive_y709": [
+            91.3,
+            240.1,
+            249.8,
+            249.8,
+            221.4,
+            156.3
+          ],
+          "negative_y709": [
+            121.1,
+            113.9,
+            113.2,
+            110.9,
+            101.4,
+            101.8
+          ]
+        }
+      },
+      "median_gap_y709": 55.69,
+      "positive_is_lighter": true
+    },
+    "sdhkKlHtx5Y": {
+      "source_id": "sdhkKlHtx5Y",
+      "positive_color": "white",
+      "negative_color": "turquoise",
+      "method": "median RGB of center disk (radius 10px) on first checker of every occupied point in every labeled frame, at physical column centers read from tick overlays (sign_x and sign_y in build_additions.py, used because several boards have a bar narrower or wider than a point column so equal column model centers drift), Rec709 Y",
+      "positive": {
+        "n_checkers_sampled": 17,
+        "median_y709": 194.18,
+        "mean_y709": 167.99,
+        "min_y709": 57.05,
+        "max_y709": 243.41,
+        "median_rgb": [
+          198.0,
+          194.0,
+          182.0
+        ]
+      },
+      "negative": {
+        "n_checkers_sampled": 23,
+        "median_y709": 130.82,
+        "mean_y709": 121.44,
+        "min_y709": 32.7,
+        "max_y709": 205.08,
+        "median_rgb": [
+          85.0,
+          136.0,
+          163.0
+        ]
+      },
+      "per_frame": {
+        "3000": {
+          "positive_y709": [
+            57.0,
+            207.3,
+            199.9,
+            67.6,
+            214.2,
+            194.2
+          ],
+          "negative_y709": [
+            92.8,
+            144.7,
+            32.7,
+            34.8,
+            205.1,
+            130.8,
+            170.2
+          ]
+        },
+        "4200": {
+          "positive_y709": [
+            199.9,
+            217.4,
+            185.1,
+            192.6,
+            196.1,
+            185.8,
+            173.5
+          ],
+          "negative_y709": [
+            54.8,
+            78.6,
+            52.2,
+            115.6,
+            198.5,
+            173.9,
+            156.1,
+            151.9
+          ]
+        },
+        "5400": {
+          "positive_y709": [
+            58.1,
+            59.4,
+            243.4,
+            204.1
+          ],
+          "negative_y709": [
+            81.7,
+            202.3,
+            62.6,
+            131.8,
+            132.2,
+            101.0,
+            107.1,
+            181.6
+          ]
+        }
+      },
+      "median_gap_y709": 63.36,
+      "positive_is_lighter": true
+    }
+  }
+}
