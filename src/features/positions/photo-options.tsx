@@ -8,17 +8,17 @@ import { PositionAction } from './position-controls';
 import { PositionScoreboard } from './position-scoreboard';
 import { styles } from './position-styles';
 
-export type Field = 'dice' | 'cube' | 'match' | null;
-export function PhotoOptions({ position, onChange, field, open}: { position: Position; onChange: (p: Position) => void; field: Field; open: (field: Field) => void }) {
+export type Field = 'bar' | 'dice' | 'cube' | 'match' | null;
+export function PhotoOptions({ position, onChange, field, open }: { position: Position; onChange: (p: Position) => void; field: Field; open: (field: Field) => void }) {
   const { dice, context: c } = position;
   const toggle = (key: Field) => open(field === key ? null : key);
   const patch = (next: Partial<Position['context']>) => onChange({ ...position, context: { ...c, ...next } });
   return (
     <>
-      <View style={styles.segmented}>
-        <PositionAction segment selected={field === 'dice'} label={dice[0] && dice[1] ? dice.join(' · ') : translate('positions.dice')} icon={dice[0] && dice[1] ? <View style={{ flexDirection: 'row', gap: 3 }}>{([0, 1] as const).map(index => <DieFace key={index} value={dice[index]} used={false} playerColor="white" displayStyle="dots" size={22} />)}</View> : undefined} onPress={() => toggle('dice')} testID="photo-dice" />
-        <PositionAction segment selected={field === 'cube'} label={`×${2 ** c.cubeExponent}`} symbol="box" disabled={c.crawford} onPress={() => toggle('cube')} testID="photo-cube" />
-        <PositionAction segment selected={field === 'match'} label={c.matchLength ? `${c.scores.white}–${c.scores.black} / ${c.matchLength}` : translate('positions.money_short')} symbol="sliders" onPress={() => toggle('match')} testID="photo-match" />
+      <View style={photoStyles.row}>
+        <PositionAction compact chip selected={field === 'dice'} iconOnly={!!dice[0] && !!dice[1]} label={dice[0] && dice[1] ? `${translate('positions.dice')} ${dice.join(' · ')}` : translate('positions.dice')} icon={dice[0] && dice[1] ? <View style={{ flexDirection: 'row', gap: 3 }}>{([0, 1] as const).map(index => <DieFace key={index} value={dice[index]} used={false} playerColor="white" displayStyle="dots" size={22} />)}</View> : undefined} onPress={() => toggle('dice')} testID="photo-dice" />
+        <PositionAction compact chip selected={field === 'cube'} label={`×${2 ** c.cubeExponent}`} symbol="box" disabled={c.crawford} onPress={() => toggle('cube')} testID="photo-cube" />
+        <PositionAction compact chip selected={field === 'match'} label={c.matchLength ? `${c.scores.white}–${c.scores.black} / ${c.matchLength}` : translate('positions.money_short')} symbol="sliders" onPress={() => toggle('match')} testID="photo-match" />
       </View>
       {field === 'dice' && (
         <>
@@ -64,7 +64,7 @@ export function PhotoOptions({ position, onChange, field, open}: { position: Pos
         </>
       )}
       {field === 'match' && <PositionScoreboard position={position} onChange={onChange} />}
-      {field && <PositionAction compact symbol="check" label={translate('positions.done')} testID="photo-options-done" onPress={() => open(null)} />}
+      {field && field !== 'bar' && <PositionAction compact symbol="check" label={translate('positions.done')} testID="photo-options-done" onPress={() => open(null)} />}
     </>
   );
 }

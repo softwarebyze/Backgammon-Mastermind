@@ -1,5 +1,6 @@
 import type { Candidate } from './stack-scan';
 import { scanPoints } from './point-read';
+import { checkRails } from './rail-check';
 import { scanStacks } from './stack-scan';
 
 const ratio = 0.04;
@@ -51,7 +52,7 @@ it('does not overwrite bar checkers or guess a covered piece from totals', () =>
 
 it('reads touching stacks without relying on individual rim detections in video', () => {
   const { image, seeds } = fixture();
-  const read = scanPoints(image, ratio, [{ ...seeds[0]!, column: 12, y: 460 }]);
+  const read = scanPoints(image, { barRatio: ratio }, [{ ...seeds[0]!, column: 12, y: 460 }]);
   expect(read).toHaveLength(30);
   for (const [row, counts] of stacks.entries()) {
     for (const [column, count] of counts.entries()) {
@@ -60,5 +61,30 @@ it('reads touching stacks without relying on individual rim detections in video'
     }
   }
   image.data.fill(118);
-  expect(scanPoints(image, ratio, [])).toBeUndefined();
+  expect(scanPoints(image, { barRatio: ratio }, [])).toBeUndefined();
+});
+
+it('recovers a clipped single and a bar disk without inventing a missing stack from totals', () => {
+  const data = new Uint8Array(width * height * 4).fill(24);
+  const colors = [[245, 244, 235], [76, 168, 211]];
+  const seeds: Candidate[] = [];
+  const paint = (x: number, y: number, color: number[]) => {
+    for (let j = -19; j <= 19; j++) {
+      for (let i = -22; i <= 22; i++) {
+        if (y + j >= 0 && (i / 22) ** 2 + (j / 19) ** 2 <= 1)
+          data.set([...color, 255], ((y + j) * width + x + i) * 4);
+      }
+    }
+  };
+  for (const [side, color] of colors.entries()) {
+    for (let column = 0; column < 5; column++)
+      seeds.push({ column, x: 24 + column * 48, y: side ? 480 : 20, color, rx: 22, ry: 19, support: 1 });
+  }
+  const image = { data, width, height };
+  expect(checkRails(image, ratio, seeds)).toHaveLength(10);
+  paint(528, 13, colors[0]!);
+  paint(296, 267, colors[1]!);
+  const found = checkRails(image, ratio, seeds);
+  expect(found.slice(10).map(p => [p.column, p.color])).toEqual([[10, colors[0]], [12, colors[1]]]);
+  expect(seeds).toHaveLength(10);
 });

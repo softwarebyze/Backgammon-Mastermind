@@ -165,6 +165,45 @@ function supportedDisks(image: PixelImage, barRatio: number, spread?: number) {
 
 /** Offline geometric baseline. Every result requires human review; no inferred dice/off counts. */
 export function recognizeBoard(image: PixelImage, calibration: BoardCalibration): BoardObservation {
+  const first = readBoard(image, calibration);
+  if (!(calibration.broadcast || image.width > image.height * 1.48)
+    || calibration.screenGrid || calibration.rimGrid || complete(first)) {
+    return first;
+  }
+
+  // Tournament graphics and checker shadows can pull one end of a rail
+  // off the playing field. Try a level view only for near-overhead video.
+  const [a, b, c, d] = calibration.corners;
+  const left = (a.x + d.x) / 2;
+  const right = (b.x + c.x) / 2;
+  const top = (a.y + b.y) / 2;
+  const bottom = (c.y + d.y) / 2;
+  const span = right - left;
+  if (Math.max(Math.abs(a.y - b.y), Math.abs(d.y - c.y), Math.abs(a.x - d.x), Math.abs(b.x - c.x)) > span * 0.1)
+    return first;
+  for (const pad of [0, span / 64]) {
+    if (left - pad < 0 || right + pad >= image.width)
+      break;
+    const corners: BoardCalibration['corners'] = [
+      { x: left - pad, y: top },
+      { x: right + pad, y: top },
+      { x: right + pad, y: bottom },
+      { x: left - pad, y: bottom },
+    ];
+    const alternative = readBoard(image, { ...calibration, corners, barRatio: pad ? Math.max(calibration.barRatio, 0.04) : calibration.barRatio });
+    // A single extra bar reading can just be a hinge. Require fresh
+    // evidence on the points too. Never fill a missing count by arithmetic.
+    if (complete(alternative) && alternative.points.some((p, i) => p.count !== first.points[i]!.count))
+      return alternative;
+  }
+  return first;
+}
+
+function complete(read: BoardObservation) {
+  return !read.conflicts?.length && read.checkers.length === 30 && read.checkers.filter(p => p.player === 'white').length === 15;
+}
+
+function readBoard(image: PixelImage, calibration: BoardCalibration): BoardObservation {
   if (!Number.isFinite(calibration.barRatio) || calibration.barRatio < 0 || calibration.barRatio > 0.2)
     throw new Error('Invalid bar width');
   const rectified = rectifyBoard(image, calibration.corners);
@@ -182,7 +221,7 @@ export function recognizeBoard(image: PixelImage, calibration: BoardCalibration)
     : supportedDisks(rectified, calibration.barRatio, calibration.rimGrid ? 0.34 : undefined);
   const video = calibration.broadcast || image.width > image.height * 1.48;
   const retry = calibration.rimGrid && original.length !== 30;
-  let recovered = (video || retry) && !calibration.screenGrid ? scanPoints(rectified, calibration.barRatio, original) : undefined;
+  let recovered = (video || retry) && !calibration.screenGrid ? scanPoints(rectified, { barRatio: calibration.barRatio, broadcast: !!video, hingeGrid: calibration.hingeGrid }, original) : undefined;
   // A second pass can fill gaps but must not move a strong rim to the
   // neighboring point. A covered checker and an extra peak can cancel
   // each other out in the final totals.
@@ -204,10 +243,15 @@ export function recognizeBoard(image: PixelImage, calibration: BoardCalibration)
   const project = boardProjection(calibration.corners);
   // Two brightness clusters; user can swap the light/dark mapping in review.
   // Point recovery already clustered the faces by RGB. Order those two
-  // centers by luminance, even when their brightnesses are close.
-  const intensity = recovered && video
+  // centers by luminance. With similar luma, use the median channel
+  // to keep a single saturated channel from flipping sides across frames.
+  const luminance = recovered && video
     ? (color: number[]) => 0.2126 * color[0]! + 0.7152 * color[1]! + 0.0722 * color[2]!
     : brightness;
+  const levels = circles.map(c => luminance(c.color));
+  const intensity = recovered && video && Math.max(...levels) - Math.min(...levels) < 8
+    ? (color: number[]) => [...color].sort((a, b) => a - b)[1]! + luminance(color) * 0.01
+    : luminance;
   const brightnesses = circles.map(c => intensity(c.color));
   const minimum = Math.min(...brightnesses);
   const maximum = Math.max(...brightnesses);

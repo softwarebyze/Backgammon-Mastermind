@@ -13,7 +13,7 @@ import { positionGame } from '@/lib/positions/position';
 import { photoStyles } from './photo-styles';
 import { PositionAction } from './position-controls';
 
-export function PhotoHint({ position}: { position: Position }) {
+export function PhotoHint({ position, onAnswerLayout }: { position: Position; onAnswerLayout: () => void }) {
   const [answer, setAnswer] = useState('');
   const [busy, setBusy] = useState(false);
   const rolled = position.dice[0] > 0;
@@ -48,7 +48,7 @@ export function PhotoHint({ position}: { position: Position }) {
         <PositionAction compact symbol="box" label={translate('game.money.cube_hint')} testID="photo-analyze-cube" disabled={busy || position.context.crawford} onPress={() => void analyze(false)} />
       </View>
       {busy && <Text style={photoStyles.label}>{translate('game.hint.finding')}</Text>}
-      {!!answer && <Text selectable accessibilityLiveRegion="polite" testID="photo-answer" style={[photoStyles.label, photoStyles.selected, { textAlign: 'center', fontSize: 19 }]}>{answer}</Text>}
+      {!!answer && <Text onLayout={onAnswerLayout} selectable accessibilityLiveRegion="polite" testID="photo-answer" style={[photoStyles.label, photoStyles.selected, { textAlign: 'center', fontSize: 19 }]}>{answer}</Text>}
     </>
   );
 }

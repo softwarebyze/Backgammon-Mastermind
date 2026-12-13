@@ -161,3 +161,26 @@ export function angledPhoto(image: PixelImage, crop: BoardCalibration) {
   const bottom = Math.hypot(c.x - d.x, c.y - d.y);
   return Math.max(top, bottom) > 1.15 * Math.min(top, bottom);
 }
+
+// In a steep broadcast view a dark tray can hide one edge of the field.
+// Reflect the longer half about the measured hinge in rectified space.
+export function hingeGrid(image: PixelImage, crop: BoardCalibration): BoardCalibration | undefined {
+  const [a, b, c, d] = crop.corners;
+  const near = c.x - d.x;
+  const far = b.x - a.x;
+  if (crop.rimGrid || crop.screenGrid || crop.barRatio >= 0.035 || Math.max(near, far) < 1.18 * Math.min(near, far))
+    return;
+  const axis = barAxis(rectifyBoard(image, crop.corners));
+  if (!axis)
+    return;
+  const project = boardProjection(crop.corners);
+  const edge = (y: number, direction: number) => {
+    const mid = axis(y * 499) / 599;
+    const half = Math.max(mid, 1 - mid);
+    return project(mid + direction * (half + 0.007), y === 0 ? -0.014 : 1);
+  };
+  const corners: BoardCorners = [edge(0, -1), edge(0, 1), edge(1, 1), edge(1, -1)];
+  if (corners.some(p => p.x < 0 || p.x >= image.width || p.y < 0 || p.y >= image.height))
+    return;
+  return { corners, barRatio: 0.06, broadcast: true, hingeGrid: true };
+}

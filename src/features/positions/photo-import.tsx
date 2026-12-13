@@ -1,7 +1,7 @@
 import type { Position } from '@/lib/positions/position';
 import { preparePositionAnalysis } from 'expo-bgsage';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Modal, Platform, ScrollView, View } from 'react-native';
+import { ActivityIndicator, Modal, Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '@/components/ui/text';
 import { GAME_PALETTE } from '@/features/game/game-palette';
@@ -62,6 +62,8 @@ function PhotoSources({ busy, load }: Pick<ReturnType<typeof usePhotoImport>, 'b
 
 function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Position) => void; onClose: () => void }) {
   const state = usePhotoImport();
+  const { width, height } = useWindowDimensions();
+  const wide = width >= 740 && height < 660;
   const [drawMode, setDrawing] = useState<boolean>();
   const [barOpen, setBarOpen] = useState(false);
   const { calibration, photo, observation, busy, editing } = state;
@@ -88,7 +90,7 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
   return (
     <Modal visible onRequestClose={busy ? undefined : back} supportedOrientations={['portrait', 'landscape']}>
       <SafeAreaView style={photoStyles.screen}>
-        <View style={[photoStyles.body, !editing && { maxWidth: 1180 }]}>
+        <View style={[photoStyles.body, !editing && { maxWidth: wide ? 920 : 448 }]}>
           <View style={photoStyles.header}>
             <Text style={photoStyles.heading}>{translate(editing ? 'positions.photo.recalibrate' : 'positions.photo.review_title')}</Text>
             <PositionAction iconOnly symbol="x" label={translate(editing && observation ? 'positions.photo.cancel_crop' : 'positions.photo.cancel')} disabled={busy} onPress={back} testID="photo-cancel" />
@@ -146,6 +148,7 @@ function PhotoImportWorkspace({ onImport, onClose }: { onImport: (position: Posi
             <View style={{ flex: 1, display: editing ? 'none' : 'flex' }}>
               <PhotoReview
                 key={state.revision}
+                wide={wide}
                 source={{ photo, crop: calibration }}
                 observation={observation}
                 onImport={onImport}

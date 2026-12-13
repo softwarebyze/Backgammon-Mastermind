@@ -40,25 +40,21 @@ tags:
     visible:
       id: photo-review
     timeout: 30000
-# Review directly on the image before checking the reconstruction.
-- extendedWaitUntil:
-    visible:
-      id: photo-stack-13
-    timeout: 20000
-- takeScreenshot: photo-import-stack-labels
-- tapOn:
-    id: photo-board
-- runFlow:
-    file: ../utils/position-scroll.yaml
-    env:
-      TARGET_ID: photo-reconstructed
-      START_Y: '80%'
-      END_Y: '25%'
+# The reconstructed game board is the default, even with detected checkers.
+- assertVisible:
+    id: photo-reconstructed
+- assertNotVisible:
+    id: photo-source
 - takeScreenshot: photo-import-02-reconstructed
 - tapOn:
     id: photo-original
 - assertVisible:
     id: photo-source
+- extendedWaitUntil:
+    visible:
+      id: photo-stack-13
+    timeout: 20000
+- takeScreenshot: photo-import-stack-labels
 - tapOn:
     id: photo-plus
 - takeScreenshot: photo-import-zoom
@@ -66,10 +62,13 @@ tags:
     id: photo-full
 - tapOn:
     id: photo-fit
+- assertVisible:
+    id: photo-stack-13
+- takeScreenshot: photo-import-refit
 - tapOn:
     id: photo-board
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-totals
       START_Y: '80%'
@@ -86,7 +85,7 @@ tags:
 - tapOn:
     id: photo-board
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-point-count
       START_Y: '80%'
@@ -95,13 +94,36 @@ tags:
     id: photo-point-count
     text: '5'
 - takeScreenshot: photo-import-white-stack
+- runFlow:
+    file: ../utils/photo-scroll.yaml
+    env:
+      TARGET_ID: photo-bar-plus-black
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-bar-plus-black
+- assertVisible:
+    id: photo-bar-black
+    text: '1'
+- takeScreenshot: photo-import-bar-correction
+- tapOn:
+    id: photo-bar-minus-black
+- assertVisible:
+    id: photo-bar-black
+    text: '0'
+- runFlow:
+    file: ../utils/photo-scroll.yaml
+    env:
+      TARGET_ID: photo-decrement
+      START_Y: '25%'
+      END_Y: '80%'
 - tapOn:
     id: photo-decrement
 - assertVisible:
     id: photo-point-count
     text: '4'
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-missing
       START_Y: '80%'
@@ -110,7 +132,7 @@ tags:
     id: photo-missing
 - takeScreenshot: photo-import-missing
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-point-count
       START_Y: '25%'
@@ -124,7 +146,7 @@ tags:
     id: photo-missing
 # Also verify a dark stack before returning to the photo.
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: point-12
       START_Y: '25%'
@@ -132,7 +154,7 @@ tags:
 - tapOn:
     id: point-12
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-point-count
       START_Y: '80%'
@@ -143,7 +165,7 @@ tags:
 - takeScreenshot: photo-import-dark-stack
 # Keep manual alignment and re-reading available after automatic detection.
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-recalibrate
       START_Y: '80%'
@@ -168,7 +190,7 @@ tags:
 - tapOn:
     id: photo-bar
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-widen-bar
       START_Y: '25%'
@@ -179,7 +201,7 @@ tags:
     id: photo-narrow-bar
 - takeScreenshot: photo-import-03-calibration
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-detect
       START_Y: '80%'
@@ -191,7 +213,7 @@ tags:
       id: photo-review
     timeout: 30000
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-totals
       START_Y: '80%'
@@ -201,7 +223,7 @@ tags:
     text: 'On board and bar: White 15/15 · Black 15/15'
 - takeScreenshot: photo-import-rescan
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-dice
       START_Y: '80%'
@@ -209,7 +231,7 @@ tags:
 - tapOn:
     id: photo-dice
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-die-0-1
       START_Y: '80%'
@@ -217,7 +239,7 @@ tags:
 - tapOn:
     id: photo-die-0-1
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-die-1-6
       START_Y: '80%'
@@ -225,7 +247,7 @@ tags:
 - tapOn:
     id: photo-die-1-6
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-options-done
       START_Y: '80%'
@@ -233,15 +255,15 @@ tags:
 - tapOn:
     id: photo-options-done
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-turn-white
-      START_Y: '80%'
-      END_Y: '25%'
+      START_Y: '25%'
+      END_Y: '80%'
 - tapOn:
     id: photo-turn-white
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-confirm
       START_Y: '80%'
@@ -249,7 +271,7 @@ tags:
 - tapOn:
     id: photo-confirm
 - runFlow:
-    file: ../utils/position-scroll.yaml
+    file: ../utils/photo-scroll.yaml
     env:
       TARGET_ID: photo-use-position
       START_Y: '80%'

@@ -117,3 +117,41 @@ it('requires complete dice and a cube owner before applying a corrected roll and
     context: expect.objectContaining({ cubeOwner: 'black', turnOwner: 'black', cubeExponent: 2 }),
   }));
 });
+
+it('updates the bar from the stepper and requires another review after a correction', () => {
+  render(<PhotoReview source={source} observation={observation()} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
+  const tap = (id: string) => fireEvent.press(screen.getByTestId(`photo-${id}`));
+  tap('turn-white');
+  tap('confirm');
+  tap('correct');
+  expect(screen.getByTestId('photo-bar-minus-black')).toBeDisabled();
+  tap('bar-plus-black');
+  expect(screen.queryByTestId('photo-confirm')).toBeNull();
+  tap('bar-minus-black');
+  expect(screen.getByTestId('photo-confirm')).toBeTruthy();
+  expect(screen.getByTestId('photo-use-position')).toBeDisabled();
+});
+
+it('opens detected positions on the game board and keeps edits when comparing the photo', () => {
+  const detected = observation();
+  detected.checkers.push({ point: 13, center: { x: 5, y: 5 }, radiusX: 4, radiusY: 4, support: 1, player: 'white' });
+  render(<PhotoReview source={source} observation={detected} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
+  expect(screen.getByTestId('photo-reconstructed')).toBeVisible();
+  expect(screen.queryByTestId('photo-source')).toBeNull();
+  fireEvent.press(screen.getByTestId('point-13'));
+  fireEvent.press(screen.getByTestId('photo-decrement'));
+  fireEvent.press(screen.getByTestId('photo-original'));
+  expect(screen.getByTestId('photo-source')).toBeTruthy();
+  fireEvent.press(screen.getByTestId('photo-board'));
+  expect(screen.getByTestId('photo-point-count').props.value).toBe('4');
+});
+
+it('opens the bar editor directly on the board and closes it without leaving review', () => {
+  render(<PhotoReview source={source} observation={observation()} onImport={jest.fn()} onRecalibrate={jest.fn()} />);
+  fireEvent.press(screen.getByTestId('board-bar'));
+  fireEvent.press(screen.getByTestId('photo-bar-plus-black'));
+  expect(screen.getByTestId('photo-bar-black').props.value).toBe('1');
+  fireEvent.press(screen.getByTestId('photo-bar-done'));
+  expect(screen.queryByTestId('photo-bar-black')).toBeNull();
+  expect(screen.getByTestId('photo-reconstructed')).toBeVisible();
+});

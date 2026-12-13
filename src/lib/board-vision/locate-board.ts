@@ -3,7 +3,7 @@ import type { BoardCalibration, BoardCorners, ImagePoint, PixelImage } from './t
 import { exposureGain } from './exposure';
 import { boardProjection } from './geometry';
 import { recognizeBoard } from './recognize';
-import { angledPhoto, refineRimGrid } from './rim-grid';
+import { angledPhoto, hingeGrid, refineRimGrid } from './rim-grid';
 import { screenGrid } from './screen-grid';
 import { videoBand } from './video-band';
 
@@ -203,16 +203,40 @@ function refineBar(edges: Edges, candidate: Match) {
   return ratio;
 }
 
+// JPEG chroma blocks can pull just one end of a rail into the board.
+// Compare the slopes, not their absolute tilt, so rotation is harmless.
+export function inconsistentRails([a, b, c, d]: BoardCorners) {
+  return Math.abs((b.y - a.y) / (b.x - a.x) - (c.y - d.y) / (c.x - d.x)) > 0.09;
+}
+
+function replayFit(image: PixelImage, frame: PixelImage, top: number): BoardCalibration | undefined {
+  const fit = locateBoard(frame);
+  if (!fit || fit.corners[1].x - fit.corners[0].x < (fit.corners[3].y - fit.corners[0].y) * 0.85)
+    return;
+  const corners = fit.corners.map(p => ({ x: p.x, y: p.y + top })) as BoardCorners;
+  const crop = { ...fit, corners, broadcast: true };
+  return hingeGrid(image, crop) ?? crop;
+}
+
 export function locateBoard(image: PixelImage, suggestCrop?: (crop: BoardCalibration) => void): BoardCalibration | undefined {
   if (image.width < 48 || image.height < 48 || image.data.length !== image.width * image.height * 4)
     return;
   const band = videoBand(image);
   if (band) {
-    const fit = locateBoard(band.frame);
-    if (fit && fit.corners[1].x - fit.corners[0].x >= (fit.corners[3].y - fit.corners[0].y) * 0.85) {
-      const corners = fit.corners.map(p => ({ x: p.x, y: p.y + band.top })) as BoardCorners;
-      return { ...fit, corners, broadcast: true };
+    const fit = replayFit(image, band.frame, band.top);
+    if (fit?.hingeGrid && inconsistentRails(fit.corners)) {
+      // Smooth only the rail search. Read checker faces from the original.
+      const stride = image.width * 4;
+      const data = image.data.map((v, i, pixels) =>
+        (2 * v + (pixels[i - stride] ?? v) + (pixels[i + stride] ?? v)) / 4);
+      const smoothed = { ...image, data };
+      const player = videoBand(smoothed);
+      const retry = player && replayFit(smoothed, player.frame, player.top);
+      if (retry?.hingeGrid && !inconsistentRails(retry.corners) && completeRead(image, retry))
+        return retry;
     }
+    if (fit)
+      return fit;
   }
   const crop = locateRails(image, 12, suggestCrop);
   if (!crop || crop.screenGrid || crop.rimGrid || image.width > image.height * 1.48)
