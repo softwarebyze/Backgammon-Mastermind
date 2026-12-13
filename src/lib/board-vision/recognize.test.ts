@@ -2,7 +2,8 @@ import type { BoardCalibration } from './types';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { decode } from 'jpeg-js';
-import { recognizeBoard } from './recognize';
+import { newPosition } from '@/lib/positions/position';
+import { duplicatePoint, recognizeBoard } from './recognize';
 
 const calibration: BoardCalibration = { corners: [{ x: 0, y: 0 }, { x: 599, y: 0 }, { x: 599, y: 499 }, { x: 0, y: 499 }], barRatio: 0.08 };
 
@@ -81,4 +82,18 @@ it('reads center-adjacent points on a screenshot with no space for a bar', () =>
   expect(result.points[18]).toEqual({ player: 'black', count: 1 });
   expect(result.points[6]).toEqual({ player: 'white', count: 1 });
   expect(result.bar).toEqual({ white: 0, black: 0 });
+});
+
+it('requires a complete reread and an unchanged neighboring stack before rejecting a ghost', () => {
+  const position = newPosition();
+  const checkers = Array.from({ length: 30 }, (_, i) => ({ point: 1, player: i < 15 ? 'white' as const : 'black' as const, center: { x: 0, y: 0 }, radiusX: 3, radiusY: 3, support: 1 }));
+  const next = { points: position.points, bar: position.bar, checkers, reviewRequired: true as const };
+  next.points[24] = { player: 'white', count: 5 };
+  const first = { ...next, points: [...next.points] };
+  first.points[23] = { player: 'white', count: 2 };
+  expect(duplicatePoint(first, next)).toBe(23);
+  expect(duplicatePoint(first, { ...next, bar: { white: 1, black: 0 } })).toBeUndefined();
+  expect(duplicatePoint(first, { ...next, checkers: checkers.slice(1) })).toBeUndefined();
+  first.points[23] = { player: 'black', count: 2 };
+  expect(duplicatePoint(first, next)).toBeUndefined();
 });

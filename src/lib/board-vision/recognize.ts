@@ -171,6 +171,9 @@ export function recognizeBoard(image: PixelImage, calibration: BoardCalibration)
     return first;
   }
 
+  if (calibration.hingeGrid && first.checkers.length > 30 && !first.conflicts?.length)
+    return verifyOverlap(image, calibration, first);
+
   // Tournament graphics and checker shadows can pull one end of a rail
   // off the playing field. Try a level view only for near-overhead video.
   const [a, b, c, d] = calibration.corners;
@@ -197,6 +200,47 @@ export function recognizeBoard(image: PixelImage, calibration: BoardCalibration)
       return alternative;
   }
   return first;
+}
+
+// A wide crop can let two strips sample the same checker faces. Retry
+// inside the two rails. Never infer a particular stack from totals alone.
+function verifyOverlap(image: PixelImage, calibration: BoardCalibration, first: BoardObservation) {
+  const reads = new Map<number, BoardObservation>();
+  for (const inset of [0.005, 0.01, 0.015]) {
+    const corners = calibration.corners.map((p, i) => {
+      const other = calibration.corners[i ^ 1]!;
+      return { x: p.x + inset * (other.x - p.x), y: p.y + inset * (other.y - p.y) };
+    }) as BoardCalibration['corners'];
+    const next = readBoard(image, { ...calibration, corners });
+    const removed = duplicatePoint(first, next);
+    if (!removed)
+      continue;
+    if (reads.has(removed))
+      return reads.get(removed)!;
+    reads.set(removed, next);
+  }
+  return first;
+}
+
+export function duplicatePoint(first: BoardObservation, next: BoardObservation) {
+  if (!complete(next) || first.bar.white !== next.bar.white || first.bar.black !== next.bar.black)
+    return;
+  const changed = first.points.flatMap((p, i) => {
+    const q = next.points[i]!;
+    return p.count !== q.count || p.player !== q.player ? [i] : [];
+  });
+  const point = changed[0];
+  if (changed.length !== 1 || !point || next.points[point]!.count)
+    return;
+  const stack = first.points[point]!;
+  const adjacent = [point - 1, point + 1].some((i) => {
+    if (Math.ceil(i / 6) !== Math.ceil(point / 6))
+      return false;
+    const other = first.points[i]!;
+    return other.player === stack.player && other.count >= stack.count;
+  });
+  if (adjacent && stack.count >= 2)
+    return point;
 }
 
 function complete(read: BoardObservation) {
