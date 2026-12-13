@@ -104,6 +104,26 @@ function stackAt(variants: Peak[][]) {
   return stack;
 }
 
+// A die beside a point can trigger a checker peak on the flat triangle.
+// Look for the inner rim across the middle of the lane. The median
+// suppresses reflections and isolated dice pips at its edges.
+function hasRim(frame: PixelImage, p: Peak, x: number) {
+  // A lone peak far from the rail needs a stronger edge.
+  const threshold = p.depth > 38 && p.depth <= 52 ? 15 : 5;
+  const rows: number[] = [];
+  for (let step = 0; step <= 13; step++) {
+    const y = Math.round(p.y + (p.y < 250 ? 1 : -1) * (8 + step * 2));
+    const samples: number[] = [];
+    for (let dx = -8; dx <= 8; dx += 2)
+      samples.push(frame.data[4 * (y * frame.width + Math.round(x) + dx) + 1]!);
+    const median = samples.sort((a, b) => a - b)[4]!;
+    if (step >= 3 && Math.abs(median - rows[step - 3]!) >= threshold)
+      return true;
+    rows.push(median);
+  }
+  return false;
+}
+
 // Use green minus blue to separate yellow and pink when red is clipped.
 function hue(color: number[]) {
   return color[1]! - color[2]!;
@@ -182,6 +202,11 @@ function readField(image: PixelImage, calibration: BoardCalibration) {
   const radius = (calibration.corners[1].x - calibration.corners[0].x) / 26;
   for (let i = 0; i < 24; i++) {
     const faces = stackAt(variants.map(peaks => peaks[i]!));
+    const column = i % 12;
+    const cell = frame.width * (1 - calibration.barRatio) / 12;
+    const x = (column + 0.5) * cell + (column >= 6 ? calibration.barRatio * frame.width : 0);
+    while (faces.length && !hasRim(frame, faces.at(-1)!, x))
+      faces.pop();
     if (!faces.length)
       continue;
     if (faces.some(p => p.color[0]! < 218 || p.color[1]! < 130))

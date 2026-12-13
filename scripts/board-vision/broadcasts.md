@@ -3,8 +3,8 @@
 ## Bright inset board and replay regression
 
 For [YCogjGD4E1A](https://www.youtube.com/watch?v=YCogjGD4E1A) I sampled
-30 timestamps from browser playback and manually labeled the right-hand board
-in 20 frames. Ten frames with hands obstructing the board were excluded.
+42 timestamps from browser playback and manually labeled the right-hand board
+in 29 frames. Thirteen frames with hands obstructing the board were excluded.
 Each frame was tested at playback size and at 460 pixels wide with 70 pixels
 of padding above and 670 below. Exact requires every point and both bars
 to match without a conflict. Yellow maps to White, pink to Black.
@@ -13,15 +13,19 @@ to match without a conflict. Yellow maps to White, pink to Black.
 |---|---:|---:|---:|---:|
 | First eight | 8/8 | 8/8 | 8/8 | 8/8 |
 | Second four | 4/4 | 4/4 | 4/4 | 4/4 |
-| Last eight | 7/8 | 7/8 | 6/8 | 7/8 |
+| Third eight | 7/8 | 7/8 | 6/8 | 7/8 |
+| Final nine | 8/9 | 8/9 | 8/9 | 7/9 |
 
 The earlier reader scored 0/16 on the first eight uncompressed tests.
-Before further tuning, the second group scored 6/8 and the last group
-scored 12/16. All groups informed development. One position appears twice.
+Before further tuning, the second group scored 6/8 and the third group
+scored 12/16. The final group initially scored 13/18. All groups informed development. One position appears twice.
 The JPEG columns simulate quality 95 recompression with Sharp and decoding
 with jpeg-js. These are not device tests. No model was trained on the video.
 The reader still mistakes a point near dice for a checker at 1010.8 s.
 The full-size JPEG at 1608.8 s also missed the bearoff position.
+Only 14 yellow faces were visible at 390.8 s and all four reads failed.
+The phone JPEG at 876.8 s also missed. A peak now needs a visible inner
+rim to count as the last checker in a stack.
 
 The labels below list seconds, top left, top right, bottom left, bottom right
 and the two bar counts. Read each quadrant from left to right. Digits
@@ -50,6 +54,16 @@ represent White, letters a through e represent one through five Black.
 2205.8 4a0ac0 c00b01 c00a30 500a00 20
 2504.8 4a00b0 c0bc02 c00030 500a00 10
 3400.8 2000ba b0bb1b b10030 233b00 00
+
+ 133.9 2000c0 e00a01 d11012 50020b 00
+ 390.8 20a0bb e00b00 a10002 52a20a 00
+ 719.8 0000a0 bc0bbb 00a032 22a33a 00
+ 876.8 5000b0 dbb002 c00020 22200b 00
+1216.8 00000a bbbbba 020032 222b0a 20
+1477.8 000000 bbbbbb 02a032 222b00 20
+1798.8 400ac0 d0b000 c10040 420a0a 00
+2410.8 4a00b0 c0bc02 c00030 500a00 10
+3012.8 0a0bcc cc2001 000002 322300 00
 ```
 
 The 40 earlier positions across 18 other videos still scored 30/40 and

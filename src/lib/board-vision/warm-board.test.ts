@@ -74,3 +74,12 @@ it('separates clipped colors in a small inset board and counts both disks on the
 it('leaves incomplete detections to the general reader instead of filling in pieces', () => {
   expect(warmBoard(broadcast(false))).toBeUndefined();
 }, 30000);
+
+it('declines a flat stripe through the last disk when its inner rim disappears', () => {
+  const image = broadcast();
+  for (let y = 163; y <= 218; y++) {
+    for (let x = 473; x <= 487; x++)
+      image.data.set([255, 233, 164, 255], 4 * (y * image.width + x));
+  }
+  expect(warmBoard(image)).toBeUndefined();
+}, 30000);

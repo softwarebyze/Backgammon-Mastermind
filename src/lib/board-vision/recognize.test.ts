@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { decode } from 'jpeg-js';
 import { newPosition } from '@/lib/positions/position';
-import { duplicatePoint, recognizeBoard } from './recognize';
+import { duplicatePoint, matchingFullBoards, recognizeBoard } from './recognize';
 
 const calibration: BoardCalibration = { corners: [{ x: 0, y: 0 }, { x: 599, y: 0 }, { x: 599, y: 499 }, { x: 0, y: 499 }], barRatio: 0.08 };
 
@@ -84,10 +84,27 @@ it('reads center-adjacent points on a screenshot with no space for a bar', () =>
   expect(result.bar).toEqual({ white: 0, black: 0 });
 });
 
-it('requires a complete reread and an unchanged neighboring stack before rejecting a ghost', () => {
+function fullBoard() {
   const position = newPosition();
   const checkers = Array.from({ length: 30 }, (_, i) => ({ point: 1, player: i < 15 ? 'white' as const : 'black' as const, center: { x: 0, y: 0 }, radiusX: 3, radiusY: 3, support: 1 }));
-  const next = { points: position.points, bar: position.bar, checkers, reviewRequired: true as const };
+  return { points: position.points, bar: position.bar, checkers, reviewRequired: true as const };
+}
+
+it('rejects inconsistent narrow-bar retries even if the totals match', () => {
+  const a = fullBoard();
+  const b = fullBoard();
+  expect(matchingFullBoards(a, b)).toBe(true);
+  expect(matchingFullBoards(a, { ...b, checkers: b.checkers.slice(1) })).toBe(false);
+  expect(matchingFullBoards(a, { ...b, conflicts: [5] })).toBe(false);
+  expect(matchingFullBoards(a, { ...b, bar: { white: 1, black: 0 } })).toBe(false);
+  const shifted = [...b.points];
+  [shifted[1], shifted[2]] = [b.points[2]!, b.points[1]!];
+  expect(matchingFullBoards(a, { ...b, points: shifted })).toBe(false);
+});
+
+it('requires a complete reread and an unchanged neighboring stack before rejecting a ghost', () => {
+  const next = fullBoard();
+  const { checkers } = next;
   next.points[24] = { player: 'white', count: 5 };
   const first = { ...next, points: [...next.points] };
   first.points[23] = { player: 'white', count: 2 };

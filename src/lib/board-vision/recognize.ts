@@ -166,6 +166,18 @@ function supportedDisks(image: PixelImage, barRatio: number, spread?: number) {
 /** Offline geometric baseline. Every result requires human review; no inferred dice/off counts. */
 export function recognizeBoard(image: PixelImage, calibration: BoardCalibration): BoardObservation {
   const first = readBoard(image, calibration);
+  // Narrow seams on distant boards are easily widened by resampling.
+  // Only revisit an empty read. Two estimates must independently agree
+  // on all points, colors and the bar before replacing a declined scan.
+  if (!first.checkers.length && !calibration.broadcast && !calibration.screenGrid && !calibration.rimGrid
+    && calibration.barRatio >= 0.03 && calibration.barRatio <= 0.08 && image.height > image.width) {
+    const narrower = readBoard(image, { ...calibration, barRatio: calibration.barRatio - 0.01 });
+    if (complete(narrower)) {
+      const check = readBoard(image, { ...calibration, barRatio: calibration.barRatio - 0.02 });
+      if (matchingFullBoards(narrower, check))
+        return narrower;
+    }
+  }
   if (!(calibration.broadcast || image.width > image.height * 1.48)
     || calibration.screenGrid || calibration.rimGrid || complete(first)) {
     return first;
@@ -241,6 +253,11 @@ export function duplicatePoint(first: BoardObservation, next: BoardObservation) 
   });
   if (adjacent && stack.count >= 2)
     return point;
+}
+
+export function matchingFullBoards(a: BoardObservation, b: BoardObservation) {
+  return complete(a) && complete(b) && a.bar.white === b.bar.white && a.bar.black === b.bar.black
+    && a.points.every((p, i) => p.player === b.points[i]!.player && p.count === b.points[i]!.count);
 }
 
 function complete(read: BoardObservation) {
