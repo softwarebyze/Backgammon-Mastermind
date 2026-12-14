@@ -103,6 +103,8 @@ describe('position loader presets', () => {
       'e2e-center-bar',
       'e2e-undo-redo-3-1',
       'e2e-tutor-compound-3-1',
+      'issue-309-entry',
+      'issue-309-bear-off',
     ]);
   });
 
