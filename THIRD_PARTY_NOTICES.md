@@ -562,7 +562,7 @@ any of these packages included in the distributed application:
 - client-only@0.0.1
 - cliui@8.0.1
 - emoji-regex@8.0.0
-- expo-router@58.0.35
+- expo-router@58.1.0
 - expo-structured-headers@58.0.1
 - expo-updates@58.0.23
 - fb-dotslash@0.5.8
@@ -2782,7 +2782,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/cli@58.1.24
+### @expo/cli@58.1.25
 
 Declared license: MIT
 
@@ -3260,7 +3260,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/metro-config@58.0.26
+### @expo/metro-config@58.0.27
 
 Declared license: MIT
 
@@ -3288,7 +3288,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/metro-file-map@58.0.9
+### @expo/metro-file-map@58.0.10
 
 Declared license: MIT
 
@@ -3512,7 +3512,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/router-server@58.0.26
+### @expo/router-server@58.0.27
 
 Declared license: MIT
 
@@ -3681,7 +3681,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/ws-tunnel@2.0.1
+### @expo/ws-tunnel@2.1.2
 
 Declared license: MIT
 
@@ -8179,7 +8179,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### babel-preset-expo@58.0.29
+### babel-preset-expo@58.0.30
 
 Declared license: MIT
 
@@ -10685,7 +10685,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 </pre>
 
-### expo@58.1.2
+### expo@58.1.3
 
 Declared license: MIT
 
@@ -10909,7 +10909,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-dev-client@58.0.22
+### expo-dev-client@58.0.23
 
 Declared license: MIT
 
@@ -10937,7 +10937,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-dev-launcher@58.1.0
+### expo-dev-launcher@58.1.1
 
 Declared license: MIT
 
@@ -11077,7 +11077,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-file-system@58.0.17
+### expo-file-system@58.0.18
 
 Declared license: MIT
 
@@ -11441,7 +11441,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-modules-core@58.2.1
+### expo-modules-core@58.2.2
 
 Declared license: MIT
 
@@ -11525,7 +11525,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-router@58.0.35
+### expo-router@58.1.0
 
 Declared license: MIT
 
@@ -11974,6 +11974,38 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 </pre>
 
 ### fetch-nodeshim@0.4.10
+
+Declared license: MIT
+
+<pre>
+MIT License
+
+Copyright (c) Phil Pluckthun,
+Copyright (c) 650 Industries, Inc. (aka Expo),
+Copyright (c) 2016 - 2020 Node Fetch Team,
+Copyright (c) Remix Software Inc. 2020-2021,
+Copyright (c) Shopify Inc. 2022-2024
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre>
+
+### fetch-nodeshim@0.4.12
 
 Declared license: MIT
 
