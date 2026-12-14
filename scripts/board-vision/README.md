@@ -36,6 +36,26 @@ results and the sim-to-real diagnosis are in
 [reader/RESULTS-reader-iter1.md](reader/RESULTS-reader-iter1.md). The reader is a
 research prototype; the shipped app still uses the TypeScript heuristics.
 
+To add local YouTube frames for pseudo-label distillation:
+
+```sh
+python scripts/board-vision/reader/collect_real.py \
+  --interval 600 --start 300 --out /tmp/distill-manifest.jsonl \
+  --out-root data/board-vision/distill
+python scripts/board-vision/loop/fetch_sections.py /tmp/distill-manifest.jsonl \
+  --jobs 4
+python scripts/board-vision/reader/make_pseudo.py \
+  --frames data/board-vision/distill --out data/board-vision/distill
+```
+
+The collector reads source ids/durations from `datasets/pristine22.jsonl`,
+skips timestamps already in that label manifest, and writes only ids/timestamps.
+The fetcher stores copyrighted broadcast frames locally. `make_pseudo.py`
+rejects outputs that do not conserve 15/15 or have mean teacher confidence below
+0.35. It also rejects teacher outputs with inferred borne-off checkers, because
+the reader has no borne-off label. Never commit or upload those frames; Hugging
+Face is for synthetic renders only.
+
 ## TypeScript generator (legacy fixtures)
 
 Real-frame fetching: `scripts/board-vision/loop/fetch_sections.py` (local-only; never commit media).

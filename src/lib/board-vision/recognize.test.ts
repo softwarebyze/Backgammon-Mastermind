@@ -66,6 +66,21 @@ it('recognizes dark and light checkers touching the calibrated top and bottom ed
   expect(result.bar).toEqual({ white: 0, black: 0 });
 });
 
+it('separates checker colors with similar luminance by chroma', () => {
+  const data = new Uint8Array(600 * 500 * 4);
+  for (let y = 0; y < 500; y++) {
+    for (let x = 0; x < 600; x++) {
+      const value = Math.hypot(x - 23, y - 21) <= 21
+        ? [180, 80, 80]
+        : Math.hypot(x - 577, y - 478) <= 21 ? [80, 180, 80] : [180, 180, 180];
+      data.set([...value, 255], (y * 600 + x) * 4);
+    }
+  }
+  const result = recognizeBoard({ width: 600, height: 500, data }, calibration);
+  expect(result.checkers).toHaveLength(2);
+  expect(result.checkers.map(c => c.player).sort()).toEqual(['black', 'white']);
+});
+
 it('reads center-adjacent points on a screenshot with no space for a bar', () => {
   const data = new Uint8Array(600 * 500 * 4);
   for (let y = 0; y < 500; y++) {

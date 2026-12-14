@@ -248,7 +248,7 @@ export function locateBoard(image: PixelImage, suggestCrop?: (crop: BoardCalibra
   const steep = Math.max(Math.abs(a.x - d.x) / (d.y - a.y), Math.abs(b.x - c.x) / (c.y - b.y));
   if (steep >= 0.27 || Math.abs(a.y - b.y) > 0.075 * (b.x - a.x) || Math.abs(c.y - d.y) > 0.075 * (c.x - d.x)) {
     const wide = locateRails(image, 18);
-    if (wide?.rimGrid && (crop.barRatio < 0.02 || !completeRead(image, crop)))
+    if (wide?.rimGrid)
       return wide;
   }
   return crop;
@@ -392,5 +392,5 @@ function refinePhoto(image: PixelImage, crop: BoardCalibration) {
     return crop;
   // A missing bar can shift an entire quadrant while preserving totals.
   // Otherwise keep a complete read and never add disks to fill a quota.
-  return (crop.barRatio < 0.02 || !completeRead(image, crop)) && completeRead(image, improved) ? improved : crop;
+  return completeRead(image, improved) ? improved : crop;
 }

@@ -34,6 +34,28 @@ COUNT_OFFSET = 15
 N_CLASSES = 31
 
 
+def quality_reason(row, min_confidence=0.35, require_conservation=True):
+    """Return a rejection reason, or None when the teacher output is usable."""
+    points = row.get("points") or []
+    bar = row.get("bar") or {}
+    borne_off = row.get("borne_off") or {}
+    if len(points) != 24 or not isinstance(bar.get("positive"), int) or \
+            not isinstance(bar.get("negative"), int) or \
+            not isinstance(borne_off.get("positive", 0), int) or \
+            not isinstance(borne_off.get("negative", 0), int):
+        return "schema"
+    if borne_off.get("positive", 0) or borne_off.get("negative", 0):
+        return "borne_off"
+    if require_conservation:
+        positive = sum(v for v in points if v > 0) + bar["positive"]
+        negative = sum(-v for v in points if v < 0) + bar["negative"]
+        if positive != 15 or negative != 15:
+            return "conservation"
+    if float(row.get("confidence", 0.0)) < min_confidence:
+        return "confidence"
+    return None
+
+
 def _load(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
@@ -58,6 +80,9 @@ def main():
     ap.add_argument("--out", default=os.path.join(DATA, "distill"))
     ap.add_argument("--min-score", type=float, default=60.0)
     ap.add_argument("--max-dist", type=float, default=150.0)
+    ap.add_argument("--min-confidence", type=float, default=0.35)
+    ap.add_argument("--no-conservation", action="store_true",
+                    help="keep teacher outputs that do not total 15/15")
     args = ap.parse_args()
 
     sys.path.insert(0, V10_DIR)
@@ -80,7 +105,10 @@ def main():
             d = float(np.abs(corners - exp[src]).max())
             if score < args.min_score or d > args.max_dist:
                 skipped.append({"image": path, "source_id": src, "t": t,
-                                "score": round(float(score), 2), "max_dist": round(d, 1)})
+                                "reason": "corner_score" if score < args.min_score
+                                else "corner_dist",
+                                "score": round(float(score), 2),
+                                "max_dist": round(d, 1)})
                 continue
             arr = it3.warp_frame(path, corners.tolist())
             probs = inf.predict_probs(arr, params)                     # (28, 17)
@@ -103,21 +131,35 @@ def main():
                 conf.append(float(chosen[12 + i]))
             bar = {"positive": max(0, min(15, counts[24])),
                    "negative": max(0, min(15, -counts[25]))}
+            borne_off = {"positive": max(0, counts[26]),
+                         "negative": max(0, -counts[27])}
             rows.append({"image": path, "source_id": src, "timestamp_s": t,
                          "corners": corners.tolist(), "points": points, "bar": bar,
+                         "borne_off": borne_off,
                          "confidence": round(float(np.mean(conf)), 4),
                          "min_confidence": round(float(np.min(conf)), 4),
                          "corner_score": round(float(score), 2),
                          "corner_dist": round(d, 1)})
-            probs_out.append(p31.astype(np.float16))
+            reason = quality_reason(rows[-1], args.min_confidence,
+                                    not args.no_conservation)
+            if reason:
+                skipped.append({"image": path, "source_id": src, "t": t,
+                                "reason": reason,
+                                "confidence": rows[-1]["confidence"],
+                                "min_confidence": rows[-1]["min_confidence"],
+                                "points": points, "bar": bar,
+                                "borne_off": borne_off})
+                rows.pop()
+            else:
+                probs_out.append(p31.astype(np.float16))
 
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "pseudo.jsonl"), "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
-    if probs_out:
-        np.savez_compressed(os.path.join(args.out, "pseudo-probs.npz"),
-                            probs=np.stack(probs_out))
+    probs = np.stack(probs_out) if probs_out else np.empty(
+        (0, 24, N_CLASSES), dtype=np.float16)
+    np.savez_compressed(os.path.join(args.out, "pseudo-probs.npz"), probs=probs)
     with open(os.path.join(args.out, "pseudo-skipped.jsonl"), "w") as f:
         for r in skipped:
             f.write(json.dumps(r) + "\n")
