@@ -98,6 +98,37 @@ tags:
       START_Y: '25%'
       END_Y: '80%'
 - takeScreenshot: position-ios-02-empty
+# A finished stack drag hands the page its scrolling back. Scroll straight
+# after the drag, without touching another point first.
+- swipe:
+    from:
+      id: point-6
+      point: '50%, 95%'
+    direction: UP
+    duration: 900
+- assertVisible: 'Point 6, [2-9] white checkers|Point 6, 1[0-5] white checkers'
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: position-saved-toggle
+      START_Y: '80%'
+      END_Y: '25%'
+- takeScreenshot: position-ios-02-scroll-after-drag
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: position-paint-white
+      START_Y: '25%'
+      END_Y: '80%'
+# On iPad the page can rest with the toolbar half under the header (still
+# "visible"), so the tap on its centre lands in the status bar. Finish the
+# scroll to the top first.
+- swipe:
+    start: 99%, 25%
+    end: 99%, 80%
+    duration: 350
+- tapOn:
+    id: position-empty
 - runFlow: ../utils/position-bar.yaml
 - runFlow: ../utils/position-drag.yaml
 - runFlow:

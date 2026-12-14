@@ -1,4 +1,4 @@
-import type { LayoutChangeEvent } from 'react-native';
+import type { LayoutChangeEvent, ScrollViewInstance } from 'react-native';
 import type { CubeHistoryEvent } from '@/lib/game/cube-history';
 import type { MoveLogEntry, MoveLogTurn } from '@/lib/game/move-log';
 import { useEffect, useRef, useState } from 'react';
@@ -96,7 +96,7 @@ function TurnChip({
  * effect runs before either is measured). RTL scrolls differ per platform.
  */
 function useTimelineAutoScroll(focusedIndex: number | null, itemCount: number) {
-  const ref = useRef<ScrollView>(null);
+  const ref = useRef<ScrollViewInstance>(null);
   const rtl = useLayoutIsRTL();
   const [contentWidth, setContentWidth] = useState(0);
   const [viewportWidth, setViewportWidth] = useState(0);
