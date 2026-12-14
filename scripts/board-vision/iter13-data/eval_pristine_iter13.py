@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Iteration 13 first evaluation, frozen before any tuning discussion.
+
+Runs current candidate, v10 point head plus bar head F2e2a275 plus
+candidate bar DP, on the 38 new pristine labeled frames from 5 sources,
+manual and auto corners. Labels and corners were frozen by
+build_additions.py before this run. This is the first evaluation on
+these sources. They are thereafter honest-check only, never training
+or selection. Pristine25 is not re-evaluated. Expanded94 is a
+development set in part and is excluded. Decline threshold 0.6.
+Exact means all 24 points plus both bar counts. Mandatory Board/Photo
+human review is retained. No em dashes.
+"""
+import hashlib, importlib.util, json, os, sys
+ROOT = os.path.expanduser("~/workspace/board-vision-sim-loop")
+HERE = os.path.join(ROOT, "iter13-data")
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, os.path.dirname(path)); spec.loader.exec_module(mod)
+    return mod
+def md5(path):
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""): h.update(chunk)
+    return h.hexdigest()
+ev = load("eval_v9", os.path.join(ROOT, "iter9-train", "eval_v9.py"))
+harness = ev.harness
+bar = load("bar_dp", os.path.join(ROOT, "iter10-bar", "bar_dp.py"))
+detector = load("corner_detect_v4", os.path.join(ROOT, "iter4-corners", "corner_detect_v4.py"))
+LABELS = os.path.join(HERE, "labels-additions-iter13.jsonl")
+rows = harness.load_labels(LABELS)
+assert len(rows) == 38, len(rows)
+assert len({r["source_id"] for r in rows}) == 5
+MODEL = os.path.join(ROOT, "iter12-bar", "model_bar_F2e2a275.npz")
+INFERENCE = os.path.join(ROOT, "iter10-train", "sim-prototype-v10", "inference_v10.py")
+model = harness.StripModel(INFERENCE, MODEL)
+auto = {}
+for row in rows:
+    corners, score, info = detector.detect_corners(row["frame_path"], return_info=True)
+    auto[ev.key(row)] = [list(c) for c in corners]
+json.dump(auto, open(os.path.join(HERE, "auto-corners-pristine-iter13.json"), "w"), indent=1)
+manual = {ev.key(r): r["board_corners_px"] for r in rows}
+def collect(rows_, corners_map):
+    recs = []
+    for row in rows_:
+        arr = harness.warp_frame(row["frame_path"], corners_map[ev.key(row)])
+        sign = 1 if row.get("positive_is_lighter", True) else -1
+        probs = harness.probs_to_label_space(model.predict_probs(arr), sign)
+        dp, chosen = bar.decode_totals_dp_bar(probs, bar.CANDIDATE_CONFIG)
+        raw, _ = harness.decode_raw(probs)
+        recs.append(dict(source_id=row["source_id"], frame=os.path.basename(row["frame_path"]),
+                         pos_color=row["positive_color"], neg_color=row["negative_color"],
+                         truth=harness.label_strips(row), pred=dp, raw=raw,
+                         chosen=chosen, probs=probs))
+    return recs
+results = {
+    "note": "honest first evaluation iter13, labels and corners frozen before run, candidate v10 point head plus bar F2e2a275 plus bar DP, decline 0.6, exact all 24 points plus both bar, sources thereafter honest-check only, no training tuning or selection on these frames, pristine25 not re-evaluated, expanded94 development set in part and excluded, mandatory review retained",
+    "model": MODEL, "model_md5": md5(MODEL), "inference": INFERENCE,
+    "labels_file": LABELS, "labels_md5": md5(LABELS),
+    "bar_config": bar.CANDIDATE_CONFIG,
+    "n": len(rows), "sources": sorted({r["source_id"] for r in rows}),
+    "cells": {},
+}
+for corner, cmap in (("manual", manual), ("auto", auto)):
+    recs = collect(rows, cmap)
+    m = ev.stats(recs); m.update(ev.macro_and_loso(recs))
+    per_source = {}
+    for sid in sorted({r["source_id"] for r in rows}):
+        per_source[sid] = ev.stats([r for r in recs if r["source_id"] == sid])
+    results["cells"]["barF2_" + corner + "_bardp"] = {"overall": m, "per_source": per_source}
+    print(corner, "exact", m["exact"], "pp %.1f%%" % (100*m["per_point"]),
+          "corr %.2f" % m["mean_corrections"], "decline %.0f%%" % (100*m["decline_rate"]),
+          "conf-wrong", m["confident_wrong"], "empty %.1f%%" % (100*m["empty_accuracy"]),
+          "occ %.1f%%" % (100*m["occupied_accuracy"]), "bar-nz", m["bar_nonzero"],
+          "bar-fp", m["bar_empty_to_occupied"], flush=True)
+    for sid, s in per_source.items():
+        print(" ", sid, "exact", s["exact"], "pp %.1f%%" % (100*s["per_point"]),
+              "corr %.2f" % s["mean_corrections"], "occ %.1f%%" % (100*s["occupied_accuracy"]),
+              "bar-nz", s["bar_nonzero"], "bar-fp", s["bar_empty_to_occupied"], flush=True)
+    with open(os.path.join(HERE, "per-frame-barF2-bardp-%s-pristine-iter13.jsonl" % corner), "w") as f:
+        for r in recs:
+            f.write(json.dumps({"source_id": r["source_id"], "frame": r["frame"],
+                                "pred": [int(v) for v in r["pred"]],
+                                "truth": [int(v) for v in r["truth"]]}) + "\n")
+json.dump(results, open(os.path.join(HERE, "metrics-pristine-iter13-first-eval.json"), "w"), indent=1)
+print("wrote metrics-pristine-iter13-first-eval.json")

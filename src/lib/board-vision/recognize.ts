@@ -261,7 +261,9 @@ export function matchingFullBoards(a: BoardObservation, b: BoardObservation) {
 }
 
 function complete(read: BoardObservation) {
-  return !read.conflicts?.length && read.checkers.length === 30 && read.checkers.filter(p => p.player === 'white').length === 15;
+  return !read.conflicts?.length && read.checkers.length === 30
+    && read.checkers.filter(p => p.player === 'white').length === 15
+    && read.checkers.filter(p => p.player === 'black').length === 15;
 }
 
 function readBoard(image: PixelImage, calibration: BoardCalibration): BoardObservation {
@@ -282,12 +284,19 @@ function readBoard(image: PixelImage, calibration: BoardCalibration): BoardObser
     : supportedDisks(rectified, calibration.barRatio, calibration.rimGrid ? 0.34 : undefined);
   const video = calibration.broadcast || image.width > image.height * 1.48;
   const retry = calibration.rimGrid && original.length !== 30;
-  let recovered = (video || retry) && !calibration.screenGrid ? scanPoints(rectified, { barRatio: calibration.barRatio, broadcast: !!video, hingeGrid: calibration.hingeGrid }, original) : undefined;
+  const needsRecovery = !calibration.screenGrid && (video || original.length !== 30 || retry);
+  let recovered = needsRecovery
+    ? scanPoints(rectified, { barRatio: calibration.barRatio, broadcast: !!video, hingeGrid: calibration.hingeGrid }, original)
+    : undefined;
+  let offset = needsRecovery
+    ? scanPoints(rectified, { barRatio: calibration.barRatio, broadcast: !!video, hingeGrid: true }, original)
+    : undefined;
   // A second pass can fill gaps but must not move a strong rim to the
   // neighboring point. A covered checker and an extra peak can cancel
   // each other out in the final totals.
-  if (retry && recovered) {
-    const peaks = recovered;
+  const gateRecovery = (peaks?: Candidate[]) => {
+    if (!retry || !peaks)
+      return peaks;
     const missingRim = original.some(disk => disk.support >= 0.8 && !peaks.some(peak =>
       peak.column === disk.column && Math.abs(peak.y - disk.y) < disk.ry));
     // Fill a covered base or an internal gap only. Extending a stack
@@ -297,10 +306,27 @@ function readBoard(image: PixelImage, calibration: BoardCalibration): BoardObser
         && !original.some(disk => disk.column === peak.column
           && (disk.y < 250) === (peak.y < 250)
           && Math.abs(disk.y - 250) <= Math.abs(peak.y - 250) + disk.ry)));
-    if (missingRim || unsupported)
-      recovered = undefined;
-  }
-  const circles = recovered ?? original;
+    return missingRim || unsupported ? undefined : peaks;
+  };
+  recovered = gateRecovery(recovered);
+  offset = gateRecovery(offset);
+  const baseline = observationFromCircles({ rectified, calibration, circles: original, recovered: false, video });
+  const alternate = recovered
+    ? observationFromCircles({ rectified, calibration, circles: recovered, recovered: true, video })
+    : undefined;
+  const offsetRead = offset
+    ? observationFromCircles({ rectified, calibration, circles: offset, recovered: true, video })
+    : undefined;
+  return chooseObservation(baseline, alternate, offsetRead);
+}
+
+function observationFromCircles({ rectified, calibration, circles, recovered, video }: {
+  rectified: PixelImage;
+  calibration: BoardCalibration;
+  circles: Candidate[];
+  recovered: boolean;
+  video: boolean;
+}): BoardObservation {
   const project = boardProjection(calibration.corners);
   // Two brightness clusters; user can swap the light/dark mapping in review.
   // Point recovery already clustered the faces by RGB. Order those two
@@ -310,14 +336,18 @@ function readBoard(image: PixelImage, calibration: BoardCalibration): BoardObser
     ? (color: number[]) => 0.2126 * color[0]! + 0.7152 * color[1]! + 0.0722 * color[2]!
     : brightness;
   const levels = circles.map(c => luminance(c.color));
-  const intensity = recovered && video && Math.max(...levels) - Math.min(...levels) < 8
-    ? (color: number[]) => [...color].sort((a, b) => a - b)[1]! + luminance(color) * 0.01
+  const close = Math.max(...levels) - Math.min(...levels) < 25;
+  const intensity = close
+    ? (color: number[]) => {
+        const median = [...color].sort((a, b) => a - b)[1]!;
+        return median + (color[0]! - color[2]!) * 0.25 + brightness(color) * 0.01;
+      }
     : luminance;
   const brightnesses = circles.map(c => intensity(c.color));
   const minimum = Math.min(...brightnesses);
   const maximum = Math.max(...brightnesses);
-  let dark = recovered || maximum - minimum > 25 ? minimum : 40;
-  let light = recovered || maximum - minimum > 25 ? maximum : 210;
+  let dark = minimum;
+  let light = maximum;
   for (let iteration = 0; iteration < (recovered ? 0 : 8); iteration++) {
     const low = circles.filter(c => intensity(c.color) < (dark + light) / 2);
     const high = circles.filter(c => intensity(c.color) >= (dark + light) / 2);
@@ -347,4 +377,64 @@ function readBoard(image: PixelImage, calibration: BoardCalibration): BoardObser
     return { center, radiusX: Math.hypot(center.x - right.x, center.y - right.y), radiusY: Math.hypot(center.x - below.x, center.y - below.y), player, point, support: c.support };
   });
   return { points, bar, checkers, conflicts: [...conflicts], reviewRequired: true };
+}
+
+function chooseObservation(baseline: BoardObservation, ...alternates: (BoardObservation | undefined)[]) {
+  const reads = [baseline, ...alternates.filter((read): read is BoardObservation => !!read)];
+  const scores = reads.map(candidateScore);
+  const groups = reads.map((read, index) => ({
+    read,
+    score: scores[index]!,
+    peers: reads.filter((other, otherIndex) => otherIndex !== index && !mismatch(read, other)),
+  }));
+  const consensus = groups.filter(group => group.peers.length)
+    .sort((a, b) => b.score.score - a.score.score)[0];
+  const best = scores.reduce((index, score, i) => score.score > scores[index]!.score ? i : index, 0);
+  const selected = consensus?.read ?? reads[best]!;
+  if (selected.checkers.length > 30)
+    return emptyObservation();
+  const uncertain = !consensus ? reads.flatMap(read => mismatchedPoints(selected, read)) : [];
+  if (uncertain.length)
+    selected.conflicts = [...new Set([...(selected.conflicts ?? []), ...uncertain])];
+  return selected;
+}
+
+function emptyObservation(): BoardObservation {
+  return {
+    points: Array.from({ length: 25 }, () => ({ player: null, count: 0 })),
+    bar: { white: 0, black: 0 },
+    checkers: [],
+    conflicts: [],
+    reviewRequired: true,
+  };
+}
+
+function candidateScore(read: BoardObservation) {
+  const totals = { white: read.bar.white, black: read.bar.black };
+  for (const point of read.points) {
+    if (point.player)
+      totals[point.player] += point.count;
+  }
+  const conservation = 1 - Math.min(1, Math.abs(totals.white - 15) / 15) * 0.5
+    - Math.min(1, Math.abs(totals.black - 15) / 15) * 0.5;
+  const support = read.checkers.reduce((sum, checker) => sum + checker.support, 0) / Math.max(1, read.checkers.length);
+  const count = read.checkers.length === 30 ? 1 : read.checkers.length > 30 ? 0 : read.checkers.length / 30;
+  const completeRead = complete(read);
+  return { complete: completeRead, score: (completeRead ? 2 : 0) + conservation + support * 0.35 + count * 0.5 };
+}
+
+function mismatch(a: BoardObservation, b: BoardObservation) {
+  return mismatchedPoints(a, b).length > 0
+    || a.bar.white !== b.bar.white || a.bar.black !== b.bar.black;
+}
+
+function mismatchedPoints(a: BoardObservation, b: BoardObservation) {
+  const result: number[] = [];
+  for (let point = 1; point <= 24; point++) {
+    const x = a.points[point]!;
+    const y = b.points[point]!;
+    if (x.count !== y.count || x.player !== y.player)
+      result.push(point);
+  }
+  return result;
 }

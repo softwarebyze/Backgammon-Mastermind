@@ -1,0 +1,85 @@
+{
+ "definition": "exact all 24 points + both bar; totals DP; decline min chosen prob <0.6; v6 phase A final, v7 candidate not adopted",
+ "caveats": "expanded93 development-set in part (auto corner weights and v6 phase selected on orig77); pristine15 refit corners measured iter7, not tuned on; new16 first evaluation after labeling freeze, not used for training/tuning/selection; new16 manual corners rough, one source bounds checker centers",
+ "v6_expanded93_manual_refit": {
+  "frames": 93,
+  "exact": "9/93",
+  "per_point": 0.8033,
+  "mean_corrections": 5.03,
+  "decline_rate": 1.0,
+  "confident_wrong": 0,
+  "sources": 14
+ },
+ "v6_expanded93_auto": {
+  "frames": 93,
+  "exact": "9/93",
+  "per_point": 0.7563,
+  "mean_corrections": 6.11,
+  "decline_rate": 1.0,
+  "confident_wrong": 0,
+  "sources": 14
+ },
+ "v6_pristine15_manual_refit_iter7": {
+  "frames": 15,
+  "exact": "0/15",
+  "per_point": 0.7167,
+  "mean_corrections": 7.4,
+  "decline_rate": 1.0,
+  "confident_wrong": 0,
+  "sources": 4
+ },
+ "v6_pristine15_auto": {
+  "frames": 15,
+  "exact": "0/15",
+  "per_point": 0.7083,
+  "mean_corrections": 7.53,
+  "decline_rate": 1.0,
+  "confident_wrong": 0,
+  "sources": 4
+ },
+ "v6_new_pristine16_manual": {
+  "frames": 16,
+  "exact": "0/16",
+  "per_point": 0.612,
+  "mean_corrections": 9.62,
+  "decline_rate": 1.0,
+  "confident_wrong": 0,
+  "sources": 4
+ },
+ "v6_new_pristine16_auto_first_eval": {
+  "frames": 16,
+  "exact": "1/16",
+  "per_point": 0.7526,
+  "mean_corrections": 6.38,
+  "decline_rate": 1.0,
+  "confident_wrong": 0,
+  "sources": 4
+ },
+ "v6_all124_manual": {
+  "frames": 124,
+  "exact": "9/124",
+  "per_point": 0.7681,
+  "mean_corrections": 5.91,
+  "decline_rate": 1.0,
+  "confident_wrong": 0,
+  "sources": 22
+ },
+ "v6_all124_auto": {
+  "frames": 124,
+  "exact": "10/124",
+  "per_point": 0.75,
+  "mean_corrections": 6.31,
+  "decline_rate": 1.0,
+  "confident_wrong": 0,
+  "sources": 22
+ },
+ "v6_unseen31_auto_pristine15_plus_new16": {
+  "frames": 31,
+  "exact": "1/31",
+  "per_point": 0.7312,
+  "mean_corrections": 6.94,
+  "decline_rate": 1.0,
+  "confident_wrong": 0,
+  "sources": 8
+ }
+}

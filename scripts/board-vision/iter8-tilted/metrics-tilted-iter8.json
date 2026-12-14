@@ -1,0 +1,115 @@
+{
+ "definition": "exact all 24 points plus both bar; totals DP; decline min chosen prob over 26 strips below 0.6; confident_wrong not declined and not exact; v6 phase A model_v6.npz; gate quad when detected nonrectangularity above 0.009, fixed from iter7 synthetic, not tuned on these frames; n=3 labeled real tilted frames, first evaluation",
+ "summary": {
+  "original_manual_quad": {
+   "frames": 3,
+   "exact": "0/3",
+   "per_point": 0.7361,
+   "mean_corrections": 6.33,
+   "decline": "3/3",
+   "confident_wrong": 0
+  },
+  "original_auto_rect": {
+   "frames": 3,
+   "exact": "0/3",
+   "per_point": 0.3611,
+   "mean_corrections": 16.0,
+   "decline": "3/3",
+   "confident_wrong": 0
+  },
+  "original_auto_quad": {
+   "frames": 3,
+   "exact": "0/3",
+   "per_point": 0.3472,
+   "mean_corrections": 16.67,
+   "decline": "3/3",
+   "confident_wrong": 0
+  },
+  "original_gate_nonrect_gt_0.009": {
+   "frames": 3,
+   "exact": "0/3",
+   "per_point": 0.3472,
+   "mean_corrections": 16.67,
+   "decline": "3/3",
+   "confident_wrong": 0
+  },
+  "original_gate_choices": {
+   "1s28KuVTDO4": "quad",
+   "phxA2246R9s": "quad",
+   "wikimedia-commons": "quad"
+  },
+  "rotated90cw_manual_quad": {
+   "frames": 2,
+   "exact": "0/2",
+   "per_point": 0.7292,
+   "mean_corrections": 6.5,
+   "decline": "2/2",
+   "confident_wrong": 0
+  },
+  "rotated90cw_auto_rect": {
+   "frames": 2,
+   "exact": "0/2",
+   "per_point": 0.2292,
+   "mean_corrections": 19.5,
+   "decline": "2/2",
+   "confident_wrong": 0
+  },
+  "rotated90cw_auto_quad": {
+   "frames": 2,
+   "exact": "0/2",
+   "per_point": 0.3542,
+   "mean_corrections": 17.0,
+   "decline": "2/2",
+   "confident_wrong": 0
+  },
+  "rotated90cw_gate_nonrect_gt_0.009": {
+   "frames": 2,
+   "exact": "0/2",
+   "per_point": 0.3542,
+   "mean_corrections": 17.0,
+   "decline": "2/2",
+   "confident_wrong": 0
+  },
+  "rotated90cw_gate_choices": {
+   "1s28KuVTDO4": "quad",
+   "phxA2246R9s": "rect"
+  },
+  "orientation_normalized_manual_quad": {
+   "frames": 3,
+   "exact": "0/3",
+   "per_point": 0.7222,
+   "mean_corrections": 6.67,
+   "decline": "3/3",
+   "confident_wrong": 0
+  },
+  "orientation_normalized_auto_rect": {
+   "frames": 3,
+   "exact": "0/3",
+   "per_point": 0.3611,
+   "mean_corrections": 16.0,
+   "decline": "3/3",
+   "confident_wrong": 0
+  },
+  "orientation_normalized_auto_quad": {
+   "frames": 3,
+   "exact": "0/3",
+   "per_point": 0.4306,
+   "mean_corrections": 14.67,
+   "decline": "3/3",
+   "confident_wrong": 0
+  },
+  "orientation_normalized_gate_nonrect_gt_0.009": {
+   "frames": 3,
+   "exact": "0/3",
+   "per_point": 0.4306,
+   "mean_corrections": 14.67,
+   "decline": "3/3",
+   "confident_wrong": 0
+  },
+  "orientation_normalized_gate_choices": {
+   "1s28KuVTDO4": "quad",
+   "phxA2246R9s": "rect",
+   "wikimedia-commons": "quad"
+  }
+ }
+}

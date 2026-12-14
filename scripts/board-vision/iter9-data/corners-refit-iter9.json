@@ -1,0 +1,876 @@
+{
+ "wikimedia-commons|Backgammon_Set_jpg.jpg": {
+  "source_id": "wikimedia-commons",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/wikimedia-commons/Backgammon_Set_jpg.jpg",
+  "timestamp_in_video_s": null,
+  "board_corners_px_old": [
+   [
+    80,
+    50
+   ],
+   [
+    578,
+    48
+   ],
+   [
+    602,
+    420
+   ],
+   [
+    52,
+    430
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    82,
+    56
+   ],
+   [
+    576,
+    52
+   ],
+   [
+    600,
+    416
+   ],
+   [
+    54,
+    424
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "medium, tilted photo, perspective quad",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "quad already inner-field; small correction so top edge sits at triangle bases below the top left white stack tangent and bottom edge at lower triangle bases, left and right edges at outer point bases excluding case",
+  "mean_corner_shift_px": 5.4
+ },
+ "1s28KuVTDO4|frame_00015s.jpg": {
+  "source_id": "1s28KuVTDO4",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/1s28KuVTDO4/frame_00015s.jpg",
+  "timestamp_in_video_s": 15,
+  "board_corners_px_old": [
+   [
+    36,
+    645
+   ],
+   [
+    64,
+    216
+   ],
+   [
+    526,
+    216
+   ],
+   [
+    554,
+    645
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    40,
+    640
+   ],
+   [
+    68,
+    222
+   ],
+   [
+    522,
+    222
+   ],
+   [
+    550,
+    640
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "medium, portrait tilted case board, board rotated in image",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "quad already inner-field in board orientation; small correction inward from case edges at all four sides, bar spine centered between the two halves",
+  "mean_corner_shift_px": 6.8
+ },
+ "phxA2246R9s|frame_00025s.jpg": {
+  "source_id": "phxA2246R9s",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/phxA2246R9s/frame_00025s.jpg",
+  "timestamp_in_video_s": 25,
+  "board_corners_px_old": [
+   [
+    33,
+    586
+   ],
+   [
+    57,
+    196
+   ],
+   [
+    543,
+    196
+   ],
+   [
+    567,
+    586
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    37,
+    580
+   ],
+   [
+    61,
+    202
+   ],
+   [
+    539,
+    202
+   ],
+   [
+    563,
+    580
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "medium, portrait tilted case board, board rotated in image",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "quad already inner-field in board orientation; small correction inward from case edges at all four sides, bar spine centered between the two halves",
+  "mean_corner_shift_px": 7.2
+ },
+ "l3U55eS9pEQ|frame_00600s.jpg": {
+  "source_id": "l3U55eS9pEQ",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/l3U55eS9pEQ/frame_00600s.jpg",
+  "timestamp_in_video_s": 600,
+  "board_corners_px_old": [
+   [
+    400,
+    45
+   ],
+   [
+    1520,
+    45
+   ],
+   [
+    1520,
+    1040
+   ],
+   [
+    400,
+    1040
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    398,
+    60
+   ],
+   [
+    1456,
+    60
+   ],
+   [
+    1456,
+    1015
+   ],
+   [
+    398,
+    1015
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 398 and right 1456 from gradient peaks, bar spine edges 883 and 957, rect center 927 near bar center 920, top 60 bottom 1015 from triangle bases; old right 1520 included name strip and tray, old bottom 1040 included rail",
+  "mean_corner_shift_px": 43.7
+ },
+ "l3U55eS9pEQ|frame_01800s.jpg": {
+  "source_id": "l3U55eS9pEQ",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/l3U55eS9pEQ/frame_01800s.jpg",
+  "timestamp_in_video_s": 1800,
+  "board_corners_px_old": [
+   [
+    400,
+    45
+   ],
+   [
+    1520,
+    45
+   ],
+   [
+    1520,
+    1040
+   ],
+   [
+    400,
+    1040
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    398,
+    60
+   ],
+   [
+    1456,
+    60
+   ],
+   [
+    1456,
+    1015
+   ],
+   [
+    398,
+    1015
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 398 and right 1456 from gradient peaks, bar spine edges 883 and 957, rect center 927 near bar center 920, top 60 bottom 1015 from triangle bases; old right 1520 included name strip and tray, old bottom 1040 included rail",
+  "mean_corner_shift_px": 43.7
+ },
+ "l3U55eS9pEQ|frame_02400s.jpg": {
+  "source_id": "l3U55eS9pEQ",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/l3U55eS9pEQ/frame_02400s.jpg",
+  "timestamp_in_video_s": 2400,
+  "board_corners_px_old": [
+   [
+    400,
+    45
+   ],
+   [
+    1520,
+    45
+   ],
+   [
+    1520,
+    1040
+   ],
+   [
+    400,
+    1040
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    398,
+    60
+   ],
+   [
+    1456,
+    60
+   ],
+   [
+    1456,
+    1015
+   ],
+   [
+    398,
+    1015
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 398 and right 1456 from gradient peaks, bar spine edges 883 and 957, rect center 927 near bar center 920, top 60 bottom 1015 from triangle bases; old right 1520 included name strip and tray, old bottom 1040 included rail",
+  "mean_corner_shift_px": 43.7
+ },
+ "l3U55eS9pEQ|frame_04800s.jpg": {
+  "source_id": "l3U55eS9pEQ",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/l3U55eS9pEQ/frame_04800s.jpg",
+  "timestamp_in_video_s": 4800,
+  "board_corners_px_old": [
+   [
+    400,
+    45
+   ],
+   [
+    1520,
+    45
+   ],
+   [
+    1520,
+    1040
+   ],
+   [
+    400,
+    1040
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    398,
+    60
+   ],
+   [
+    1456,
+    60
+   ],
+   [
+    1456,
+    1015
+   ],
+   [
+    398,
+    1015
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 398 and right 1456 from gradient peaks, bar spine edges 883 and 957, rect center 927 near bar center 920, top 60 bottom 1015 from triangle bases; old right 1520 included name strip and tray, old bottom 1040 included rail",
+  "mean_corner_shift_px": 43.7
+ },
+ "gn9oUGvVEsY|frame_00600s.jpg": {
+  "source_id": "gn9oUGvVEsY",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/gn9oUGvVEsY/frame_00600s.jpg",
+  "timestamp_in_video_s": 600,
+  "board_corners_px_old": [
+   [
+    335,
+    140
+   ],
+   [
+    1140,
+    140
+   ],
+   [
+    1140,
+    930
+   ],
+   [
+    335,
+    930
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    332,
+    175
+   ],
+   [
+    1083,
+    175
+   ],
+   [
+    1083,
+    930
+   ],
+   [
+    332,
+    930
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 332, right 1083 before clock tray, bar spine 688 to 726, rect center 707 near bar center 707, top 175 bottom 930; old right 1140 included clock tray, old top 140 included case rail",
+  "mean_corner_shift_px": 40.5
+ },
+ "gn9oUGvVEsY|frame_01200s.jpg": {
+  "source_id": "gn9oUGvVEsY",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/gn9oUGvVEsY/frame_01200s.jpg",
+  "timestamp_in_video_s": 1200,
+  "board_corners_px_old": [
+   [
+    335,
+    140
+   ],
+   [
+    1140,
+    140
+   ],
+   [
+    1140,
+    930
+   ],
+   [
+    335,
+    930
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    332,
+    175
+   ],
+   [
+    1083,
+    175
+   ],
+   [
+    1083,
+    930
+   ],
+   [
+    332,
+    930
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 332, right 1083 before clock tray, bar spine 688 to 726, rect center 707 near bar center 707, top 175 bottom 930; old right 1140 included clock tray, old top 140 included case rail",
+  "mean_corner_shift_px": 40.5
+ },
+ "gn9oUGvVEsY|frame_02400s.jpg": {
+  "source_id": "gn9oUGvVEsY",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/gn9oUGvVEsY/frame_02400s.jpg",
+  "timestamp_in_video_s": 2400,
+  "board_corners_px_old": [
+   [
+    335,
+    140
+   ],
+   [
+    1140,
+    140
+   ],
+   [
+    1140,
+    930
+   ],
+   [
+    335,
+    930
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    332,
+    175
+   ],
+   [
+    1083,
+    175
+   ],
+   [
+    1083,
+    930
+   ],
+   [
+    332,
+    930
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 332, right 1083 before clock tray, bar spine 688 to 726, rect center 707 near bar center 707, top 175 bottom 930; old right 1140 included clock tray, old top 140 included case rail",
+  "mean_corner_shift_px": 40.5
+ },
+ "gn9oUGvVEsY|frame_04200s.jpg": {
+  "source_id": "gn9oUGvVEsY",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/gn9oUGvVEsY/frame_04200s.jpg",
+  "timestamp_in_video_s": 4200,
+  "board_corners_px_old": [
+   [
+    335,
+    140
+   ],
+   [
+    1140,
+    140
+   ],
+   [
+    1140,
+    930
+   ],
+   [
+    335,
+    930
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    332,
+    175
+   ],
+   [
+    1083,
+    175
+   ],
+   [
+    1083,
+    930
+   ],
+   [
+    332,
+    930
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 332, right 1083 before clock tray, bar spine 688 to 726, rect center 707 near bar center 707, top 175 bottom 930; old right 1140 included clock tray, old top 140 included case rail",
+  "mean_corner_shift_px": 40.5
+ },
+ "96FZeke9LRs|frame_22800s.jpg": {
+  "source_id": "96FZeke9LRs",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/96FZeke9LRs/frame_22800s.jpg",
+  "timestamp_in_video_s": 22800,
+  "board_corners_px_old": [
+   [
+    355,
+    200
+   ],
+   [
+    1270,
+    200
+   ],
+   [
+    1270,
+    1020
+   ],
+   [
+    355,
+    1020
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    337,
+    210
+   ],
+   [
+    1220,
+    210
+   ],
+   [
+    1220,
+    1005
+   ],
+   [
+    337,
+    1005
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 337, right 1220 before red clock tray, bar spine 759 to 797, rect center 778 equals bar center 778, top 210 bottom 1005; old right 1270 included clock tray edge, old left 355 cut outer point bases",
+  "mean_corner_shift_px": 36.8
+ },
+ "96FZeke9LRs|frame_25800s.jpg": {
+  "source_id": "96FZeke9LRs",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/96FZeke9LRs/frame_25800s.jpg",
+  "timestamp_in_video_s": 25800,
+  "board_corners_px_old": [
+   [
+    355,
+    200
+   ],
+   [
+    1270,
+    200
+   ],
+   [
+    1270,
+    1020
+   ],
+   [
+    355,
+    1020
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    337,
+    210
+   ],
+   [
+    1220,
+    210
+   ],
+   [
+    1220,
+    1005
+   ],
+   [
+    337,
+    1005
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 337, right 1220 before red clock tray, bar spine 759 to 797, rect center 778 equals bar center 778, top 210 bottom 1005; old right 1270 included clock tray edge, old left 355 cut outer point bases",
+  "mean_corner_shift_px": 36.8
+ },
+ "r-RLAnoyrU4|frame_00600s.jpg": {
+  "source_id": "r-RLAnoyrU4",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/r-RLAnoyrU4/frame_00600s.jpg",
+  "timestamp_in_video_s": 600,
+  "board_corners_px_old": [
+   [
+    125,
+    55
+   ],
+   [
+    775,
+    55
+   ],
+   [
+    775,
+    665
+   ],
+   [
+    125,
+    665
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    101,
+    60
+   ],
+   [
+    726,
+    60
+   ],
+   [
+    726,
+    655
+   ],
+   [
+    101,
+    655
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 101, right 726 before name tray, bar spine 390 to 434, rect center 413 near bar center 412, top 60 bottom 655; old right 775 included name tray, old left 125 cut outer point bases",
+  "mean_corner_shift_px": 37.4
+ },
+ "r-RLAnoyrU4|frame_01100s.jpg": {
+  "source_id": "r-RLAnoyrU4",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/r-RLAnoyrU4/frame_01100s.jpg",
+  "timestamp_in_video_s": 1100,
+  "board_corners_px_old": [
+   [
+    125,
+    55
+   ],
+   [
+    775,
+    55
+   ],
+   [
+    775,
+    665
+   ],
+   [
+    125,
+    665
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    101,
+    60
+   ],
+   [
+    726,
+    60
+   ],
+   [
+    726,
+    655
+   ],
+   [
+    101,
+    655
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 101, right 726 before name tray, bar spine 390 to 434, rect center 413 near bar center 412, top 60 bottom 655; old right 775 included name tray, old left 125 cut outer point bases",
+  "mean_corner_shift_px": 37.4
+ },
+ "Px6LVB4CtFE|frame_03600s.jpg": {
+  "source_id": "Px6LVB4CtFE",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/Px6LVB4CtFE/frame_03600s.jpg",
+  "timestamp_in_video_s": 3600,
+  "board_corners_px_old": [
+   [
+    275,
+    145
+   ],
+   [
+    1220,
+    145
+   ],
+   [
+    1220,
+    960
+   ],
+   [
+    275,
+    960
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    285,
+    160
+   ],
+   [
+    1142,
+    160
+   ],
+   [
+    1142,
+    950
+   ],
+   [
+    285,
+    950
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 285, right 1142 before tray, bar spine left edge 705, rect center 713 near bar center, top 160 bottom 950; old right 1220 included tray and cube, old left 275 and bottom 960 included case edge",
+  "mean_corner_shift_px": 47.6
+ },
+ "Px6LVB4CtFE|frame_07200s.jpg": {
+  "source_id": "Px6LVB4CtFE",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/Px6LVB4CtFE/frame_07200s.jpg",
+  "timestamp_in_video_s": 7200,
+  "board_corners_px_old": [
+   [
+    275,
+    145
+   ],
+   [
+    1220,
+    145
+   ],
+   [
+    1220,
+    960
+   ],
+   [
+    275,
+    960
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    285,
+    160
+   ],
+   [
+    1142,
+    160
+   ],
+   [
+    1142,
+    950
+   ],
+   [
+    285,
+    950
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 285, right 1142 before tray, bar spine left edge 705, rect center 713 near bar center, top 160 bottom 950; old right 1220 included tray and cube, old left 275 and bottom 960 included case edge",
+  "mean_corner_shift_px": 47.6
+ },
+ "Px6LVB4CtFE|frame_10800s.jpg": {
+  "source_id": "Px6LVB4CtFE",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/Px6LVB4CtFE/frame_10800s.jpg",
+  "timestamp_in_video_s": 10800,
+  "board_corners_px_old": [
+   [
+    275,
+    145
+   ],
+   [
+    1220,
+    145
+   ],
+   [
+    1220,
+    960
+   ],
+   [
+    275,
+    960
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    285,
+    160
+   ],
+   [
+    1142,
+    160
+   ],
+   [
+    1142,
+    950
+   ],
+   [
+    285,
+    950
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 285, right 1142 before tray, bar spine left edge 705, rect center 713 near bar center, top 160 bottom 950; old right 1220 included tray and cube, old left 275 and bottom 960 included case edge",
+  "mean_corner_shift_px": 47.6
+ },
+ "Px6LVB4CtFE|frame_18000s.jpg": {
+  "source_id": "Px6LVB4CtFE",
+  "frame_path": "/home/hatch/workspace/board-vision-sim-loop/data/Px6LVB4CtFE/frame_18000s.jpg",
+  "timestamp_in_video_s": 18000,
+  "board_corners_px_old": [
+   [
+    275,
+    145
+   ],
+   [
+    1220,
+    145
+   ],
+   [
+    1220,
+    960
+   ],
+   [
+    275,
+    960
+   ]
+  ],
+  "board_corners_px_refit_iter9": [
+   [
+    285,
+    160
+   ],
+   [
+    1142,
+    160
+   ],
+   [
+    1142,
+    950
+   ],
+   [
+    285,
+    950
+   ]
+  ],
+  "corners_refit_iter9": true,
+  "confidence": "high",
+  "method": "visual inner-field refit per board and camera setup, gradient projection peaks plus bar spine and rect center agreement plus canonical point-center tick verification overlay, geometry only, not fit to downstream model output or label counts",
+  "evidence": "left field edge 285, right 1142 before tray, bar spine left edge 705, rect center 713 near bar center, top 160 bottom 950; old right 1220 included tray and cube, old left 275 and bottom 960 included case edge",
+  "mean_corner_shift_px": 47.6
+ }
+}

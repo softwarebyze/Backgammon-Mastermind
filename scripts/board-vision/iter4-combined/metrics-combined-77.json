@@ -1,0 +1,24 @@
+{
+ "n": 77,
+ "model": "v4 tempered T=1.46",
+ "decode": "totals DP",
+ "decline": 0.6,
+ "manual": {
+  "exact_count": 0,
+  "n": 77,
+  "per_point": 0.6461038961038961,
+  "mean_corrections": 9.012987012987013,
+  "mean_abs_count_error": 0.7667332667332667,
+  "decline_rate": 1.0,
+  "confident_wrong": 0
+ },
+ "auto_v4": {
+  "exact_count": 2,
+  "n": 77,
+  "per_point": 0.7148268398268398,
+  "mean_corrections": 7.12987012987013,
+  "mean_abs_count_error": 0.5484515484515484,
+  "decline_rate": 1.0,
+  "confident_wrong": 0
+ }
+}

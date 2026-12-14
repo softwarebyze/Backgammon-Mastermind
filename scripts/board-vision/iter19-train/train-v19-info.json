@@ -1,0 +1,235 @@
+{
+ "init": "warm start iter18 C2 point weights, fresh Adam, bar head F2e2a275 frozen byte-equal",
+ "architecture": "point C1 32 C2 48 C3 48 cw3b 48 hidden 192, 294817 point parameters",
+ "bar_head_sha256_arrays": "287be1e4b0c501f96bf4adbc2fb5dba2b0cbb83b00ed7a8d5de9b3307a99c52c",
+ "bar_byte_equal_c2": true,
+ "recipe": "chunk A 1500 boards 2500 rows lr 0.0009/0.00065 snapshot D2; chunk B 1500 fresh boards 2500 rows lr 0.0005/0.00035 snapshot D4 and D_EMA; hard17 plus hard18 themes 32/200 = 16 percent; main mix and sample_position_v18; no teacher replay; EMA decay 0.995 per step from C2 start",
+ "unique_boards_registered": 3000,
+ "rows_registered": 5000,
+ "row_passes_registered": 10000,
+ "scale": 1.0,
+ "workers": 2,
+ "candidates": {
+  "D2": {
+   "note": "continued C2, end of chunk A epoch 2",
+   "file": "model_v19_candidateD2.npz",
+   "bytes": 1470426,
+   "bar_head_sha256_arrays": "287be1e4b0c501f96bf4adbc2fb5dba2b0cbb83b00ed7a8d5de9b3307a99c52c",
+   "bar_head_byte_equal_F2e2a275": true
+  },
+  "D4": {
+   "note": "continued C2, end of chunk B epoch 2",
+   "file": "model_v19_candidateD4.npz",
+   "bytes": 1470034,
+   "bar_head_sha256_arrays": "287be1e4b0c501f96bf4adbc2fb5dba2b0cbb83b00ed7a8d5de9b3307a99c52c",
+   "bar_head_byte_equal_F2e2a275": true
+  },
+  "D_EMA": {
+   "note": "EMA decay 0.995 per step from C2 start",
+   "file": "model_v19_candidateD_EMA.npz",
+   "bytes": 1465037,
+   "bar_head_sha256_arrays": "287be1e4b0c501f96bf4adbc2fb5dba2b0cbb83b00ed7a8d5de9b3307a99c52c",
+   "bar_head_byte_equal_F2e2a275": true
+  }
+ },
+ "chunks": {
+  "A": {
+   "parts": {
+    "pair": {
+     "boards": 1000,
+     "rows": 2000,
+     "mix_counts": {
+      "train/mild": 400,
+      "clean/mild": 150,
+      "tilt/mild": 150,
+      "dim/shadow_mild": 60,
+      "clean/shadow_mild": 40,
+      "hand/mild": 50,
+      "overlap/mild": 50,
+      "clean/registration": 50,
+      "tilt/registration": 50
+     },
+     "variants": [
+      "id",
+      "auto_jitter"
+     ],
+     "seed0": 991000
+    },
+    "jitter": {
+     "boards": 500,
+     "rows": 500,
+     "mix_counts": {
+      "train/mild": 200,
+      "clean/mild": 75,
+      "tilt/mild": 75,
+      "dim/shadow_mild": 30,
+      "clean/shadow_mild": 20,
+      "hand/mild": 25,
+      "overlap/mild": 25,
+      "clean/registration": 25,
+      "tilt/registration": 25
+     },
+     "variants": [
+      "auto_jitter"
+     ],
+     "seed0": 992000
+    }
+   },
+   "rows": 2500,
+   "jitter_rows": 1500,
+   "unique_boards": 1500,
+   "render_seconds": 98.44248867034912,
+   "height_hist_unique_boards": {
+    "occupied_per_board": 12.397333333333334,
+    "empty_frac": 0.48344444444444445,
+    "height_counts": {
+     "0": 17404,
+     "1": 7157,
+     "2": 5645,
+     "3": 3065,
+     "4": 1109,
+     "5": 884,
+     "6": 401,
+     "7": 335
+    },
+    "height_share_of_occupied": {
+     "1": 0.38486771348677135,
+     "2": 0.30355990535599053,
+     "3": 0.16482039148203914,
+     "4": 0.0596364809636481,
+     "5": 0.04753710475371047,
+     "6": 0.021563777156377716,
+     "7": 0.01801462680146268
+    }
+   },
+   "themes_total": 200,
+   "hard17_plus_hard18_themes": 32,
+   "hard_theme_share": 0.16,
+   "epochs": [
+    {
+     "epoch": 1,
+     "lr": 0.0009,
+     "loss": 0.8699607305526733,
+     "mean_geometric_mean_g": 0.46328844680786135,
+     "train_seconds": 221.62202072143555
+    },
+    {
+     "epoch": 2,
+     "lr": 0.00065,
+     "loss": 0.8023108925819397,
+     "mean_geometric_mean_g": 0.49337476024627686,
+     "train_seconds": 186.31532049179077
+    }
+   ]
+  },
+  "B": {
+   "parts": {
+    "pair": {
+     "boards": 1000,
+     "rows": 2000,
+     "mix_counts": {
+      "train/mild": 400,
+      "clean/mild": 150,
+      "tilt/mild": 150,
+      "dim/shadow_mild": 60,
+      "clean/shadow_mild": 40,
+      "hand/mild": 50,
+      "overlap/mild": 50,
+      "clean/registration": 50,
+      "tilt/registration": 50
+     },
+     "variants": [
+      "id",
+      "auto_jitter"
+     ],
+     "seed0": 993000
+    },
+    "jitter": {
+     "boards": 500,
+     "rows": 500,
+     "mix_counts": {
+      "train/mild": 200,
+      "clean/mild": 75,
+      "tilt/mild": 75,
+      "dim/shadow_mild": 30,
+      "clean/shadow_mild": 20,
+      "hand/mild": 25,
+      "overlap/mild": 25,
+      "clean/registration": 25,
+      "tilt/registration": 25
+     },
+     "variants": [
+      "auto_jitter"
+     ],
+     "seed0": 994000
+    }
+   },
+   "rows": 2500,
+   "jitter_rows": 1500,
+   "unique_boards": 1500,
+   "render_seconds": 82.4432635307312,
+   "height_hist_unique_boards": {
+    "occupied_per_board": 12.354666666666667,
+    "empty_frac": 0.4852222222222222,
+    "height_counts": {
+     "0": 17468,
+     "1": 7202,
+     "2": 5575,
+     "3": 3100,
+     "4": 1039,
+     "5": 811,
+     "6": 380,
+     "7": 425
+    },
+    "height_share_of_occupied": {
+     "1": 0.3886250809410749,
+     "2": 0.30083099503561406,
+     "3": 0.1672782214547809,
+     "4": 0.056065184545650765,
+     "5": 0.04376214116123462,
+     "6": 0.02050507230736024,
+     "7": 0.02293330455428448
+    }
+   },
+   "themes_total": 200,
+   "hard17_plus_hard18_themes": 32,
+   "hard_theme_share": 0.16,
+   "epochs": [
+    {
+     "epoch": 1,
+     "lr": 0.0005,
+     "loss": 0.8284946298599243,
+     "mean_geometric_mean_g": 0.48263480224609373,
+     "train_seconds": 201.32920289039612
+    },
+    {
+     "epoch": 2,
+     "lr": 0.00035,
+     "loss": 0.7826559910774231,
+     "mean_geometric_mean_g": 0.5045919832229614,
+     "train_seconds": 183.4658167362213
+    }
+   ]
+  }
+ },
+ "class_weights": [
+  3.7408926486968994,
+  1.2469642162322998,
+  1.0735315084457397,
+  0.6929616332054138,
+  0.6149989366531372,
+  0.37395572662353516,
+  0.30000001192092896,
+  0.30000001192092896,
+  0.30000001192092896,
+  0.30000001192092896,
+  0.30000001192092896,
+  0.3818032443523407,
+  0.6045843362808228,
+  0.732643723487854,
+  1.0520893335342407,
+  1.1242772340774536,
+  4.2202959060668945
+ ],
+ "wall_seconds": 974.3956384658813
+}

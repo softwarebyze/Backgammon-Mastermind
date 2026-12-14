@@ -1,0 +1,346 @@
+Patch proposal only, iteration 13. Not applied, not tested in the repo.
+Repo execution was blocked (no node_modules, install runs fetch scripts and
+huge deps, fresh clone execution-risk flagged). Coordinator decides if and
+when this lands. Mandatory review is retained: reviewRequired stays the
+literal true, flags only order attention, decline routes into review, and
+no numeric confidence reaches the UI.
+
+Thresholds below are for candidate v10 point head plus bar head
+F2e2a275 plus bar DP, re-derived leave-one-source-out on expanded94
+(development set, iteration 13): auto priority 0.48, needs-check 0.79;
+manual priority 0.48, needs-check 0.77. Manual corners are the handheld
+default, so the manual pair is the product pair for handheld photos and
+the auto pair is for broadcast or upright auto-corner reads. Bar
+escalation cut on the internal decoded-net bar score: manual 0.38,
+auto 0.35, same LOSO derivation, development set. They MUST be
+re-derived again for the shipped corner convention and DP variant
+before use. Do not reuse across model changes. No numeric confidence,
+bar score, gate margin, or predicted error is ever displayed.
+
+Base dependency, unresolved: feat/offline-board-import moved to
+b22a81f (angled alignment using checker rims and hinge edges) after the
+original proposal was drafted against 89c8567. Another worker is
+assessing the rebase in iteration 13; this proposal does not assume
+that assessment. Local repo text inspected in iterations 11 and 12 was
+still at 89c8567, so no conflict was found in the inspected types.ts
+shape, but that is not verification against b22a81f. A rebase check
+against b22a81f is required before applying, in particular for
+BoardObservation, conflicts, mirror/rotate/swap transforms, the
+shipped corner convention, and whether b22a81f alignment can emit
+gate-style features or is warp-time only. Until held-out evidence says
+otherwise, b22a81f alignment is another initialization candidate
+behind the same manual-default routing and mandatory review, never an
+auto-accept. Landscape, end-on, and diagonal handheld photos are
+manual by default even if a gate would accept; portrait may prefill
+with confirm; gate decline goes to a neutral inset quad, never the
+declined pick.
+
+Files this proposal would touch, if applied after that rebase check:
+- src/lib/board-vision/types.ts (flag channel, reader info, corner
+  route types)
+- src/lib/board-vision/review-flags.ts (new, pure flag assignment
+  including bar escalation)
+- src/lib/board-vision/corner-routing.ts (new, pure routing table)
+- src/lib/board-vision/review-flags.test.ts (new, sketch)
+- src/lib/board-vision/corner-routing.test.ts (new, sketch)
+- photo review and corner placement screens (contract in comments
+  only here; screen edits are not in this diff and need their own
+  change with Maestro flow and PR evidence)
+No other files. Nothing here is applied or compiled.
+
+diff --git a/src/lib/board-vision/types.ts b/src/lib/board-vision/types.ts
+--- a/src/lib/board-vision/types.ts
++++ b/src/lib/board-vision/types.ts
+@@
++export type CornerRoute =
++  | 'manual_default'
++  | 'manual_prefilled_flagged'
++  | 'manual_prefilled';
++export type GateTier = 'accept' | 'warn' | 'decline' | 'unavailable';
++export type ReviewFlagTier = 'priority-check' | 'needs-check';
++export type ReviewFlagTarget = number | 'white-bar' | 'black-bar';
++export type ReviewFlag = {
++  target: ReviewFlagTarget;
++  tier: ReviewFlagTier;
++  /** 0-based correction order: priority first, least confident first. */
++  queueRank: number;
++};
++export type ReaderInfo = {
++  /** For example 'strip-v10-bardp'. */
++  id: string;
++  /** True when min strip score is below the decline cut (0.6 today).
++   *  Decline is a routing state into mandatory review, never an error
++   *  and never an acceptance. Decline rate is currently 100%. */
++  declined: boolean;
++  /** False for readers that cannot flag (geometric, overhead). Absent
++   *  flags must never render as high confidence. */
++  flagsAvailable: boolean;
++  /** Both bar halves always need explicit confirmation, flagged or not.
++   *  Nonzero bar recall was 16/46 on all196 auto, so an empty bar read is
++   *  not trusted (17/46 auto, 15/46 manual, all196). */
++  barReviewRequired: true;
++};
+ export type BoardObservation = {
+   points: BoardPoint[];
+   bar: Record<Player, number>;
+   checkers: CheckerDetection[];
+   conflicts?: number[];
++  /** Absent means flags unavailable. Empty means the strip reader ran
++   *  and flagged nothing. Unflagged never means verified. */
++  reviewFlags?: ReviewFlag[];
++  reader?: ReaderInfo;
+   /** A photo never establishes off counts, turn, roll, or match context. */
+   reviewRequired: true;
+ };
+
+diff --git a/src/lib/board-vision/review-flags.ts b/src/lib/board-vision/review-flags.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/board-vision/review-flags.ts
+@@ -0,0 +1,86 @@
++import type { ReviewFlag, ReviewFlagTarget } from './types';
++
++// Pure flag assignment for the strip reader. Scores are internal
++// chosen-label probabilities at the shipped temperature. They are
++// underconfident (mean score 0.61 against 79% strip accuracy at
++// T=1.12, expanded94 auto) and must never be displayed as a chance of correctness,
++// and sum(1 - p) must never be displayed as expected corrections.
++// Only tier and queue rank cross into the UI.
++
++export const DECLINE_CUT = 0.6;
++// v10 plus bar DP auto pair, development-set derived (iter12 LOSO
++// expanded94). Manual pair 0.48 / 0.77. Re-derive for the shipped
++// reader and corner convention before use. See patch header.
++export const PRIORITY_CUT = 0.47;
++export const NEEDS_CHECK_CUT = 0.79;
++
++export type StripScore = {
++  target: ReviewFlagTarget;
++  /** Internal only. Never render this number. */
++  chosenScore: number;
++  /** True when decode forced this stack far from its argmax, or a
++   *  sign/luminance near-tie makes the color call doubtful. Merges
++   *  into the priority tier regardless of score. */
++  forcedPriority?: boolean;
++};
++
++export function assignReviewFlags(strips: StripScore[]): ReviewFlag[] {
++  const flagged = strips
++    .filter((s) => s.forcedPriority || s.chosenScore < NEEDS_CHECK_CUT)
++    .map((s) => ({
++      target: s.target,
++      tier: (s.forcedPriority || s.chosenScore < PRIORITY_CUT
++        ? 'priority-check'
++        : 'needs-check') as ReviewFlag['tier'],
++      score: s.chosenScore,
++    }))
++    .sort((a, b) =>
++      a.tier === b.tier ? a.score - b.score : a.tier === 'priority-check' ? -1 : 1,
++    );
++  return flagged.map((f, i) => ({ target: f.target, tier: f.tier, queueRank: i }));
++}
++
++export function readerDeclined(strips: StripScore[]): boolean {
++  return strips.length === 0 || Math.min(...strips.map((s) => s.chosenScore)) < DECLINE_CUT;
++}
++
++export type MissingCheckers = { white: number; black: number; overfull: boolean };
++
++/** Missing checkers are borne off only after the existing explicit
++ *  confirm naming these counts. Overfull (a side above 15) blocks
++ *  confirm until the user fixes a stack. */
++export function missingCheckers(totals: { white: number; black: number }): MissingCheckers {
++  return {
++    white: Math.max(0, 15 - totals.white),
++    black: Math.max(0, 15 - totals.black),
++    overfull: totals.white > 15 || totals.black > 15,
++  };
++}
++
++// Review flow contract (photo-review.tsx, photo-count-editor.tsx,
++// photo-reconstructed.tsx, photo-preview.tsx):
++// 1. Initial selection is queueRank 0 when flags exist, else the
++//    current conflicts[0] ?? 1 behavior.
++// 2. Banner: check flagged first, then glance at every other stack.
++//    No flag is not verified. About 1 in 12 unflagged stacks was
++//    still wrong on unseen31 at v10 thresholds (91.4% unflagged
++//    accuracy, check-only cell). Re-measure this
++//    figure on every model or threshold change; never soften by feel.
++// 3. Priority is a queue (mark checked, advance). Needs-check is a
++//    highlighted scan. The only check mark on screen is checked-by-you.
++//    No green anywhere. Tier is never color alone: priority solid
++//    ring plus "!", needs-check dashed ring plus "?".
++// 4. Both bar halves are tappable, always show the standing bar
++//    confirm note, and stay in the queue even when unflagged.
++// 5. Declined boards show recrop / retake / hand-correct in the same
++//    review. Decline never blocks review, never imports, and is
++//    never presented as a user error. A truly empty read keeps the
++//    current no_checkers error.
++// 6. Queue completion never checks the confirm box and never enables
++//    Use. Existing gates stay: valid totals, explicit confirm naming
++//    borne-off counts, on-roll choice. Dice, cube, turn, and match
++//    context are never inferred from the photo.
++// 7. Mirror/rotate remap flag targets like conflicts. Swap-colors
++//    swaps bar targets. Any transform clears checked-by-you marks.
++// 8. Photo tab overlays the same rings through boardProjection so a
++//    flag compares against actual checkers. Selection is shared.
++// 9. Flags absent (geometric or overhead read) shows check-every-stack
++//    copy with no queue. It must not look like a clean read.
+
+diff --git a/src/lib/board-vision/review-flags.test.ts b/src/lib/board-vision/review-flags.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/board-vision/review-flags.test.ts
+@@ -0,0 +1,34 @@
++// Sketch only. Repo definition of done also requires a Maestro flow
++// for the review screen, PR evidence, and pnpm check-all green.
++import { assignReviewFlags, missingCheckers, readerDeclined } from './review-flags';
++
++describe('assignReviewFlags', () => {
++  it('tiers at the cuts and orders priority first, least confident first', () => {
++    const flags = assignReviewFlags([
++      { target: 1, chosenScore: 0.9 },
++      { target: 2, chosenScore: 0.6 },
++      { target: 3, chosenScore: 0.3 },
++      { target: 'white-bar', chosenScore: 0.95, forcedPriority: true },
++    ]);
++    expect(flags.map((f) => f.target)).toEqual([3, 'white-bar', 2]);
++    expect(flags.map((f) => f.queueRank)).toEqual([0, 1, 2]);
++  });
++  it('declines below 0.6 and on empty input', () => {
++    expect(readerDeclined([{ target: 1, chosenScore: 0.59 }])).toBe(true);
++    expect(readerDeclined([{ target: 1, chosenScore: 0.9 }])).toBe(false);
++    expect(readerDeclined([])).toBe(true);
++  });
++  it('reports missing and overfull checkers', () => {
++    expect(missingCheckers({ white: 13, black: 15 })).toEqual({
++      white: 2, black: 0, overfull: false,
++    });
++    expect(missingCheckers({ white: 16, black: 0 }).overfull).toBe(true);
++  });
++});
+
+diff --git a/src/lib/board-vision/corner-routing.ts b/src/lib/board-vision/corner-routing.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/board-vision/corner-routing.ts
+@@
++import type { CornerRoute, GateTier } from './types';
++
++// Manual corners by default for handheld photos (iter12 product spec,
++// iter13 prototype). Evidence: handheld reranker catastrophic 23/34
++// enlarged corner frames, diagonal 8/8, landscape 19/24; retrospective
++// routing prefilled zero catastrophic picks. Gate is a routing signal
++// to manual corners, never an acceptance signal. No route skips corner
++// confirmation. No route skips Board/Photo review. Gate reasons are
++// telemetry only, never displayed. No numeric confidence anywhere.
++
++export type Quad = [number, number][]; // canonical TL TR BR BL, image px
++
++export interface CornerRoutingInput {
++  imageWidth: number; // after EXIF orientation
++  imageHeight: number;
++  source: 'camera' | 'library';
++  gateTier: GateTier;
++  detectorQuad?: Quad;
++  diagonalOrEndOn?: boolean; // user choice or future validated classifier
++}
++
++export interface CornerRoutingDecision {
++  route: CornerRoute;
++  initialQuad: Quad;
++  showRoughGuessBanner: boolean;
++  showRetakeHint: boolean; // once, decline route only
++  routeReason:
++    | 'landscape' | 'diagonal_or_endon' | 'gate_decline'
++    | 'gate_warn' | 'gate_accept' | 'detector_unavailable'
++    | 'user_chose_manual';
++}
++
++export function neutralInsetQuad(w: number, h: number): Quad {
++  // Inset 10% of width, 12% of height. Never initialize from a declined
++  // detector pick: a catastrophic pick anchors the user on the wrong
++  // outline, which is worse than a neutral quad.
++  return [[0.10*w, 0.12*h], [0.90*w, 0.12*h], [0.90*w, 0.88*h], [0.10*w, 0.88*h]];
++}
++
++export function routeCorners(input: CornerRoutingInput): CornerRoutingDecision {
++  const neutral = neutralInsetQuad(input.imageWidth, input.imageHeight);
++  const manual = (routeReason: CornerRoutingDecision['routeReason'],
++                  showRetakeHint = false): CornerRoutingDecision => ({
++    route: 'manual_default', initialQuad: neutral,
++    showRoughGuessBanner: false, showRetakeHint, routeReason,
++  });
++  // First matching row wins. Landscape, end-on, diagonal are manual by
++  // default even if the gate would accept.
++  if (input.imageWidth > input.imageHeight) return manual('landscape');
++  if (input.diagonalOrEndOn) return manual('diagonal_or_endon');
++  if (input.gateTier === 'decline') return manual('gate_decline', true);
++  if (input.gateTier === 'unavailable' || !input.detectorQuad)
++    return manual('detector_unavailable');
++  if (input.gateTier === 'warn') return {
++    route: 'manual_prefilled_flagged', initialQuad: input.detectorQuad,
++    showRoughGuessBanner: true, showRetakeHint: false, routeReason: 'gate_warn',
++  };
++  return {
++    route: 'manual_prefilled', initialQuad: input.detectorQuad,
++    showRoughGuessBanner: false, showRetakeHint: false, routeReason: 'gate_accept',
++  };
++}
++
++// Corner screen contract (not in this diff):
++// - Handles at least 44pt, offset from fingertip with 2x loupe.
++// - Dragging moves one corner only. No rectangle constraint, no quad
++//   refinement snap, no edge snapping (rejected on held-out evidence).
++// - Live validity: convex, no self-intersection, edge at least 8% of
++//   shorter dimension, area 12% to 98%, opposite edge ratio under 3.
++//   Invalid tints quad, disables Use these corners, specific message.
++//   Nonrectangularity is never a validity failure.
++// - Warn route: Use enabled only after drag or explicit confirm of
++//   each corner. Accept route: confirmation still required.
++// - Copy: drag handles to playing-field corners inside the case rim,
++//   not the trays. Preview shows only 24 points and bar.
++// - Rotate cycles near edge; flip rotates assignment 180 and re-reads.
++// - One-step undo plus Reset. VoiceOver adjustable handles, named by
++//   board-space label (near-left, near-right, far-right, far-left).
++// - Detector runs off critical path: over 1.5s routes manual_default
++//   unavailable. Landscape library import skips detector entirely.
++// - Telemetry, no image content: route, reason, gate tier, aspect,
++//   source, per-corner drag distance, time on screen, retake count,
++//   review corrections, decline flag. Rising median drag on prefill
++//   routes demotes prefill.
+diff --git a/src/lib/board-vision/corner-routing.test.ts b/src/lib/board-vision/corner-routing.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/board-vision/corner-routing.test.ts
+@@
++// Sketch only. Repo definition of done also requires a Maestro flow,
++// PR evidence, and pnpm check-all green. None of that has run.
++import { routeCorners } from './corner-routing';
++
++const quad: [number, number][] = [[10,10],[90,10],[90,90],[10,90]];
++describe('routeCorners', () => {
++  it('landscape is manual even if gate accepts, detector not shown', () => {
++    const d = routeCorners({imageWidth:1600, imageHeight:900, source:'library',
++      gateTier:'accept', detectorQuad:quad});
++    expect(d.route).toBe('manual_default');
++    expect(d.initialQuad).not.toEqual(quad);
++  });
++  it('portrait decline goes to neutral quad, not the declined pick', () => {
++    const d = routeCorners({imageWidth:900, imageHeight:1600, source:'camera',
++      gateTier:'decline', detectorQuad:quad});
++    expect(d.route).toBe('manual_default');
++    expect(d.initialQuad[0]).toEqual([90, 192]);
++    expect(d.showRetakeHint).toBe(true);
++  });
++  it('portrait warn prefills flagged, accept prefills with confirm', () => {
++    expect(routeCorners({imageWidth:900, imageHeight:1600, source:'camera',
++      gateTier:'warn', detectorQuad:quad}).route).toBe('manual_prefilled_flagged');
++    expect(routeCorners({imageWidth:900, imageHeight:1600, source:'camera',
++      gateTier:'accept', detectorQuad:quad}).route).toBe('manual_prefilled');
++  });
++  it('detector unavailable never blocks import', () => {
++    expect(routeCorners({imageWidth:900, imageHeight:1600, source:'camera',
++      gateTier:'unavailable'}).route).toBe('manual_default');
++  });
++});

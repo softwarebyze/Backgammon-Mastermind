@@ -1,0 +1,212 @@
+{
+ "subset": "first labeled frame per source, 11 frames",
+ "tilts": {
+  "tilt_mild": [
+   [
+    0.06,
+    0.05
+   ],
+   [
+    0.9,
+    0.1
+   ],
+   [
+    0.97,
+    0.95
+   ],
+   [
+    0.03,
+    0.9
+   ]
+  ],
+  "tilt_strong": [
+   [
+    0.14,
+    0.1
+   ],
+   [
+    0.84,
+    0.02
+   ],
+   [
+    0.95,
+    0.92
+   ],
+   [
+    0.05,
+    0.98
+   ]
+  ]
+ },
+ "summary": {
+  "untilted": {
+   "manual": {
+    "downstream": {
+     "n": 11,
+     "exact_count": 0,
+     "per_point": 0.6477272727272727,
+     "mean_corrections": 8.909090909090908,
+     "decline_rate": 1.0,
+     "confident_wrong": 0
+    }
+   },
+   "rect": {
+    "downstream": {
+     "n": 11,
+     "exact_count": 1,
+     "per_point": 0.6666666666666667,
+     "mean_corrections": 8.454545454545455,
+     "decline_rate": 1.0,
+     "confident_wrong": 0
+    },
+    "corner": {
+     "mean_px": 37.260354136632365,
+     "median_px": 30.979489676892687,
+     "within_20px": 0.36363636363636365
+    }
+   },
+   "quad": {
+    "downstream": {
+     "n": 11,
+     "exact_count": 1,
+     "per_point": 0.6818181818181819,
+     "mean_corrections": 8.090909090909092,
+     "decline_rate": 1.0,
+     "confident_wrong": 0
+    },
+    "corner": {
+     "mean_px": 38.345329961990466,
+     "median_px": 30.96683332727028,
+     "within_20px": 0.36363636363636365
+    }
+   }
+  },
+  "tilt_mild": {
+   "manual": {
+    "downstream": {
+     "n": 11,
+     "exact_count": 0,
+     "per_point": 0.6477272727272727,
+     "mean_corrections": 8.909090909090908,
+     "decline_rate": 1.0,
+     "confident_wrong": 0
+    }
+   },
+   "rect": {
+    "downstream": {
+     "n": 11,
+     "exact_count": 0,
+     "per_point": 0.5492424242424243,
+     "mean_corrections": 11.272727272727273,
+     "decline_rate": 1.0,
+     "confident_wrong": 0
+    },
+    "corner": {
+     "mean_px": 77.85656507832088,
+     "median_px": 45.17669778944883,
+     "within_20px": 0.2727272727272727
+    }
+   },
+   "quad": {
+    "downstream": {
+     "n": 11,
+     "exact_count": 0,
+     "per_point": 0.5909090909090908,
+     "mean_corrections": 10.454545454545455,
+     "decline_rate": 1.0,
+     "confident_wrong": 0
+    },
+    "corner": {
+     "mean_px": 71.9535590765149,
+     "median_px": 32.140533558901645,
+     "within_20px": 0.29545454545454547
+    }
+   }
+  },
+  "tilt_strong": {
+   "manual": {
+    "downstream": {
+     "n": 11,
+     "exact_count": 0,
+     "per_point": 0.6401515151515151,
+     "mean_corrections": 9.090909090909092,
+     "decline_rate": 1.0,
+     "confident_wrong": 0
+    }
+   },
+   "rect": {
+    "downstream": {
+     "n": 11,
+     "exact_count": 0,
+     "per_point": 0.4507575757575758,
+     "mean_corrections": 13.545454545454545,
+     "decline_rate": 1.0,
+     "confident_wrong": 0
+    },
+    "corner": {
+     "mean_px": 130.89391741606246,
+     "median_px": 71.4719269716748,
+     "within_20px": 0.022727272727272728
+    }
+   },
+   "quad": {
+    "downstream": {
+     "n": 11,
+     "exact_count": 0,
+     "per_point": 0.43181818181818177,
+     "mean_corrections": 14.181818181818182,
+     "decline_rate": 1.0,
+     "confident_wrong": 0
+    },
+    "corner": {
+     "mean_px": 128.1369115529951,
+     "median_px": 71.70597273089116,
+     "within_20px": 0.045454545454545456
+    }
+   }
+  }
+ },
+ "tilted_pooled": {
+  "manual": {
+   "downstream": {
+    "n": 22,
+    "exact_count": 0,
+    "per_point": 0.6439393939393939,
+    "mean_corrections": 9.0,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   }
+  },
+  "rect": {
+   "downstream": {
+    "n": 22,
+    "exact_count": 0,
+    "per_point": 0.5,
+    "mean_corrections": 12.409090909090908,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   },
+   "corner": {
+    "mean_px": 104.37524124719167,
+    "median_px": 57.317107799178984,
+    "within_20px": 0.14772727272727273
+   }
+  },
+  "quad": {
+   "downstream": {
+    "n": 22,
+    "exact_count": 0,
+    "per_point": 0.5113636363636364,
+    "mean_corrections": 12.318181818181818,
+    "decline_rate": 1.0,
+    "confident_wrong": 0
+   },
+   "corner": {
+    "mean_px": 100.045235314755,
+    "median_px": 47.128435159302455,
+    "within_20px": 0.17045454545454544
+   }
+  }
+ },
+ "runtime_s": 108.72441101074219
+}

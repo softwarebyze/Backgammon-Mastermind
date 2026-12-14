@@ -1,0 +1,275 @@
+{
+  "recommended": {
+    "hard18_share_of_total_rows": "0.15 to 0.18, as one auto_jitter hard chunk replacing the v17 hard17 chunk, not added on top of every v17 chunk",
+    "example_2000_row_plan": {
+      "main_id_plus_auto_jitter_rows": 1500,
+      "hard18_auto_jitter_rows": 340,
+      "shadow_mild_auto_jitter_rows": 80,
+      "tall_auto_jitter_rows": 80
+    },
+    "family_shares_of_hard18": {
+      "dark_red_on_dark": 0.2,
+      "hue_close_lum": 0.12,
+      "cream_on_cream": 0.12,
+      "glossy_maroon": 0.08,
+      "low_contrast_low_stacks": 0.18,
+      "cast_shadow_neg": 0.14,
+      "dim_lowres_jpeg": 0.16
+    },
+    "themes_per_family_train": 48,
+    "themes_per_family_heldout_synthetic": 48,
+    "theme_seed_rule": "train and held-out synthetic theme seeds disjoint; board seeds disjoint from both",
+    "variants": "auto_jitter for the hard chunk, matching the control strip mix; keep id rows in the main chunk for exact protection",
+    "guardrails": "keep v17 exact-protection guardrails and teacher replay; reject on exact loss even if hard18 synthetic occupied rises; combined_hard is a held-out synthetic stress set first, add to training only in a later arm at most 5 percent of hard18",
+    "shortcut_mirrors": "cast target positive on 25 percent and gloss on positive on 25 percent of those family boards in training style modes; hue family includes reversed orientation",
+    "mandatory_review": true,
+    "synthetic_is_not_real_accuracy": true
+  },
+  "families": {
+    "control": {
+      "description": "Classic and real-board palettes, mild style.",
+      "style_mode": "mild",
+      "style_mode_train": "mild",
+      "validation_mix": [
+        [
+          "clean",
+          "mild",
+          1.0
+        ]
+      ],
+      "train_mix": [
+        [
+          "clean",
+          "mild",
+          0.6
+        ],
+        [
+          "train",
+          "mild",
+          0.4
+        ]
+      ],
+      "share_of_hard18": 0.0
+    },
+    "dark_red_on_dark": {
+      "description": "Dark or red negative checkers close to both dark point colors on a dark field.",
+      "style_mode": "hard18_dark",
+      "style_mode_train": "hard18_dark",
+      "validation_mix": [
+        [
+          "clean",
+          "hard18_dark",
+          1.0
+        ]
+      ],
+      "train_mix": [
+        [
+          "clean",
+          "hard18_dark",
+          0.55
+        ],
+        [
+          "train",
+          "hard18_dark",
+          0.3
+        ],
+        [
+          "dim",
+          "hard18_dark",
+          0.15
+        ]
+      ],
+      "share_of_hard18": 0.2
+    },
+    "hue_close_lum": {
+      "description": "Dark pair separated mainly by hue, luminance gap 2 to 16, charcoal field.",
+      "style_mode": "hard18_hue",
+      "style_mode_train": "hard18_hue",
+      "validation_mix": [
+        [
+          "clean",
+          "hard18_hue",
+          1.0
+        ]
+      ],
+      "train_mix": [
+        [
+          "clean",
+          "hard18_hue",
+          0.65
+        ],
+        [
+          "train",
+          "hard18_hue",
+          0.35
+        ]
+      ],
+      "share_of_hard18": 0.12
+    },
+    "cream_on_cream": {
+      "description": "Cream positive on cream field and points, majority both sets light.",
+      "style_mode": "hard18_cream",
+      "style_mode_train": "hard18_cream",
+      "validation_mix": [
+        [
+          "clean",
+          "hard18_cream",
+          1.0
+        ]
+      ],
+      "train_mix": [
+        [
+          "clean",
+          "hard18_cream",
+          0.65
+        ],
+        [
+          "train",
+          "hard18_cream",
+          0.35
+        ]
+      ],
+      "share_of_hard18": 0.12
+    },
+    "glossy_maroon": {
+      "description": "Maroon negative with strong specular spot and bevel, small gap to matte black or cream on dark points.",
+      "style_mode": "hard18_gloss",
+      "style_mode_train": "hard18_gloss_either",
+      "validation_mix": [
+        [
+          "clean",
+          "hard18_gloss",
+          1.0
+        ]
+      ],
+      "train_mix": [
+        [
+          "clean",
+          "hard18_gloss_either",
+          0.65
+        ],
+        [
+          "train",
+          "hard18_gloss_either",
+          0.35
+        ]
+      ],
+      "share_of_hard18": 0.08
+    },
+    "low_contrast_low_stacks": {
+      "description": "Muted mid-luminance palette, small diameter, heights mostly 1 and 2.",
+      "style_mode": "hard18_lowstack",
+      "style_mode_train": "hard18_lowstack",
+      "validation_mix": [
+        [
+          "clean",
+          "hard18_lowstack",
+          1.0
+        ]
+      ],
+      "train_mix": [
+        [
+          "clean",
+          "hard18_lowstack",
+          0.55
+        ],
+        [
+          "train",
+          "hard18_lowstack",
+          0.3
+        ],
+        [
+          "dim",
+          "hard18_lowstack",
+          0.15
+        ]
+      ],
+      "share_of_hard18": 0.18
+    },
+    "cast_shadow_neg": {
+      "description": "Diagonal cast shadow band placed to cover most negative checker centers.",
+      "style_mode": "hard18_castneg",
+      "style_mode_train": "hard18_cast_either",
+      "validation_mix": [
+        [
+          "clean",
+          "hard18_castneg",
+          1.0
+        ]
+      ],
+      "train_mix": [
+        [
+          "clean",
+          "hard18_cast_either",
+          0.65
+        ],
+        [
+          "train",
+          "hard18_cast_either",
+          0.35
+        ]
+      ],
+      "share_of_hard18": 0.14
+    },
+    "dim_lowres_jpeg": {
+      "description": "Dim saturated palette with downscale to 30 to 68 percent, blur, and JPEG 24 to 66.",
+      "style_mode": "hard18_dimlowres",
+      "style_mode_train": "hard18_dimlowres",
+      "validation_mix": [
+        [
+          "dim",
+          "hard18_dimlowres",
+          1.0
+        ]
+      ],
+      "train_mix": [
+        [
+          "dim",
+          "hard18_dimlowres",
+          0.6
+        ],
+        [
+          "clean",
+          "hard18_dimlowres",
+          0.25
+        ],
+        [
+          "train",
+          "hard18_dimlowres",
+          0.15
+        ]
+      ],
+      "share_of_hard18": 0.16
+    },
+    "combined_hard": {
+      "description": "Hard palettes pooled, style randomly pairs low stacks, cast band, downscale, gloss.",
+      "style_mode": "hard18_combined",
+      "style_mode_train": "hard18_combined",
+      "validation_mix": [
+        [
+          "train",
+          "hard18_combined",
+          1.0
+        ]
+      ],
+      "train_mix": [
+        [
+          "train",
+          "hard18_combined",
+          0.5
+        ],
+        [
+          "clean",
+          "hard18_combined",
+          0.3
+        ],
+        [
+          "dim",
+          "hard18_combined",
+          0.2
+        ]
+      ],
+      "share_of_hard18": 0.0
+    }
+  }
+}

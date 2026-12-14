@@ -1,0 +1,24 @@
+{
+ "train": {
+  "n": 7000,
+  "seed0": 1810000,
+  "seconds": 601.5195813179016,
+  "occupied_per_board": 12.294,
+  "bar_nonzero_boards": 3894
+ },
+ "val": {
+  "n": 500,
+  "seed0": 1820000,
+  "seconds": 60.275386571884155,
+  "occupied_per_board": 12.324,
+  "bar_nonzero_boards": 341
+ },
+ "test": {
+  "n": 600,
+  "seed0": 1830000,
+  "seconds": 75.79743456840515,
+  "occupied_per_board": 12.315,
+  "bar_nonzero_boards": 406
+ },
+ "note": "synthetic only, iter17 renderer, fresh board seeds, train themes fresh seeds 181001-181005 recipe as iter17, val/test heldout theme recipe, half auto-jitter, no real labels"
+}

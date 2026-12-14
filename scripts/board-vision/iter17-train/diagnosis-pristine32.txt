@@ -1,0 +1,116 @@
+
+=== manual 32
+taxonomy {'empty_correct': 359, 'occ_to_empty': 157, 'occ_correct': 98, 'sign_flip': 80, 'empty_to_occ': 35, 'same_sign_under': 20, 'same_sign_over': 19}
+height acc {1: '12/69=17.4%', 2: '50/157=31.8%', 3: '19/87=21.8%', 4: '3/25=12.0%', 5: '14/35=40.0%', 6: '0/1=0.0%'}
+sign acc {'neg': '25/182=13.7%', 'pos': '73/192=38.0%'}
+F12tRMaLh6w Japan tan field red/black pts black/red glossy 720p SIGN-AMBIG n 5 occ 3/63=4.8% tax {'e_ok': 52, 'o2e': 42, 'flip': 8, 'over': 7, 'e2o': 5, 'ok': 3, 'under': 3} h {1: '0/14', 2: '2/26', 3: '1/12', 4: '0/7', 5: '0/4'}
+IwP7BbEWhzA Austrian dark field red/teal pts cream/red 480p n 5 occ 16/62=25.8% tax {'ok': 16, 'e_ok': 44, 'o2e': 27, 'e2o': 14, 'under': 3, 'flip': 8, 'over': 8} h {1: '2/12', 2: '13/25', 3: '1/17', 4: '0/5', 5: '0/3'}
+NEJlUrEfXFE Venice/WBGF cream field red/black pts white/red n 6 occ 28/68=41.2% tax {'ok': 28, 'e_ok': 74, 'o2e': 24, 'flip': 13, 'e2o': 2, 'under': 1, 'over': 2} h {1: '7/15', 2: '12/29', 3: '4/16', 4: '2/4', 5: '3/4'}
+RgpswdJGf6E Australian white/red, black+green/yellow and light+red/black boards n 7 occ 33/65=50.8% tax {'e_ok': 99, 'o2e': 27, 'ok': 33, 'flip': 3, 'e2o': 4, 'under': 2} h {1: '3/5', 2: '11/20', 3: '8/19', 4: '0/1', 5: '11/20'}
+cjcjOWva6dg Skopje cream field blue/tan pts red/black n 4 occ 9/49=18.4% tax {'ok': 9, 'o2e': 28, 'e_ok': 47, 'flip': 7, 'over': 2, 'under': 3} h {1: '0/11', 2: '7/22', 3: '1/8', 4: '1/5', 5: '0/3'}
+d1bnF87b-co Cyprus charcoal field red/white pts black/maroon (hue sep, lum tie) n 5 occ 9/67=13.4% tax {'o2e': 9, 'under': 8, 'e_ok': 43, 'flip': 41, 'ok': 9, 'e2o': 10} h {1: '0/12', 2: '5/35', 3: '4/15', 4: '0/3', 5: '0/2'}
+
+=== auto 32
+taxonomy {'empty_correct': 359, 'occ_to_empty': 137, 'occ_correct': 107, 'empty_to_occ': 35, 'sign_flip': 93, 'same_sign_under': 27, 'same_sign_over': 10}
+height acc {1: '22/69=31.9%', 2: '42/157=26.8%', 3: '24/87=27.6%', 4: '3/25=12.0%', 5: '16/35=45.7%', 6: '0/1=0.0%'}
+sign acc {'neg': '29/182=15.9%', 'pos': '78/192=40.6%'}
+F12tRMaLh6w Japan tan field red/black pts black/red glossy 720p SIGN-AMBIG n 5 occ 9/63=14.3% tax {'e_ok': 55, 'o2e': 34, 'ok': 9, 'flip': 14, 'under': 5, 'over': 1, 'e2o': 2} h {1: '1/14', 2: '4/26', 3: '3/12', 4: '0/7', 5: '1/4'}
+IwP7BbEWhzA Austrian dark field red/teal pts cream/red 480p n 5 occ 17/62=27.4% tax {'o2e': 23, 'e2o': 16, 'flip': 14, 'under': 5, 'e_ok': 42, 'over': 3, 'ok': 17} h {1: '6/12', 2: '4/25', 3: '4/17', 4: '1/5', 5: '2/3'}
+NEJlUrEfXFE Venice/WBGF cream field red/black pts white/red n 6 occ 30/68=44.1% tax {'ok': 30, 'e_ok': 73, 'o2e': 26, 'under': 1, 'flip': 11, 'e2o': 3} h {1: '7/15', 2: '13/29', 3: '6/16', 4: '1/4', 5: '3/4'}
+RgpswdJGf6E Australian white/red, black+green/yellow and light+red/black boards n 7 occ 30/65=46.2% tax {'e_ok': 90, 'o2e': 22, 'ok': 30, 'e2o': 13, 'flip': 5, 'under': 5, 'over': 3} h {1: '3/5', 2: '10/20', 3: '8/19', 4: '0/1', 5: '9/20'}
+cjcjOWva6dg Skopje cream field blue/tan pts red/black n 4 occ 13/49=26.5% tax {'under': 6, 'o2e': 23, 'e_ok': 46, 'ok': 13, 'flip': 5, 'over': 2, 'e2o': 1} h {1: '5/11', 2: '3/22', 3: '3/8', 4: '1/5', 5: '1/3'}
+d1bnF87b-co Cyprus charcoal field red/white pts black/maroon (hue sep, lum tie) n 5 occ 8/67=11.9% tax {'flip': 44, 'e_ok': 53, 'under': 5, 'ok': 8, 'o2e': 9, 'over': 1} h {1: '0/12', 2: '8/35', 3: '0/15', 4: '0/3', 5: '0/2'}
+
+manual vs auto: per-frame pp diff (auto-manual correct points)
+RgpswdJGf6E frame_01800s.jpg man 14 auto 20 diff 6 pred_agree 17 /24
+RgpswdJGf6E frame_09000s.jpg man 20 auto 19 diff -1 pred_agree 23 /24
+RgpswdJGf6E frame_12600s.jpg man 18 auto 18 diff 0 pred_agree 24 /24
+RgpswdJGf6E frame_14400s.jpg man 16 auto 15 diff -1 pred_agree 22 /24
+RgpswdJGf6E frame_16200s.jpg man 21 auto 21 diff 0 pred_agree 21 /24
+RgpswdJGf6E frame_18000s.jpg man 22 auto 20 diff -2 pred_agree 20 /24
+RgpswdJGf6E frame_19800s.jpg man 21 auto 7 diff -14 pred_agree 7 /24
+NEJlUrEfXFE frame_00900s.jpg man 16 auto 15 diff -1 pred_agree 19 /24
+NEJlUrEfXFE frame_01800s.jpg man 18 auto 18 diff 0 pred_agree 23 /24
+NEJlUrEfXFE frame_02700s.jpg man 16 auto 17 diff 1 pred_agree 19 /24
+NEJlUrEfXFE frame_07200s.jpg man 14 auto 15 diff 1 pred_agree 19 /24
+NEJlUrEfXFE frame_09600s.jpg man 21 auto 21 diff 0 pred_agree 23 /24
+NEJlUrEfXFE frame_10200s.jpg man 17 auto 17 diff 0 pred_agree 18 /24
+d1bnF87b-co frame_00300s.jpg man 11 auto 13 diff 2 pred_agree 14 /24
+d1bnF87b-co frame_00900s.jpg man 10 auto 12 diff 2 pred_agree 14 /24
+d1bnF87b-co frame_02400s.jpg man 8 auto 12 diff 4 pred_agree 17 /24
+d1bnF87b-co frame_03000s.jpg man 10 auto 10 diff 0 pred_agree 19 /24
+d1bnF87b-co frame_03300s.jpg man 13 auto 14 diff 1 pred_agree 21 /24
+F12tRMaLh6w frame_01800s.jpg man 12 auto 14 diff 2 pred_agree 17 /24
+F12tRMaLh6w frame_02700s.jpg man 10 auto 10 diff 0 pred_agree 18 /24
+F12tRMaLh6w frame_06300s.jpg man 10 auto 12 diff 2 pred_agree 15 /24
+F12tRMaLh6w frame_07200s.jpg man 12 auto 15 diff 3 pred_agree 16 /24
+F12tRMaLh6w frame_08100s.jpg man 11 auto 13 diff 2 pred_agree 16 /24
+cjcjOWva6dg frame_00900s.jpg man 14 auto 14 diff 0 pred_agree 21 /24
+cjcjOWva6dg frame_01800s.jpg man 12 auto 14 diff 2 pred_agree 14 /24
+cjcjOWva6dg frame_03600s.jpg man 15 auto 14 diff -1 pred_agree 20 /24
+cjcjOWva6dg frame_05400s.jpg man 15 auto 17 diff 2 pred_agree 19 /24
+IwP7BbEWhzA frame_00900s.jpg man 17 auto 6 diff -11 pred_agree 8 /24
+IwP7BbEWhzA frame_01800s.jpg man 17 auto 11 diff -6 pred_agree 16 /24
+IwP7BbEWhzA frame_04500s.jpg man 4 auto 17 diff 13 pred_agree 6 /24
+IwP7BbEWhzA frame_05400s.jpg man 10 auto 15 diff 5 pred_agree 10 /24
+IwP7BbEWhzA frame_08100s.jpg man 12 auto 10 diff -2 pred_agree 9 /24
+
+flip heights manual (truth_abs,pred_abs):
+('F12tRMaLh6w', 1, 1) 1
+('F12tRMaLh6w', 2, 2) 1
+('F12tRMaLh6w', 2, 8) 1
+('F12tRMaLh6w', 3, 2) 1
+('F12tRMaLh6w', 4, 4) 1
+('F12tRMaLh6w', 5, 5) 2
+('F12tRMaLh6w', 5, 7) 1
+('IwP7BbEWhzA', 1, 1) 1
+('IwP7BbEWhzA', 1, 2) 1
+('IwP7BbEWhzA', 2, 2) 2
+('IwP7BbEWhzA', 2, 3) 1
+('IwP7BbEWhzA', 3, 1) 1
+('IwP7BbEWhzA', 3, 2) 1
+('IwP7BbEWhzA', 3, 3) 1
+('NEJlUrEfXFE', 1, 1) 2
+('NEJlUrEfXFE', 2, 2) 7
+('NEJlUrEfXFE', 3, 2) 4
+('RgpswdJGf6E', 1, 1) 1
+('RgpswdJGf6E', 3, 2) 1
+('RgpswdJGf6E', 3, 3) 1
+('cjcjOWva6dg', 2, 2) 2
+('cjcjOWva6dg', 3, 3) 1
+('cjcjOWva6dg', 4, 4) 2
+('cjcjOWva6dg', 5, 5) 2
+('d1bnF87b-co', 1, 1) 8
+('d1bnF87b-co', 2, 1) 10
+('d1bnF87b-co', 2, 2) 8
+('d1bnF87b-co', 2, 3) 1
+('d1bnF87b-co', 3, 3) 8
+('d1bnF87b-co', 3, 4) 1
+('d1bnF87b-co', 4, 4) 1
+('d1bnF87b-co', 4, 5) 2
+('d1bnF87b-co', 5, 5) 2
+
+occ-to-empty manual by source/height:
+('F12tRMaLh6w', 1) 12
+('F12tRMaLh6w', 2) 18
+('F12tRMaLh6w', 3) 10
+('F12tRMaLh6w', 4) 2
+('IwP7BbEWhzA', 1) 4
+('IwP7BbEWhzA', 2) 6
+('IwP7BbEWhzA', 3) 10
+('IwP7BbEWhzA', 4) 4
+('IwP7BbEWhzA', 5) 3
+('NEJlUrEfXFE', 1) 5
+('NEJlUrEfXFE', 2) 10
+('NEJlUrEfXFE', 3) 7
+('NEJlUrEfXFE', 4) 2
+('RgpswdJGf6E', 1) 1
+('RgpswdJGf6E', 2) 9
+('RgpswdJGf6E', 3) 9
+('RgpswdJGf6E', 4) 1
+('RgpswdJGf6E', 5) 7
+('cjcjOWva6dg', 1) 11
+('cjcjOWva6dg', 2) 12
+('cjcjOWva6dg', 3) 5
+('d1bnF87b-co', 1) 4
+('d1bnF87b-co', 2) 5

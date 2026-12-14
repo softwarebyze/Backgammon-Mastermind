@@ -1,0 +1,10 @@
+{
+ "verifier_t": 0.85,
+ "selection": "dev only",
+ "checkpoint_epoch": 1,
+ "dev_harm_accepts": 0,
+ "dev_accepted_cat": 0,
+ "dev_target_accept": "20/600",
+ "dev_target_accept_rate": 0.033,
+ "dev_accepted_mean_eq": 7.4
+}

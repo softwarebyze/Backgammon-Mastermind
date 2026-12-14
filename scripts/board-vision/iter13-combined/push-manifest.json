@@ -1,0 +1,186 @@
+[
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-combined/RESULTS-iter13.md",
+  "repo": "scripts/board-vision/iter13-combined/RESULTS-iter13.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-combined/metrics-v13-all221.json",
+  "repo": "scripts/board-vision/iter13-combined/metrics-v13-all221.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-combined/eval_combined_iter13.py",
+  "repo": "scripts/board-vision/iter13-combined/eval_combined_iter13.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-combined/per-frame-v13-bardp-auto-221.jsonl",
+  "repo": "scripts/board-vision/iter13-combined/per-frame-v13-bardp-auto-221.jsonl"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-combined/per-frame-v13-bardp-manual-221.jsonl",
+  "repo": "scripts/board-vision/iter13-combined/per-frame-v13-bardp-manual-221.jsonl"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-base/RESULTS-base-iter13.md",
+  "repo": "scripts/board-vision/iter13-base/RESULTS-base-iter13.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-base/metrics-base-iter13.json",
+  "repo": "scripts/board-vision/iter13-base/metrics-base-iter13.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-base/port_rim_grid_eval.py",
+  "repo": "scripts/board-vision/iter13-base/port_rim_grid_eval.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-base/port_rim_grid_sim.py",
+  "repo": "scripts/board-vision/iter13-base/port_rim_grid_sim.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-base/build_metrics_iter13.py",
+  "repo": "scripts/board-vision/iter13-base/build_metrics_iter13.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-train/RESULTS-v13-train.md",
+  "repo": "scripts/board-vision/iter13-train/RESULTS-v13-train.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-train/PREREGISTRATION-v13.md",
+  "repo": "scripts/board-vision/iter13-train/PREREGISTRATION-v13.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-train/metrics-v13.json",
+  "repo": "scripts/board-vision/iter13-train/metrics-v13.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-train/metrics-v13-expanded94.json",
+  "repo": "scripts/board-vision/iter13-train/metrics-v13-expanded94.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-train/candidate-config-v13.json",
+  "repo": "scripts/board-vision/iter13-train/candidate-config-v13.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-train/train-v13-info.json",
+  "repo": "scripts/board-vision/iter13-train/train-v13-info.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-train/eval_v13.py",
+  "repo": "scripts/board-vision/iter13-train/eval_v13.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-train/select_v13.py",
+  "repo": "scripts/board-vision/iter13-train/select_v13.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-train/sim-prototype-v13/prototype_v13.py",
+  "repo": "scripts/board-vision/iter13-train/sim-prototype-v13/prototype_v13.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-train/sim-prototype-v13/inference_v13.py",
+  "repo": "scripts/board-vision/iter13-train/sim-prototype-v13/inference_v13.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-train/sim-prototype-v13/train_v13.py",
+  "repo": "scripts/board-vision/iter13-train/sim-prototype-v13/train_v13.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-bar/RESULTS-bar-iter13.md",
+  "repo": "scripts/board-vision/iter13-bar/RESULTS-bar-iter13.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-bar/PREREGISTRATION.md",
+  "repo": "scripts/board-vision/iter13-bar/PREREGISTRATION.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-bar/metrics-bar-iter13.json",
+  "repo": "scripts/board-vision/iter13-bar/metrics-bar-iter13.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-bar/candidate-config.json",
+  "repo": "scripts/board-vision/iter13-bar/candidate-config.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-bar/sweep_bar.py",
+  "repo": "scripts/board-vision/iter13-bar/sweep_bar.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-data/RESULTS-data-iter13.md",
+  "repo": "scripts/board-vision/iter13-data/RESULTS-data-iter13.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-data/labels-additions-iter13.jsonl",
+  "repo": "scripts/board-vision/iter13-data/labels-additions-iter13.jsonl"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-data/manifest-additions-iter13.jsonl",
+  "repo": "scripts/board-vision/iter13-data/manifest-additions-iter13.jsonl"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-data/sign-evidence-iter13.json",
+  "repo": "scripts/board-vision/iter13-data/sign-evidence-iter13.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-data/metrics-pristine-iter13-first-eval.json",
+  "repo": "scripts/board-vision/iter13-data/metrics-pristine-iter13-first-eval.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-data/per-frame-barF2-bardp-auto-pristine-iter13.jsonl",
+  "repo": "scripts/board-vision/iter13-data/per-frame-barF2-bardp-auto-pristine-iter13.jsonl"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-data/per-frame-barF2-bardp-manual-pristine-iter13.jsonl",
+  "repo": "scripts/board-vision/iter13-data/per-frame-barF2-bardp-manual-pristine-iter13.jsonl"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-data/auto-corners-pristine-iter13.json",
+  "repo": "scripts/board-vision/iter13-data/auto-corners-pristine-iter13.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-data/build_additions.py",
+  "repo": "scripts/board-vision/iter13-data/build_additions.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-data/eval_pristine_iter13.py",
+  "repo": "scripts/board-vision/iter13-data/eval_pristine_iter13.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-integration/RESULTS-integration-iter13.md",
+  "repo": "scripts/board-vision/iter13-integration/RESULTS-integration-iter13.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-integration/metrics-integration-iter13.json",
+  "repo": "scripts/board-vision/iter13-integration/metrics-integration-iter13.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-integration/preview-iter13.html",
+  "repo": "scripts/board-vision/iter13-integration/preview-iter13.html"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-integration/eval_flags_iter13.py",
+  "repo": "scripts/board-vision/iter13-integration/eval_flags_iter13.py"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-integration/patch-proposal-iter13.diff",
+  "repo": "scripts/board-vision/iter13-integration/patch-proposal-iter13.diff"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-integration/PHONE-TEST-iter13.md",
+  "repo": "scripts/board-vision/iter13-integration/PHONE-TEST-iter13.md"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-integration/per-frame-barF2-bardp-auto-196-flags.jsonl",
+  "repo": "scripts/board-vision/iter13-integration/per-frame-barF2-bardp-auto-196-flags.jsonl"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-integration/per-frame-barF2-bardp-manual-196-flags.jsonl",
+  "repo": "scripts/board-vision/iter13-integration/per-frame-barF2-bardp-manual-196-flags.jsonl"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-combined/push-manifest.json",
+  "repo": "scripts/board-vision/iter13-combined/push-manifest.json"
+ },
+ {
+  "local": "/home/hatch/workspace/board-vision-sim-loop/iter13-combined/push_iter13.py",
+  "repo": "scripts/board-vision/iter13-combined/push_iter13.py"
+ }
+]

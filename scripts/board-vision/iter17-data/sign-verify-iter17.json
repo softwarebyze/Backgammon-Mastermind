@@ -1,0 +1,114 @@
+{
+ "5MON9RTEP_k": {
+  "positive": {
+   "n": 24,
+   "median_y": 132.12,
+   "p30_y": 97.18,
+   "median_redness": 53.0
+  },
+  "negative": {
+   "n": 19,
+   "median_y": 55.91,
+   "p30_y": 33.09,
+   "median_redness": 16.0
+  },
+  "median_gap_y": 76.21,
+  "verdict": "positive lighter verified, keep sign"
+ },
+ "CjozzNjM-x0": {
+  "positive": {
+   "n": 11,
+   "median_y": 50.65,
+   "p30_y": 47.51,
+   "median_redness": 81.0
+  },
+  "negative": {
+   "n": 15,
+   "median_y": 31.12,
+   "p30_y": 21.14,
+   "median_redness": 3.0
+  },
+  "median_gap_y": 19.53,
+  "verdict": "positive lighter verified, keep sign"
+ },
+ "KkufI2akRvk": {
+  "positive": {
+   "n": 12,
+   "median_y": 191.48,
+   "p30_y": 43.44,
+   "median_redness": -9.5
+  },
+  "negative": {
+   "n": 14,
+   "median_y": 39.83,
+   "p30_y": 32.23,
+   "median_redness": -2.0
+  },
+  "median_gap_y": 151.65,
+  "verdict": "positive lighter verified, keep sign"
+ },
+ "Z-xqCWmIwBI": {
+  "positive": {
+   "n": 21,
+   "median_y": 173.53,
+   "p30_y": 172.31,
+   "median_redness": 46.0
+  },
+  "negative": {
+   "n": 26,
+   "median_y": 66.54,
+   "p30_y": 61.07,
+   "median_redness": 37.5
+  },
+  "median_gap_y": 106.99,
+  "verdict": "positive lighter verified, keep sign"
+ },
+ "ij4Je8qkEcQ": {
+  "positive": {
+   "n": 17,
+   "median_y": 149.47,
+   "p30_y": 143.26,
+   "median_redness": 32.0
+  },
+  "negative": {
+   "n": 18,
+   "median_y": 37.58,
+   "p30_y": 35.76,
+   "median_redness": 100.0
+  },
+  "median_gap_y": 111.89,
+  "verdict": "positive lighter verified, keep sign"
+ },
+ "lZRgRBuHNw0": {
+  "positive": {
+   "n": 26,
+   "median_y": 90.86,
+   "p30_y": 69.65,
+   "median_redness": 114.5
+  },
+  "negative": {
+   "n": 24,
+   "median_y": 48.03,
+   "p30_y": 21.08,
+   "median_redness": 14.25
+  },
+  "median_gap_y": 42.83,
+  "verdict": "positive lighter verified, keep sign"
+ },
+ "tIwDcw01D_k": {
+  "positive": {
+   "n": 22,
+   "median_y": 247.8,
+   "p30_y": 234.14,
+   "median_redness": 40.5
+  },
+  "negative": {
+   "n": 28,
+   "median_y": 57.27,
+   "p30_y": 47.56,
+   "median_redness": -33.25
+  },
+  "median_gap_y": 190.53,
+  "verdict": "positive lighter verified, keep sign"
+ }
+}

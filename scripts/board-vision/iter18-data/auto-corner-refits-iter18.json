@@ -1,0 +1,12 @@
+{
+ "note": "Auto corners from the single frozen v14 first evaluation, compared with frozen manual corners after evaluation. No labels or corners were changed and evaluation was not rerun. Coordinator may apply refits before merge, then any rerun is a second evaluation, not first.",
+ "per_source": {
+  "PWIJ3yP0Mog": {"manual": [[291,215],[1127,215],[1127,925],[291,925]], "auto_typical": [[309,229],[1117,229],[1117,907],[309,907]], "verdict": "auto close to manual, no refit needed"},
+  "2_2fALW1wLM": {"manual": [[205,190],[975,190],[975,900],[205,900]], "auto_typical": [[216,211],[973,211],[973,944],[216,944]], "auto_failure": "frame_02400s auto left edge x64 includes left tray, reject that auto quad and use manual quad as refit", "verdict": "auto failed on 2400, manual refit retained"},
+  "GiYJP2DM2yc": {"manual": [[352,185],[1173,185],[1173,920],[352,920]], "auto_typical": [[371,187],[1088,187],[1088,907],[371,907]], "verdict": "manual right edge likely too wide into tray, auto quad is the suggested refit for coordinator, manual per-point 66.7 percent versus auto 93.1 percent supports this"},
+  "TZJjUApU6UY": {"manual": [[540,82],[1275,82],[1275,634],[540,634]], "auto_typical": [[542,66],[1269,66],[1269,724],[542,724]], "auto_failure": "frame_05100s auto quad narrower at x610 to 1204, reject that auto quad and use manual quad as refit", "verdict": "auto failed on 5100, manual refit retained, auto vertical span taller than manual on other frames"},
+  "B7O7UitabM0": {"manual": [[146,18],[515,18],[515,335],[146,335]], "auto_typical": [[164,4],[500,4],[500,329],[164,329]], "verdict": "auto close to manual, no refit needed"},
+  "UVARmSFits0": {"manual": [[206,61],[1003,61],[1003,661],[206,661]], "auto_typical": [[247,50],[937,50],[937,647],[247,647]], "verdict": "auto narrower than manual on fisheye board, neither aligns well, manual retained for first evaluation"},
+  "nd1jVdIdUsw": {"manual": [[331,205],[1131,205],[1131,920],[331,920]], "auto_typical": [[339,213],[1109,213],[1109,933],[339,933]], "verdict": "auto close to manual, no refit needed"}
+ }
+}

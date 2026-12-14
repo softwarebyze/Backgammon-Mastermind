@@ -1,0 +1,64 @@
+{
+ "final": {
+  "set": "sim_val_reranker_best",
+  "scenes": 140,
+  "pick_mean_px": 69.4,
+  "pick_median_px": 43.0,
+  "pick_p90_px": 120.1,
+  "oracle_mean_px": 46.1,
+  "by_mode_pick_mean": {
+   "landscape_sideon": 98.1,
+   "broadcast": 39.6,
+   "portrait_endon": 68.3,
+   "overhead": 59.5
+  }
+ },
+ "old_score_baseline": {
+  "set": "sim_val_old_score_pick",
+  "scenes": 140,
+  "pick_mean_px": 99.8,
+  "pick_median_px": 78.8,
+  "pick_p90_px": 199.8,
+  "oracle_mean_px": 46.1,
+  "by_mode_pick_mean": {
+   "landscape_sideon": 135.8,
+   "broadcast": 52.9,
+   "portrait_endon": 87.6,
+   "overhead": 152.3
+  }
+ },
+ "features": [
+  "old_score",
+  "r2",
+  "std",
+  "edge",
+  "bar",
+  "contrast",
+  "bar_contrast",
+  "bar_std",
+  "symmetry",
+  "frac_close",
+  "base_inside",
+  "base_outside",
+  "aspect",
+  "wfrac",
+  "hfrac",
+  "cx",
+  "cy",
+  "eta2_best",
+  "eta2_frac30",
+  "eta2_sep",
+  "eta2_tri_v",
+  "tip_eta",
+  "base_eta",
+  "bar_edge",
+  "bar_band_contrast",
+  "side_edge_min",
+  "side_contrast_min",
+  "center_std",
+  "outside_short_grad",
+  "inside_edge_grad",
+  "periodicity"
+ ],
+ "note": "simulation candidates only, 360 train scenes, 140 val scenes, seeds disjoint"
+}

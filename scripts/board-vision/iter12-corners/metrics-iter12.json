@@ -1,0 +1,372 @@
+{
+ "definition": "iter12 handheld corners: product routing retrospective on iter11 n=34 (development and held-out as declared iter11), synthetic case-board simulation seeds 1200000+, multi-rotation idea frozen from simulation; catastrophic over 100 px; mandatory review",
+ "base_note": "feat/offline-board-import at b22a81f noted, not evaluated, not assumed to solve handheld",
+ "product_routing_retrospective_n34": {
+  "manual_default_landscape_or_diagonal": 24,
+  "manual_default_gate_decline": 9,
+  "manual_prefilled_flagged": 1,
+  "manual_prefilled": 0,
+  "catastrophic_prefilled": 0,
+  "flagged_prefill_err_px": 34.4,
+  "good_lt50_routed_neutral_manual": 6
+ },
+ "labeling": {
+  "reviewed_unused_local_frames": 34,
+  "new_position_labels": 0,
+  "new_corner_labels": 0,
+  "proposed_quarantined": 5,
+  "reason": "no candidate reconciles exactly; cropped, occluded, small, empty, or diagram boards"
+ },
+ "simulation": {
+  "definition": "synthetic case-board scenes, iter9 renderer with iter12 target quads and tray/rim overlay; seeds 1200000+ disjoint from train/val/iter10 sim; frozen iter9 reranker and iter10 gate, no threshold tuning; catastrophic over 100 px at sim scale; multi-rotation rule frozen as lowest predicted_err_px over -45,-25,0,25,45",
+  "n_per_variant": 12,
+  "summary": {
+   "portrait_endon": {
+    "n": 12,
+    "mean_px": 56.0,
+    "median_px": 34.5,
+    "p90_px": 126.9,
+    "within_50px": 8,
+    "catastrophic_gt100": 2,
+    "oracle_rect_mean_px": 15.2,
+    "gate_tiers": {
+     "accept": 6,
+     "warn": 0,
+     "decline": 6
+    },
+    "catastrophic_accepted": 0,
+    "catastrophic_warned": 0,
+    "catastrophic_declined": 2,
+    "good_declined": 2,
+    "good_n": 8,
+    "median_margin_px": 21.6,
+    "median_predicted_err_px": 29.1,
+    "median_area_ratio": 0.929,
+    "median_axis_deg_err": 4.5,
+    "median_center_offset_frac": 0.044
+   },
+   "landscape_sideon": {
+    "n": 12,
+    "mean_px": 70.2,
+    "median_px": 63.7,
+    "p90_px": 125.8,
+    "within_50px": 5,
+    "catastrophic_gt100": 2,
+    "oracle_rect_mean_px": 22.7,
+    "gate_tiers": {
+     "accept": 6,
+     "warn": 0,
+     "decline": 6
+    },
+    "catastrophic_accepted": 0,
+    "catastrophic_warned": 0,
+    "catastrophic_declined": 2,
+    "good_declined": 1,
+    "good_n": 5,
+    "median_margin_px": 29.1,
+    "median_predicted_err_px": 34.4,
+    "median_area_ratio": 0.835,
+    "median_axis_deg_err": 1.1,
+    "median_center_offset_frac": 0.077
+   },
+   "landscape_endon": {
+    "n": 12,
+    "mean_px": 70.9,
+    "median_px": 68.0,
+    "p90_px": 111.2,
+    "within_50px": 3,
+    "catastrophic_gt100": 2,
+    "oracle_rect_mean_px": 32.9,
+    "gate_tiers": {
+     "accept": 1,
+     "warn": 0,
+     "decline": 11
+    },
+    "catastrophic_accepted": 0,
+    "catastrophic_warned": 0,
+    "catastrophic_declined": 2,
+    "good_declined": 2,
+    "good_n": 3,
+    "median_margin_px": 23.8,
+    "median_predicted_err_px": 65.3,
+    "median_area_ratio": 0.959,
+    "median_axis_deg_err": 0.0,
+    "median_center_offset_frac": 0.054
+   },
+   "diagonal25": {
+    "n": 12,
+    "mean_px": 123.7,
+    "median_px": 125.0,
+    "p90_px": 155.3,
+    "within_50px": 0,
+    "catastrophic_gt100": 10,
+    "oracle_rect_mean_px": 141.8,
+    "gate_tiers": {
+     "accept": 0,
+     "warn": 1,
+     "decline": 11
+    },
+    "catastrophic_accepted": 0,
+    "catastrophic_warned": 1,
+    "catastrophic_declined": 9,
+    "good_declined": 0,
+    "good_n": 0,
+    "median_margin_px": 7.6,
+    "median_predicted_err_px": 67.5,
+    "median_area_ratio": 0.855,
+    "median_axis_deg_err": 63.5,
+    "median_center_offset_frac": 0.059
+   },
+   "diagonal45": {
+    "n": 12,
+    "mean_px": 188.3,
+    "median_px": 183.3,
+    "p90_px": 220.6,
+    "within_50px": 0,
+    "catastrophic_gt100": 12,
+    "oracle_rect_mean_px": 237.6,
+    "gate_tiers": {
+     "accept": 1,
+     "warn": 1,
+     "decline": 10
+    },
+    "catastrophic_accepted": 1,
+    "catastrophic_warned": 1,
+    "catastrophic_declined": 10,
+    "good_declined": 0,
+    "good_n": 0,
+    "median_margin_px": 11.9,
+    "median_predicted_err_px": 65.2,
+    "median_area_ratio": 0.663,
+    "median_axis_deg_err": 45.5,
+    "median_center_offset_frac": 0.091
+   },
+   "small_sideon": {
+    "n": 12,
+    "mean_px": 59.1,
+    "median_px": 61.2,
+    "p90_px": 104.2,
+    "within_50px": 5,
+    "catastrophic_gt100": 2,
+    "oracle_rect_mean_px": 7.8,
+    "gate_tiers": {
+     "accept": 5,
+     "warn": 1,
+     "decline": 6
+    },
+    "catastrophic_accepted": 0,
+    "catastrophic_warned": 0,
+    "catastrophic_declined": 2,
+    "good_declined": 0,
+    "good_n": 5,
+    "median_margin_px": 17.9,
+    "median_predicted_err_px": 37.3,
+    "median_area_ratio": 1.301,
+    "median_axis_deg_err": 0.4,
+    "median_center_offset_frac": 0.074
+   },
+   "lowangle_sideon": {
+    "n": 12,
+    "mean_px": 99.6,
+    "median_px": 102.2,
+    "p90_px": 123.0,
+    "within_50px": 0,
+    "catastrophic_gt100": 7,
+    "oracle_rect_mean_px": 59.1,
+    "gate_tiers": {
+     "accept": 2,
+     "warn": 2,
+     "decline": 8
+    },
+    "catastrophic_accepted": 1,
+    "catastrophic_warned": 0,
+    "catastrophic_declined": 6,
+    "good_declined": 0,
+    "good_n": 0,
+    "median_margin_px": 12.0,
+    "median_predicted_err_px": 48.3,
+    "median_area_ratio": 0.872,
+    "median_axis_deg_err": 0.1,
+    "median_center_offset_frac": 0.054
+   },
+   "sideon_case_trays_rim": {
+    "n": 12,
+    "mean_px": 42.6,
+    "median_px": 28.4,
+    "p90_px": 76.8,
+    "within_50px": 8,
+    "catastrophic_gt100": 1,
+    "oracle_rect_mean_px": 10.7,
+    "gate_tiers": {
+     "accept": 5,
+     "warn": 4,
+     "decline": 3
+    },
+    "catastrophic_accepted": 0,
+    "catastrophic_warned": 0,
+    "catastrophic_declined": 1,
+    "good_declined": 1,
+    "good_n": 8,
+    "median_margin_px": 20.6,
+    "median_predicted_err_px": 26.0,
+    "median_area_ratio": 0.875,
+    "median_axis_deg_err": 0.3,
+    "median_center_offset_frac": 0.019
+   },
+   "all": {
+    "n": 96,
+    "mean_px": 88.8,
+    "median_px": 77.2,
+    "p90_px": 167.4,
+    "within_50px": 29,
+    "catastrophic_gt100": 38,
+    "oracle_rect_mean_px": 66.0,
+    "gate_tiers": {
+     "accept": 26,
+     "warn": 9,
+     "decline": 61
+    },
+    "catastrophic_accepted": 2,
+    "catastrophic_warned": 2,
+    "catastrophic_declined": 34,
+    "good_declined": 6,
+    "good_n": 29,
+    "median_margin_px": 15.2,
+    "median_predicted_err_px": 44.8,
+    "median_area_ratio": 0.893,
+    "median_axis_deg_err": 1.0,
+    "median_center_offset_frac": 0.057
+   }
+  },
+  "multirot": {
+   "landscape_sideon": {
+    "n": 6,
+    "base_mean_px": 96.5,
+    "base_catastrophic": 2,
+    "multirot_mean_px": 96.5,
+    "multirot_median_px": 92.5,
+    "multirot_catastrophic": 2,
+    "multirot_within_50px": 1,
+    "oracle_rotation_mean_px": 96.5,
+    "chosen_deg_counts": {
+     "-45": 0,
+     "-25": 0,
+     "0": 6,
+     "25": 0,
+     "45": 0
+    }
+   },
+   "diagonal25": {
+    "n": 6,
+    "base_mean_px": 128.1,
+    "base_catastrophic": 6,
+    "multirot_mean_px": 74.7,
+    "multirot_median_px": 43.5,
+    "multirot_catastrophic": 2,
+    "multirot_within_50px": 4,
+    "oracle_rotation_mean_px": 51.1,
+    "chosen_deg_counts": {
+     "-45": 0,
+     "-25": 3,
+     "0": 1,
+     "25": 2,
+     "45": 0
+    }
+   },
+   "diagonal45": {
+    "n": 6,
+    "base_mean_px": 182.5,
+    "base_catastrophic": 6,
+    "multirot_mean_px": 91.0,
+    "multirot_median_px": 76.0,
+    "multirot_catastrophic": 1,
+    "multirot_within_50px": 0,
+    "oracle_rotation_mean_px": 53.5,
+    "chosen_deg_counts": {
+     "-45": 1,
+     "-25": 0,
+     "0": 1,
+     "25": 1,
+     "45": 3
+    }
+   },
+   "landscape_endon": {
+    "n": 6,
+    "base_mean_px": 74.6,
+    "base_catastrophic": 1,
+    "multirot_mean_px": 130.4,
+    "multirot_median_px": 143.2,
+    "multirot_catastrophic": 4,
+    "multirot_within_50px": 0,
+    "oracle_rotation_mean_px": 74.6,
+    "chosen_deg_counts": {
+     "-45": 3,
+     "-25": 1,
+     "0": 2,
+     "25": 0,
+     "45": 0
+    }
+   }
+  }
+ },
+ "real_multirot": {
+  "definition": "multi-rotation reranker, frozen rule lowest predicted_err_px over -45,-25,0,25,45 deg, selected on simulation; iter11 diagonal and landscape end-on frames, split by source as declared iter11; dev is development-set, heldout previously used to reject quad in iter11 so not pristine; corner error rotation-invariant mean px, catastrophic over 100 px",
+  "summary": {
+   "diagonal_all": {
+    "n": 8,
+    "base_mean_px": 319.5,
+    "base_catastrophic": 8,
+    "multirot_mean_px": 292.4,
+    "multirot_median_px": 253.2,
+    "multirot_catastrophic": 8,
+    "multirot_within_50px": 0,
+    "improved": 4,
+    "worsened": 2
+   },
+   "diagonal_dev": {
+    "n": 5,
+    "base_mean_px": 377.0,
+    "base_catastrophic": 5,
+    "multirot_mean_px": 321.1,
+    "multirot_median_px": 255.6,
+    "multirot_catastrophic": 5,
+    "multirot_within_50px": 0,
+    "improved": 3,
+    "worsened": 1
+   },
+   "diagonal_heldout": {
+    "n": 3,
+    "base_mean_px": 223.7,
+    "base_catastrophic": 3,
+    "multirot_mean_px": 244.6,
+    "multirot_median_px": 246.2,
+    "multirot_catastrophic": 3,
+    "multirot_within_50px": 0,
+    "improved": 1,
+    "worsened": 1
+   },
+   "endon_heldout_only": {
+    "n": 5,
+    "base_mean_px": 214.6,
+    "base_catastrophic": 4,
+    "multirot_mean_px": 277.2,
+    "multirot_median_px": 312.3,
+    "multirot_catastrophic": 4,
+    "multirot_within_50px": 1,
+    "improved": 0,
+    "worsened": 3
+   },
+   "endon_heldout": {
+    "n": 5,
+    "base_mean_px": 214.6,
+    "base_catastrophic": 4,
+    "multirot_mean_px": 277.2,
+    "multirot_median_px": 312.3,
+    "multirot_catastrophic": 4,
+    "multirot_within_50px": 1,
+    "improved": 0,
+    "worsened": 3
+   }
+  }
+ }
+}
