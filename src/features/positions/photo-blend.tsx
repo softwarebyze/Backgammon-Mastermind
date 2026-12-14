@@ -54,7 +54,7 @@ export function PhotoLayer({ dimensions: d, session }: { dimensions: BoardDimens
   );
 }
 
-const touch = Platform.OS === 'web' ? { touchAction: 'none' } : {};
+const touch = Platform.OS === 'web' ? { touchAction: 'none' as const } : {};
 export function PhotoBlend({ opacity }: Pick<PositionPhoto, 'opacity'>) {
   const [compact, setCompact] = useState(false);
   const [value, setValue] = useState(0);
@@ -98,7 +98,7 @@ export function PhotoBlend({ opacity }: Pick<PositionPhoto, 'opacity'>) {
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         onAccessibilityAction={e => update((Math.round(value * 10) + (e.nativeEvent.actionName === 'increment' ? 1 : -1)) / 10)}
         onLayout={e => setWidth(e.nativeEvent.layout.width)}
-        style={[{ flex: 1, height: 46, justifyContent: 'center' }, touch]}
+        style={{ flex: 1, height: 46, justifyContent: 'center', ...touch }}
         onStartShouldSetResponder={() => true}
         onResponderTerminationRequest={() => false}
         onResponderGrant={(e) => {
