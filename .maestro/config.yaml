@@ -18,6 +18,7 @@ flows:
   - app/game-settings-gear.yaml
   - app/settings-no-fast-mode.yaml
   - app/android-back-closes-settings.yaml
+  - app/tutor-take-back.yaml
   - app/position-setup.yaml
   - app/undo-redo.yaml
   - app/tap-opponent-point.yaml
@@ -28,6 +29,7 @@ flows:
   - app/feedback.yaml
   - app/rapid-follow-up-input.yaml
   - app/bar-entry-hints.yaml
+  - app/partial-forced-move.yaml
   - app/dice-order.yaml
   - app/dice-order-fallback.yaml
 

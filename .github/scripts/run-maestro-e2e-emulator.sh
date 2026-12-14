@@ -43,17 +43,20 @@ maestro test \
   "${WORKSPACE}/.maestro/app/settings-no-fast-mode.yaml" \
   "${WORKSPACE}/.maestro/app/android-back-closes-settings.yaml" \
   "${WORKSPACE}/.maestro/app/horseshoe-on-board.yaml" \
+  "${WORKSPACE}/.maestro/app/tutor-take-back.yaml" \
   "${WORKSPACE}/.maestro/app/position-setup.yaml" \
   "${WORKSPACE}/.maestro/app/position-stroke-scroll.yaml" \
   "${WORKSPACE}/.maestro/app/undo-redo.yaml" \
   "${WORKSPACE}/.maestro/app/center-bar-checkers.yaml" \
   "${WORKSPACE}/.maestro/app/rapid-follow-up-input.yaml" \
   "${WORKSPACE}/.maestro/app/bar-entry-hints.yaml" \
+  "${WORKSPACE}/.maestro/app/partial-forced-move.yaml" \
   "${WORKSPACE}/.maestro/app/dice-order.yaml" \
   "${WORKSPACE}/.maestro/app/dice-order-fallback.yaml" \
   "${WORKSPACE}/.maestro/app/tap-opponent-point.yaml" \
   "${WORKSPACE}/.maestro/app/reduced-motion.yaml" \
   "${WORKSPACE}/.maestro/app/language-rtl-restart.yaml" \
+  "${WORKSPACE}/.maestro/app/arabic-timeline-live.yaml" \
   "${WORKSPACE}/.maestro/app/hebrew-undo-redo.yaml" \
   "${WORKSPACE}/.maestro/app/stats.yaml" \
   "${WORKSPACE}/.maestro/app/feedback.yaml" \
