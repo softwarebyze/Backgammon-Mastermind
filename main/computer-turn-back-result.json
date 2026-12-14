@@ -1,0 +1,91 @@
+{
+  "label": "main-computer-back",
+  "exit": "back",
+  "url": "http://localhost:4812/game",
+  "homeVisible": true,
+  "resume": true,
+  "rolled": {
+    "mode": "vs-computer",
+    "phase": "moving",
+    "currentPlayer": "white",
+    "dice": [
+      5,
+      1
+    ],
+    "winner": null,
+    "moveLog": 0,
+    "borneOff": {
+      "white": 0,
+      "black": 0
+    },
+    "pts": "1b2 6w5 8w3 12b5 13w5 17b3 19b5 24w2"
+  },
+  "played": {
+    "mode": "vs-computer",
+    "phase": "rolling",
+    "currentPlayer": "black",
+    "dice": [
+      0,
+      0
+    ],
+    "winner": null,
+    "moveLog": 2,
+    "borneOff": {
+      "white": 0,
+      "black": 0
+    },
+    "pts": "1b2 6w5 8w3 12b5 13w5 17b3 18w1 19b5 24w1"
+  },
+  "justAfter": {
+    "mode": "vs-computer",
+    "phase": "rolling",
+    "currentPlayer": "black",
+    "dice": [
+      0,
+      0
+    ],
+    "winner": null,
+    "moveLog": 2,
+    "borneOff": {
+      "white": 0,
+      "black": 0
+    },
+    "pts": "1b2 6w5 8w3 12b5 13w5 17b3 18w1 19b5 24w1"
+  },
+  "later": {
+    "mode": "vs-computer",
+    "phase": "rolling",
+    "currentPlayer": "black",
+    "dice": [
+      0,
+      0
+    ],
+    "winner": null,
+    "moveLog": 2,
+    "borneOff": {
+      "white": 0,
+      "black": 0
+    },
+    "pts": "1b2 6w5 8w3 12b5 13w5 17b3 18w1 19b5 24w1"
+  },
+  "resumed": {
+    "mode": "vs-computer",
+    "phase": "moving",
+    "currentPlayer": "black",
+    "dice": [
+      3,
+      4
+    ],
+    "winner": null,
+    "moveLog": 2,
+    "borneOff": {
+      "white": 0,
+      "black": 0
+    },
+    "pts": "1b2 6w5 8w3 12b5 13w5 17b3 18w1 19b5 24w1"
+  },
+  "logs": [
+    "[probe] unmount-check {\"routeKey\":\"index:0-1-0\",\"stillPresent\":true,\"routes\":[\"index:index:0-1-0\"],\"index\":0,\"path\":\"/\",\"hasState\":true}",
+    "[probe] unmount-check {\"routeKey\":\"index:0-1-0\",\"stillPresent\":true,\"routes\":[\"index:index:0-1-0\"],\"index\":0,\"path\":\"/\",\"hasState\":true}"
+  ]
+}

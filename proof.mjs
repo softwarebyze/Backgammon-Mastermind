@@ -1,0 +1,38 @@
+import { chromium } from '/usr/local/lib/pnpm/5/.pnpm/playwright@1.63.0-alpha-2026-08-31/node_modules/playwright/index.mjs';
+import fs from 'node:fs';
+const [,, base, label] = process.argv;
+const OUT = `/workspace/bgmm-back-exit/proof/${label}`;
+fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+const summary = [];
+for (const exit of ['leave', 'back']) {
+  const ctx = await browser.newContext({ viewport: { width: 430, height: 900 } });
+  const page = await ctx.newPage();
+  const logs = [];
+  page.on('console', m => { if (/\[probe\] finishGame/.test(m.text())) logs.push(m.text()); });
+  let n = 0;
+  const snap = async (name) => page.screenshot({ path: `${OUT}/${exit}-${String(++n).padStart(2, '0')}-${name}.png` });
+  await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+  await page.getByTestId('home-screen').waitFor({ timeout: 60000 });
+  await page.waitForTimeout(800);
+  await page.getByTestId('position-setup-button').click();
+  await page.getByTestId('position-screen').waitFor({ timeout: 30000 });
+  await page.waitForTimeout(800);
+  await page.getByTestId('position-play').first().click();
+  await page.waitForTimeout(600);
+  const c = page.getByTestId('confirm-dialog-confirm');
+  if (await c.isVisible().catch(() => false)) await c.click();
+  await page.getByTestId('board-view').waitFor({ timeout: 30000 });
+  await page.waitForTimeout(1500);
+  await snap('in-game');
+  logs.length = 0;
+  if (exit === 'back') await page.goBack(); else await page.getByTestId('leave-game-button').click();
+  await page.waitForTimeout(2000);
+  await snap('after-exit');
+  const resume = await page.getByTestId('resume-game-button').isVisible().catch(() => false);
+  summary.push({ build: label, exit: exit === 'back' ? 'browser Back' : 'in-app Leave (home button)', url: page.url(), homeResumeShown: resume, exitCleanupRuns: logs.length });
+  await ctx.close();
+}
+fs.writeFileSync(`${OUT}/summary.json`, JSON.stringify(summary, null, 2));
+console.table(summary);
+await browser.close();

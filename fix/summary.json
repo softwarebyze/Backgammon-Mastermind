@@ -1,0 +1,16 @@
+[
+  {
+    "build": "fix",
+    "exit": "in-app Leave (home button)",
+    "url": "http://localhost:4814/",
+    "homeResumeShown": true,
+    "exitCleanupRuns": 1
+  },
+  {
+    "build": "fix",
+    "exit": "browser Back",
+    "url": "http://localhost:4814/",
+    "homeResumeShown": true,
+    "exitCleanupRuns": 1
+  }
+]

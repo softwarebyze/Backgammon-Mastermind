@@ -1,0 +1,16 @@
+[
+  {
+    "build": "before-385",
+    "exit": "in-app Leave (home button)",
+    "url": "http://localhost:4813/",
+    "homeResumeShown": true,
+    "exitCleanupRuns": 1
+  },
+  {
+    "build": "before-385",
+    "exit": "browser Back",
+    "url": "http://localhost:4813/",
+    "homeResumeShown": true,
+    "exitCleanupRuns": 0
+  }
+]
