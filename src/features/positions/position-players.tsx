@@ -4,6 +4,8 @@ import { PlayerStrip } from '@/features/game/components/player-strip';
 import { translate } from '@/lib/i18n';
 import { newPosition, positionGame } from '@/lib/positions/position';
 
+import { PlayerScore } from './position-scoreboard';
+
 /**
  * The same player strip a game shows, above (Black) or below (White) the
  * board. Tapping it puts that player on roll; the other strip says so.
@@ -31,6 +33,7 @@ export function PositionPlayerStrip({ position, player, onChange }: {
       player={player}
       headlineOverride={translate('positions.on_roll')}
       hideStrategy
+      trailing={c.matchLength ? <PlayerScore position={position} onChange={onChange} player={player} /> : undefined}
       onPress={!c.doubleAction && !c.resignation && position.currentPlayer === player ? undefined : putOnRoll}
       pressHint={translate('positions.on_roll_hint')}
       idleStatus={translate('positions.tap_on_roll')}

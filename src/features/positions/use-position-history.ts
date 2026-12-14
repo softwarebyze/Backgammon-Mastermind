@@ -9,6 +9,8 @@ export function usePositionHistory(initial: () => Position) {
   const change = useCallback((next: Position) => setHistory(h => recordChange(h, next)), []);
   const actions = useMemo(() => ({
     change,
+    // A new photo is a distinct undo boundary even if the checkers match.
+    importPhoto: (next: Position) => setHistory(h => recordChange(h, next, true)),
     strokeStart: () => setHistory(beginStroke),
     strokeEnd: () => setHistory(endStroke),
     undo: () => setHistory(undo),

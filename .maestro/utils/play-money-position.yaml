@@ -42,12 +42,19 @@ appId: ${APP_ID}
       END_Y: '25%'
 - tapOn:
     id: position-play
-- runFlow:
-    when:
-      visible: New game
+- retry:
+    maxRetries: 2
     commands:
-      - tapOn: New game
-- extendedWaitUntil:
-    notVisible:
-      id: position-screen
-    timeout: 30000
+      - runFlow:
+          when:
+            visible:
+              id: confirm-dialog-confirm
+          commands:
+            - tapOn:
+                id: confirm-dialog-confirm
+            - assertNotVisible:
+                id: confirm-dialog-confirm
+      - extendedWaitUntil:
+          visible:
+            id: game-board-slot
+          timeout: 30000

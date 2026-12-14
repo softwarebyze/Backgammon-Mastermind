@@ -1,11 +1,12 @@
 import type { GameResult, ModeStats } from '@/lib/game/stats';
 import Feather from '@expo/vector-icons/Feather';
 import Env from 'env';
-import { Platform, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { Platform, ScrollView, Share, StyleSheet, View } from 'react-native';
 
 import { FocusAwareStatusBar } from '@/components/ui';
 import { AnimatedNumber } from '@/components/ui/animated-number';
 import { HoverPressable } from '@/components/ui/hover-pressable';
+import { Text } from '@/components/ui/text';
 import { CheckerToken } from '@/features/game/components/board/checker-token';
 import { GAME_PALETTE } from '@/features/game/game-palette';
 import { APP_LINKS } from '@/lib/app-links';

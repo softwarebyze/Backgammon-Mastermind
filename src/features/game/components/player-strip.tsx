@@ -65,7 +65,7 @@ export function PlayerStrip({ state, player, headlineOverride = null, compact = 
   // 344 is a 360-wide phone's strip: anything smaller shows the mark alone.
   const narrow = width > 0 && width < (state.match ? 420 : 344);
   // Too short for two rows (#348): the score keeps its narrow column instead.
-  const tight = width > 0 && width < (state.match && !squeeze ? 280 : 220);
+  const tight = width > 0 && width < (trailing ? 336 : state.match && !squeeze ? 280 : 220);
 
   // Only the name is pressable, so an editable trailing score never nests buttons.
   const Identity = onPress ? Pressable : View;
@@ -128,8 +128,9 @@ export function PlayerStrip({ state, player, headlineOverride = null, compact = 
     <View testID={`player-strip-${player}`} style={stripStyle} onLayout={onLayout}>
       {identity}
       {showStrategy ? <StrategyChip state={state} player={player} iconOnly={compact || narrow} /> : null}
+      {trailing}
       {pipCount}
-      {score}
+      {!trailing && score}
     </View>
   );
 }

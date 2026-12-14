@@ -1,0 +1,119 @@
+# Bundled pixels go through the same offline recognizer as a picked photo.
+# Photo comparison stays in Positions and never starts a game.
+appId: ${APP_ID}
+tags:
+  - photo-import
+  - pull-request
+---
+- runFlow:
+    file: ../utils/launch-app.yaml
+    env:
+      CLEAR_STATE: 'true'
+      HOME_TEXT: Play against the computer
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: position-setup-button
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: position-setup-button
+- extendedWaitUntil:
+    visible:
+      id: position-screen
+    timeout: 30000
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-demo
+      START_Y: '80%'
+      END_Y: '25%'
+# Sources are available immediately, without opening a second menu.
+- assertVisible:
+    id: photo-library
+- assertVisible:
+    id: photo-camera
+- takeScreenshot: photo-import-00-sources
+- tapOn:
+    id: photo-demo
+- extendedWaitUntil:
+    visible:
+      id: photo-blend
+    timeout: 30000
+- assertVisible:
+    id: position-screen
+- assertNotVisible:
+    id: photo-confirm
+- assertVisible:
+    id: point-13
+- takeScreenshot: photo-import-board
+- tapOn:
+    id: photo-original
+- assertVisible:
+    id: photo-layer
+- assertNotVisible:
+    id: photo-stack-13
+- takeScreenshot: photo-import-photo
+- swipe:
+    from:
+      id: photo-slider
+    direction: LEFT
+    duration: 650
+- tapOn:
+    id: photo-slider
+- takeScreenshot: photo-import-blend
+- tapOn:
+    id: photo-board
+- tapOn:
+    id: position-die-0
+- tapOn:
+    id: position-die-option-1
+- tapOn:
+    id: position-die-option-6
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-recalibrate
+      START_Y: '80%'
+      END_Y: '25%'
+- assertVisible:
+    id: photo-totals
+    text: 'On board and bar: White 15/15 · Black 15/15'
+- tapOn:
+    id: photo-recalibrate
+- assertVisible:
+    id: photo-preview
+- tapOn:
+    id: photo-plus
+- tapOn:
+    id: photo-fit
+- takeScreenshot: photo-import-crop
+- tapOn:
+    id: photo-cancel
+- tapOn:
+    id: photo-done
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-history
+      START_Y: '80%'
+      END_Y: '25%'
+- tapOn:
+    id: photo-history
+- runFlow:
+    file: ../utils/position-scroll.yaml
+    env:
+      TARGET_ID: photo-reopen-0
+      START_Y: '80%'
+      END_Y: '25%'
+- takeScreenshot: photo-history
+- tapOn:
+    id: photo-reopen-0
+- extendedWaitUntil:
+    visible:
+      id: photo-blend
+    timeout: 30000
+- assertVisible:
+    id: position-die-1
+    text: 'Dice 2: 6'
+- takeScreenshot: photo-history-reopened

@@ -21,10 +21,10 @@ export function startHistory(present: Position): PositionHistory {
   return { past: [], present, future: [], stroke: null };
 }
 
-export function recordChange(history: PositionHistory, next: Position): PositionHistory {
+export function recordChange(history: PositionHistory, next: Position, force = false): PositionHistory {
   if (history.stroke)
     return { ...history, present: next };
-  if (same(history.present, next))
+  if (!force && same(history.present, next))
     return history;
   return { past: push(history.past, history.present), present: next, future: [], stroke: null };
 }

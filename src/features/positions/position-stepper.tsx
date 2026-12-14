@@ -5,11 +5,7 @@ import { GAME_PALETTE } from '@/features/game/game-palette';
 import { hapticSelection } from '@/lib/haptics';
 import { styles } from './position-styles';
 
-/**
- * A vertical stepper: ▲ above the value, ▼ below it, so the control reads as
- * part of the object it changes (a scorecard, the cube, a stack count). No
- * keyboard is involved.
- */
+/** Horizontal score controls keep the value between independent tap targets. */
 export function PositionStepper({ label, value, display, min, max, onChange, testID, children, disabled = false, step = (v, d) => v + d }: {
   label: string;
   value: number;
@@ -34,17 +30,25 @@ export function PositionStepper({ label, value, display, min, max, onChange, tes
     }
   };
   return (
-    <View style={[styles.stepperColumn, disabled && styles.disabled]}>
-      <StepButton symbol="chevron-up" label={`${label} +`} disabled={disabled || value >= max} onPress={() => change(step(value, 1))} testID={`${testID}-higher`} />
-      <View testID={testID} accessible accessibilityLabel={`${label}: ${shown}`} accessibilityRole="adjustable">
+    <View style={[styles.stepperRow, disabled && styles.disabled]}>
+      <StepButton symbol="minus" label={`${label} −`} disabled={disabled || value <= min} onPress={() => change(step(value, -1))} testID={`${testID}-lower`} />
+      <View
+        testID={testID}
+        accessible
+        accessibilityLabel={`${label}: ${shown}`}
+        accessibilityRole="adjustable"
+        accessibilityValue={{ min, max, now: value, text: shown }}
+        accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+        onAccessibilityAction={event => !disabled && change(step(value, event.nativeEvent.actionName === 'increment' ? 1 : -1))}
+      >
         {children ?? <Text style={[styles.stepperValue, shown.length > 3 && styles.stepperValueSmall]}>{shown}</Text>}
       </View>
-      <StepButton symbol="chevron-down" label={`${label} −`} disabled={disabled || value <= min} onPress={() => change(step(value, -1))} testID={`${testID}-lower`} />
+      <StepButton symbol="plus" label={`${label} +`} disabled={disabled || value >= max} onPress={() => change(step(value, 1))} testID={`${testID}-higher`} />
     </View>
   );
 }
 
-function StepButton({ symbol, label, disabled, onPress, testID }: { symbol: 'chevron-up' | 'chevron-down'; label: string; disabled: boolean; onPress: () => void; testID: string }) {
+function StepButton({ symbol, label, disabled, onPress, testID }: { symbol: 'plus' | 'minus'; label: string; disabled: boolean; onPress: () => void; testID: string }) {
   return (
     <Pressable
       testID={testID}
@@ -52,11 +56,10 @@ function StepButton({ symbol, label, disabled, onPress, testID }: { symbol: 'che
       accessibilityLabel={label}
       accessibilityState={{ disabled }}
       disabled={disabled}
-      hitSlop={{ left: 10, right: 10, top: 6, bottom: 6 }}
       onPress={onPress}
       style={({ pressed }) => [styles.stepButton, pressed && styles.stepButtonPressed]}
     >
-      <Feather name={symbol} size={20} color={GAME_PALETTE.text} style={disabled && styles.stepIconDisabled} accessible={false} />
+      <Feather name={symbol} size={17} color={GAME_PALETTE.text} style={disabled && styles.stepIconDisabled} accessible={false} />
     </Pressable>
   );
 }

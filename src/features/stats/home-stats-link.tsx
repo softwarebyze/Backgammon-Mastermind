@@ -1,8 +1,9 @@
 import Feather from '@expo/vector-icons/Feather';
 import { router } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { HoverPressable } from '@/components/ui/hover-pressable';
+import { Text } from '@/components/ui/text';
 import { GAME_PALETTE } from '@/features/game/game-palette';
 import { hapticLight } from '@/lib/haptics';
 import { translate, useLayoutIsRTL } from '@/lib/i18n';

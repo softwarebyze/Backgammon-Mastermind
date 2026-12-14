@@ -8,7 +8,7 @@ import { canOfferDouble, scoreMatchGame } from '@/lib/game/match';
 const count = z.number().int().min(0).max(15);
 const player = z.enum(['white', 'black']);
 const counts = z.object({ white: count, black: count });
-const positionSchema = z.object({
+export const positionSchema = z.object({
   version: z.literal(1),
   points: z.array(z.object({ player: player.nullable(), count })).length(25),
   bar: counts,
