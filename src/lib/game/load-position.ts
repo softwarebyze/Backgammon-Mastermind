@@ -94,6 +94,20 @@ export const POSITION_LOADER_PRESETS: PositionLoaderPreset[] = [
     },
   },
   {
+    id: 'e2e-tutor-compound-3-1',
+    label: 'E2E tutor compound (3–1)',
+    description: 'White 6→3→2 is a 0.078-equity blunder against the engine. Used by the tutor take-back Maestro flow.',
+    options: {
+      placements: [
+        { point: 6, player: 'white', count: 15 },
+        { point: 19, player: 'black', count: 15 },
+      ],
+      dice: [3, 1],
+      currentPlayer: 'white',
+      mode: 'vs-human',
+    },
+  },
+  {
     id: 'issue-309-entry',
     label: 'Forced six, optional one',
     description: '#309 user screenshot: auto-play the mandatory six and keep the other die optional.',

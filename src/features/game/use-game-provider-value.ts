@@ -3,7 +3,7 @@ import type { GameAbandonReason } from '@/features/game/use-game-completed-captu
 import type { GameState, Move } from '@/lib/game';
 import type { MoveLogEntry } from '@/lib/game/move-log';
 import { useCallback, useRef, useState } from 'react';
-import { getGuidance, useGuidance, useGuidanceVerdictPending } from '@/features/game/guidance-store';
+import { clearGuidance, getGuidance, setGuidanceVerdictPending, useGuidance, useGuidanceVerdictPending } from '@/features/game/guidance-store';
 import { countUndoableTurnPlies } from '@/features/game/timeline-history-runner';
 import { runTakeBackAnimation } from '@/features/game/tutor-takeback-animation';
 import { useAnimatedMoves } from '@/features/game/use-animated-moves';
@@ -149,9 +149,8 @@ export function useGameProviderValue(active: boolean): GameContextType {
   const canUndo = canUndoCheckers || canUndoCube;
   const canRedo = canRedoCheckers || canRedoCube;
   const historyBlocked = useRef(false);
+  // A pending verdict blocks; an open blunder prompt does not: undo dismisses it.
   historyBlocked.current = !active || guidanceVerdictPending || !!cubeTutorSession || reviewing;
-  // The blunder dialog clears its store synchronously before Undo last move.
-  // Read that store live so its explicit retry works within the same React batch.
   /**
    * Completes an in-flight Undo all instantly. Its reverse slides pop the move
    * log one by one but rewind the timeline only at the end, so any other
@@ -171,18 +170,6 @@ export function useGameProviderValue(active: boolean): GameContextType {
     complete();
     return false;
   }, []);
-  const doUndo = useCallback(() => {
-    if (historyBlocked.current || getGuidance()?.kind === 'blunder' || turnUndoBusy())
-      return;
-    if (!undoCube())
-      undoCheckers();
-  }, [undoCube, undoCheckers, turnUndoBusy]);
-  const doRedo = useCallback(() => {
-    if (historyBlocked.current || getGuidance()?.kind === 'blunder' || turnUndoBusy())
-      return;
-    if (!redoCube())
-      redoCheckers();
-  }, [redoCube, redoCheckers, turnUndoBusy]);
   const resetForNewSession = useCallback((reason: GameAbandonReason) => {
     turnUndoInFlight.current = null;
     resetCubeHistory();
@@ -190,6 +177,11 @@ export function useGameProviderValue(active: boolean): GameContextType {
     resetForNewGame(reason);
   }, [resetCubeHistory, cancelCubeTutor, resetForNewGame]);
   const computerLevel = useGamePreferences().preferences.computerLevel;
+  const commitCubeDecision = useCallback((kind: 'offer' | 'accept' | 'drop' | 'beaver', before: GameState, after: GameState) => {
+    recordCubeEvent(kind, before, after);
+    noteMoveApplied(before, after);
+    setState(after);
+  }, [recordCubeEvent, noteMoveApplied]);
   const { clearAITimeout, resumeAIScheduling, computerCubeError, retryCubeAnalysis } = useComputerOpponent({
     enabled: active,
     state,
@@ -200,6 +192,7 @@ export function useGameProviderValue(active: boolean): GameContextType {
     hasRedo: canRedo,
     recordNoMove: handleNoMoveRecorded,
     recordCubeEvent,
+    applyCubeDecision: commitCubeDecision,
     paused: tutorPaused,
     level: computerLevel,
   });
@@ -214,6 +207,41 @@ export function useGameProviderValue(active: boolean): GameContextType {
     resetAnimation();
     clearHistoryPath();
   }, [resetAnimation, clearHistoryPath]);
+  // All entry points (header, confirm bar, keyboard and tutor) share this path.
+  // An unavailable undo leaves guidance intact.
+  const doUndo = useCallback(() => {
+    if (historyBlocked.current || turnUndoBusy())
+      return;
+    if (!undoCube() && !undoCheckers())
+      return;
+    clearAITimeout();
+    clearGuidance();
+    setGuidanceVerdictPending(false);
+  }, [clearAITimeout, undoCube, undoCheckers, turnUndoBusy]);
+  /**
+   * Tutor "Take back & retry": undo every action of the judged turn, so two
+   * separate taps both go back. A compound is one action; redo stays per action.
+   */
+  const tutorTakeBack = useCallback((movesMade: number) => {
+    const turn = getMoveLog().slice(-movesMade);
+    const actions = turn.filter((entry, i) => !entry.actionId || entry.actionId !== turn[i + 1]?.actionId).length;
+    for (let i = 0; i < actions; i++) {
+      if (!undoCheckers()) {
+        break;
+      }
+    }
+    clearAITimeout();
+    clearGuidance();
+    setGuidanceVerdictPending(false);
+  }, [clearAITimeout, getMoveLog, undoCheckers]);
+  const doRedo = useCallback(() => {
+    if (historyBlocked.current || turnUndoBusy())
+      return;
+    if (!redoCube() && !redoCheckers())
+      return;
+    clearGuidance();
+    setGuidanceVerdictPending(false);
+  }, [redoCube, redoCheckers, turnUndoBusy]);
   usePersistActiveGame(state, moveLog, replayBaseline, cubeEvents);
   const { startGame, startFromPosition, resumeGame, resetGame } = useGameLifecycle({
     state,
@@ -434,11 +462,10 @@ export function useGameProviderValue(active: boolean): GameContextType {
         if (!latest.active || latest.isAnimating || latest.canRedo || cubeActionStateRef.current !== state)
           return;
         cubeActionStateRef.current = next;
-        recordCubeEvent(action, state, next);
-        setState(next);
+        commitCubeDecision(action, state, next);
       });
     }
-  }, [state, startFromPosition, moveLog.length, recordCubeEvent, checkCubeAction]);
+  }, [state, startFromPosition, moveLog.length, commitCubeDecision, checkCubeAction]);
 
   // These are the public human entry points. The AI uses playMove directly;
   // rejecting Black here also protects hint/board callers from playing for it.
@@ -515,5 +542,6 @@ export function useGameProviderValue(active: boolean): GameContextType {
     clearAITimeout,
     resumeAIScheduling,
     tutorRevertTurn,
+    tutorTakeBack,
   };
 }

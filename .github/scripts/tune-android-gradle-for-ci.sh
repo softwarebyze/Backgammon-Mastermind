@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Patches android/gradle.properties after expo prebuild for GitHub Actions E2E.
 # - Fixes missing trailing newline (prebuild can glue the next append onto inlineModules)
-# - Builds only x86_64 (GitHub emulator ABI; ~4x faster than all ABIs)
+# - Builds arm64-v8a (real phones) and x86_64 (GitHub emulator). Two 64-bit ABIs,
+#   not all four, so CI stays well under the all-ABI cost (~4x a single ABI).
 # - Adds Gradle JVM/parallel settings for CI
 
 set -euo pipefail
@@ -24,9 +25,9 @@ if grep -q 'expo.inlineModules.watchedDirectories=\[\]org\.gradle' "$GRADLE_PROP
 fi
 
 if grep -q '^reactNativeArchitectures=' "$GRADLE_PROPS"; then
-  sed -i 's/^reactNativeArchitectures=.*/reactNativeArchitectures=x86_64/' "$GRADLE_PROPS"
+  sed -i 's/^reactNativeArchitectures=.*/reactNativeArchitectures=arm64-v8a,x86_64/' "$GRADLE_PROPS"
 else
-  printf '\nreactNativeArchitectures=x86_64\n' >>"$GRADLE_PROPS"
+  printf '\nreactNativeArchitectures=arm64-v8a,x86_64\n' >>"$GRADLE_PROPS"
 fi
 
 append_if_missing() {
