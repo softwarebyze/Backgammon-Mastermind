@@ -13,6 +13,7 @@ flows:
   - app/learn-cube-match.yaml
   - app/computer-level.yaml
   - app/match-polish.yaml
+  - app/shaders.yaml
   - app/confirm-move.yaml
   - app/backgammon-smoke.yaml
   - app/game-settings-gear.yaml

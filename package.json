@@ -3,6 +3,11 @@
   "version": "1.2.0",
   "private": true,
   "packageManager": "pnpm@10.12.3",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@shopify/react-native-skia"
+    ]
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/softwarebyze/Backgammon-Mastermind.git"
@@ -90,6 +95,7 @@
     "@gorhom/bottom-sheet": "^5.2.8",
     "@posthog/react-native-plugin": "^2.12.5",
     "@shopify/flash-list": "2.0.2",
+    "@shopify/react-native-skia": "2.6.2",
     "app-icon-badge": "^0.1.2",
     "expo": "~57.0.32",
     "expo-application": "~57.0.3",

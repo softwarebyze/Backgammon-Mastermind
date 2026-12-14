@@ -37,6 +37,7 @@ maestro test \
   "${WORKSPACE}/.maestro/app/learn-cube-match.yaml" \
   "${WORKSPACE}/.maestro/app/computer-level.yaml" \
   "${WORKSPACE}/.maestro/app/match-polish.yaml" \
+  "${WORKSPACE}/.maestro/app/shaders.yaml" \
   "${WORKSPACE}/.maestro/app/backgammon-smoke.yaml" \
   "${WORKSPACE}/.maestro/app/confirm-move.yaml" \
   "${WORKSPACE}/.maestro/app/game-settings-gear.yaml" \

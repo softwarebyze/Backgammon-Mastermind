@@ -28,6 +28,7 @@ import { useGame } from '@/features/game/use-game';
 import { useWebVisibleHeight } from '@/features/game/use-web-visible-height';
 import { learnHomeHref } from '@/features/learn/learn-home-href';
 import { useLearnProgress } from '@/features/learn/use-learn-progress';
+import { AuroraShaderBackground } from '@/features/shaders/aurora-shader';
 import { HomeStatsLink } from '@/features/stats/home-stats-link';
 import { settingProperties } from '@/lib/analytics/settings-analytics';
 import { useGamePreferences } from '@/lib/game-preferences/use-game-preferences';
@@ -263,8 +264,17 @@ export function HomeScreen() {
   );
 
   return (
-    <>
+    <View style={styles.screen}>
       <FocusAwareStatusBar />
+      <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        <AuroraShaderBackground
+          width={width}
+          height={windowHeight}
+          intensity={0.5}
+          speed={0.6}
+          testID="home-aurora-shader"
+        />
+      </View>
       <ScrollView
         testID="home-screen"
         style={styles.scroll}
@@ -320,7 +330,7 @@ export function HomeScreen() {
               </View>
             )}
       </ScrollView>
-    </>
+    </View>
   );
 }
 
@@ -368,15 +378,17 @@ function HomeCard({ testID, accessibilityLabel, symbol, label, sub, onPress, pro
 }
 
 const styles = StyleSheet.create({
-  scroll: {
+  screen: {
     flex: 1,
     backgroundColor: GAME_PALETTE.bg,
+  },
+  scroll: {
+    flex: 1,
   },
   root: {
     flexGrow: 1,
     alignItems: 'center',
     gap: 24,
-    backgroundColor: GAME_PALETTE.bg,
   },
   rootCentered: {
     justifyContent: 'center',
