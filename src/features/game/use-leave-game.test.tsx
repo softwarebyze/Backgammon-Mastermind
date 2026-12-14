@@ -13,7 +13,7 @@ const mockGetState = jest.fn(() => ({ routes: [] as { key: string }[] }));
 
 jest.mock('expo-router', () => ({
   router: { replace: jest.fn() },
-  useNavigation: jest.fn(() => ({ getState: mockGetState })),
+  useNavigation: jest.fn(() => ({ getState: mockGetState, getParent: () => undefined })),
   useRoute: jest.fn(() => ({ key: 'game-route' })),
 }));
 
@@ -28,7 +28,7 @@ beforeEach(() => {
   clearActiveGame();
   mockGetState.mockReturnValue({ routes: [] });
   jest.mocked(useRoute).mockReturnValue({ key: 'game-route' } as ReturnType<typeof useRoute>);
-  jest.mocked(useNavigation).mockReturnValue({ getState: mockGetState } as ReturnType<typeof useNavigation>);
+  jest.mocked(useNavigation).mockReturnValue({ getState: mockGetState, getParent: () => undefined } as unknown as ReturnType<typeof useNavigation>);
 });
 afterEach(() => {
   jest.clearAllTimers();
@@ -115,6 +115,30 @@ it('does not finish on web when there is no session (missing-state redirect)', a
     mockGetState.mockReturnValue({ routes: [] });
     await act(async () => unmount());
     expect(mockCapture).not.toHaveBeenCalled();
+  }
+  finally {
+    Platform.OS = original;
+  }
+});
+
+// Browser Back pops `game` from the root stack while the detached nested /game
+// stack still lists its index route.
+it('finishes on web browser Back when only the root stack dropped the game route', async () => {
+  const original = Platform.OS;
+  Platform.OS = 'web';
+  try {
+    const { result: provider } = renderHook(() => useGameProviderValue(true));
+    act(() => provider.current.startFromPosition(createPositionState({ useStandardSetup: true, mode: 'vs-human' })));
+    const nested = { getState: () => ({ routes: [{ key: 'game-route' }] }), getParent: () => root };
+    const root = { getState: () => ({ routes: [{ key: '(app)-route', state: { routes: [{ key: 'home-route' }] } }] }), getParent: () => undefined };
+    jest.mocked(useNavigation).mockReturnValue(nested as unknown as ReturnType<typeof useNavigation>);
+    const { unmount } = renderHook(() => useLeaveGame(), {
+      wrapper: ({ children }) => <GameContext value={provider.current}>{children}</GameContext>,
+    });
+    mockCapture.mockClear();
+    await act(async () => unmount());
+    expect(mockCapture).toHaveBeenCalledTimes(1);
+    expect(mockCapture).toHaveBeenCalledWith('game_exited', expect.objectContaining({ mode: 'vs-human' }));
   }
   finally {
     Platform.OS = original;
