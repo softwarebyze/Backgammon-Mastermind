@@ -12,6 +12,7 @@ import { rankCandidates } from './rank-candidates';
 import * as webEngine from './web-engine';
 
 export type { SageCubeContext } from './cube-context';
+export { SAGE_WEB_ASSET_URLS } from './web-assets';
 
 export type SagePlayer = 'white' | 'black';
 export type SageBoardPoint = { player: SagePlayer | null; count: number };
