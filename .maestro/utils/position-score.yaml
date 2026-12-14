@@ -2,7 +2,7 @@ appId: ${APP_ID}
 tags:
   - util
 ---
-# The scoreboard under the board: Black's card, the match target, White's card.
+# Each player strip has an independent match score.
 # The target steps Money → 1 → 3 → 5, odd lengths only.
 - runFlow:
     file: position-scroll.yaml
@@ -34,6 +34,12 @@ tags:
           env:
             STEPPER: position-score-white
             SIDE: higher
+- runFlow:
+    file: position-scroll.yaml
+    env:
+      TARGET_ID: position-score-black-higher
+      START_Y: '25%'
+      END_Y: '80%'
 - repeat:
     times: 2
     commands:
@@ -49,12 +55,24 @@ tags:
 - assertVisible:
     id: position-score-black
     text: 'Black score: 2'
-- takeScreenshot: position-editable-scoreboard
+- assertVisible:
+    id: player-strip-black
+- assertVisible:
+    id: player-strip-white
+- assertVisible:
+    id: position-edit-surface
+- takeScreenshot: position-inline-scores
 # The Crawford game only exists once exactly one player is a point from winning.
 - assertNotVisible:
     id: position-crawford
 - tapOn:
     id: position-score-white-higher
+- runFlow:
+    file: position-scroll.yaml
+    env:
+      TARGET_ID: position-crawford
+      START_Y: '80%'
+      END_Y: '25%'
 - assertVisible:
     id: position-crawford
 - tapOn:

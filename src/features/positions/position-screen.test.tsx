@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { requestReplaceActiveGame } from '@/features/game/request-new-game';
 import { useGame } from '@/features/game/use-game';
@@ -139,7 +139,7 @@ it('retains an open import draft through board edits while clearing stale export
   expect(start).not.toHaveBeenCalled();
 });
 
-it('keeps the match score on a scoreboard with odd match lengths', () => {
+it('keeps each score inside its player strip and caps it below the match target', () => {
   render(<PositionScreen />);
   // Money play has no score to keep.
   expect(screen.getByTestId('position-match-length')).toHaveProp('accessibilityLabel', 'positions.match_to: positions.money_short');
@@ -148,6 +148,11 @@ it('keeps the match score on a scoreboard with odd match lengths', () => {
     fireEvent.press(screen.getByTestId('position-match-length-higher'));
   // Money → 1 → 3 → 5 → 7.
   expect(screen.getByTestId('position-match-length')).toHaveProp('accessibilityLabel', 'positions.match_to: 7');
+  for (const player of ['black', 'white']) {
+    const strip = within(screen.getByTestId(`player-strip-${player}`));
+    expect(strip.getByTestId(`position-score-${player}-higher`)).toBeEnabled();
+    expect(strip.getByTestId(`position-score-${player}-lower`)).toBeDisabled();
+  }
   for (let i = 0; i < 9; i++)
     fireEvent.press(screen.getByTestId('position-score-white-higher'));
   // A score never reaches the match length.
@@ -241,4 +246,19 @@ it('shows the responder for an imported offer and lets either strip start a fres
   fireEvent.press(screen.getByTestId('position-play'));
   jest.mocked(requestReplaceActiveGame).mock.calls[0]![0].onReplace();
   expect(start).toHaveBeenCalledWith(expect.objectContaining({ currentPlayer: 'white', match: expect.objectContaining({ pendingOffer: null }) }));
+});
+
+it('keeps score changes independent of the roll and restores both scores on undo', () => {
+  const p = newPosition();
+  Object.assign(p.context, { matchLength: 5, scores: { white: 2, black: 3 } });
+  jest.mocked(useLocalSearchParams).mockReturnValue({ data: JSON.stringify(p) });
+  render(<PositionScreen />);
+  fireEvent.press(screen.getByTestId('position-score-black-higher'));
+  expect(screen.getByTestId('player-status-white')).toHaveTextContent('positions.on_roll');
+  expect(screen.getByTestId('position-score-black-higher')).toBeDisabled();
+  expect(screen.getByTestId('position-crawford')).toHaveProp('accessibilityState', expect.objectContaining({ selected: true }));
+  act(() => headerActions().onUndo());
+  expect(screen.getByTestId('position-score-black')).toHaveProp('accessibilityValue', expect.objectContaining({ now: 3 }));
+  expect(screen.getByTestId('position-score-white')).toHaveProp('accessibilityValue', expect.objectContaining({ now: 2 }));
+  expect(screen.queryByTestId('position-crawford')).toBeNull();
 });

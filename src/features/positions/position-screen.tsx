@@ -165,12 +165,13 @@ function PositionWorkspace({ data }: { data?: string }) {
         />
       );
   const photo = <PhotoImport key={session.scan.photo?.capturedAt ?? session.scan.saved?.id ?? 0} session={session} point={point} setPoint={setPoint} />;
+  const target = <PositionScoreboard position={position} onChange={change} />;
   const panel = session.pending
     ? photo
     : (
         <>
+          {!layout.side && target}
           {photo}
-          <PositionScoreboard position={position} onChange={change} />
           {!!invalid && <Text accessibilityRole="alert" testID="position-invalid" style={styles.error}>{invalid}</Text>}
           {!!error && <Text accessibilityRole="alert" testID="position-error" style={styles.error}>{error}</Text>}
           <View style={styles.segmented} accessibilityRole="radiogroup">
@@ -221,6 +222,7 @@ function PositionWorkspace({ data }: { data?: string }) {
                     <>
                       <PositionPlayerStrip position={position} player="black" onChange={change} />
                       <PositionPlayerStrip position={position} player="white" onChange={change} />
+                      {target}
                       <PositionEditorToolbar color={color} onColor={setColor} onLocation={selectLocation} actions={setupActions} />
                     </>
                   )}

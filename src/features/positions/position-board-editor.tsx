@@ -55,7 +55,7 @@ export function PositionBoardEditor({ position, dimensions, location, color, onC
     <View style={{ gap: 8, alignSelf: 'stretch', alignItems: 'stretch' }}>
       {showToolbar && <PositionEditorToolbar color={color} onColor={onColor} onLocation={onLocation} actions={actions} />}
       {showStrips && <PositionPlayerStrip position={position} player="black" onChange={onChange} />}
-      <View style={[styles.board, { width: dimensions.boardOuterWidth, alignSelf: 'center' }]}>
+      <View testID="position-edit-surface" style={[styles.board, { width: dimensions.boardOuterWidth, alignSelf: 'center' }]}>
         <BoardView
           state={board}
           dimensions={dimensions}

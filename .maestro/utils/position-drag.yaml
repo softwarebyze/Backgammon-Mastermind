@@ -21,7 +21,7 @@ tags:
       id: point-6
       point: '50%, 95%'
     direction: UP
-    duration: 900
+    duration: 1500
 - swipe:
     from:
       id: point-6
