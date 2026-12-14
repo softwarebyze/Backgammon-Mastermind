@@ -10,6 +10,7 @@ const { createRoot } = jest.requireActual<{
   createRoot: (el: Element) => { render: (node: ReactNode) => void; unmount: () => void };
 }>('react-dom/client');
 jest.mock('expo-router', () => ({ useFocusEffect: () => {} }));
+jest.mock('expo-localization', () => ({ getLocales: () => [{ languageCode: 'en' }] }));
 jest.mock('posthog-react-native', () => ({
   usePostHog: function posthogApi() {
     return { capture: jest.fn() };
