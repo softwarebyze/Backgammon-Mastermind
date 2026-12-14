@@ -53,6 +53,7 @@ maestro test \
   "${WORKSPACE}/.maestro/app/tap-opponent-point.yaml" \
   "${WORKSPACE}/.maestro/app/reduced-motion.yaml" \
   "${WORKSPACE}/.maestro/app/language-rtl-restart.yaml" \
+  "${WORKSPACE}/.maestro/app/arabic-timeline-live.yaml" \
   "${WORKSPACE}/.maestro/app/hebrew-undo-redo.yaml" \
   "${WORKSPACE}/.maestro/app/stats.yaml" \
   "${WORKSPACE}/.maestro/app/feedback.yaml" \
