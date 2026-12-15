@@ -1,5 +1,9 @@
 # Generates a preview Release APK for Maestro E2E (embedded JS, no Metro runtime).
 # Output: ./android-test.apk (from android/app/build/outputs/apk/release/app-release.apk)
+#
+# The native APK is cached by its Expo fingerprint. When nothing native changed
+# (JS-only PRs), prebuild + Gradle are skipped and the cached APK is repacked
+# with this commit's JS bundle and app config via @expo/repack-app.
 
 name: 'Setup JDK + GRADLE + Generate APK'
 description: Prebuild native project and assemble a preview Release APK for E2E
@@ -12,18 +16,58 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Generate brand assets
+      run: pnpm brand:generate
+      shell: bash
+
+    # @expo/fingerprint can't see inside the file: copy of expo-bgsage in
+    # node_modules or the CI-only Gradle patches, so hash those alongside it.
+    - name: Compute native fingerprint
+      id: fingerprint
+      run: |
+        fp="$(pnpm exec fingerprint fingerprint:generate --platform android | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(JSON.parse(s).hash))')"
+        echo "Android native fingerprint: $fp"
+        echo "hash=$fp" >> "$GITHUB_OUTPUT"
+      shell: bash
+      env:
+        EXPO_NO_DOTENV: '1'
+        EXPO_PUBLIC_APP_ENV: ${{ inputs.APP_ENV }}
+        STRICT_ENV_VALIDATION: '1'
+        CI: 'true'
+
+    - name: Restore cached native APK
+      id: native-cache
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ runner.temp }}/native-apk
+        key: e2e-native-apk-v1-${{ inputs.APP_ENV }}-${{ steps.fingerprint.outputs.hash }}-${{ hashFiles('expo-bgsage/android/**', 'expo-bgsage/plugin/**', 'expo-bgsage/patches/**', 'expo-bgsage/upstream.json', 'expo-bgsage/expo-module.config.json', 'expo-bgsage/package.json', '.github/actions/setup-jdk-generate-apk/**', '.github/scripts/tune-android-gradle-for-ci.sh', '.github/scripts/assemble-android-test-apk.sh', '.github/scripts/fetch-bgsage-engine.sh') }}
+
     - name: Set Up JDK
       uses: actions/setup-java@v4
       with:
         distribution: temurin
         java-version: '17'
-        cache: gradle
+        cache: ${{ steps.native-cache.outputs.cache-hit != 'true' && 'gradle' || '' }}
 
-    - name: Generate brand assets
-      run: pnpm brand:generate
+    - name: Repack cached APK with this commit's JS (native build skipped)
+      if: steps.native-cache.outputs.cache-hit == 'true'
+      run: |
+        # Same JS tree as the Gradle path: the dev client is not in the test APK.
+        pnpm remove expo-dev-client
+        pnpm dlx @expo/repack-app@0.10.4 --platform android \
+          --source-app "$RUNNER_TEMP/native-apk/android-native.apk" \
+          --output "$GITHUB_WORKSPACE/android-test.apk" \
+          --working-directory "$RUNNER_TEMP/repack-work" \
+          "$GITHUB_WORKSPACE"
       shell: bash
+      env:
+        EXPO_NO_DOTENV: '1'
+        EXPO_PUBLIC_APP_ENV: ${{ inputs.APP_ENV }}
+        STRICT_ENV_VALIDATION: '1'
+        CI: 'true'
 
     - name: Prebuild native project (E2E — no expo-dev-client)
+      if: steps.native-cache.outputs.cache-hit != 'true'
       run: |
         # The Release APK embeds its JS bundle and runs without Metro. Leaving
         # expo-dev-client linked here makes its launcher cast the production
@@ -48,10 +92,12 @@ runs:
         CI: 'true'
 
     - name: Tune Gradle for CI
+      if: steps.native-cache.outputs.cache-hit != 'true'
       run: bash .github/scripts/tune-android-gradle-for-ci.sh android/gradle.properties
       shell: bash
 
     - name: Patch app Gradle for CI (RN path + embedded JS bundle)
+      if: steps.native-cache.outputs.cache-hit != 'true'
       run: |
         APP_GRADLE=android/app/build.gradle
         if ! grep -q 'REACT_NATIVE_NODE_MODULES_DIR' "$APP_GRADLE"; then
@@ -66,11 +112,40 @@ runs:
       shell: bash
 
     - name: Setup Gradle
+      if: steps.native-cache.outputs.cache-hit != 'true'
       uses: gradle/actions/setup-gradle@v4
       with:
         gradle-version: wrapper
         cache-read-only: false
 
     - name: Build preview Release test APK (embedded JS, no Metro)
+      if: steps.native-cache.outputs.cache-hit != 'true'
       run: bash .github/scripts/assemble-android-test-apk.sh "$GITHUB_WORKSPACE"
+      shell: bash
+      env:
+        # Bake the same app env into the JS bundle and app config as the
+        # repack path; otherwise the checked-in .env (development) wins.
+        EXPO_PUBLIC_APP_ENV: ${{ inputs.APP_ENV }}
+
+    - name: Save native APK to cache
+      if: steps.native-cache.outputs.cache-hit != 'true'
+      run: |
+        mkdir -p "$RUNNER_TEMP/native-apk"
+        cp "$GITHUB_WORKSPACE/android-test.apk" "$RUNNER_TEMP/native-apk/android-native.apk"
+      shell: bash
+
+    - name: Upload native APK cache
+      if: steps.native-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: ${{ runner.temp }}/native-apk
+        key: ${{ steps.native-cache.outputs.cache-primary-key }}
+
+    - name: Native build cache summary
+      run: |
+        if [[ "${{ steps.native-cache.outputs.cache-hit }}" == "true" ]]; then
+          echo "Native APK cache hit (fingerprint ${{ steps.fingerprint.outputs.hash }}): Gradle build skipped, JS repacked." >> "$GITHUB_STEP_SUMMARY"
+        else
+          echo "Native APK cache miss (fingerprint ${{ steps.fingerprint.outputs.hash }}): built with Gradle and saved." >> "$GITHUB_STEP_SUMMARY"
+        fi
       shell: bash
