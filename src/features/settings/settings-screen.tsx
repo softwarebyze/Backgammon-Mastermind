@@ -12,7 +12,7 @@ import {
   ScrollView,
   View,
 } from '@/components/ui';
-import { Github, Rate, Share, Support, Website } from '@/components/ui/icons';
+import { Github, Rate, Share, Website } from '@/components/ui/icons';
 import {
   APP_LINKS,
   openExternalUrl,
@@ -93,12 +93,6 @@ export function SettingsScreen() {
 
           <SettingsContainer title="settings.support_us">
             <SettingsItem
-              text="feedback.settings_row"
-              icon={<MaterialCommunityIcons name="message-alert-outline" size={20} color={iconColor} accessible={false} />}
-              testID="settings-send-feedback"
-              onPress={() => router.push('/feedback')}
-            />
-            <SettingsItem
               text="settings.share"
               icon={<Share color={iconColor} />}
               onPress={() => {
@@ -115,8 +109,8 @@ export function SettingsScreen() {
               }}
             />
             <SettingsItem
-              text="settings.support"
-              icon={<Support color={iconColor} />}
+              text="feedback.settings_row"
+              icon={<MaterialCommunityIcons name="message-alert-outline" size={20} color={iconColor} accessible={false} />}
               testID="settings-feedback"
               onPress={() => {
                 posthog.capture('support_opened');
