@@ -1,4 +1,5 @@
 import Feather from '@expo/vector-icons/Feather';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import Env from 'env';
 import { router } from 'expo-router';
 import { usePostHog } from 'posthog-react-native';
@@ -91,6 +92,12 @@ export function SettingsScreen() {
           </SettingsContainer>
 
           <SettingsContainer title="settings.support_us">
+            <SettingsItem
+              text="feedback.settings_row"
+              icon={<MaterialCommunityIcons name="message-alert-outline" size={20} color={iconColor} accessible={false} />}
+              testID="settings-send-feedback"
+              onPress={() => router.push('/feedback')}
+            />
             <SettingsItem
               text="settings.share"
               icon={<Share color={iconColor} />}
