@@ -4,7 +4,7 @@ import Env from 'env';
 import { router } from 'expo-router';
 import { usePostHog } from 'posthog-react-native';
 import { useCallback } from 'react';
-import { Alert, Platform, StyleSheet } from 'react-native';
+import { Alert, Platform, StyleSheet, View } from 'react-native';
 
 import {
   colors,
@@ -110,7 +110,11 @@ export function SettingsScreen() {
             />
             <SettingsItem
               text="feedback.settings_row"
-              icon={<MaterialCommunityIcons name="message-alert-outline" size={20} color={iconColor} accessible={false} />}
+              icon={(
+                <View style={styles.feedbackIconSlot}>
+                  <MaterialCommunityIcons name="message-alert-outline" size={20} color={iconColor} accessible={false} />
+                </View>
+              )}
               testID="settings-feedback"
               onPress={() => {
                 posthog.capture('support_opened');
@@ -155,6 +159,12 @@ export function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
+  feedbackIconSlot: {
+    width: 24,
+    height: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   page: {
     width: '100%',
     maxWidth: SETTINGS_MAX_WIDTH,
