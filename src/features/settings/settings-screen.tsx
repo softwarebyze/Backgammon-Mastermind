@@ -4,7 +4,7 @@ import Env from 'env';
 import { router } from 'expo-router';
 import { usePostHog } from 'posthog-react-native';
 import { useCallback } from 'react';
-import { Alert, Platform, StyleSheet, View } from 'react-native';
+import { Alert, Platform, StyleSheet } from 'react-native';
 
 import {
   colors,
