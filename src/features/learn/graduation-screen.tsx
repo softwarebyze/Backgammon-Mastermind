@@ -1,53 +1,56 @@
-import { Redirect, router } from 'expo-router';
+import type { ComponentRef } from 'react';
+import type { QuizTapResult } from '@/features/learn/quiz-selection';
+import Feather from '@expo/vector-icons/Feather';
+import { Redirect, router, useNavigation } from 'expo-router';
 import { usePostHog } from 'posthog-react-native';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { FocusAwareStatusBar } from '@/components/ui';
+import { FocusAwareStatusBar, Text } from '@/components/ui';
 import { GAME_PALETTE } from '@/features/game/game-palette';
 import { requestReplaceActiveGame } from '@/features/game/request-new-game';
 import { useGame } from '@/features/game/use-game';
+import { GraduationCertificate } from '@/features/learn/graduation-certificate';
+import { QuizBoard } from '@/features/learn/quiz-board';
 import { QuizCard } from '@/features/learn/quiz-card';
-import { QUIZ_CORRECT_FLASH_MS, resolveQuizTap } from '@/features/learn/quiz-selection';
+import { resolveQuizTap } from '@/features/learn/quiz-selection';
 import { useLearnProgress } from '@/features/learn/use-learn-progress';
 import { enableBeginnerGameAids } from '@/lib/game-preferences/beginner-aids';
+import { playGameSfx } from '@/lib/game-sfx/play-game-sfx';
 import { hapticLight, hapticSelection } from '@/lib/haptics';
-import { translate } from '@/lib/i18n';
+import { translate, useLayoutIsRTL } from '@/lib/i18n';
 import { GRADUATION_QUIZ } from '@/lib/learn/curriculum';
-import { allLessonsComplete, isReadyToPlay } from '@/lib/learn/progress';
+import { allLessonsComplete } from '@/lib/learn/progress';
 import { interFont } from '@/lib/ui/fonts';
-import { GAME_CHROME_MAX_WIDTH } from '@/lib/ui/game-chrome';
+import { GAME_CHROME_MAX_WIDTH, PAGE_STAGE_MAX_WIDTH } from '@/lib/ui/game-chrome';
 import { contentEdgePadding, useLayoutMetrics } from '@/lib/ui/layout-metrics';
 import { continuousRadius } from '@/lib/ui/native-styles';
 
-// This keeps the quiz state and its screen lifecycle together so the advance timer
-// is always cleaned up with the component that owns it.
-// eslint-disable-next-line max-lines-per-function
+/* eslint-disable max-lines-per-function -- graduation flow and responsive composition */
 export function GraduationScreen() {
   const { progress, completeQuiz } = useLearnProgress();
   const { startGame, state } = useGame();
   const posthog = usePostHog();
+  const navigation = useNavigation();
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const [questionIndex, setQuestionIndex] = useState(0);
-  const [softMessage, setSoftMessage] = useState<string | null>(null);
-  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
-  const [correctLocked, setCorrectLocked] = useState(false);
-  const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const { insets } = useLayoutMetrics();
+  const [answer, setAnswer] = useState<Exclude<QuizTapResult, { kind: 'ignore' }> | null>(null);
+  const { width, insets, landscape } = useLayoutMetrics();
+  const rtl = useLayoutIsRTL();
+  const canOpen = allLessonsComplete(progress);
+  const passed = progress.quizPassed;
+  const question = GRADUATION_QUIZ[questionIndex]!;
+  const correct = answer?.kind === 'correct';
 
-  const question = GRADUATION_QUIZ[questionIndex];
-  const canPlay = isReadyToPlay(progress);
-
-  useEffect(() => {
-    return () => {
-      if (advanceTimer.current) {
-        clearTimeout(advanceTimer.current);
-      }
-    };
-  }, []);
+  useLayoutEffect(() => {
+    navigation.setOptions({ title: translate('learn.graduation.quiz_title') });
+  }, [navigation]);
 
   useEffect(() => {
-    posthog.capture('learn_graduation_opened', { source: 'screen' });
-  }, [posthog]);
+    if (canOpen) {
+      posthog.capture('learn_graduation_opened', { source: 'screen' });
+    }
+  }, [canOpen, posthog]);
 
   const playFirstGame = useCallback(() => {
     hapticSelection();
@@ -63,15 +66,7 @@ export function GraduationScreen() {
     });
   }, [posthog, startGame, state]);
 
-  const goToHub = useCallback(() => {
-    hapticLight();
-    router.push('/learn');
-  }, []);
-
-  const onSelectOption = useCallback((optionId: string) => {
-    if (!question) {
-      return;
-    }
+  function selectOption(optionId: string) {
     const option = question.options.find(item => item.id === optionId);
     if (!option) {
       return;
@@ -79,9 +74,9 @@ export function GraduationScreen() {
     const result = resolveQuizTap({
       optionId,
       correct: option.correct,
-      isLastQuestion: questionIndex >= GRADUATION_QUIZ.length - 1,
-      locked: correctLocked,
-      quizPassed: progress.quizPassed,
+      isLastQuestion: questionIndex === GRADUATION_QUIZ.length - 1,
+      locked: correct,
+      quizPassed: passed,
     });
     if (result.kind === 'ignore') {
       return;
@@ -92,91 +87,86 @@ export function GraduationScreen() {
       correct: option.correct,
       question_index: questionIndex,
     });
-    setSelectedOptionId(optionId);
+    setAnswer(result);
     if (result.kind === 'wrong') {
       hapticLight();
-      setSoftMessage(translate('learn.graduation.quiz_wrong'));
       return;
     }
     hapticSelection();
-    setSoftMessage(null);
-    setCorrectLocked(true);
-    advanceTimer.current = setTimeout(() => {
-      setCorrectLocked(false);
-      setSelectedOptionId(null);
-      if (result.complete) {
-        completeQuiz();
-        posthog.capture('learn_quiz_completed');
-        setSoftMessage(translate('learn.graduation.quiz_done'));
-        return;
-      }
-      setQuestionIndex(index => index + 1);
-    }, QUIZ_CORRECT_FLASH_MS);
-  }, [completeQuiz, correctLocked, posthog, progress.quizPassed, question, questionIndex]);
+  }
 
-  // The quick check comes after every lesson. Reached any earlier (a deep
-  // link, a stale screen), the lesson list is the useful place to be.
-  if (!allLessonsComplete(progress)) {
+  function advanceQuiz() {
+    if (!correct) {
+      return;
+    }
+    hapticLight();
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+    if (answer.complete) {
+      completeQuiz();
+      playGameSfx('win');
+      posthog.capture('learn_quiz_completed');
+      return;
+    }
+    setAnswer(null);
+    setQuestionIndex(questionIndex + 1);
+  }
+
+  if (!canOpen) {
     return <Redirect href="/learn" />;
   }
+
+  const wide = landscape && width >= 700;
+  const availableWidth = width - insets.left - insets.right - 40;
+  const boardWidth = wide ? (Math.min(availableWidth, 1000) - 52) / 2 : availableWidth - 28;
 
   return (
     <>
       <FocusAwareStatusBar />
       <ScrollView
+        ref={scrollRef}
         contentContainerStyle={[
           styles.content,
-          contentEdgePadding(insets, { left: 24, right: 24, bottom: 40 }),
+          wide && !passed && styles.contentWide,
+          passed && styles.contentComplete,
+          contentEdgePadding(insets, { left: 20, right: 20, bottom: 24 }),
         ]}
         style={styles.scroll}
-        bounces={false}
-        overScrollMode="never"
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.body}>{translate('learn.graduation.body')}</Text>
-
-        <View style={styles.recap}>
-          {(['recap_1', 'recap_2', 'recap_3', 'recap_4', 'recap_5', 'recap_6', 'recap_7', 'recap_8', 'recap_9'] as const).map(key => (
-            <Text key={key} style={styles.recapItem}>
-              •
-              {' '}
-              {translate(`learn.graduation.${key}`)}
-            </Text>
-          ))}
-        </View>
-
-        {!progress.quizPassed && question
-          ? (
-              <QuizCard
-                question={question}
-                questionIndex={questionIndex}
-                total={GRADUATION_QUIZ.length}
-                softMessage={softMessage}
-                selectedOptionId={selectedOptionId}
-                onSelectOption={onSelectOption}
-              />
-            )
+        {passed
+          ? <GraduationCertificate progress={progress} />
           : (
-              <Text style={styles.doneMsg}>{translate('learn.graduation.quiz_done')}</Text>
+              <View style={[styles.challenge, wide && styles.challengeWide]} testID="learn-graduation-quiz">
+                <QuizCard
+                  question={question}
+                  questionIndex={questionIndex}
+                  total={GRADUATION_QUIZ.length}
+                  selectedOptionId={answer?.optionId ?? null}
+                  correct={correct}
+                  onSelectOption={selectOption}
+                  onContinue={advanceQuiz}
+                  board={<QuizBoard question={question} width={boardWidth} />}
+                  wide={wide}
+                />
+              </View>
             )}
-
-        {(canPlay || progress.quizPassed) && (
-          <Pressable
-            accessibilityRole="button"
-            style={({ pressed }) => [styles.primaryBtn, pressed && styles.pressed]}
-            onPress={playFirstGame}
-          >
-            <Text style={styles.primaryLabel}>
-              {translate('learn.graduation.play_cta')}
-            </Text>
-          </Pressable>
-        )}
-
+        {passed
+          ? (
+              <Pressable
+                testID="learn-first-game"
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.primary, pressed && styles.pressed]}
+                onPress={playFirstGame}
+              >
+                <Text style={styles.primaryLabel}>{translate('learn.graduation.play_cta')}</Text>
+                <Feather name={rtl ? 'arrow-left' : 'arrow-right'} size={18} color={GAME_PALETTE.bg} />
+              </Pressable>
+            )
+          : null}
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={translate('learn.back_to_hub')}
-          style={({ pressed }) => [styles.secondaryBtn, pressed && styles.pressed]}
-          onPress={goToHub}
+          style={({ pressed }) => [styles.secondary, pressed && styles.pressed]}
+          onPress={() => router.dismissTo('/learn')}
         >
           <Text style={styles.secondaryLabel}>{translate('learn.back_to_hub')}</Text>
         </Pressable>
@@ -186,64 +176,24 @@ export function GraduationScreen() {
 }
 
 const styles = StyleSheet.create({
-  scroll: {
-    flex: 1,
-    backgroundColor: GAME_PALETTE.bg,
-  },
-  content: {
-    width: '100%',
-    maxWidth: GAME_CHROME_MAX_WIDTH,
-    alignSelf: 'center',
-    paddingTop: 16,
-    gap: 14,
-  },
-  body: {
-    color: GAME_PALETTE.text,
-    fontSize: 15,
-    lineHeight: 22,
-    ...interFont('regular'),
-  },
-  recap: {
-    gap: 6,
-    padding: 14,
-    backgroundColor: GAME_PALETTE.surface,
-    borderWidth: 1,
-    borderColor: GAME_PALETTE.surfaceBorder,
-    ...continuousRadius(14),
-  },
-  recapItem: {
-    color: GAME_PALETTE.accentDim,
-    fontSize: 14,
-    lineHeight: 20,
-    ...interFont('regular'),
-  },
-  doneMsg: {
-    color: '#A0D080',
-    fontSize: 16,
-    ...interFont('bold'),
-  },
-  primaryBtn: {
-    marginTop: 8,
+  scroll: { flex: 1, backgroundColor: GAME_PALETTE.bg },
+  content: { width: '100%', maxWidth: GAME_CHROME_MAX_WIDTH, alignSelf: 'center', paddingTop: 14, gap: 10 },
+  contentComplete: { flexGrow: 1, justifyContent: 'center' },
+  contentWide: { maxWidth: PAGE_STAGE_MAX_WIDTH },
+  challenge: { width: '100%', alignSelf: 'center' },
+  challengeWide: { maxWidth: 1000 },
+  primary: {
+    minHeight: 52,
     backgroundColor: GAME_PALETTE.accent,
-    paddingVertical: 16,
     alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
+    gap: 8,
+    paddingHorizontal: 16,
     ...continuousRadius(14),
   },
-  primaryLabel: {
-    color: GAME_PALETTE.bg,
-    fontSize: 17,
-    ...interFont('bold'),
-  },
-  secondaryBtn: {
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  secondaryLabel: {
-    color: GAME_PALETTE.accent,
-    fontSize: 15,
-    ...interFont('medium'),
-  },
-  pressed: {
-    opacity: 0.88,
-  },
+  primaryLabel: { color: GAME_PALETTE.bg, fontSize: 16, textAlign: 'center', ...interFont('bold') },
+  secondary: { minHeight: 46, justifyContent: 'center', alignItems: 'center' },
+  secondaryLabel: { color: GAME_PALETTE.accentDim, fontSize: 14, ...interFont('medium') },
+  pressed: { opacity: 0.88 },
 });

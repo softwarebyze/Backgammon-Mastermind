@@ -1,0 +1,594 @@
+# Play the course from a fresh install, earn mastery, and use the certificate to start a game.
+appId: ${APP_ID}
+tags:
+  - pull-request
+---
+- runFlow:
+    file: ../utils/launch-app.yaml
+    env:
+      CLEAR_STATE: 'true'
+      HOME_TEXT: Play against the computer
+- openLink: backgammonmastermind.preview://learn
+- extendedWaitUntil:
+    visible:
+      id: learn-next-cta
+    timeout: 20000
+- takeScreenshot: learn-journey-01-hub
+- tapOn:
+    id: learn-mastery-toggle
+- extendedWaitUntil:
+    visible:
+      id: learn-mastery-detail
+    timeout: 10000
+- tapOn:
+    id: learn-mastery-toggle
+- tapOn:
+    id: learn-next-cta
+# Replay the opening demonstration, then ask for one hint.
+- extendedWaitUntil:
+    visible:
+      id: learn-replay-demo
+    timeout: 10000
+- tapOn:
+    id: learn-replay-demo
+- waitForAnimationToEnd:
+    timeout: 2500
+- takeScreenshot: learn-journey-02-opening-demo
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Find your home board
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-feedback
+    timeout: 10000
+- tapOn:
+    id: point-6
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: The bar
+    timeout: 10000
+- tapOn:
+    id: board-bar
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: What is a blot?
+    timeout: 10000
+- tapOn:
+    id: point-10
+- extendedWaitUntil:
+    visible:
+      id: learn-complete-banner
+    timeout: 10000
+- takeScreenshot: learn-journey-03-lesson-mastery
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: The horseshoe path
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Your farthest checkers
+    timeout: 10000
+- tapOn:
+    id: point-24
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Your home stack
+    timeout: 10000
+- tapOn:
+    id: point-6
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-decision-white
+    timeout: 10000
+- tapOn:
+    id: learn-decision-white
+- extendedWaitUntil:
+    visible:
+      id: learn-complete-banner
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: 'Two numbers, open points'
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Blocked points
+    timeout: 10000
+- tapOn:
+    id: point-5
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Roll Dice
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: board-dice-right
+    timeout: 10000
+- takeScreenshot: learn-journey-04-roll
+- tapOn:
+    id: point-8
+- tapOn:
+    id: point-5
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    id: point-6
+- tapOn:
+    id: point-5
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Doubles = four moves
+    timeout: 10000
+- repeat:
+    times: 4
+    commands:
+      - tapOn:
+          id: point-8
+      - tapOn:
+          id: point-6
+      - waitForAnimationToEnd:
+          timeout: 2000
+- extendedWaitUntil:
+    visible:
+      id: learn-complete-banner
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Hit the blot
+    timeout: 10000
+- tapOn:
+    id: point-8
+- tapOn:
+    id: point-5
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Enter from the bar
+    timeout: 10000
+- tapOn:
+    id: board-bar
+- tapOn:
+    id: point-21
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-decision-bar
+    timeout: 10000
+- tapOn:
+    id: learn-decision-bar
+- extendedWaitUntil:
+    visible:
+      id: learn-complete-banner
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Bear one off
+    timeout: 10000
+- tapOn:
+    id: point-3
+- tapOn: 'Bear off.*'
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: 'Bigger die, still off'
+    timeout: 10000
+- tapOn:
+    id: point-3
+- tapOn: 'Bear off.*'
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-decision-bring-home
+    timeout: 10000
+- tapOn:
+    id: learn-decision-bring-home
+- extendedWaitUntil:
+    visible:
+      id: learn-complete-banner
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: What is pip count?
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: "Who's ahead?"
+    timeout: 10000
+- tapOn:
+    id: point-6
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: "Who's behind?"
+    timeout: 10000
+- tapOn:
+    id: point-12
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Change the pip count
+    timeout: 10000
+- tapOn:
+    id: point-13
+- tapOn:
+    id: point-7
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    id: point-8
+- tapOn:
+    id: point-3
+- waitForAnimationToEnd:
+    timeout: 2000
+- takeScreenshot: learn-journey-05-pip-race
+- extendedWaitUntil:
+    visible:
+      id: learn-complete-banner
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-replay-demo
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-replay-demo
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-replay-demo
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-replay-demo
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-replay-demo
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Spot the prime
+    timeout: 10000
+- tapOn:
+    id: point-6
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Extend the prime
+    timeout: 10000
+- tapOn:
+    id: point-13
+- tapOn:
+    id: point-7
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    id: point-8
+- tapOn:
+    id: point-7
+- waitForAnimationToEnd:
+    timeout: 2000
+- extendedWaitUntil:
+    visible:
+      id: learn-complete-banner
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: The doubling cube
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-decision-double
+    timeout: 10000
+- tapOn:
+    id: learn-decision-double
+- takeScreenshot: learn-journey-06-cube-owned
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-decision-pass
+    timeout: 10000
+- tapOn:
+    id: learn-decision-pass
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-decision-owner
+    timeout: 10000
+- tapOn:
+    id: learn-decision-owner
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-decision-play-gammon
+    timeout: 10000
+- tapOn:
+    id: learn-decision-play-gammon
+- extendedWaitUntil:
+    visible:
+      id: learn-complete-banner
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Playing a match
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-decision-locked
+    timeout: 10000
+- tapOn:
+    id: learn-decision-locked
+- takeScreenshot: learn-journey-07-crawford
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-decision-double-now
+    timeout: 10000
+- tapOn:
+    id: learn-decision-double-now
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Win the match
+    timeout: 10000
+- tapOn:
+    id: point-6
+- tapOn: 'Bear off.*'
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    id: point-1
+- tapOn: 'Bear off.*'
+- waitForAnimationToEnd:
+    timeout: 2000
+- extendedWaitUntil:
+    visible:
+      id: learn-complete-banner
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-decision-preview-hint
+    timeout: 10000
+- tapOn:
+    id: learn-decision-preview-hint
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible:
+      id: learn-decision-take-back
+    timeout: 10000
+- tapOn:
+    id: learn-decision-take-back
+- takeScreenshot: learn-journey-08-tutor
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Undo and history
+    timeout: 10000
+- tapOn:
+    id: point-8
+- tapOn:
+    id: point-5
+- waitForAnimationToEnd:
+    timeout: 2000
+- extendedWaitUntil:
+    visible: Undo
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Move taken back\. Try it again\.
+    timeout: 10000
+- tapOn:
+    id: point-8
+- tapOn:
+    id: point-5
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    id: point-6
+- tapOn:
+    id: point-5
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: Computer level and your own positions
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: learn-complete-banner
+    timeout: 10000
+- tapOn:
+    id: learn-primary-cta
+# Wrong answers stay on the same board. Correct answers wait for Continue.
+- extendedWaitUntil:
+    visible:
+      id: learn-graduation-quiz
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: learn-quiz-board
+    timeout: 10000
+- tapOn:
+    id: quiz-option-a
+- extendedWaitUntil:
+    visible: 'Not quite.*'
+    timeout: 10000
+- takeScreenshot: learn-journey-09-graduation-question
+- extendedWaitUntil:
+    visible:
+      id: learn-quiz-bar
+    timeout: 10000
+- tapOn:
+    id: quiz-option-b
+- scrollUntilVisible:
+    element:
+      id: learn-quiz-continue
+    direction: DOWN
+- tapOn:
+    id: learn-quiz-continue
+- extendedWaitUntil:
+    visible:
+      id: learn-quiz-blot
+    timeout: 10000
+- tapOn:
+    id: quiz-option-b
+- scrollUntilVisible:
+    element:
+      id: learn-quiz-continue
+    direction: DOWN
+- tapOn:
+    id: learn-quiz-continue
+- extendedWaitUntil:
+    visible:
+      id: learn-quiz-bear
+    timeout: 10000
+- tapOn:
+    id: quiz-option-c
+- scrollUntilVisible:
+    element:
+      id: learn-quiz-continue
+    direction: DOWN
+- tapOn:
+    id: learn-quiz-continue
+- extendedWaitUntil:
+    visible:
+      id: learn-quiz-pip-ahead
+    timeout: 10000
+- tapOn:
+    id: quiz-option-b
+- scrollUntilVisible:
+    element:
+      id: learn-quiz-continue
+    direction: DOWN
+- tapOn:
+    id: learn-quiz-continue
+- extendedWaitUntil:
+    visible:
+      id: learn-quiz-pip-meaning
+    timeout: 10000
+- tapOn:
+    id: quiz-option-a
+- scrollUntilVisible:
+    element:
+      id: learn-quiz-continue
+    direction: DOWN
+- tapOn:
+    id: learn-quiz-continue
+- extendedWaitUntil:
+    visible:
+      id: learn-quiz-strat-prime
+    timeout: 10000
+- tapOn:
+    id: quiz-option-b
+- scrollUntilVisible:
+    element:
+      id: learn-quiz-continue
+    direction: DOWN
+- tapOn:
+    id: learn-quiz-continue
+- extendedWaitUntil:
+    visible:
+      id: learn-quiz-strat-blitz
+    timeout: 10000
+- tapOn:
+    id: quiz-option-a
+- scrollUntilVisible:
+    element:
+      id: learn-quiz-continue
+    direction: DOWN
+- tapOn:
+    id: learn-quiz-continue
+- extendedWaitUntil:
+    visible:
+      id: learn-quiz-cube-pass
+    timeout: 10000
+- tapOn:
+    id: quiz-option-b
+- scrollUntilVisible:
+    element:
+      id: learn-quiz-continue
+    direction: DOWN
+- tapOn:
+    id: learn-quiz-continue
+- extendedWaitUntil:
+    visible:
+      id: learn-quiz-crawford
+    timeout: 10000
+- tapOn:
+    id: quiz-option-a
+- scrollUntilVisible:
+    element:
+      id: learn-quiz-continue
+    direction: DOWN
+- tapOn:
+    id: learn-quiz-continue
+- extendedWaitUntil:
+    visible:
+      id: learn-certificate
+    timeout: 10000
+- takeScreenshot: learn-journey-10-certificate
+- tapOn:
+    id: learn-first-game
+- extendedWaitUntil:
+    visible:
+      id: board-view
+    timeout: 10000

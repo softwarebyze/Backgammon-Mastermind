@@ -11,6 +11,7 @@ flows:
   - app/computer-match.yaml
   - app/learn-any-order.yaml
   - app/learn-cube-match.yaml
+  - app/learn-journey.yaml
   - app/computer-level.yaml
   - app/match-polish.yaml
   - app/confirm-move.yaml

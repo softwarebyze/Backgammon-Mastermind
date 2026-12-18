@@ -35,6 +35,7 @@ maestro test \
   "${WORKSPACE}/.maestro/app/computer-match.yaml" \
   "${WORKSPACE}/.maestro/app/learn-any-order.yaml" \
   "${WORKSPACE}/.maestro/app/learn-cube-match.yaml" \
+  "${WORKSPACE}/.maestro/app/learn-journey.yaml" \
   "${WORKSPACE}/.maestro/app/computer-level.yaml" \
   "${WORKSPACE}/.maestro/app/match-polish.yaml" \
   "${WORKSPACE}/.maestro/app/backgammon-smoke.yaml" \

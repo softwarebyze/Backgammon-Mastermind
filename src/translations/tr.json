@@ -370,28 +370,25 @@
   },
   "learn": {
     "back_to_hub": "Tüm dersler",
+    "chapters": {
+      "foundations": "Temel bilgiler",
+      "reading": "Tahtayı oku",
+      "stakes": "Bahsi yükselt"
+    },
     "continue": "Devam",
     "feedback": {
+      "find_again": "Başka bir noktayı dene veya İpucu’na dokun.",
       "hint_nudge": "Küçük bir yardım mı lazım? Vurgulanan yerlere bakın.",
       "illegal": "Vurgulanan bir haneyi deneyin ya da İpucu'na dokunun.",
       "legal_but_wrong": "Gerçek bir oyunda bu geçerli; ama burada bu dersin anlattığı hamleyi deneyin.",
-      "move_progress": "Güzel — {{needed}} hamleden {{done}} tanesi tamamlandı."
+      "move_progress": "Güzel — {{needed}} hamleden {{done}} tanesi tamamlandı.",
+      "undone": "Hamle geri alındı. Yeniden dene."
     },
     "graduation": {
-      "body": "Artık hedefi, tahtayı, sıranın nasıl işlediğini, vurmayı, pulları çıkarmayı, pip sayısını ve temel oyun planlarını biliyorsun. Kısa bir kontrol, sonra ilk gerçek oyunun.",
       "play_cta": "İlk oyununu oyna",
       "quiz_done": "Harika. Oynama zamanı.",
       "quiz_title": "Kısa kontrol",
       "quiz_wrong": "Tam değil: başka bir cevap deneyin.",
-      "recap_1": "Yarış: 15 pulunu önce toplayan kazanır",
-      "recap_2": "İki zar atın; yalnızca açık hanelere oynayın",
-      "recap_3": "Açık pulları vurun → bara giderler",
-      "recap_4": "Pullar yalnızca kendi evinizden toplanır",
-      "recap_5": "Başta herkes bir zar atar; büyük atan başlar (eşitlikte yeniden atılır)",
-      "recap_6": "Pip sayısı: sayısı düşük olan yarışta öndedir",
-      "recap_7": "Bir plan seç: yarış, saldırı, duvar veya tutma",
-      "recap_8": "Katlama zarı bahsi ikiye katlar: sana katlandığında kabul et ya da pes et",
-      "recap_9": "Maçlar belirli bir skora kadar sürer; Crawford oyununda katlama yoktur",
       "title": "Oynamaya hazırsınız"
     },
     "hint": "İpucu",
@@ -401,15 +398,19 @@
     "home_cta_ready": "Hazırsınız: gerçek bir oyun oynayın",
     "home_cta_sub": "Yeni başlayanlar için etkileşimli dersler",
     "lesson_complete": "Ders tamamlandı!",
+    "lesson_steps_count": "{{count}} adım",
     "lessons": {
       "app_tools": {
         "steps": {
           "hint": {
             "body": "Takıldın mı? İpucu'na dokun, motorun en iyi hamlesi tahtada görünsün. Zar atmadan önce katlayıp katlamaman gerektiğini, sana katlandığında da kabul mü pes mi etmen gerektiğini söyler.",
+            "opt_guess": "Bir hamle tahmin et",
+            "prompt": "3–1 attın. Hamleyi onaylamadan önce öneriyi nasıl görebilirsin?",
             "title": "İpucu"
           },
           "history": {
             "body": "Geri al, sıran sırasında bir hamleyi geri alır. Tahtanın altındaki geçmiş, oyunun her turunu gezer. Eğitmen modu açıkken hatalarını da işaretler: ?! küçük hata, ? hata, ?? büyük gaf.",
+            "prompt": "8’den 5’e oyna, sonra Geri Al’a dokun. 8’den 5’e yeniden oyna ve 6’dan 5’e bitir.",
             "title": "Geri alma ve geçmiş"
           },
           "levels": {
@@ -418,6 +419,7 @@
           },
           "tutor": {
             "body": "Ayarlar'da eğitmen modunu aç; motor her hamleyi ve her zar kararını kontrol eder. Bir hatadan sonra geri alıp yeniden deneyebilir, seçimini koruyabilir ya da eğitmeni kapatabilirsin.",
+            "prompt": "Turuncu oklar hamleni gösterir. Yeşil oklar 5’teki taşı nasıl kırıp kapıyı alacağını gösterir. Ne yaparsın?",
             "title": "Eğitmen modu"
           }
         },
@@ -426,6 +428,11 @@
       },
       "bearing_off": {
         "steps": {
+          "gate": {
+            "body": "Bir beyaz taş hâlâ toplama bölgesinin dışında. Taş toplamadan önce ne yapmalısın?",
+            "opt_bear": "Hemen taş topla",
+            "opt_home": "İçeri getir"
+          },
           "overshoot": {
             "body": "5 numaralı hanede pul yok ama 5 attınız. En yüksek pulunuzu toplayın (3'teki). Büyük zar da pul toplatır.",
             "hint": "3 numaralı haneyi seçin, sonra toplama alanına dokunun.",
@@ -459,6 +466,12 @@
             "hint": "Sağ alt: 6 numaralı hanede beş beyaz pul.",
             "praise": "Bu ev yığınınız: beş pul 6 numaralı hanede, toplamaya en yakın yerde bekliyor. Her oyun böyle başlar.",
             "title": "Ev yığınınız"
+          },
+          "opening": {
+            "body": "Her taraf bir zar atar. Bu atışla ilk kim oynar?",
+            "praise": "Yüksek atan başlar ve iki zarı da kullanır. Eşitlikte yeniden atılır.",
+            "reroll": "Yeniden at",
+            "title": "Açılış zarı"
           }
         },
         "subtitle": "Hangi yöne oynarsınız",
@@ -468,18 +481,25 @@
         "steps": {
           "gammon": {
             "body": "Rakibin tek pul bile çıkarmadan 15 pulunun hepsini çıkarırsan mars olur: oyun zarın iki katı eder. Rakibin barda ya da senin iç alanında hâlâ pulu varsa, buradaki siyah gibi, bu backgammon'dur: üç kat.",
+            "opt_play": "Oynamaya devam et",
+            "prompt": "Siyahın senin toplama bölgendeki taşı duruyor ve henüz taş toplamamış. Katmerli mars kazanabilirsin. Siyah yeniden katlamayı reddedecekse ne yaparsın?",
             "title": "Mars iki kat sayılır"
           },
           "offer": {
             "body": "Zar atmadan önce açıkça öndeysen katlayabilirsin: Katla'ya dokun. Bahis 2'ye çıkar ve rakibin hemen cevap vermelidir. Burada beyaz yarışta açık ara önde; katlamak için iyi bir an.",
+            "praise": "Zar atmadan katladın. Siyah kabul etti, küp ona geçti ve oyun 2 puan değerinde.",
+            "prompt": "Temassız yarışta öndesin. Mars olasılığı yok. Katlar mısın, zar mı atarsın?",
             "title": "Katlama teklif et"
           },
           "own": {
             "body": "Kabul eden zarın sahibi olur ve sonra yalnızca o yeniden katlayabilir: 4'e, sonra 8'e. Bu bir avantajdır: rakibin artık seni katlayarak oyundan çıkaramaz.",
+            "opt_either": "Her iki oyuncu",
+            "prompt": "Siyah son katlamayı kabul etti ve küp onda. Bir sonraki katlamayı kim teklif edebilir?",
             "title": "Zarın sahibi olmak"
           },
           "take_pass": {
             "body": "Sana katlandığında Pes et, oyunu hemen mevcut bahisle kaybeder. Kabul et, iki katı bahisle oynamaya devam eder. İyi bir kural: hâlâ 4 oyundan en az 1'ini kazanacaksan kabul et.",
+            "prompt": "Siyah katladı ve birkaç taşı kaldı. Sen henüz toplama bölgesinden uzaktasın. Kabul mü, pas mı?",
             "title": "Kabul et ya da pes et"
           },
           "what": {
@@ -497,6 +517,9 @@
             "hint": "Tahtanın sol ve sağ yarısı arasındaki dikey şeride dokunun.",
             "praise": "Doğru: vurulan pullar yeniden girene kadar barda kalır.",
             "title": "Bar"
+          },
+          "blot": {
+            "body": "Tek başına duran taş açıktır. Açık beyaz taşı bul."
           },
           "explain": {
             "body": "Sizin ve rakibinizin 15'er pulu var. Onları tahtanın etrafında dolaştırıp toplayın: önce bitiren kazanır.",
@@ -526,6 +549,9 @@
             "hint": "8'deki pulunuza, sonra 5 numaralı haneye dokunun.",
             "praise": "Vurdunuz! O siyah pul artık barda.",
             "title": "Açık pulu vurun"
+          },
+          "priority": {
+            "body": "Beyazın barda taşı var ve açık siyah taşı kırabilir. Önce ne yapılır?"
           }
         },
         "subtitle": "Temaslı oyun",
@@ -535,15 +561,20 @@
         "steps": {
           "crawford": {
             "body": "Bir oyuncu ilk kez kazanmaya bir puan kala geldiğinde, sonraki oyun Crawford oyunudur: kimse katlayamaz ve zar soluk görünür. O oyundan sonra katlama geri gelir.",
+            "opt_leader": "Yalnızca öndeki",
+            "prompt": "5 puanlık maçta beyaz 4’e ulaştı. Bu oyunda kim katlayabilir?",
             "title": "Crawford kuralı"
           },
           "dead_cube": {
             "body": "Maçın sonunda katlamak anlamsız olabilir: bu oyunu kazanmak zaten sana maçı veriyorsa, katlamak hiçbir şey katmaz. Uygulama o zaman yalnızca Zar At'ı sunar ve nedenini söyler.",
-            "title": "Zarın işe yaramadığı an"
+            "praise": "Zar atmadan katla. Rakip kabul ederse bu oyunu kazandığında maçı da kazanırsın.",
+            "prompt": "Crawford oyunu bitti. Sana 2, rakibine 1 puan gerekiyor. Ne zaman katlamalısın?",
+            "title": "Crawford’dan sonra"
           },
           "start": {
             "body": "Ana ekranda Maç'ı seç, uzunluğu ve Crawford kuralını kullanıp kullanmayacağını belirle, sonra başlat. Maçları bilgisayara karşı ya da aynı cihazda bir arkadaşına karşı oynayabilirsin.",
-            "title": "Maç başlat"
+            "prompt": "Durum 4–4. 6–1 ile son iki taşını topla.",
+            "title": "Maçı kazan"
           },
           "what": {
             "body": "Maç belirli bir skora kadar oynanır: 3, 5, 7 puan ya da daha fazla. Her oyun kazanana değerini ekler: zarın değeri, marsta iki katı. Hedefe ilk ulaşan maçı kazanır.",
@@ -598,6 +629,11 @@
           "explain": {
             "body": "Pip sayısı, pullarınızın toplanana kadar gitmesi gereken toplam hane sayısıdır. Her pul bulunduğu hanenin numarası kadar sayılır: 6 numaralı hanedeki pul 6, 13'teki 13. Hepsini toplayın; pip sayınız budur. Az olan iyidir: toplamaya daha yakınsınız. Her oyunda her oyuncunun pip sayısı adının yanında görünür.",
             "title": "Pip sayısı nedir?"
+          },
+          "race": {
+            "body": "6 ile 13’ten 7’ye, 5 ile 8’den 3’e oyna. Beyazın toplam mesafesini izle.",
+            "praise": "Beyazın kat edeceği mesafe 11 azaldı. Hem 6 hem 5 hesaba katıldı.",
+            "title": "Toplam mesafeyi değiştir"
           }
         },
         "subtitle": "Yarışı kimin kazandığını görün",
@@ -610,6 +646,10 @@
           },
           "blitz": {
             "body": "Eviniz güçlü, rakibinizin ise açık pulları ya da barda pulları var. Saldırın! Vurabildiğiniz her açık pulu vurun ve evinizdeki haneleri kapatın. Amaç, siz pullarınızı toplarken onun pullarını barda kilitli tutmak. Burada Beyazın evinde üç kapısı var, Siyahın da barda bir pulu."
+          },
+          "extend": {
+            "body": "6–1 ile 7’yi kapat. 13’ten ve 8’den birer taş getir.",
+            "title": "Kapı dizisini uzat"
           },
           "holding": {
             "body": "Yarışta gerisiniz ama rakibin iç alanında bir çapanız var — burada 20 numaralı noktada. Onu koruyun, güvenli oynayın ve rakibin pulları yanından geçip eve dönerken vurma fırsatını bekleyin."
@@ -631,6 +671,7 @@
         "title": "Oyun planları"
       }
     },
+    "mastery_detail": "Bir dersi ipucu kullanmadan ve hata yapmadan bitirip üç yıldız kazan. Sonucunu iyileştirmek için dersi tekrarlayabilirsin.",
     "next_lesson": "Sonraki ders",
     "quiz": {
       "bar": {
@@ -642,7 +683,7 @@
       "bear": {
         "a": "Her 6 attığınızda",
         "b": "Yalnızca bir açık pulu vurduktan sonra",
-        "c": "15 pulun hepsi evinizdeyken",
+        "c": "Kalan tüm taşların toplama bölgende olduğunda",
         "prompt": "Pul toplamaya ne zaman başlayabilirsiniz?"
       },
       "blot": {
@@ -690,6 +731,8 @@
     },
     "replay": "Tekrar",
     "skip_to_play": "Atla ve oyna",
+    "stars_earned": "{{max}} yıldızdan {{stars}} tanesi",
+    "start_lesson": "Derse başla",
     "step_progress": "Adım {{current}}/{{total}}",
     "subtitle": "Kısa etkileşimli dersler — sonra hazırsınız",
     "title": "Oynamayı öğren"
