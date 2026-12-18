@@ -829,6 +829,11 @@
     "win_rate": "勝率",
     "won": "勝ち"
   },
+  "tabs": {
+    "learn": "学ぶ",
+    "play": "対局",
+    "you": "自分"
+  },
   "timer": {
     "active": "計測中",
     "black": "黒",

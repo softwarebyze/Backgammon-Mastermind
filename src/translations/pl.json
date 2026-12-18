@@ -829,6 +829,11 @@
     "win_rate": "Odsetek wygranych",
     "won": "Wygrane"
   },
+  "tabs": {
+    "learn": "Nauka",
+    "play": "Graj",
+    "you": "Ty"
+  },
   "timer": {
     "active": "Działa",
     "black": "Czarne",

@@ -11,6 +11,7 @@ export function useLeaveGame() {
   const posthog = usePostHog();
   const navigation = useNavigation();
   const route = useRoute();
+  const origin = (route.params as { origin?: string } | undefined)?.origin;
   const { state, moveLog, replayBaseline, cubeEvents, clearAITimeout } = useGame();
   const allowLeaveRef = useRef(false);
   const stateRef = useRef(state);
@@ -55,8 +56,8 @@ export function useLeaveGame() {
     finishGame();
     allowLeaveRef.current = true;
     hapticLight();
-    router.replace('/');
-  }, [finishGame]);
+    router.replace(origin === '/learn' ? '/learn' : '/');
+  }, [finishGame, origin]);
 
   const handleBackPress = useCallback(() => {
     leaveGame();

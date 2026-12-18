@@ -829,6 +829,11 @@
     "win_rate": "Winstpercentage",
     "won": "Gewonnen"
   },
+  "tabs": {
+    "learn": "Leren",
+    "play": "Spelen",
+    "you": "Jij"
+  },
   "timer": {
     "active": "Loopt",
     "black": "Zwart",
