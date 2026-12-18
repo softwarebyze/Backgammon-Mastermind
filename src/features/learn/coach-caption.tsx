@@ -1,11 +1,15 @@
 import type { StrategyKey } from '@/features/game/strategy';
 import type { LessonFeedback } from '@/features/learn/use-lesson-session';
 import type { TxKeyPath } from '@/lib/i18n';
+import type { LessonCubeVisual } from '@/lib/learn/curriculum';
+import Feather from '@expo/vector-icons/Feather';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Text } from '@/components/ui';
 import { DoublingCubeFace } from '@/features/game/components/doubling-cube-face';
 import { StrategyMark } from '@/features/game/components/strategy-icon';
 import { GAME_PALETTE } from '@/features/game/game-palette';
+import { StepProgressPips } from '@/features/learn/step-progress-pips';
 import { translate } from '@/lib/i18n';
 import { interFont } from '@/lib/ui/fonts';
 import { continuousRadius } from '@/lib/ui/native-styles';
@@ -15,11 +19,16 @@ type Props = {
   bodyKey: string;
   feedback: LessonFeedback | null;
   stepLabel: string;
+  stepIndex?: number;
+  totalSteps?: number;
+  stepComplete?: boolean;
+  accent?: string;
   compact?: boolean;
-  /** A game-plan step shows the same icon as the plan chip in a game. */
   strategy?: StrategyKey;
-  /** A cube step shows the cube as a game draws it. */
-  cube?: { value: number; unavailable?: boolean };
+  cube?: LessonCubeVisual;
+  hasDemo?: boolean;
+  demoPlaying?: boolean;
+  onReplayDemo?: () => void;
 };
 
 /** A fresh key per feedback, so the same message twice is a new node to announce. */
@@ -35,50 +44,125 @@ function feedbackKey(feedback: LessonFeedback): number {
   return key;
 }
 
-export function CoachCaption({ titleKey, bodyKey, feedback, stepLabel, compact = false, strategy, cube }: Props) {
-  const feedbackColor
-    = feedback?.tone === 'praise'
-      ? '#A0D080'
-      : feedback?.tone === 'soft'
-        ? GAME_PALETTE.accent
-        : GAME_PALETTE.accentDim;
+function feedbackColors(tone: LessonFeedback['tone'] | undefined) {
+  if (tone === 'praise') {
+    return {
+      text: '#A0D080',
+      border: 'rgba(160, 208, 128, 0.35)',
+      icon: 'check-circle' as const,
+    };
+  }
+  if (tone === 'soft') {
+    return {
+      text: GAME_PALETTE.accent,
+      border: 'rgba(255, 137, 51, 0.35)',
+      icon: 'alert-circle' as const,
+    };
+  }
+  return {
+    text: GAME_PALETTE.accentDim,
+    border: 'rgba(255, 196, 153, 0.25)',
+    icon: 'compass' as const,
+  };
+}
+
+export function CoachCaption({
+  titleKey,
+  bodyKey,
+  feedback,
+  stepLabel,
+  stepIndex = 0,
+  totalSteps = 1,
+  stepComplete = false,
+  accent = GAME_PALETTE.accent,
+  compact = false,
+  strategy,
+  cube,
+  hasDemo = false,
+  demoPlaying = false,
+  onReplayDemo,
+}: Props) {
+  const tone = feedbackColors(feedback?.tone);
 
   return (
     <View style={[styles.root, compact && styles.rootCompact]}>
-      <Text style={styles.stepLabel}>{stepLabel}</Text>
+      <StepProgressPips
+        currentIndex={stepIndex}
+        total={totalSteps}
+        stepComplete={stepComplete}
+        accessibilityLabel={stepLabel}
+        accent={accent}
+      />
+
       <View style={styles.titleRow}>
         {strategy
           ? (
-              // The title already names the plan; the icon is for the eye.
-              <View testID={`learn-strategy-${strategy}`} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              <View
+                testID={`learn-strategy-${strategy}`}
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              >
                 <StrategyMark strategy={strategy} size={compact ? 18 : 22} />
               </View>
             )
           : null}
         {cube
           ? (
-              <View testID="learn-cube" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.cube}>
-                <DoublingCubeFace value={cube.value} unavailable={cube.unavailable} size={compact ? 22 : 28} />
+              <View
+                testID="learn-cube"
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+                style={styles.cube}
+              >
+                <DoublingCubeFace value={cube.value} unavailable={cube.unavailable} size={compact ? 22 : 26} />
               </View>
             )
           : null}
         <Text accessibilityRole="header" style={[styles.title, compact && styles.titleCompact]}>
           {translate(titleKey as TxKeyPath)}
         </Text>
+        {hasDemo && onReplayDemo
+          ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={translate('learn.replay')}
+                testID="learn-replay-demo"
+                style={({ pressed }) => [
+                  styles.replayChip,
+                  demoPlaying && styles.replayChipActive,
+                  pressed && styles.pressed,
+                ]}
+                onPress={onReplayDemo}
+              >
+                <Feather name="rotate-ccw" size={12} color={GAME_PALETTE.accentDim} />
+                <Text style={styles.replayLabel}>{translate('learn.replay')}</Text>
+              </Pressable>
+            )
+          : null}
       </View>
-      <Text style={[styles.body, compact && styles.bodyCompact]}>{translate(bodyKey as TxKeyPath)}</Text>
+
+      <Text style={[styles.body, compact && styles.bodyCompact]}>
+        {translate(bodyKey as TxKeyPath)}
+      </Text>
+
       {/* react-native-web's announceForAccessibility does nothing, so on web
           the feedback sits in a live region; native already announces it. */}
-      <View testID="learn-feedback-live" accessibilityLiveRegion={Platform.OS === 'web' ? 'polite' : undefined}>
+      <View
+        testID="learn-feedback-live"
+        accessibilityLiveRegion={Platform.OS === 'web' ? 'polite' : undefined}
+        style={styles.feedbackSlot}
+      >
         {feedback
           ? (
-              <Text
+              <View
                 key={feedbackKey(feedback)}
-                testID="learn-feedback"
-                style={[styles.feedback, { color: feedbackColor }]}
+                style={[styles.feedbackBox, { borderColor: tone.border }]}
               >
-                {translate(feedback.messageKey, feedback.messageOptions)}
-              </Text>
+                <Feather name={tone.icon} size={15} color={tone.text} />
+                <Text testID="learn-feedback" style={[styles.feedbackText, { color: tone.text }]}>
+                  {translate(feedback.messageKey, feedback.messageOptions)}
+                </Text>
+              </View>
             )
           : null}
       </View>
@@ -89,11 +173,11 @@ export function CoachCaption({ titleKey, bodyKey, feedback, stepLabel, compact =
 const styles = StyleSheet.create({
   root: {
     width: '100%',
-    maxWidth: 520,
+    maxWidth: 540,
     paddingHorizontal: 20,
-    paddingTop: 8,
+    paddingTop: 6,
     paddingBottom: 4,
-    gap: 4,
+    gap: 6,
     flexShrink: 1,
   },
   rootCompact: {
@@ -101,15 +185,10 @@ const styles = StyleSheet.create({
     paddingTop: 4,
     paddingBottom: 0,
     maxWidth: '100%',
-  },
-  stepLabel: {
-    color: GAME_PALETTE.accentDim,
-    fontSize: 12,
-    letterSpacing: 1,
-    ...interFont('medium'),
+    gap: 4,
   },
   cube: {
-    paddingVertical: 2,
+    paddingVertical: 1,
   },
   titleRow: {
     flexDirection: 'row',
@@ -117,6 +196,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   title: {
+    flex: 1,
     flexShrink: 1,
     color: GAME_PALETTE.accent,
     fontSize: 18,
@@ -124,6 +204,25 @@ const styles = StyleSheet.create({
   },
   titleCompact: {
     fontSize: 16,
+  },
+  replayChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    backgroundColor: GAME_PALETTE.surface,
+    borderWidth: 1,
+    borderColor: GAME_PALETTE.surfaceBorder,
+    ...continuousRadius(999),
+  },
+  replayChipActive: {
+    borderColor: 'rgba(255, 137, 51, 0.5)',
+  },
+  replayLabel: {
+    color: GAME_PALETTE.accentDim,
+    fontSize: 12,
+    ...interFont('medium'),
   },
   body: {
     color: GAME_PALETTE.text,
@@ -136,15 +235,28 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 18,
   },
-  feedback: {
-    marginTop: 4,
-    fontSize: 14,
-    lineHeight: 20,
-    ...interFont('medium'),
+  feedbackSlot: {
+    minHeight: 4,
+  },
+  feedbackBox: {
+    marginTop: 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     backgroundColor: GAME_PALETTE.surface,
+    borderWidth: 1,
     paddingHorizontal: 12,
     paddingVertical: 8,
-    overflow: 'hidden',
-    ...continuousRadius(10),
+    ...continuousRadius(12),
+  },
+  feedbackText: {
+    flex: 1,
+    fontSize: 13,
+    lineHeight: 18,
+    ...interFont('medium'),
+  },
+  pressed: {
+    opacity: 0.86,
+    transform: [{ scale: 0.97 }],
   },
 });

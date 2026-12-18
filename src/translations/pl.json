@@ -370,28 +370,25 @@
   },
   "learn": {
     "back_to_hub": "Wszystkie lekcje",
+    "chapters": {
+      "foundations": "Podstawy",
+      "reading": "Czytanie planszy",
+      "stakes": "Wyższa stawka"
+    },
     "continue": "Dalej",
     "feedback": {
+      "find_again": "Wybierz inne pole lub dotknij Podpowiedź.",
       "hint_nudge": "Potrzebujesz wskazówki? Spójrz na podświetlone miejsca.",
       "illegal": "Spróbuj podświetlonego pola – albo dotknij Podpowiedź.",
       "legal_but_wrong": "W prawdziwej partii to dozwolone – ale tutaj spróbuj ruchu, którego uczy ta lekcja.",
-      "move_progress": "Dobrze – wykonano {{done}} z {{needed}} ruchów."
+      "move_progress": "Dobrze – wykonano {{done}} z {{needed}} ruchów.",
+      "undone": "Ruch cofnięty. Spróbuj ponownie."
     },
     "graduation": {
-      "body": "Znasz już cel, planszę, przebieg tury, bicie, schodzenie z planszy, liczbę pipów i główne plany gry. Szybki sprawdzian, a potem twoja pierwsza prawdziwa partia.",
       "play_cta": "Zagraj pierwszą partię",
       "quiz_done": "Świetnie. Czas grać.",
       "quiz_title": "Krótki sprawdzian",
       "quiz_wrong": "Nie do końca – spróbuj innej odpowiedzi.",
-      "recap_1": "Wyścig: wygrywa, kto pierwszy zdejmie wszystkie 15 pionków",
-      "recap_2": "Rzuć dwiema kośćmi; stawaj tylko na otwartych polach",
-      "recap_3": "Bij samotne pionki → trafiają na bandę",
-      "recap_4": "Pionki zdejmuje się tylko z własnego domu",
-      "recap_5": "Na początku każdy rzuca jedną kością – zaczyna wyższa liczba (przy remisie rzuca się ponownie)",
-      "recap_6": "Liczba pipów: niższa liczba prowadzi w wyścigu",
-      "recap_7": "Wybierz plan: wyścig, atak, mur lub blokada",
-      "recap_8": "Kostka podwaja stawkę: przyjmij albo poddaj, gdy ktoś cię zadubluje",
-      "recap_9": "Mecze gra się do ustalonego wyniku; w grze Crawforda nie ma dublowania",
       "title": "Możesz grać"
     },
     "hint": "Podpowiedź",
@@ -401,15 +398,19 @@
     "home_cta_ready": "Jesteś gotów – zagraj prawdziwą partię",
     "home_cta_sub": "Interaktywne lekcje dla początkujących",
     "lesson_complete": "Lekcja ukończona!",
+    "lesson_steps_count": "Liczba kroków: {{count}}",
     "lessons": {
       "app_tools": {
         "steps": {
           "hint": {
             "body": "Utknąłeś? Dotknij Podpowiedź, aby zobaczyć na planszy najlepszy ruch silnika. Przed rzutem podpowie też, czy dublować, a gdy ktoś cię zadubluje, czy przyjąć, czy poddać.",
+            "opt_guess": "Zgadnij ruch",
+            "prompt": "Wypada 3–1. Jak sprawdzić sugerowany ruch przed potwierdzeniem?",
             "title": "Podpowiedź"
           },
           "history": {
             "body": "Cofnij odwołuje ruch w trakcie twojej tury. Historia pod planszą przechodzi przez każdą turę gry. W trybie tutora oznacza też twoje błędy: ?! potknięcie, ? błąd, ?? poważny błąd.",
+            "prompt": "Przesuń pionek z 8 na 5 i dotknij Cofnij. Powtórz ruch z 8 na 5 i zakończ ruchem z 6 na 5.",
             "title": "Cofanie i historia"
           },
           "levels": {
@@ -418,6 +419,7 @@
           },
           "tutor": {
             "body": "Włącz tryb tutora w Ustawieniach, a silnik sprawdzi każdy ruch i każdą decyzję kostki. Po błędzie możesz cofnąć i spróbować ponownie, zostawić swój wybór albo wyłączyć tutora.",
+            "prompt": "Pomarańczowe strzałki pokazują twój ruch. Zielone pokazują, jak zbić pionek i zająć punkt 5. Co zrobisz?",
             "title": "Tryb tutora"
           }
         },
@@ -426,6 +428,11 @@
       },
       "bearing_off": {
         "steps": {
+          "gate": {
+            "body": "Jeden biały pionek jest poza domem. Co musisz zrobić przed zdejmowaniem pionków?",
+            "opt_bear": "Zdjąć pionek teraz",
+            "opt_home": "Wprowadzić go do domu"
+          },
           "overshoot": {
             "body": "Na polu 5 nic nie ma, a wyrzuciłeś 5. Zdejmij najwyżej stojący pionek (ten z pola 3). Większa liczba też pozwala zdjąć pionek.",
             "hint": "Zaznacz pole 3, a potem dotknij strefy zdejmowania.",
@@ -459,6 +466,12 @@
             "hint": "Prawy dolny róg: pięć białych pionków na polu 6.",
             "praise": "To twój domowy stos – pięć pionków czeka już na polu 6, najbliżej zdejmowania. Tak zaczyna się każda partia.",
             "title": "Twój domowy stos"
+          },
+          "opening": {
+            "body": "Każda strona rzuca jedną kostką. Kto zaczyna po tym rzucie?",
+            "praise": "Wyższy wynik daje pierwszy ruch z użyciem obu kości. Przy remisie obie strony rzucają ponownie.",
+            "reroll": "Rzuć ponownie",
+            "title": "Rzut otwierający"
           }
         },
         "subtitle": "W którą stronę się ruszasz",
@@ -468,18 +481,25 @@
         "steps": {
           "gammon": {
             "body": "Jeśli wyprowadzisz wszystkie 15 pionków, zanim przeciwnik wyprowadzi choć jeden, to gammon: gra jest warta dwa razy tyle, co kostka. Jeśli ma jeszcze pionek na bandzie albo w twoim domu, jak czarne tutaj, to backgammon: trzy razy tyle.",
+            "opt_play": "Graj dalej",
+            "prompt": "Czarne mają pionek w twoim domu i żadnego jeszcze nie zdjęły. Możesz wygrać backgammona. Co, jeśli czarne odrzucą podwojenie?",
             "title": "Gammon liczy się podwójnie"
           },
           "offer": {
             "body": "Przed rzutem, jeśli wyraźnie prowadzisz, możesz zadublować: dotknij Dubluj. Stawka rośnie do 2, a przeciwnik musi od razu odpowiedzieć. Tu białe wyraźnie prowadzą w wyścigu, to dobry moment na dublet.",
+            "praise": "Podwajasz przed rzutem. Czarne przyjęły, przejmują kostkę, a gra jest warta 2 punkty.",
+            "prompt": "Prowadzisz w wyścigu bez kontaktu. Gammon nie jest już możliwy. Podwajasz czy rzucasz?",
             "title": "Zaproponuj dublet"
           },
           "own": {
             "body": "Kto przyjmie, ten ma kostkę i tylko on może później znowu zadublować, do 4, potem do 8. To przewaga: przeciwnik nie może już wyrzucić cię z gry dubletem.",
+            "opt_either": "Dowolny gracz",
+            "prompt": "Czarne przyjęły ostatnie podwojenie i mają kostkę. Kto może podwoić ponownie?",
             "title": "Posiadanie kostki"
           },
           "take_pass": {
             "body": "Gdy ktoś cię zadubluje, Poddaj od razu przegrywa grę za bieżącą stawkę. Przyjmij gra dalej o podwójną stawkę. Dobra zasada: przyjmij, jeśli wciąż wygrasz co najmniej 1 grę na 4.",
+            "prompt": "Czarne podwoiły i zostało im kilka pionków. Tobie wciąż daleko do domu. Przyjmujesz czy pasujesz?",
             "title": "Przyjmij albo poddaj"
           },
           "what": {
@@ -497,6 +517,9 @@
             "hint": "Dotknij pionowego pasa między lewą a prawą połową planszy.",
             "praise": "Tak – zbite pionki zostają na bandzie, dopóki nie wejdą z powrotem.",
             "title": "Banda"
+          },
+          "blot": {
+            "body": "Samotny pionek można zbić. Wskaż samotny biały pionek."
           },
           "explain": {
             "body": "Ty i twój rywal macie po 15 pionków. Przeprowadźcie je dookoła planszy i zdejmijcie – wygrywa ten, kto skończy pierwszy.",
@@ -526,6 +549,9 @@
             "hint": "Dotknij swojego pionka na polu 8, a potem pola 5.",
             "praise": "Zbity! Ten czarny pionek jest teraz na bandzie.",
             "title": "Zbij samotnego pionka"
+          },
+          "priority": {
+            "body": "Białe mają pionek na bandzie i mogą zbić czarny pionek. Co trzeba zrobić najpierw?"
           }
         },
         "subtitle": "Gra z kontaktem",
@@ -535,15 +561,20 @@
         "steps": {
           "crawford": {
             "body": "Gdy gracz po raz pierwszy jest punkt od zwycięstwa, następna gra jest grą Crawforda: nikt nie może dublować, a kostka jest wyszarzona. Po tej grze dublowanie wraca.",
+            "opt_leader": "Tylko prowadzący",
+            "prompt": "Białe właśnie zdobyły 4 punkty w meczu do 5. Kto może podwajać w tej grze?",
             "title": "Reguła Crawforda"
           },
           "dead_cube": {
             "body": "Pod koniec meczu dublet może nie mieć sensu: jeśli wygranie tej gry i tak daje ci mecz, dublowanie nic nie zmienia. Aplikacja proponuje wtedy tylko Rzuć kośćmi i wyjaśnia dlaczego.",
-            "title": "Gdy kostka nic nie daje"
+            "praise": "Podwój przed rzutem. Jeśli przeciwnik przyjmie, wygranie tej partii da ci cały mecz.",
+            "prompt": "Partia Crawforda już się odbyła. Potrzebujesz 2 punktów, a przeciwnik 1. Kiedy podwoić?",
+            "title": "Po Crawfordzie"
           },
           "start": {
             "body": "Na ekranie głównym wybierz Mecz, długość i czy grać z regułą Crawforda, a potem zacznij. Mecze rozegrasz z komputerem i ze znajomym na tym samym urządzeniu.",
-            "title": "Rozpocznij mecz"
+            "prompt": "Jest 4 do 4. Zdejmij dwa ostatnie pionki za pomocą 6–1.",
+            "title": "Wygraj mecz"
           },
           "what": {
             "body": "Mecz gra się do ustalonego wyniku: 3, 5, 7 punktów lub więcej. Każda gra dodaje zwycięzcy swoją wartość: kostkę, podwójnie przy gammonie. Kto pierwszy osiągnie cel, wygrywa mecz.",
@@ -598,6 +629,11 @@
           "explain": {
             "body": "Liczba pipsów to łączna liczba pól, które twoje pionki muszą jeszcze przejść do zdjęcia. Każdy pionek liczy się numerem swojego pola – pionek na polu 6 to 6, na polu 13 to 13. Dodaj wszystko, a otrzymasz swoją liczbę pipsów. Mniej znaczy lepiej: jesteś bliżej zdejmowania. W każdej partii liczba pipsów każdego gracza widnieje obok jego nazwy.",
             "title": "Co to jest liczba pipsów?"
+          },
+          "race": {
+            "body": "Zagraj 6 z 13 na 7 i 5 z 8 na 3. Obserwuj liczbę pipów białych.",
+            "praise": "Białe mają do przejścia o 11 pipów mniej. Liczą się zarówno 6, jak i 5.",
+            "title": "Zmień liczbę pipów"
           }
         },
         "subtitle": "Sprawdź, kto wygrywa wyścig",
@@ -610,6 +646,10 @@
           },
           "blitz": {
             "body": "Masz mocny dom, a rywal ma samotne pionki lub pionki na bandzie. Atakuj! Bij każdego samotnego pionka, jakiego możesz, i zamykaj pola w swoim domu. Cel: trzymać jego pionki na bandzie, podczas gdy ty zdejmujesz swoje. Tutaj białe mają w domu trzy zbudowane pola, a czarne – pionek na bandzie."
+          },
+          "extend": {
+            "body": "Użyj 6–1, aby zająć punkt 7. Przesuń tam pionek z 13 i drugi z 8.",
+            "title": "Przedłuż blokadę"
           },
           "holding": {
             "body": "Przegrywasz wyścig, ale masz kotwicę w domu przeciwnika — tu na punkcie 20. Utrzymaj ją, graj bezpiecznie i czekaj na bicie, gdy jego pionki będą ją mijać w drodze do domu."
@@ -631,6 +671,7 @@
         "title": "Plany gry"
       }
     },
+    "mastery_detail": "Ukończ lekcję bez błędów i podpowiedzi, aby zdobyć trzy gwiazdki. Możesz ją powtórzyć, by poprawić wynik.",
     "next_lesson": "Następna lekcja",
     "quiz": {
       "bar": {
@@ -642,7 +683,7 @@
       "bear": {
         "a": "Za każdym razem, gdy wyrzucisz 6",
         "b": "Dopiero po zbiciu samotnego pionka",
-        "c": "Gdy wszystkie 15 pionków jest w twoim domu",
+        "c": "Gdy wszystkie pozostałe pionki są w twoim domu",
         "prompt": "Kiedy możesz zdejmować pionki?"
       },
       "blot": {
@@ -690,6 +731,8 @@
     },
     "replay": "Jeszcze raz",
     "skip_to_play": "Przejdź do gry",
+    "stars_earned": "{{stars}} z {{max}} gwiazdek",
+    "start_lesson": "Rozpocznij lekcję",
     "step_progress": "Krok {{current}} z {{total}}",
     "subtitle": "Krótkie interaktywne lekcje — potem jesteś gotowy",
     "title": "Naucz się grać"

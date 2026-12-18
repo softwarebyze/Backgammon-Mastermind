@@ -370,28 +370,25 @@
   },
   "learn": {
     "back_to_hub": "Todas as lições",
+    "chapters": {
+      "foundations": "Os fundamentos",
+      "reading": "Ler o tabuleiro",
+      "stakes": "Aumentar a aposta"
+    },
     "continue": "Continuar",
     "feedback": {
+      "find_again": "Tente outro ponto ou toque em Dica.",
       "hint_nudge": "Precisa de uma ajuda? Procure os pontos destacados.",
       "illegal": "Tente um ponto destacado ou toque em Dica.",
       "legal_but_wrong": "Numa partida de verdade isso vale, mas aqui tente a jogada que ensina esta ideia.",
-      "move_progress": "Boa: {{done}} de {{needed}} movimentos feitos."
+      "move_progress": "Boa: {{done}} de {{needed}} movimentos feitos.",
+      "undone": "Jogada desfeita. Tente de novo."
     },
     "graduation": {
-      "body": "Já conheces o objetivo, o tabuleiro, como funcionam os turnos, como bater e tirar as peças, a contagem de pips e os principais planos de jogo. Uma verificação rápida e depois a tua primeira partida a sério.",
       "play_cta": "Jogar minha primeira partida",
       "quiz_done": "Mandou bem. Hora de jogar.",
       "quiz_title": "Checagem rápida",
       "quiz_wrong": "Quase: tente outra resposta.",
-      "recap_1": "Corrida: vence quem retirar primeiro as 15 pedras",
-      "recap_2": "Role dois dados; pare só em pontos livres",
-      "recap_3": "Bata nas pedras soltas → elas vão para a barra",
-      "recap_4": "Só se retiram pedras do próprio tabuleiro interno",
-      "recap_5": "No início, cada um rola um dado: o maior começa (no empate, rola de novo)",
-      "recap_6": "Contagem de pips: a menor vai à frente na corrida",
-      "recap_7": "Escolhe um plano: corrida, ataque, muralha ou contenção",
-      "recap_8": "O cubo dobra a aposta: aceite ou recuse quando for dobrado",
-      "recap_9": "As partidas vão até uma pontuação fixa; no jogo Crawford não se dobra",
       "title": "Você está pronto para jogar"
     },
     "hint": "Dica",
@@ -401,15 +398,19 @@
     "home_cta_ready": "Você está pronto: jogue uma partida de verdade",
     "home_cta_sub": "Lições interativas para iniciantes",
     "lesson_complete": "Lição concluída!",
+    "lesson_steps_count": "{{count}} etapas",
     "lessons": {
       "app_tools": {
         "steps": {
           "hint": {
             "body": "Sem saber o que fazer? Toque em Dica para ver no tabuleiro a melhor jogada do motor. Antes de lançar, também diz se deve dobrar e, quando é dobrado, se deve aceitar ou recusar.",
+            "opt_guess": "Arriscar uma jogada",
+            "prompt": "Você tirou 3–1. Como pode ver uma jogada sugerida antes de confirmar?",
             "title": "Dica"
           },
           "history": {
             "body": "Desfazer anula uma jogada durante a sua vez. O histórico por baixo do tabuleiro percorre cada vez do jogo. Com o modo tutor, também marca os seus erros: ?! um deslize, ? um erro, ?? um erro grave.",
+            "prompt": "Mova de 8 para 5 e toque em Desfazer. Repita de 8 para 5 e termine de 6 para 5.",
             "title": "Desfazer e histórico"
           },
           "levels": {
@@ -418,6 +419,7 @@
           },
           "tutor": {
             "body": "Ative o modo tutor nos Ajustes e o motor verifica cada jogada e cada decisão de cubo. Depois de um erro, pode anular e tentar de novo, manter a sua escolha ou desligar o tutor.",
+            "prompt": "As setas laranja mostram sua jogada. As verdes mostram como bater e fechar o ponto 5. O que você faria?",
             "title": "Modo tutor"
           }
         },
@@ -426,6 +428,11 @@
       },
       "bearing_off": {
         "steps": {
+          "gate": {
+            "body": "Uma peça branca ainda está fora de casa. O que é preciso fazer antes de retirar peças?",
+            "opt_bear": "Retirar uma peça agora",
+            "opt_home": "Levar a peça para casa"
+          },
           "overshoot": {
             "body": "Não há nada no ponto 5, mas você tirou 5. Retire a pedra mais alta (a do ponto 3). Um número maior também retira uma pedra.",
             "hint": "Selecione o ponto 3 e toque na área de retirada.",
@@ -459,6 +466,12 @@
             "hint": "Embaixo à direita: cinco pedras brancas no ponto 6.",
             "praise": "Essa é sua pilha de casa: cinco pedras já esperam no ponto 6, as mais perto da saída. Toda partida começa assim.",
             "title": "Sua pilha de casa"
+          },
+          "opening": {
+            "body": "Cada lado lança um dado. Quem joga primeiro com esse resultado?",
+            "praise": "Quem tirar o número mais alto começa e usa os dois dados. Se empatar, lance de novo.",
+            "reroll": "Lançar de novo",
+            "title": "O lançamento inicial"
           }
         },
         "subtitle": "Para que lado você anda",
@@ -468,18 +481,25 @@
         "steps": {
           "gammon": {
             "body": "Se retirar as 15 peças antes de o adversário retirar alguma, é um gammon: o jogo vale o dobro do cubo. Se ele ainda tiver uma peça na barra ou no seu tabuleiro interior, como as pretas aqui, é um backgammon: o triplo.",
+            "opt_play": "Continuar jogando",
+            "prompt": "As pretas ainda têm uma peça na sua casa e não retiraram nenhuma. Você pode ganhar um backgammon. E se elas recusarem a dobra?",
             "title": "O gammon vale o dobro"
           },
           "offer": {
             "body": "Antes de lançar os dados, se estiver bem à frente, pode dobrar: toque em Dobrar. A aposta sobe para 2 e o adversário tem de responder logo. Aqui as brancas lideram a corrida com folga, um bom momento para dobrar.",
+            "praise": "Você dobrou antes de lançar. As pretas aceitaram e ficam com o cubo. A partida vale 2.",
+            "prompt": "Você está na frente numa corrida sem contato. Não há chance de gamão. Dobrar ou lançar?",
             "title": "Oferecer uma dobra"
           },
           "own": {
             "body": "Quem aceita fica com o cubo, e só ele pode voltar a dobrar mais tarde, para 4 e depois 8. É uma vantagem: o adversário já não o pode tirar do jogo com uma dobra.",
+            "opt_either": "Qualquer jogador",
+            "prompt": "As pretas aceitaram a última dobra e têm o cubo. Quem pode dobrar de novo?",
             "title": "Ser dono do cubo"
           },
           "take_pass": {
             "body": "Quando é dobrado, Recusar perde o jogo já, com a aposta atual. Aceitar continua a jogar pelo dobro. Uma boa regra: aceite se ainda ganhar pelo menos 1 jogo em cada 4.",
+            "prompt": "As pretas dobraram e só têm algumas peças restantes. Você ainda está longe de casa. Aceitar ou passar?",
             "title": "Aceitar ou recusar"
           },
           "what": {
@@ -497,6 +517,9 @@
             "hint": "Toque na faixa vertical entre as metades esquerda e direita do tabuleiro.",
             "praise": "Isso: as pedras batidas ficam na barra até voltarem ao jogo.",
             "title": "A barra"
+          },
+          "blot": {
+            "body": "Uma peça sozinha está exposta. Encontre a peça branca exposta."
           },
           "explain": {
             "body": "Você e o adversário têm 15 pedras cada. Leve-as pela volta do tabuleiro e retire-as: vence quem terminar primeiro.",
@@ -526,6 +549,9 @@
             "hint": "Toque na sua pedra do ponto 8 e depois no ponto 5.",
             "praise": "Batida! Essa pedra preta agora está na barra.",
             "title": "Bata na pedra solta"
+          },
+          "priority": {
+            "body": "As brancas têm uma peça na barra e podem bater numa preta. O que vem primeiro?"
           }
         },
         "subtitle": "Jogo de contato",
@@ -535,15 +561,20 @@
         "steps": {
           "crawford": {
             "body": "Quando um jogador fica pela primeira vez a um ponto da vitória, o jogo seguinte é o jogo Crawford: ninguém pode dobrar e o cubo fica esbatido. Depois desse jogo, a dobra volta.",
+            "opt_leader": "Só quem está à frente",
+            "prompt": "As brancas acabaram de chegar a 4 numa disputa até 5. Quem pode dobrar nesta partida?",
             "title": "A regra de Crawford"
           },
           "dead_cube": {
             "body": "No fim de uma partida uma dobra pode não servir de nada: se ganhar este jogo já lhe dá a partida, dobrar não acrescenta nada. A app só oferece Lançar os dados e explica porquê.",
-            "title": "Quando o cubo não ajuda"
+            "praise": "Dobre antes de lançar. Se o adversário aceitar, ganhar esta partida vence a disputa.",
+            "prompt": "A partida Crawford passou. Você precisa de 2 pontos e seu adversário de 1. Quando dobrar?",
+            "title": "Depois de Crawford"
           },
           "start": {
             "body": "No ecrã inicial, escolha Partida, o comprimento e se usa a regra de Crawford, e comece. As partidas jogam-se contra o computador ou contra um amigo no mesmo dispositivo.",
-            "title": "Começar uma partida"
+            "prompt": "O placar está 4 a 4. Use 6–1 para retirar suas duas últimas peças.",
+            "title": "Vença a disputa"
           },
           "what": {
             "body": "Uma partida joga-se até uma pontuação fixa: 3, 5, 7 pontos ou mais. Cada jogo dá ao vencedor o seu valor: o cubo, a dobrar num gammon. Quem chega primeiro à meta ganha a partida.",
@@ -598,6 +629,11 @@
           "explain": {
             "body": "A contagem de pips é o total de pontos que suas pedras ainda precisam percorrer para sair. Cada pedra vale o número do seu ponto: uma pedra no ponto 6 vale 6, no 13 vale 13. Some todas e você tem sua contagem de pips. Menos é melhor: você está mais perto de retirar. Em toda partida, a contagem de cada jogador aparece ao lado do nome dele.",
             "title": "O que é a contagem de pips?"
+          },
+          "race": {
+            "body": "Jogue o 6 de 13 para 7 e o 5 de 8 para 3. Observe a contagem das brancas.",
+            "praise": "As brancas têm 11 pips a menos para percorrer. Tanto o 6 quanto o 5 contam.",
+            "title": "Mude a contagem de pips"
           }
         },
         "subtitle": "Saiba quem está ganhando a corrida",
@@ -610,6 +646,10 @@
           },
           "blitz": {
             "body": "Seu tabuleiro interno é forte e o adversário tem pedras soltas ou pedras na barra. Ataque! Bata em toda pedra solta que puder e feche os pontos do seu tabuleiro interno. O objetivo é deixar as pedras dele presas na barra enquanto você retira as suas. Aqui as brancas têm três pontos feitos em casa e as pretas têm uma pedra na barra."
+          },
+          "extend": {
+            "body": "Com 6–1, feche o ponto 7 levando uma peça do 13 e outra do 8.",
+            "title": "Estenda a muralha"
           },
           "holding": {
             "body": "Está atrás na corrida, mas tem uma âncora no tabuleiro interior do adversário — aqui no ponto 20. Mantenha-a, jogue com segurança e espere por um tiro quando as peças dele passarem por ela a caminho de casa."
@@ -631,6 +671,7 @@
         "title": "Planos de jogo"
       }
     },
+    "mastery_detail": "Conclua a lição sem dicas nem erros para ganhar três estrelas. Repita quando quiser para melhorar sua marca.",
     "next_lesson": "Próxima lição",
     "quiz": {
       "bar": {
@@ -642,7 +683,7 @@
       "bear": {
         "a": "Sempre que tirar 6",
         "b": "Só depois de bater numa pedra solta",
-        "c": "Quando as 15 pedras estiverem no seu tabuleiro interno",
+        "c": "Quando todas as peças restantes estão na sua casa",
         "prompt": "Quando você pode retirar pedras?"
       },
       "blot": {
@@ -690,6 +731,8 @@
     },
     "replay": "Rever",
     "skip_to_play": "Pular e jogar",
+    "stars_earned": "{{stars}} de {{max}} estrelas",
+    "start_lesson": "Começar lição",
     "step_progress": "Passo {{current}} de {{total}}",
     "subtitle": "Aulas curtas e interativas — então você está pronto",
     "title": "Aprenda a jogar"

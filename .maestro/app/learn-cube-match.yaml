@@ -26,6 +26,10 @@ tags:
 - assertVisible:
     id: learn-lesson-app-tools
 - takeScreenshot: learn-cube-match-01-hub
+- scrollUntilVisible:
+    element:
+      id: learn-lesson-match-play
+    direction: UP
 - tapOn:
     id: learn-lesson-match-play
 - extendedWaitUntil:
@@ -37,3 +41,19 @@ tags:
     visible: The Crawford rule
     timeout: 10000
 - takeScreenshot: learn-cube-match-02-crawford
+- tapOn:
+    id: learn-decision-leader
+- assertVisible:
+    id: learn-feedback
+- tapOn:
+    id: learn-decision-locked
+- tapOn:
+    id: learn-primary-cta
+- extendedWaitUntil:
+    visible: After Crawford
+    timeout: 10000
+- assertVisible:
+    id: learn-match-hud
+- tapOn:
+    id: learn-decision-double-now
+- takeScreenshot: learn-cube-match-03-cube-back

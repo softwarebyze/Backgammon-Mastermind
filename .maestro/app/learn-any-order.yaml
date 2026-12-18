@@ -14,7 +14,7 @@ tags:
       id: learn-hub-screen
     timeout: 20000
 - assertNotVisible: Complete the previous lesson first
-# The last lesson, with nothing done yet.
+# A later lesson, with nothing done yet.
 - scrollUntilVisible:
     element:
       id: learn-lesson-strategies
@@ -26,7 +26,7 @@ tags:
     visible:
       id: learn-board-slot
     timeout: 20000
-- takeScreenshot: learn-any-order-02-last-lesson-open
+- takeScreenshot: learn-any-order-02-later-lesson-open
 # The plans lesson opens on the first plan, named as the game names it,
 # with the in-game plan icon beside it.
 - assertVisible: Running game
