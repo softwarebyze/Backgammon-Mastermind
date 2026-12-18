@@ -829,6 +829,11 @@
     "win_rate": "Win rate",
     "won": "Won"
   },
+  "tabs": {
+    "learn": "Learn",
+    "play": "Play",
+    "you": "You"
+  },
   "timer": {
     "active": "Running",
     "black": "Black",

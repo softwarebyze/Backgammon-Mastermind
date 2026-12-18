@@ -1,4 +1,4 @@
-# Settings → Your stats: a fresh install shows the empty state; back returns to Settings.
+# Play → You keeps the empty record discoverable, with no account required.
 appId: ${APP_ID}
 tags:
   - pull-request
@@ -8,22 +8,29 @@ tags:
     env:
       CLEAR_STATE: 'true'
       HOME_TEXT: vs Computer
+- takeScreenshot: navigation-01-play
 - tapOn:
-    id: open-settings-button
+    id: main-navigation-book-open
+- assertVisible:
+    id: learn-hub-screen
+- takeScreenshot: navigation-02-learn
+- tapOn:
+    id: main-navigation-user
+- assertVisible:
+    id: stats-empty
+- takeScreenshot: navigation-03-you-empty
+- tapOn:
+    id: main-navigation-play
+- scrollUntilVisible:
+    element:
+      id: home-start-game
+    direction: DOWN
+- tapOn:
+    id: home-start-game
 - extendedWaitUntil:
     visible:
-      id: settings-stats
-    timeout: 15000
-- tapOn:
-    id: settings-stats
-- extendedWaitUntil:
-    visible:
-      id: stats-empty
-    timeout: 15000
-- takeScreenshot: stats-01-empty
-- tapOn:
-    id: stack-escape-button
-- extendedWaitUntil:
-    visible:
-      id: settings-stats
-    timeout: 15000
+      id: game-board-slot
+    timeout: 45000
+- assertNotVisible:
+    id: main-navigation-play
+- takeScreenshot: navigation-04-live-board

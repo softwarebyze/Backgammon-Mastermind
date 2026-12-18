@@ -829,6 +829,11 @@
     "win_rate": "胜率",
     "won": "胜"
   },
+  "tabs": {
+    "learn": "学习",
+    "play": "对局",
+    "you": "我的"
+  },
   "timer": {
     "active": "计时中",
     "black": "黑方",

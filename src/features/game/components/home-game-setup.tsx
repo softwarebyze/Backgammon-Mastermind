@@ -12,12 +12,13 @@ import { useGamePreferences } from '@/lib/game-preferences/use-game-preferences'
 import i18n, { translate } from '@/lib/i18n';
 import { interFont } from '@/lib/ui/fonts';
 
-export function HomeGameSetup({ onStart, columns = false, tight = false, aside = null }: {
+export function HomeGameSetup({ onStart, columns = false, tight = false, secondary = false, aside = null }: {
   onStart: (mode: GameMode, length: number | null, crawfordRule: boolean) => void;
   /** Landscape phones: the choices (and `aside`) on the left, match details and Start on the right. */
   columns?: boolean;
   /** Very short portrait screens: tighter gaps, no "Match length" label. */
   tight?: boolean;
+  secondary?: boolean;
   aside?: ReactNode;
 }) {
   const [mode, setMode] = useState<GameMode>('vs-computer');
@@ -53,14 +54,14 @@ export function HomeGameSetup({ onStart, columns = false, tight = false, aside =
       testID="home-start-game"
       accessibilityRole="button"
       onPress={() => onStart(mode, format === 'match' ? length : doublingCube ? 0 : null, crawford && length > 1)}
-      style={({ pressed, hovered }) => [styles.start, (columns || tight) && styles.startColumns, hovered && styles.hovered, pressed && styles.pressed]}
+      style={({ pressed, hovered }) => [styles.start, (columns || tight) && styles.startColumns, hovered && styles.hovered, secondary && styles.secondary, pressed && styles.pressed]}
     >
-      <Text style={styles.startText}>
+      <Text style={[styles.startText, secondary && styles.secondaryLabel]}>
         {format === 'match'
           ? i18n.t('home.setup.start_match', { length, defaultValue: 'Start {{length}}-point match' })
           : i18n.t('home.setup.start_single', { defaultValue: 'Start game' })}
       </Text>
-      <Feather name="play" size={18} color={GAME_PALETTE.controlInk} accessible={false} />
+      <Feather name="play" size={18} color={secondary ? '#f3ddbb' : GAME_PALETTE.controlInk} accessible={false} />
     </HoverPressable>
   );
   if (columns) {
@@ -89,6 +90,8 @@ export function HomeGameSetup({ onStart, columns = false, tight = false, aside =
 }
 
 const styles = StyleSheet.create({
+  secondary: { backgroundColor: '#452919', borderColor: '#815631', borderWidth: 1, boxShadow: 'none' },
+  secondaryLabel: { color: '#f3ddbb' },
   setup: { width: '100%', gap: 10 },
   setupTight: { gap: 8 },
   opponent: { gap: 6 },

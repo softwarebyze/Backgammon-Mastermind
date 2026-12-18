@@ -28,7 +28,6 @@ import { useGame } from '@/features/game/use-game';
 import { useWebVisibleHeight } from '@/features/game/use-web-visible-height';
 import { learnHomeHref } from '@/features/learn/learn-home-href';
 import { useLearnProgress } from '@/features/learn/use-learn-progress';
-import { HomeStatsLink } from '@/features/stats/home-stats-link';
 import { settingProperties } from '@/lib/analytics/settings-analytics';
 import { useGamePreferences } from '@/lib/game-preferences/use-game-preferences';
 import { ensureGameSfxReady } from '@/lib/game-sfx/play-game-sfx';
@@ -228,7 +227,7 @@ export function HomeScreen() {
         <HomeCard
           testID="position-setup-button"
           accessibilityLabel={translate('positions.setup')}
-          symbol="grid"
+          symbol="edit-3"
           label={translate('positions.setup')}
           onPress={() => router.push('/position')}
           dense={dense}
@@ -294,8 +293,8 @@ export function HomeScreen() {
                 {showRecovery && (
                   <SavedGameRecoveryBanner onDismiss={() => setShowRecovery(false)} />
                 )}
-                <HomeGameSetup onStart={handleStart} columns aside={tiles} />
-                <HomeStatsLink />
+                <HomeGameSetup onStart={handleStart} columns secondary={canResume} aside={tiles} />
+
               </View>
             )
           : (
@@ -314,9 +313,9 @@ export function HomeScreen() {
                 )}
                 {resumeCard}
                 {reviewCard}
-                <HomeGameSetup onStart={handleStart} tight={tiny} />
+                <HomeGameSetup onStart={handleStart} tight={tiny} secondary={canResume} />
                 {tiles}
-                <HomeStatsLink />
+
               </View>
             )}
       </ScrollView>
