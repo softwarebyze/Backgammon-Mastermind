@@ -3,8 +3,9 @@ import type { CropHandle } from './photo-crop';
 import type { Markers } from './photo-markers';
 import type { BoardPhoto } from '@/lib/board-vision/load-photo';
 import type { BoardCalibration, BoardCorners, ImagePoint } from '@/lib/board-vision/types';
+import { Image } from 'expo-image';
 import { useRef, useState } from 'react';
-import { Image, Platform, View } from 'react-native';
+import { Platform, View } from 'react-native';
 import Svg, { Circle, Line, Path, Polygon } from 'react-native-svg';
 import { boardBarGuides, photoPointAtBrowserTap, photoPointAtTap } from '@/lib/board-vision/geometry';
 import { translate } from '@/lib/i18n';
@@ -111,7 +112,7 @@ export function PhotoPreview({ photo, crop, drawing, onChange, onFinish, busy, m
             onResponderTerminationRequest={() => false}
           >
             <View style={{ width, height }} pointerEvents="none">
-              <Image source={{ uri }} style={photoStyles.overlay} resizeMode="stretch" accessible={false} />
+              <Image source={uri} style={{ position: 'absolute', width, height }} contentFit="fill" accessible={false} />
               {!!onChange && <Guides crop={crop} image={image} scale={scale} drawing={drawing} />}
             </View>
             {markers && <View pointerEvents="box-none" style={{ position: 'absolute', top: pad, left: pad, width, height }}><PhotoMarkers markers={markers} scale={scale} crop={crop} /></View>}
@@ -119,7 +120,7 @@ export function PhotoPreview({ photo, crop, drawing, onChange, onFinish, busy, m
         )}
         {focus && (
           <View pointerEvents="none" style={[photoStyles.lens, focus.x < image.width / 2 ? { right: 0 } : { left: 0 }]}>
-            <Image source={{ uri }} resizeMode="stretch" style={{ position: 'absolute', width: 2.5 * width, height: 2.5 * height, left: 48 - focus.x * scale * 2.5, top: 48 - focus.y * scale * 2.5 }} />
+            <Image source={uri} contentFit="fill" style={{ position: 'absolute', width: 2.5 * width, height: 2.5 * height, left: 48 - focus.x * scale * 2.5, top: 48 - focus.y * scale * 2.5 }} />
             <View style={{ width: 96, height: 1, backgroundColor: gold }} />
             <View style={{ position: 'absolute', height: 96, width: 1, backgroundColor: gold }} />
           </View>

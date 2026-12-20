@@ -46,10 +46,14 @@ tags:
 - assertNotVisible:
     id: photo-source
 - takeScreenshot: photo-import-02-reconstructed
+- waitForAnimationToEnd:
+    timeout: 10000
 - tapOn:
     id: photo-original
-- assertVisible:
-    id: photo-source
+- extendedWaitUntil:
+    visible:
+      id: photo-source
+    timeout: 10000
 - extendedWaitUntil:
     visible:
       id: photo-stack-13
@@ -184,6 +188,9 @@ tags:
     start: 24%, 42%
     end: 76%, 57%
     duration: 800
+- extendedWaitUntil:
+    visible: Drag a white edge or a gold corner to fit the board. Or draw a new box.
+    timeout: 15000
 - takeScreenshot: photo-import-drawn-crop
 - tapOn:
     id: photo-reset

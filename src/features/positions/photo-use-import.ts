@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { loadDemoPhoto, pickBoardPhoto } from '@/lib/board-vision/load-photo';
 import { locateBoard } from '@/lib/board-vision/locate-board';
 import { overheadBoard } from '@/lib/board-vision/overhead';
-import { recognizeBoard } from '@/lib/board-vision/recognize';
+import { hasCheckers, recognizePhotoBoard } from '@/lib/board-vision/recognize-photo';
 import { translate } from '@/lib/i18n';
 
 function imageFrame(photo: BoardPhoto): BoardCalibration {
@@ -15,8 +15,16 @@ function imageFrame(photo: BoardPhoto): BoardCalibration {
 
 function scanPhoto(photo: BoardPhoto) {
   const overhead = overheadBoard(photo.image);
-  if (overhead)
-    return { crop: overhead.calibration, observation: overhead.observation, needsBox: false, detected: true };
+  if (overhead) {
+    let observation = overhead.observation;
+    try {
+      const modeled = recognizePhotoBoard(photo.image, overhead.calibration);
+      if (hasCheckers(modeled))
+        observation = modeled;
+    }
+    catch {}
+    return { crop: overhead.calibration, observation, needsBox: false, detected: true };
+  }
   let suggestion: BoardCalibration | undefined;
   const detected = locateBoard(photo.image, (crop) => {
     suggestion = crop;
@@ -42,8 +50,8 @@ export function usePhotoImport() {
   }, []);
   const read = (input: BoardPhoto, geometry: BoardCalibration) => {
     try {
-      const result = recognizeBoard(input.image, geometry);
-      if (result.checkers.length) {
+      const result = recognizePhotoBoard(input.image, geometry);
+      if (hasCheckers(result)) {
         setObservation(result);
         setPrevious(null);
         setRevision(n => n + 1);

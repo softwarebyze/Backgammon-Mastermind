@@ -111,6 +111,8 @@ export default antfu(
       'uniwind-types.d.ts',
       '.codex/**',
       'migration/*',
+      'scripts/board-vision/**/*.md',
+      'scripts/board-vision/iter17-ts/**',
     ],
   },
 
