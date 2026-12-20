@@ -1,15 +1,22 @@
 import type { BoardPhoto } from '@/lib/board-vision/load-photo';
-import type { BoardCalibration } from '@/lib/board-vision/types';
+import type { BoardCalibration, BoardObservation } from '@/lib/board-vision/types';
 import { act, renderHook } from '@testing-library/react-native';
 import { loadDemoPhoto, pickBoardPhoto } from '@/lib/board-vision/load-photo';
 import { locateBoard } from '@/lib/board-vision/locate-board';
+import { overheadBoard } from '@/lib/board-vision/overhead';
 import { recognizePhotoBoard } from '@/lib/board-vision/recognize-photo';
 import { newPosition } from '@/lib/positions/position';
 import { usePhotoImport } from './photo-use-import';
 
 jest.mock('@/lib/board-vision/load-photo', () => ({ loadDemoPhoto: jest.fn(), pickBoardPhoto: jest.fn() }));
 jest.mock('@/lib/board-vision/locate-board', () => ({ locateBoard: jest.fn() }));
-jest.mock('@/lib/board-vision/recognize-photo', () => ({ recognizePhotoBoard: jest.fn() }));
+jest.mock('@/lib/board-vision/overhead', () => ({ overheadBoard: jest.fn() }));
+jest.mock('@/lib/board-vision/recognize-photo', () => ({
+  hasCheckers: (observation: BoardObservation) => observation.checkers.length > 0
+    || observation.bar.white + observation.bar.black > 0
+    || observation.points.some(point => point.count > 0),
+  recognizePhotoBoard: jest.fn(),
+}));
 jest.mock('@/lib/i18n', () => ({ translate: (key: string) => key }));
 
 const photo: BoardPhoto = { uri: 'file:///photo.jpg', image: { width: 100, height: 100, data: new Uint8Array(40000) } };
@@ -23,6 +30,7 @@ beforeEach(() => {
   jest.mocked(loadDemoPhoto).mockResolvedValue(photo);
   jest.mocked(pickBoardPhoto).mockResolvedValue(photo);
   jest.mocked(locateBoard).mockReturnValue(calibration);
+  jest.mocked(overheadBoard).mockReturnValue(undefined);
   jest.mocked(recognizePhotoBoard).mockReturnValue(observation);
 });
 
@@ -33,6 +41,30 @@ it.each(['demo', 'library', 'camera'] as const)('reads a %s image without reques
   expect(recognizePhotoBoard).toHaveBeenCalledWith(photo.image, calibration);
   expect(result.current.observation).toBe(observation);
   expect(result.current.busy).toBe(false);
+});
+
+it('routes a detected overhead board through the model first', async () => {
+  const overheadCalibration = { ...calibration, barRatio: 0.08 };
+  const overheadObservation = { ...observation };
+  jest.mocked(overheadBoard).mockReturnValue({ calibration: overheadCalibration, observation: overheadObservation });
+  const { result } = renderHook(usePhotoImport);
+  await act(() => result.current.load('library'));
+  expect(overheadBoard).toHaveBeenCalledWith(photo.image);
+  expect(recognizePhotoBoard).toHaveBeenCalledWith(photo.image, overheadCalibration);
+  expect(locateBoard).not.toHaveBeenCalled();
+  expect(result.current.observation).toBe(observation);
+});
+
+it('falls back to the overhead reading when the model finds nothing', async () => {
+  const overheadCalibration = { ...calibration, barRatio: 0.08 };
+  const overheadObservation = { ...observation };
+  jest.mocked(overheadBoard).mockReturnValue({ calibration: overheadCalibration, observation: overheadObservation });
+  jest.mocked(recognizePhotoBoard).mockReturnValue(empty);
+  const { result } = renderHook(usePhotoImport);
+  await act(() => result.current.load('library'));
+  expect(recognizePhotoBoard).toHaveBeenCalledWith(photo.image, overheadCalibration);
+  expect(result.current.observation).toBe(overheadObservation);
+  expect(result.current.error).toBe('');
 });
 
 it('preserves the existing review when library selection is cancelled', async () => {

@@ -2,7 +2,7 @@ import type { BoardCalibration, BoardObservation, PixelImage } from './types';
 import { readRealStrip } from './real-strip';
 import { recognizeBoard } from './recognize';
 
-function hasCheckers(observation: BoardObservation) {
+export function hasCheckers(observation: BoardObservation) {
   return observation.checkers.length > 0
     || observation.bar.white + observation.bar.black > 0
     || observation.points.some(point => point.count > 0);
