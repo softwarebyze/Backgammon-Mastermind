@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { loadDemoPhoto, pickBoardPhoto } from '@/lib/board-vision/load-photo';
 import { locateBoard } from '@/lib/board-vision/locate-board';
 import { overheadBoard } from '@/lib/board-vision/overhead';
-import { recognizeBoard } from '@/lib/board-vision/recognize';
+import { recognizePhotoBoard } from '@/lib/board-vision/recognize-photo';
 import { translate } from '@/lib/i18n';
 
 function imageFrame(photo: BoardPhoto): BoardCalibration {
@@ -42,8 +42,8 @@ export function usePhotoImport() {
   }, []);
   const read = (input: BoardPhoto, geometry: BoardCalibration) => {
     try {
-      const result = recognizeBoard(input.image, geometry);
-      if (result.checkers.length) {
+      const result = recognizePhotoBoard(input.image, geometry);
+      if (result.checkers.length || result.bar.white + result.bar.black > 0 || result.points.some(point => point.count > 0)) {
         setObservation(result);
         setPrevious(null);
         setRevision(n => n + 1);
