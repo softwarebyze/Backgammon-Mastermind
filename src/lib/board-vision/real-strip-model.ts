@@ -33,31 +33,51 @@ function convolution(input: Float32Array, size: { height: number; width: number;
   const { height, width, channels } = size;
   const outHeight = Math.floor((height + 2 * layer.ph - layer.kh) / layer.sh) + 1;
   const outWidth = Math.floor((width + 2 * layer.pw - layer.kw) / layer.sw) + 1;
-  const output = new Float32Array(outHeight * outWidth * layer.out);
+  const area = outHeight * outWidth;
+  const output = new Float32Array(area * layer.out);
+  for (let out = 0; out < layer.out; out++)
+    output.fill(layer.bias[out]!, out * area, (out + 1) * area);
+  const paddedHeight = height + 2 * layer.ph;
+  const paddedWidth = width + 2 * layer.pw;
+  const padded = new Float32Array(channels * paddedHeight * paddedWidth);
+  for (let c = 0; c < channels; c++) {
+    const source = c * height * width;
+    const target = c * paddedHeight * paddedWidth + layer.ph * paddedWidth + layer.pw;
+    for (let y = 0; y < height; y++)
+      padded.set(input.subarray(source + y * width, source + (y + 1) * width), target + y * paddedWidth);
+  }
   const weights = layer.weight;
+  const stepX = layer.sw;
   for (let out = 0; out < layer.out; out++) {
-    const bias = layer.bias[out]!;
-    for (let oy = 0; oy < outHeight; oy++) {
-      for (let ox = 0; ox < outWidth; ox++) {
-        let value = bias;
-        const baseY = oy * layer.sh - layer.ph;
-        const baseX = ox * layer.sw - layer.pw;
-        for (let c = 0; c < channels; c++) {
-          for (let ky = 0; ky < layer.kh; ky++) {
-            const iy = baseY + ky;
-            if (iy < 0 || iy >= height)
-              continue;
-            for (let kx = 0; kx < layer.kw; kx++) {
-              const ix = baseX + kx;
-              if (ix < 0 || ix >= width)
-                continue;
-              const wi = (((out * channels + c) * layer.kh + ky) * layer.kw + kx);
-              value += input[c * height * width + iy * width + ix]! * weights[wi]!;
-            }
+    const outBase = out * area;
+    for (let c = 0; c < channels; c++) {
+      const inBase = c * paddedHeight * paddedWidth;
+      const weightBase = (out * channels + c) * layer.kh * layer.kw;
+      for (let ky = 0; ky < layer.kh; ky++) {
+        const weightRow = weightBase + ky * layer.kw;
+        for (let oy = 0; oy < outHeight; oy++) {
+          const source = inBase + (oy * layer.sh + ky) * paddedWidth;
+          const target = outBase + oy * outWidth;
+          if (layer.kw === 3) {
+            const w0 = weights[weightRow]!;
+            const w1 = weights[weightRow + 1]!;
+            const w2 = weights[weightRow + 2]!;
+            let ix = source;
+            for (let ox = 0; ox < outWidth; ox++, ix += stepX)
+              output[target + ox]! += padded[ix]! * w0 + padded[ix + 1]! * w1 + padded[ix + 2]! * w2;
+          }
+          else {
+            const weight = weights[weightRow]!;
+            let ix = source;
+            for (let ox = 0; ox < outWidth; ox++, ix += stepX)
+              output[target + ox]! += padded[ix]! * weight;
           }
         }
-        output[out * outHeight * outWidth + oy * outWidth + ox] = value > 0 ? value : 0;
       }
+    }
+    for (let i = outBase; i < outBase + area; i++) {
+      if (output[i]! < 0)
+        output[i] = 0;
     }
   }
   return { data: output, height: outHeight, width: outWidth, channels: layer.out };
