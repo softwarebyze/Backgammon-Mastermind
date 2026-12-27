@@ -561,9 +561,9 @@ any of these packages included in the distributed application:
 - client-only@0.0.1
 - cliui@8.0.1
 - emoji-regex@8.0.0
-- expo-router@58.1.1
+- expo-router@58.1.2
 - expo-structured-headers@58.0.1
-- expo-updates@58.0.24
+- expo-updates@58.0.25
 - fb-dotslash@0.5.8
 - fb-watchman@2.0.2
 - flow-estree@0.327.0
@@ -2694,7 +2694,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/cli@58.1.26
+### @expo/cli@58.1.27
 
 Declared license: MIT
 
@@ -2750,7 +2750,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/config@58.0.13
+### @expo/config@58.0.14
 
 Declared license: MIT
 
@@ -2778,7 +2778,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/config-plugins@58.0.14
+### @expo/config-plugins@58.0.15
 
 Declared license: MIT
 
@@ -3003,7 +3003,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/inline-modules@0.2.11
+### @expo/inline-modules@0.2.12
 
 Declared license: MIT
 
@@ -3059,7 +3059,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/local-build-cache-provider@58.0.13
+### @expo/local-build-cache-provider@58.0.14
 
 Declared license: MIT
 
@@ -3172,7 +3172,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/metro-config@58.0.28
+### @expo/metro-config@58.0.29
 
 Declared license: MIT
 
@@ -3340,7 +3340,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/plist@0.10.2
+### @expo/plist@0.10.3
 
 Declared license: MIT
 
@@ -3368,7 +3368,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### @expo/prebuild-config@58.0.21
+### @expo/prebuild-config@58.0.22
 
 Declared license: MIT
 
@@ -8057,7 +8057,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### babel-preset-expo@58.0.31
+### babel-preset-expo@58.0.32
 
 Declared license: MIT
 
@@ -10563,7 +10563,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 </pre>
 
-### expo@58.1.4
+### expo@58.1.5
 
 Declared license: MIT
 
@@ -11179,7 +11179,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-linking@58.0.17
+### expo-linking@58.0.18
 
 Declared license: MIT
 
@@ -11263,7 +11263,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-modules-autolinking@58.1.0
+### expo-modules-autolinking@58.1.1
 
 Declared license: MIT
 
@@ -11319,7 +11319,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-modules-core@58.2.3
+### expo-modules-core@58.2.4
 
 Declared license: MIT
 
@@ -11403,7 +11403,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-router@58.1.1
+### expo-router@58.1.2
 
 Declared license: MIT
 
@@ -11437,7 +11437,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-splash-screen@58.0.15
+### expo-splash-screen@58.0.16
 
 Declared license: MIT
 
@@ -11527,7 +11527,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-### expo-updates@58.0.24
+### expo-updates@58.0.25
 
 Declared license: MIT
 
