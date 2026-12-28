@@ -20,6 +20,11 @@ _How did you test your change? Document commands and artifacts here._
 
 <!-- CI already enforces lint, type-check, tests, Expo Doctor, and Maestro — do not re-list those here. -->
 
+Closes #
+
+- [ ] Every acceptance criterion in the linked issue is checked, with evidence
+- [ ] Every review comment is addressed, or declined with a reason
+- [ ] Any skipped check is named here with a reason
 - [ ] Screenshots attached for visual changes
 - [ ] A recording demonstrates changed gestures, animations or flows
 - [ ] Keyboard and accessibility checked where applicable
