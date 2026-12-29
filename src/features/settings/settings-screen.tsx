@@ -1,4 +1,5 @@
 import Feather from '@expo/vector-icons/Feather';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import Env from 'env';
 import { router } from 'expo-router';
 import { usePostHog } from 'posthog-react-native';
@@ -11,7 +12,7 @@ import {
   ScrollView,
   View,
 } from '@/components/ui';
-import { Github, Rate, Share, Support, Website } from '@/components/ui/icons';
+import { Github, Rate, Share, Website } from '@/components/ui/icons';
 import {
   APP_LINKS,
   openExternalUrl,
@@ -108,8 +109,12 @@ export function SettingsScreen() {
               }}
             />
             <SettingsItem
-              text="settings.support"
-              icon={<Support color={iconColor} />}
+              text="feedback.settings_row"
+              icon={(
+                <View style={styles.feedbackIconSlot}>
+                  <MaterialCommunityIcons name="message-alert-outline" size={20} color={iconColor} accessible={false} />
+                </View>
+              )}
               testID="settings-feedback"
               onPress={() => {
                 posthog.capture('support_opened');
@@ -154,6 +159,12 @@ export function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
+  feedbackIconSlot: {
+    width: 24,
+    height: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   page: {
     width: '100%',
     maxWidth: SETTINGS_MAX_WIDTH,

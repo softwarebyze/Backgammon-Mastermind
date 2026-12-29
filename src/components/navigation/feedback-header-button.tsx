@@ -1,4 +1,4 @@
-import Feather from '@expo/vector-icons/Feather';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { router } from 'expo-router';
 import { HeaderButton } from 'expo-router/react-navigation';
 
@@ -17,7 +17,7 @@ export function FeedbackHeaderButton() {
         router.push('/feedback');
       }}
     >
-      <Feather name="message-square" size={22} color={GAME_PALETTE.accentDim} />
+      <MaterialCommunityIcons name="message-alert-outline" size={22} color={GAME_PALETTE.accentDim} accessible={false} />
     </HeaderButton>
   );
 }
