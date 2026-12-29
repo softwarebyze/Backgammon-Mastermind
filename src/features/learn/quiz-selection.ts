@@ -1,18 +1,9 @@
-export const QUIZ_CORRECT_FLASH_MS = 400;
-
 export type QuizTapResult
   = | { kind: 'ignore' }
     | { kind: 'wrong'; optionId: string }
     | { kind: 'correct'; optionId: string; complete: boolean };
 
-export function canAdvanceAfterCorrectFlash(
-  elapsedMs: number,
-  flashMs: number = QUIZ_CORRECT_FLASH_MS,
-): boolean {
-  return elapsedMs >= flashMs;
-}
-
-/** One-tap quiz: wrong stays put; correct flashes then advances. */
+/** A correct answer locks the current question until the learner continues. */
 export function resolveQuizTap(opts: {
   optionId: string;
   correct: boolean;

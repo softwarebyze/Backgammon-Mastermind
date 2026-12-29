@@ -370,28 +370,25 @@
   },
   "learn": {
     "back_to_hub": "All lessons",
+    "chapters": {
+      "foundations": "The basics",
+      "reading": "Read the board",
+      "stakes": "Raise the stakes"
+    },
     "continue": "Continue",
     "feedback": {
+      "find_again": "Try another spot, or tap Hint.",
       "hint_nudge": "Need a nudge? Look for the highlighted spots.",
       "illegal": "Try a highlighted point — or tap Hint.",
       "legal_but_wrong": "That’s legal in a real game — here, try the move that teaches this idea.",
-      "move_progress": "Nice — {{done}} of {{needed}} moves done."
+      "move_progress": "Nice — {{done}} of {{needed}} moves done.",
+      "undone": "Move taken back. Try it again."
     },
     "graduation": {
-      "body": "You know the goal, the board, how turns work, hitting, bearing off, the pip count and the main game plans. A quick check — then your first real game.",
       "play_cta": "Play your first game",
       "quiz_done": "Nailed it. Time to play.",
       "quiz_title": "Quick check",
       "quiz_wrong": "Not quite — try another answer.",
-      "recap_1": "Race: bear off all 15 first",
-      "recap_2": "Roll two dice; land on open points",
-      "recap_3": "Hit blots → they sit on the bar",
-      "recap_4": "Bear off only from your home board",
-      "recap_5": "Games start with one die each — higher goes first (ties re-roll)",
-      "recap_6": "Pip count: the lower count is ahead in the race",
-      "recap_7": "Pick a plan: race, attack, prime or hold",
-      "recap_8": "The cube doubles the stakes: take or pass when you're doubled",
-      "recap_9": "Matches go to a set score; no doubling in the Crawford game",
       "title": "You’re ready to play"
     },
     "hint": "Hint",
@@ -401,15 +398,19 @@
     "home_cta_ready": "You’re ready — play a real game",
     "home_cta_sub": "Interactive lessons for beginners",
     "lesson_complete": "Lesson complete!",
+    "lesson_steps_count": "{{count}} steps",
     "lessons": {
       "app_tools": {
         "steps": {
           "hint": {
             "body": "Stuck? Tap Hint to see the engine's best move drawn on the board. Before you roll, it also tells you whether to double, and when you're doubled, whether to take or pass.",
+            "opt_guess": "Guess a move",
+            "prompt": "You rolled 3–1. How can you see a suggested play before you commit?",
             "title": "Hint"
           },
           "history": {
             "body": "Undo takes back a move during your turn. The history under the board steps through every turn of the game. With Tutor mode on, it also marks your errors: ?! a slip, ? a mistake, ?? a big blunder.",
+            "prompt": "Play 8 to 5, then tap Undo. Replay 8 to 5 and finish with 6 to 5.",
             "title": "Undo and history"
           },
           "levels": {
@@ -418,6 +419,7 @@
           },
           "tutor": {
             "body": "Turn on Tutor mode in Settings and the engine checks each move and cube decision. After a mistake you can take it back and try again, keep your choice, or turn the tutor off.",
+            "prompt": "The orange arrows show your move and the green arrows show a way to hit and make the 5-point. Which control lets you take back your play?",
             "title": "Tutor mode"
           }
         },
@@ -426,6 +428,11 @@
       },
       "bearing_off": {
         "steps": {
+          "gate": {
+            "body": "One white checker is still outside home. What must you do before bearing off?",
+            "opt_bear": "Bear off now",
+            "opt_home": "Move it into home"
+          },
           "overshoot": {
             "body": "Nothing is on the 5-point, but you rolled a 5. Bear off from your highest checker (the 3). A bigger number still takes a checker off.",
             "hint": "Select point 3, then tap the bear-off tray.",
@@ -459,6 +466,12 @@
             "hint": "Bottom-right: five white checkers on point 6.",
             "praise": "That’s your home stack — five already waiting on the 6-point, closest to bearing off. Every game starts this way.",
             "title": "Your home stack"
+          },
+          "opening": {
+            "body": "Each side rolls one die. Who plays first with this roll?",
+            "praise": "The higher die goes first and uses both numbers. Roll again if the dice tie.",
+            "reroll": "Roll again",
+            "title": "The opening roll"
           }
         },
         "subtitle": "Which way you move",
@@ -468,18 +481,25 @@
         "steps": {
           "gammon": {
             "body": "If you bear off all 15 before your opponent bears off any, it's a gammon: the game scores twice the cube. If they still have a checker on the bar or in your home board, like black here, it's a backgammon: three times.",
+            "opt_play": "Play on",
+            "prompt": "Black has a checker in your home board and hasn’t borne off. You’re likely to win a backgammon. What if Black would pass a redouble?",
             "title": "Gammons count double"
           },
           "offer": {
             "body": "Before you roll, if you're well ahead you can double instead: tap Double. The stakes go up to 2, and your opponent must answer right away. Here white leads the race by a lot, a good time to double.",
+            "praise": "You doubled before rolling. Black took, so the cube moves to Black and the game is worth 2.",
+            "prompt": "You’re ahead in a race with no contact. There’s no chance of a gammon here. Double now or roll?",
             "title": "Offer a double"
           },
           "own": {
             "body": "Whoever takes owns the cube, and only they can double again later, to 4, then 8. Owning it is an advantage: your opponent can't double you out of the game.",
+            "opt_either": "Either player",
+            "prompt": "Black took the last double and owns the cube. Who can offer the next double?",
             "title": "Owning the cube"
           },
           "take_pass": {
             "body": "When you're doubled, Pass loses the game now at the current stakes. Take plays on for twice the stakes. A good rule: take if you'll still win at least 1 game in 4.",
+            "prompt": "Black doubled and has only a few checkers left. You’re still far from home. Take or pass?",
             "title": "Take or pass"
           },
           "what": {
@@ -497,6 +517,9 @@
             "hint": "Tap the vertical strip between the left and right halves of the board.",
             "praise": "Right — hit checkers sit on the bar until they re-enter.",
             "title": "The bar"
+          },
+          "blot": {
+            "body": "A blot is a checker sitting alone. Find the white blot."
           },
           "explain": {
             "body": "You and your opponent each have 15 checkers. Move them around the board and off — first one finished wins.",
@@ -526,6 +549,9 @@
             "hint": "Tap your checker on 8, then tap point 5.",
             "praise": "Hit! That black checker is now on the bar.",
             "title": "Hit the blot"
+          },
+          "priority": {
+            "body": "White has a checker on the bar and a black blot within reach. What comes first?"
           }
         },
         "subtitle": "Contact play",
@@ -535,15 +561,20 @@
         "steps": {
           "crawford": {
             "body": "When a player first gets within one point of winning, the next game is the Crawford game: nobody can double, and the cube is greyed out. After that game, doubling is back.",
+            "opt_leader": "Only the leader",
+            "prompt": "White just moved to 4 in a match to 5. Who can double in this game?",
             "title": "The Crawford rule"
           },
           "dead_cube": {
             "body": "Late in a match a double can be pointless: if winning this game already wins you the match, doubling adds nothing. The app then offers only Roll Dice and tells you why.",
-            "title": "When the cube can't help"
+            "praise": "Double before rolling. If your opponent takes, winning this game wins the match.",
+            "prompt": "The Crawford game has passed. You need 2 points and your opponent needs 1. When should you double?",
+            "title": "After Crawford"
           },
           "start": {
             "body": "On Home, choose Match, pick the length and whether to use the Crawford rule, then start. Matches work against the computer and against a friend on the same device.",
-            "title": "Start a match"
+            "prompt": "The match is tied at 4. Use 6–1 to bear off your last two checkers.",
+            "title": "Win the match"
           },
           "what": {
             "body": "A match is played to a set score: 3, 5, 7 points or more. Each game adds its value to the winner's score, the cube times two for a gammon. The first to reach the target wins the match.",
@@ -598,6 +629,11 @@
           "explain": {
             "body": "Pip count is the total number of points your checkers must travel to bear off. Each checker counts its point number — a checker on the 6-point counts 6, on the 13-point counts 13. Add them all up and you get your pip count. Lower is better: it means you're closer to bearing off. During every game, each player's pip count is shown next to their name.",
             "title": "What is pip count?"
+          },
+          "race": {
+            "body": "Play the 6 from 13 to 7 and the 5 from 8 to 3. Watch White’s pip count as you move.",
+            "praise": "White has 11 fewer pips to travel. The 6 and the 5 both count.",
+            "title": "Change the pip count"
           }
         },
         "subtitle": "Learn to read who's winning the race",
@@ -610,6 +646,10 @@
           },
           "blitz": {
             "body": "You have a strong home board and your opponent has blots or checkers on the bar. Attack! Hit every blot you can and close your home board points. The goal is to trap their checkers on the bar while you bear off. Here white has three home-board points made and black has a checker on the bar."
+          },
+          "extend": {
+            "body": "Use 6–1 to make the 7-point. Bring a checker from 13 and another from 8 to add a link to your prime.",
+            "title": "Extend the prime"
           },
           "holding": {
             "body": "You're behind in the race, but you hold an anchor in your opponent's home board — here the 20-point. Keep it, stay safe, and wait for a shot as their checkers come home past it."
@@ -631,6 +671,7 @@
         "title": "Game plans"
       }
     },
+    "mastery_detail": "Earn three stars by finishing a lesson without hints or mistakes. Replay anytime to improve your best.",
     "next_lesson": "Next lesson",
     "quiz": {
       "bar": {
@@ -642,7 +683,7 @@
       "bear": {
         "a": "Whenever you roll a 6",
         "b": "Only after you hit a blot",
-        "c": "When all 15 checkers are in your home board",
+        "c": "When all your remaining checkers are in your home board",
         "prompt": "When can you bear off?"
       },
       "blot": {
@@ -690,6 +731,8 @@
     },
     "replay": "Replay",
     "skip_to_play": "Skip to play",
+    "stars_earned": "{{stars}} of {{max}} stars",
+    "start_lesson": "Start lesson",
     "step_progress": "Step {{current}} of {{total}}",
     "subtitle": "Short interactive lessons — then you’re ready",
     "title": "Learn to play"

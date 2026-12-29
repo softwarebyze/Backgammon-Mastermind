@@ -1,12 +1,17 @@
+import { setItem } from '@/lib/storage';
+
 import { LESSON_IDS } from './curriculum';
 import {
   allLessonsComplete,
+  calculateLessonStars,
   EMPTY_LEARN_PROGRESS,
   isLastStepComplete,
   isReadyToPlay,
+  loadLearnProgress,
   markLessonComplete,
   markQuizPassed,
   nextAfterLesson,
+  totalMasteryStars,
 } from './progress';
 
 jest.mock('@/lib/storage', () => {
@@ -44,6 +49,32 @@ describe('learn progress', () => {
     expect(progress.completedLessons).toEqual(['goal-board']);
   });
 
+  it('scores an attempt using mistakes and first-time hints', () => {
+    expect(calculateLessonStars(0, 0)).toBe(3);
+    expect(calculateLessonStars(1, 0)).toBe(2);
+    expect(calculateLessonStars(0, 1)).toBe(2);
+    expect(calculateLessonStars(1, 1)).toBe(1);
+  });
+
+  it('keeps a lesson’s best result on replay', () => {
+    const first = markLessonComplete(EMPTY_LEARN_PROGRESS, 'goal-board', 1);
+    const best = markLessonComplete(first, 'goal-board', 2);
+    expect(markLessonComplete(best, 'goal-board', 1)).toBe(best);
+    expect(totalMasteryStars(best)).toBe(2);
+    expect(best.completedLessons).toEqual(['goal-board']);
+  });
+
+  it('keeps legacy completions and ignores stars on unfinished lessons', async () => {
+    await setItem('LEARN_PROGRESS', {
+      completedLessons: ['goal-board', 'invalid', 'moving-dice'],
+      starsByLesson: { 'moving-dice': 2, 'hitting-bar': 3 },
+    });
+    const progress = loadLearnProgress();
+    expect(progress.completedLessons).toEqual(['goal-board', 'moving-dice']);
+    expect(progress.starsByLesson).toEqual({ 'goal-board': 3, 'moving-dice': 2 });
+    expect(totalMasteryStars(progress)).toBe(5);
+  });
+
   it('treats the last successful step as ready to persist', () => {
     expect(isLastStepComplete(true, 1, 2)).toBe(true);
     expect(isLastStepComplete(true, 0, 2)).toBe(false);
@@ -52,7 +83,7 @@ describe('learn progress', () => {
 });
 
 describe('nextAfterLesson', () => {
-  const progressWith = (completedLessons: typeof LESSON_IDS[number][]) => ({ completedLessons, quizPassed: false, hasStarted: true });
+  const progressWith = (completedLessons: typeof LESSON_IDS[number][]) => ({ ...EMPTY_LEARN_PROGRESS, completedLessons, hasStarted: true });
 
   it('goes to the next lesson in course order', () => {
     expect(nextAfterLesson(progressWith([]), LESSON_IDS[0])).toBe(LESSON_IDS[1]);

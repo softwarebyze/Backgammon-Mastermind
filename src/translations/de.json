@@ -370,28 +370,25 @@
   },
   "learn": {
     "back_to_hub": "Alle Lektionen",
+    "chapters": {
+      "foundations": "Die Grundlagen",
+      "reading": "Das Brett lesen",
+      "stakes": "Den Einsatz erhöhen"
+    },
     "continue": "Weiter",
     "feedback": {
+      "find_again": "Probiere ein anderes Feld oder tippe auf Tipp.",
       "hint_nudge": "Brauchst du einen Schubs? Achte auf die markierten Stellen.",
       "illegal": "Versuch einen markierten Punkt – oder tippe auf Tipp.",
       "legal_but_wrong": "In einer echten Partie wäre das erlaubt – hier probier den Zug, um den es in dieser Lektion geht.",
-      "move_progress": "Gut – {{done}} von {{needed}} Zügen geschafft."
+      "move_progress": "Gut – {{done}} von {{needed}} Zügen geschafft.",
+      "undone": "Zug zurückgenommen. Versuch es erneut."
     },
     "graduation": {
-      "body": "Du kennst jetzt das Ziel, das Brett, den Ablauf eines Zugs, das Schlagen, das Auswürfeln, den Pip-Count und die wichtigsten Spielpläne. Ein kurzer Check – dann dein erstes echtes Spiel.",
       "play_cta": "Erste Partie spielen",
       "quiz_done": "Perfekt. Zeit zu spielen.",
       "quiz_title": "Kurzer Check",
       "quiz_wrong": "Nicht ganz – versuch eine andere Antwort.",
-      "recap_1": "Rennen: Wer zuerst alle 15 Steine abträgt, gewinnt",
-      "recap_2": "Zwei Würfel werfen; nur auf offene Punkte ziehen",
-      "recap_3": "Blots schlagen → sie kommen auf die Bar",
-      "recap_4": "Abtragen nur aus dem eigenen Heimfeld",
-      "recap_5": "Zu Beginn wirft jeder einen Würfel – die höhere Zahl fängt an (bei Gleichstand nochmal)",
-      "recap_6": "Pip-Count: Wer weniger hat, führt im Rennen",
-      "recap_7": "Wähle einen Plan: Rennen, Angriff, Prime oder Halten",
-      "recap_8": "Der Würfel verdoppelt den Einsatz: Annehmen oder aufgeben, wenn du gedoppelt wirst",
-      "recap_9": "Matches gehen bis zu einer festen Punktzahl; im Crawford-Spiel wird nicht gedoppelt",
       "title": "Du bist bereit"
     },
     "hint": "Tipp",
@@ -401,15 +398,19 @@
     "home_cta_ready": "Du bist bereit – spiel eine echte Partie",
     "home_cta_sub": "Interaktive Lektionen für Einsteiger",
     "lesson_complete": "Lektion geschafft!",
+    "lesson_steps_count": "{{count}} Schritte",
     "lessons": {
       "app_tools": {
         "steps": {
           "hint": {
             "body": "Kommst du nicht weiter? Tippe auf Hinweis, und der beste Zug der Engine erscheint auf dem Brett. Vor dem Würfeln sagt er dir auch, ob du doppeln sollst, und wenn du gedoppelt wirst, ob du annehmen oder aufgeben sollst.",
+            "opt_guess": "Einen Zug raten",
+            "prompt": "Du hast 3–1 gewürfelt. Wie kannst du vor dem Bestätigen einen Zugvorschlag sehen?",
             "title": "Hinweis"
           },
           "history": {
             "body": "Rückgängig nimmt während deines Zugs einen Schritt zurück. Der Verlauf unter dem Brett geht jeden Zug des Spiels durch. Mit dem Tutor-Modus markiert er auch deine Fehler: ?! ein Ausrutscher, ? ein Fehler, ?? ein grober Patzer.",
+            "prompt": "Ziehe von 8 nach 5 und tippe auf Rückgängig. Wiederhole 8 nach 5 und ziehe dann von 6 nach 5.",
             "title": "Rückgängig und Verlauf"
           },
           "levels": {
@@ -418,6 +419,7 @@
           },
           "tutor": {
             "body": "Schalte in den Einstellungen den Tutor-Modus ein, dann prüft die Engine jeden Zug und jede Würfelentscheidung. Nach einem Fehler kannst du zurücknehmen und es erneut versuchen, deine Wahl behalten oder den Tutor ausschalten.",
+            "prompt": "Orange Pfeile zeigen deinen Zug. Grüne Pfeile zeigen, wie du schlagen und Punkt 5 besetzen kannst. Was tust du?",
             "title": "Tutor-Modus"
           }
         },
@@ -426,6 +428,11 @@
       },
       "bearing_off": {
         "steps": {
+          "gate": {
+            "body": "Ein weißer Stein ist noch außerhalb des Heimfelds. Was musst du vor dem Auswürfeln tun?",
+            "opt_bear": "Jetzt auswürfeln",
+            "opt_home": "Ins Heimfeld ziehen"
+          },
           "overshoot": {
             "body": "Auf dem 5er-Punkt steht nichts, aber du hast eine 5 gewürfelt. Trage den höchsten Stein ab (den auf der 3). Eine größere Zahl darf trotzdem abtragen.",
             "hint": "Wähle Punkt 3 und tippe dann auf das Abtragefeld.",
@@ -459,6 +466,12 @@
             "hint": "Unten rechts: fünf weiße Steine auf Punkt 6.",
             "praise": "Das ist dein Heimstapel – fünf Steine warten schon auf dem 6er-Punkt, am nächsten am Abtragen. Jede Partie beginnt so.",
             "title": "Dein Heimstapel"
+          },
+          "opening": {
+            "body": "Beide Seiten würfeln mit je einem Würfel. Wer zieht mit diesem Wurf zuerst?",
+            "praise": "Wer die höhere Zahl würfelt, beginnt mit beiden Zahlen. Bei Gleichstand wird neu gewürfelt.",
+            "reroll": "Noch einmal würfeln",
+            "title": "Der Eröffnungswurf"
           }
         },
         "subtitle": "In welche Richtung du ziehst",
@@ -468,18 +481,25 @@
         "steps": {
           "gammon": {
             "body": "Trägst du alle 15 Steine ab, bevor dein Gegner einen abgetragen hat, ist es ein Gammon: Das Spiel zählt doppelt so viel wie der Würfel. Hat er noch einen Stein auf der Bar oder in deinem Heimfeld, wie Schwarz hier, ist es ein Backgammon: dreifach.",
+            "opt_play": "Weiterspielen",
+            "prompt": "Schwarz hat einen Stein in deinem Heimfeld und noch keinen ausgewürfelt. Ein Backgammon ist wahrscheinlich. Was, wenn Schwarz bei einer Verdopplung passt?",
             "title": "Gammons zählen doppelt"
           },
           "offer": {
             "body": "Bevor du würfelst, kannst du doppeln, wenn du klar vorne liegst: Tippe auf Doppeln. Der Einsatz steigt auf 2, und dein Gegner muss sofort antworten. Hier führt Weiß das Rennen deutlich an, ein guter Moment zum Doppeln.",
+            "praise": "Du hast vor dem Wurf verdoppelt. Schwarz hat angenommen, bekommt den Würfel und spielt um 2 Punkte.",
+            "prompt": "Du führst in einem Rennen ohne Kontakt. Ein Gammon ist ausgeschlossen. Verdoppeln oder würfeln?",
             "title": "Doppeln anbieten"
           },
           "own": {
             "body": "Wer annimmt, besitzt den Würfel, und nur er darf später erneut doppeln, auf 4, dann 8. Das ist ein Vorteil: Dein Gegner kann dich nicht mehr aus dem Spiel doppeln.",
+            "opt_either": "Beide Spieler",
+            "prompt": "Schwarz hat die letzte Verdopplung angenommen und besitzt den Würfel. Wer darf erneut verdoppeln?",
             "title": "Den Würfel besitzen"
           },
           "take_pass": {
             "body": "Wirst du gedoppelt, verlierst du mit Aufgeben das Spiel sofort zum aktuellen Einsatz. Mit Annehmen spielst du um den doppelten Einsatz weiter. Faustregel: Nimm an, wenn du noch mindestens 1 von 4 Spielen gewinnst.",
+            "prompt": "Schwarz hat verdoppelt und nur noch wenige Steine übrig. Du bist noch weit vom Heimfeld entfernt. Annehmen oder passen?",
             "title": "Annehmen oder aufgeben"
           },
           "what": {
@@ -497,6 +517,9 @@
             "hint": "Tippe auf die senkrechte Leiste zwischen linker und rechter Brett-Hälfte.",
             "praise": "Richtig – geschlagene Steine bleiben auf der Bar, bis sie wieder einsteigen.",
             "title": "Die Bar"
+          },
+          "blot": {
+            "body": "Ein einzelner Stein ist ein Blot. Finde den weißen Blot."
           },
           "explain": {
             "body": "Du und dein Gegner habt je 15 Steine. Zieht sie einmal ums Brett und tragt sie ab – wer zuerst fertig ist, gewinnt.",
@@ -526,6 +549,9 @@
             "hint": "Tippe auf deinen Stein auf der 8, dann auf Punkt 5.",
             "praise": "Getroffen! Der schwarze Stein steht jetzt auf der Bar.",
             "title": "Schlag den Blot"
+          },
+          "priority": {
+            "body": "Weiß hat einen Stein auf der Bar und kann einen schwarzen Blot schlagen. Was kommt zuerst?"
           }
         },
         "subtitle": "Kontaktspiel",
@@ -535,15 +561,20 @@
         "steps": {
           "crawford": {
             "body": "Sobald ein Spieler zum ersten Mal einen Punkt vor dem Sieg steht, ist das nächste Spiel das Crawford-Spiel: Niemand darf doppeln, und der Würfel ist ausgegraut. Danach wird wieder gedoppelt.",
+            "opt_leader": "Nur der Führende",
+            "prompt": "Weiß hat in einem Match bis 5 gerade 4 Punkte erreicht. Wer darf in dieser Partie verdoppeln?",
             "title": "Die Crawford-Regel"
           },
           "dead_cube": {
             "body": "Am Ende eines Matches kann ein Doppeln sinnlos sein: Wenn dir der Sieg in diesem Spiel schon das Match bringt, bringt Doppeln nichts. Die App bietet dann nur Würfeln an und sagt dir, warum.",
-            "title": "Wenn der Würfel nichts bringt"
+            "praise": "Verdopple vor dem Wurf. Nimmt dein Gegner an, gewinnt ein Sieg in dieser Partie das Match.",
+            "prompt": "Die Crawford-Partie ist vorbei. Du brauchst 2 Punkte, dein Gegner 1. Wann solltest du verdoppeln?",
+            "title": "Nach Crawford"
           },
           "start": {
             "body": "Wähle auf dem Startbildschirm Match, die Länge und ob die Crawford-Regel gilt, dann starte. Matches gibt es gegen den Computer und gegen einen Freund auf demselben Gerät.",
-            "title": "Ein Match starten"
+            "prompt": "Es steht 4 zu 4. Würfle mit 6–1 deine letzten beiden Steine aus.",
+            "title": "Gewinne das Match"
           },
           "what": {
             "body": "Ein Match geht bis zu einer festen Punktzahl: 3, 5, 7 Punkte oder mehr. Jedes Spiel bringt dem Gewinner seinen Wert, den Würfelwert, bei einem Gammon das Doppelte. Wer das Ziel zuerst erreicht, gewinnt das Match.",
@@ -598,6 +629,11 @@
           "explain": {
             "body": "Die Pipzahl ist die Summe der Punkte, die deine Steine bis zum Abtragen noch zurücklegen müssen. Jeder Stein zählt seine Punktnummer – ein Stein auf dem 6er-Punkt zählt 6, auf dem 13er-Punkt 13. Alles zusammengezählt ergibt deine Pipzahl. Weniger ist besser: Du bist näher am Abtragen. In jeder Partie steht die Pipzahl jedes Spielers neben seinem Namen.",
             "title": "Was ist die Pipzahl?"
+          },
+          "race": {
+            "body": "Ziehe mit der 6 von 13 nach 7 und mit der 5 von 8 nach 3. Beobachte den Pip-Count von Weiß.",
+            "praise": "Weiß hat noch 11 Pips weniger vor sich. Die 6 und die 5 zählen beide.",
+            "title": "Ändere den Pip-Count"
           }
         },
         "subtitle": "Erkenne, wer das Rennen gewinnt",
@@ -610,6 +646,10 @@
           },
           "blitz": {
             "body": "Dein Heimfeld ist stark und dein Gegner hat Blots oder Steine auf der Bar. Greif an! Schlag jeden Blot, den du kannst, und schließ die Punkte in deinem Heimfeld. Ziel ist, seine Steine auf der Bar einzusperren, während du abträgst. Hier hat Weiß drei Punkte im Heimfeld gebaut und Schwarz einen Stein auf der Bar."
+          },
+          "extend": {
+            "body": "Besetze mit 6–1 den Punkt 7. Ziehe einen Stein von 13 und einen von 8 dorthin.",
+            "title": "Verlängere die Prime"
           },
           "holding": {
             "body": "Du liegst im Rennen zurück, hältst aber einen Anker im Heimfeld des Gegners – hier auf dem 20er-Punkt. Halte ihn, spiele sicher und warte auf einen Treffer, wenn seine Steine an dir vorbei nach Hause ziehen."
@@ -631,6 +671,7 @@
         "title": "Spielpläne"
       }
     },
+    "mastery_detail": "Schließe eine Lektion ohne Tipps und Fehler für drei Sterne ab. Wiederhole sie, um deine Bestleistung zu verbessern.",
     "next_lesson": "Nächste Lektion",
     "quiz": {
       "bar": {
@@ -642,7 +683,7 @@
       "bear": {
         "a": "Immer wenn du eine 6 würfelst",
         "b": "Erst nachdem du einen Blot geschlagen hast",
-        "c": "Wenn alle 15 Steine in deinem Heimfeld stehen",
+        "c": "Wenn alle übrigen Steine im eigenen Heimfeld stehen",
         "prompt": "Wann darfst du abtragen?"
       },
       "blot": {
@@ -690,6 +731,8 @@
     },
     "replay": "Nochmal",
     "skip_to_play": "Direkt spielen",
+    "stars_earned": "{{stars}} von {{max}} Sternen",
+    "start_lesson": "Lektion starten",
     "step_progress": "Schritt {{current}} von {{total}}",
     "subtitle": "Kurze interaktive Lektionen — dann bist du bereit",
     "title": "Spielen lernen"

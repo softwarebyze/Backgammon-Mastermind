@@ -4,6 +4,7 @@ import { cleanup, screen, setup } from '@/lib/test-utils';
 import { LessonRow } from './lesson-row';
 
 jest.mock('@/lib/i18n', () => ({
+  ...jest.requireActual('@/lib/i18n'),
   translate: (key: string) => key,
 }));
 
@@ -40,8 +41,7 @@ describe('lessonRow', () => {
     const { user } = setup(<LessonRow lesson={last} completed={false} onPress={onPress} />);
     const row = screen.getByRole('button');
     expect(row.props.accessibilityState?.disabled).toBeFalsy();
-    expect(screen.getByText(last.subtitleKey)).toBeTruthy();
-    expect(screen.getByText(String(last.order))).toBeTruthy();
+    expect(screen.getByText(last.titleKey)).toBeTruthy();
     expect(screen.queryByText('check')).toBeNull();
     await user.press(row);
     expect(onPress).toHaveBeenCalledTimes(1);

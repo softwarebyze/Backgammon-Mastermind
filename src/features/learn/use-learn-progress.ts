@@ -1,5 +1,5 @@
 import type { LessonId } from '@/lib/learn/curriculum';
-import type { LearnProgress } from '@/lib/learn/progress';
+import type { LearnProgress, MasteryStars } from '@/lib/learn/progress';
 
 import { useCallback, useSyncExternalStore } from 'react';
 import {
@@ -39,8 +39,8 @@ export function useLearnProgress() {
     setProgress(markLessonStarted(cached));
   }, []);
 
-  const completeLesson = useCallback((lessonId: LessonId) => {
-    setProgress(markLessonComplete(cached, lessonId));
+  const completeLesson = useCallback((lessonId: LessonId, stars: MasteryStars = 3) => {
+    setProgress(markLessonComplete(cached, lessonId, stars));
   }, []);
 
   const completeQuiz = useCallback(() => {

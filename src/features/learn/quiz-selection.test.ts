@@ -1,12 +1,6 @@
-import { canAdvanceAfterCorrectFlash, QUIZ_CORRECT_FLASH_MS, resolveQuizTap } from './quiz-selection';
+import { resolveQuizTap } from './quiz-selection';
 
 describe('quiz selection', () => {
-  it('does not advance before the correct-answer flash', () => {
-    expect(canAdvanceAfterCorrectFlash(0)).toBe(false);
-    expect(canAdvanceAfterCorrectFlash(QUIZ_CORRECT_FLASH_MS - 1)).toBe(false);
-    expect(canAdvanceAfterCorrectFlash(QUIZ_CORRECT_FLASH_MS)).toBe(true);
-  });
-
   it('keeps a wrong tap on the chosen option', () => {
     expect(resolveQuizTap({
       optionId: 'a',
@@ -17,7 +11,7 @@ describe('quiz selection', () => {
     })).toEqual({ kind: 'wrong', optionId: 'a' });
   });
 
-  it('flashes a correct tap then reports whether the quiz is done', () => {
+  it('reports whether a correct answer is the last one', () => {
     expect(resolveQuizTap({
       optionId: 'b',
       correct: true,
@@ -34,7 +28,7 @@ describe('quiz selection', () => {
     })).toEqual({ kind: 'correct', optionId: 'c', complete: true });
   });
 
-  it('ignores taps while the correct flash is locked', () => {
+  it('ignores taps after the player answers correctly', () => {
     expect(resolveQuizTap({
       optionId: 'a',
       correct: true,

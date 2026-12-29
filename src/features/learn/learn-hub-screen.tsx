@@ -1,32 +1,97 @@
+import type { TxKeyPath } from '@/lib/i18n';
+import type { LessonChapter, LessonId } from '@/lib/learn/curriculum';
+import type { LearnProgress } from '@/lib/learn/progress';
+import Feather from '@expo/vector-icons/Feather';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { router } from 'expo-router';
 import { usePostHog } from 'posthog-react-native';
-import { useCallback, useEffect } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { FocusAwareStatusBar } from '@/components/ui';
+import { FocusAwareStatusBar, Text } from '@/components/ui';
 import { GAME_PALETTE } from '@/features/game/game-palette';
 import { requestReplaceActiveGame } from '@/features/game/request-new-game';
 import { useGame } from '@/features/game/use-game';
+import { LearnNextCard } from '@/features/learn/learn-next-card';
+import { LearnProgressRing } from '@/features/learn/learn-progress-ring';
 import { LessonRow } from '@/features/learn/lesson-row';
 import { useLearnProgress } from '@/features/learn/use-learn-progress';
 import { enableBeginnerGameAids } from '@/lib/game-preferences/beginner-aids';
 import { hapticLight, hapticSelection } from '@/lib/haptics';
 import { translate } from '@/lib/i18n';
 import {
+  getLesson,
+  LESSON_CHAPTERS,
   LESSON_IDS,
-  LESSONS,
 } from '@/lib/learn/curriculum';
 import {
   allLessonsComplete,
   completedLessonCount,
   isReadyToPlay,
+  MAX_MASTERY_STARS,
+  nextToStudy,
+  totalMasteryStars,
 } from '@/lib/learn/progress';
 import { interFont } from '@/lib/ui/fonts';
 import { GAME_CHROME_MAX_WIDTH, PAGE_STAGE_MAX_WIDTH } from '@/lib/ui/game-chrome';
 import { contentEdgePadding, useLayoutMetrics } from '@/lib/ui/layout-metrics';
 import { continuousRadius } from '@/lib/ui/native-styles';
 
-/* eslint-disable-next-line max-lines-per-function -- hub list + skip CTA */
+function ChapterSection({
+  chapter,
+  progress,
+  nextLessonId,
+  wide,
+  onOpenLesson,
+}: {
+  chapter: LessonChapter;
+  progress: LearnProgress;
+  nextLessonId: LessonId | 'graduation';
+  wide: boolean;
+  onOpenLesson: (id: LessonId) => void;
+}) {
+  const chapterDone = chapter.lessonIds.filter(id => progress.completedLessons.includes(id)).length;
+  return (
+    <View
+      key={chapter.id}
+      testID={`learn-chapter-${chapter.id}`}
+      style={[styles.chapterCard, wide && styles.chapterCardWide]}
+    >
+      <View style={styles.chapterHeader}>
+        <Text accessibilityRole="header" style={styles.chapterTitle}>
+          {translate(chapter.titleKey as TxKeyPath)}
+        </Text>
+        <Text style={styles.chapterCount}>
+          {chapterDone}
+          /
+          {chapter.lessonIds.length}
+        </Text>
+      </View>
+      <View style={styles.chapterList}>
+        {chapter.lessonIds.map((id, index) => {
+          const lesson = getLesson(id);
+          if (!lesson) {
+            return null;
+          }
+          const completed = progress.completedLessons.includes(id);
+          return (
+            <LessonRow
+              key={id}
+              lesson={lesson}
+              completed={completed}
+              stars={progress.starsByLesson[id] ?? 3}
+              isNext={id === nextLessonId}
+              isLast={index === chapter.lessonIds.length - 1}
+              onPress={() => onOpenLesson(id)}
+            />
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+/* eslint-disable max-lines-per-function -- hub spotlight + chaptered journey */
 export function LearnHubScreen() {
   const { progress, startLearning } = useLearnProgress();
   const { startGame, state } = useGame();
@@ -34,15 +99,22 @@ export function LearnHubScreen() {
   const { insets, landscape } = useLayoutMetrics();
   const done = completedLessonCount(progress);
   const total = LESSON_IDS.length;
+  const [masteryExpanded, setMasteryExpanded] = useState(false);
+  const stars = totalMasteryStars(progress);
   const ready = isReadyToPlay(progress);
   const lessonsDone = allLessonsComplete(progress);
+  const lessonCountLabel = translate('learn.home_cta_progress', { done, total });
+  const masteryLabel = translate('learn.stars_earned', { stars, max: MAX_MASTERY_STARS });
+  const next = nextToStudy(progress);
+  const nextLesson = next === 'graduation' ? undefined : getLesson(next);
 
   useEffect(() => {
     posthog.capture('learn_hub_opened', {
       lessons_completed: done,
       quiz_passed: progress.quizPassed,
+      stars,
     });
-  }, [done, posthog, progress.quizPassed]);
+  }, [done, posthog, progress.quizPassed, stars]);
 
   const playFirstGame = useCallback((source: 'hub_cta' | 'hub_skip') => {
     hapticSelection();
@@ -58,6 +130,30 @@ export function LearnHubScreen() {
     });
   }, [posthog, startGame, state]);
 
+  const openLesson = useCallback((id: LessonId) => {
+    hapticLight();
+    startLearning();
+    posthog.capture('learn_lesson_opened', {
+      lesson_id: id,
+      completed: progress.completedLessons.includes(id),
+    });
+    router.push(`/learn/${id}`);
+  }, [posthog, progress.completedLessons, startLearning]);
+
+  const onNextPress = useCallback(() => {
+    if (nextLesson) {
+      openLesson(nextLesson.id);
+      return;
+    }
+    if (ready) {
+      playFirstGame('hub_cta');
+      return;
+    }
+    hapticLight();
+    posthog.capture('learn_graduation_opened', { source: 'hub' });
+    router.push('/learn/graduation');
+  }, [nextLesson, openLesson, playFirstGame, posthog, ready]);
+
   return (
     <>
       <FocusAwareStatusBar />
@@ -67,85 +163,83 @@ export function LearnHubScreen() {
         contentContainerStyle={[
           styles.content,
           landscape ? styles.contentLandscape : null,
-          contentEdgePadding(insets, { left: 24, right: 24, bottom: landscape ? 16 : 40 }),
+          contentEdgePadding(insets, { left: 20, right: 20, bottom: landscape ? 20 : 40 }),
         ]}
         bounces={false}
         overScrollMode="never"
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.subtitle}>{translate('learn.subtitle')}</Text>
+        <LearnNextCard nextLesson={nextLesson} ready={ready} onPress={onNextPress} />
 
-        <View style={styles.progressRow}>
-          <Text style={styles.progressLabel}>
-            {translate('learn.home_cta_progress', { done, total })}
-          </Text>
-          <View style={styles.progressTrack}>
-            <View
-              style={[
-                styles.progressFill,
-                { width: `${Math.round((done / total) * 100)}%` },
-              ]}
-            />
-          </View>
+        <View style={styles.summaryBar} testID="learn-mastery-summary">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ expanded: masteryExpanded }}
+            accessibilityLabel={`${lessonCountLabel}. ${masteryLabel}`}
+            testID="learn-mastery-toggle"
+            style={styles.summaryToggle}
+            onPress={() => setMasteryExpanded(value => !value)}
+          >
+            <LearnProgressRing done={done} total={total} size={43} strokeWidth={3.5} />
+            <View style={styles.summaryText}>
+              <Text style={styles.summaryPrimary}>
+                {lessonCountLabel}
+              </Text>
+              <View style={styles.starsLine}>
+                <FontAwesome name="star" size={13} color="#FBBF24" />
+                <Text style={styles.summaryStars}>
+                  {masteryLabel}
+                </Text>
+              </View>
+            </View>
+            <Feather name={masteryExpanded ? 'chevron-up' : 'chevron-down'} size={18} color={GAME_PALETTE.accentDim} />
+          </Pressable>
+          {masteryExpanded
+            ? <Text style={styles.masteryDetail} testID="learn-mastery-detail">{translate('learn.mastery_detail')}</Text>
+            : null}
         </View>
 
-        <View style={[styles.list, landscape ? styles.listLandscape : null]}>
-          {LESSONS.map((lesson) => {
-            const completed = progress.completedLessons.includes(lesson.id);
-            return (
-              <View key={lesson.id} style={landscape ? styles.lessonCell : null}>
-                <LessonRow
-                  lesson={lesson}
-                  completed={completed}
-                  onPress={() => {
-                    hapticLight();
-                    startLearning();
-                    posthog.capture('learn_lesson_opened', {
-                      lesson_id: lesson.id,
-                      completed,
-                    });
-                    router.push(`/learn/${lesson.id}`);
-                  }}
-                />
-              </View>
-            );
-          })}
+        <View style={[styles.chapters, landscape && styles.chaptersWide]}>
+          {LESSON_CHAPTERS.map(chapter => (
+            <ChapterSection
+              key={chapter.id}
+              chapter={chapter}
+              progress={progress}
+              nextLessonId={next}
+              wide={landscape}
+              onOpenLesson={openLesson}
+            />
+          ))}
         </View>
 
         {lessonsDone
           ? (
               <Pressable
                 accessibilityRole="button"
-                style={({ pressed }) => [styles.primaryBtn, pressed && styles.pressed]}
-                onPress={() => {
-                  if (ready) {
-                    playFirstGame('hub_cta');
-                    return;
-                  }
-                  hapticLight();
-                  posthog.capture('learn_graduation_opened', { source: 'hub' });
-                  router.push('/learn/graduation');
-                }}
+                testID="learn-review-graduation"
+                style={({ pressed }) => [styles.secondaryBtn, pressed && styles.pressed]}
+                onPress={() => router.push('/learn/graduation')}
               >
-                <Text style={styles.primaryLabel}>
-                  {ready
-                    ? translate('learn.graduation.play_cta')
-                    : translate('learn.graduation.quiz_title')}
-                </Text>
+                <Text style={styles.secondaryLabel}>{translate(ready ? 'learn.graduation.title' : 'learn.graduation.quiz_title')}</Text>
               </Pressable>
             )
           : null}
 
-        <Pressable
-          accessibilityRole="button"
-          style={({ pressed }) => [styles.secondaryBtn, pressed && styles.pressed]}
-          onPress={() => {
-            posthog.capture('learn_skipped_to_play');
-            playFirstGame('hub_skip');
-          }}
-        >
-          <Text style={styles.secondaryLabel}>{translate('learn.skip_to_play')}</Text>
-        </Pressable>
+        {!ready
+          ? (
+              <Pressable
+                accessibilityRole="button"
+                testID="learn-skip-to-play"
+                style={({ pressed }) => [styles.secondaryBtn, pressed && styles.pressed]}
+                onPress={() => {
+                  posthog.capture('learn_skipped_to_play');
+                  playFirstGame('hub_skip');
+                }}
+              >
+                <Text style={styles.secondaryLabel}>{translate('learn.skip_to_play')}</Text>
+              </Pressable>
+            )
+          : null}
       </ScrollView>
     </>
   );
@@ -160,64 +254,92 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: GAME_CHROME_MAX_WIDTH,
     alignSelf: 'center',
-    paddingTop: 16,
-    gap: 12,
+    paddingTop: 14,
+    gap: 14,
   },
   contentLandscape: {
     maxWidth: PAGE_STAGE_MAX_WIDTH,
-    paddingTop: 8,
+    paddingTop: 10,
   },
-  subtitle: {
-    color: GAME_PALETTE.accentDim,
-    fontSize: 14,
-    ...interFont('regular'),
-  },
-  progressRow: {
-    gap: 8,
-    marginBottom: 4,
-  },
-  progressTrack: {
-    height: 8,
+  summaryBar: {
     backgroundColor: GAME_PALETTE.surface,
-    overflow: 'hidden',
-    ...continuousRadius(8),
+    borderWidth: 1,
+    borderColor: GAME_PALETTE.surfaceBorder,
+    ...continuousRadius(16),
   },
-  progressFill: {
-    height: '100%',
-    backgroundColor: GAME_PALETTE.accent,
+  summaryToggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
   },
-  progressLabel: {
+  masteryDetail: {
     color: GAME_PALETTE.textMuted,
-    fontSize: 12,
+    paddingHorizontal: 13,
+    paddingBottom: 13,
+    fontSize: 13,
+    lineHeight: 19,
     ...interFont('medium'),
   },
-  list: {
-    gap: 10,
+  summaryText: {
+    flex: 1,
+    gap: 3,
   },
-  listLandscape: {
+  summaryPrimary: {
+    color: GAME_PALETTE.text,
+    fontSize: 15,
+    ...interFont('semibold'),
+  },
+  starsLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  summaryStars: {
+    color: GAME_PALETTE.accentDim,
+    fontSize: 13,
+    fontVariant: ['tabular-nums'],
+    ...interFont('medium'),
+  },
+  chapters: {
+    gap: 14,
+  },
+  chaptersWide: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    alignItems: 'flex-start',
   },
-  lessonCell: {
+  chapterCard: {
+    gap: 10,
+  },
+  chapterCardWide: {
     flexGrow: 1,
-    flexBasis: 280,
-    minWidth: 260,
-    maxWidth: '100%',
+    flexBasis: 320,
+    minWidth: 280,
   },
-  primaryBtn: {
-    marginTop: 12,
-    backgroundColor: GAME_PALETTE.accent,
-    paddingVertical: 16,
+  chapterHeader: {
+    flexDirection: 'row',
     alignItems: 'center',
-    ...continuousRadius(14),
+    justifyContent: 'space-between',
+    paddingHorizontal: 4,
   },
-  primaryLabel: {
-    color: GAME_PALETTE.bg,
-    fontSize: 16,
+  chapterTitle: {
+    color: GAME_PALETTE.accentDim,
+    fontSize: 14,
     ...interFont('bold'),
   },
+  chapterCount: {
+    color: GAME_PALETTE.textMuted,
+    fontSize: 12,
+    fontVariant: ['tabular-nums'],
+    ...interFont('semibold'),
+  },
+  chapterList: {
+    gap: 0,
+  },
   secondaryBtn: {
-    marginTop: 4,
+    marginTop: 2,
     paddingVertical: 14,
     alignItems: 'center',
   },

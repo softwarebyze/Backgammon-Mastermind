@@ -1,12 +1,16 @@
 import { classifyStrategy } from '@/features/game/strategy';
 import { createPositionState } from '@/lib/game/create-position';
-import { getLegalMoves } from '@/lib/game/moves';
+import { applyMove, calculatePipCount, getLegalMoves } from '@/lib/game/moves';
+import { resources } from '@/lib/i18n/resources';
 import en from '@/translations/en.json';
 
 import {
   GRADUATION_QUIZ,
+  LESSON_CHAPTERS,
+  LESSON_IDS,
   LESSONS,
 } from './curriculum';
+import { buildLessonDemo } from './demo';
 
 describe('curriculum', () => {
   it('ensures every tryMove accepted path is legal from its position', () => {
@@ -76,12 +80,71 @@ describe('strategy lesson boards (#300)', () => {
   });
 });
 
-it('sums up every lesson on the graduation screen, pip count and plans included (#301)', () => {
-  const { graduation } = en.learn;
-  expect(graduation.body).toMatch(/pip count/);
-  expect(graduation.body).toMatch(/game plans/);
-  expect(graduation.recap_6).toMatch(/Pip count/);
-  expect(graduation.recap_7).toMatch(/plan/);
+it('puts every lesson on the journey once and in the recommended order', () => {
+  expect(LESSON_CHAPTERS.flatMap(chapter => chapter.lessonIds)).toEqual([...LESSON_IDS]);
+});
+
+it('supplies a complete, legal sequence for every demonstration', () => {
+  for (const step of LESSONS.flatMap(lesson => lesson.steps)) {
+    if (step.demoMoves) {
+      const beats = buildLessonDemo(createPositionState(step.position), step.demoMoves);
+      expect({ step: step.id, length: beats.length }).toEqual({ step: step.id, length: step.demoMoves.length });
+    }
+  }
+});
+
+it('finishes every practice turn using its accepted moves', () => {
+  for (const step of LESSONS.flatMap(lesson => lesson.steps)) {
+    if (step.kind !== 'tryMove') {
+      continue;
+    }
+    let state = createPositionState(step.position);
+    for (let i = 0; i < (step.requiredMoveCount ?? 1); i++) {
+      const next = getLegalMoves(state).find(
+        move => step.acceptedMoves.some(accepted => accepted.from === move.from && accepted.to === move.to),
+      );
+      if (!next) {
+        throw new Error(`${step.id} has no accepted move for the remaining dice: ${state.remainingDice}`);
+      }
+      state = applyMove(state, next);
+    }
+    if (step.matchHud?.you === 4) {
+      expect(state.winner).toBe('white');
+    }
+  }
+});
+
+it('uses the same pip counts on the quiz board as in the question', () => {
+  const question = GRADUATION_QUIZ.find(item => item.id === 'pip-ahead')!;
+  const state = createPositionState(question.position);
+  expect(calculatePipCount(state, 'white')).toBe(85);
+  expect(calculatePipCount(state, 'black')).toBe(102);
+});
+
+it('has a localized label for every authored step, option, and quiz prompt', () => {
+  const lessonKeys = LESSONS.flatMap(lesson => lesson.steps.flatMap((step) => {
+    const keys = [step.titleKey, step.bodyKey];
+    if (step.kind !== 'explain') {
+      keys.push(step.praiseKey);
+      if (step.hintKey) {
+        keys.push(step.hintKey);
+      }
+    }
+    if (step.kind === 'decision') {
+      keys.push(...step.options.flatMap(option => [option.labelKey, ...(option.feedbackKey ? [option.feedbackKey] : [])]));
+    }
+    return keys;
+  }));
+  const quizKeys = GRADUATION_QUIZ.flatMap(question => [question.promptKey, ...question.options.map(option => option.labelKey)]);
+  for (const [locale, { translation }] of Object.entries(resources)) {
+    for (const key of new Set([...lessonKeys, ...quizKeys])) {
+      const value = key.split('.').reduce<unknown>(
+        (object, part) => (object as Record<string, unknown> | undefined)?.[part],
+        translation,
+      );
+      expect({ locale, key, value }).toEqual({ locale, key, value: expect.stringMatching(/\S/) });
+    }
+  }
 });
 
 describe('game plan steps', () => {

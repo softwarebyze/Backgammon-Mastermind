@@ -370,28 +370,25 @@
   },
   "learn": {
     "back_to_hub": "Tutte le lezioni",
+    "chapters": {
+      "foundations": "Le basi",
+      "reading": "Leggere la tavola",
+      "stakes": "Alzare la posta"
+    },
     "continue": "Continua",
     "feedback": {
+      "find_again": "Prova un altro punto o tocca Suggerimento.",
       "hint_nudge": "Serve una spinta? Guarda le zone evidenziate.",
       "illegal": "Prova una punta evidenziata, oppure tocca Suggerimento.",
       "legal_but_wrong": "In una partita vera sarebbe valida, ma qui prova la mossa che insegna questa idea.",
-      "move_progress": "Bene: {{done}} spostamenti su {{needed}}."
+      "move_progress": "Bene: {{done}} spostamenti su {{needed}}.",
+      "undone": "Mossa annullata. Riprova."
     },
     "graduation": {
-      "body": "Conosci l’obiettivo, la tavola, come funziona il turno, come colpire e far uscire le pedine, il conteggio pip e i principali piani di gioco. Un rapido controllo, poi la tua prima vera partita.",
       "play_cta": "Gioca la tua prima partita",
       "quiz_done": "Perfetto. Ora si gioca.",
       "quiz_title": "Controllo rapido",
       "quiz_wrong": "Non proprio: prova un'altra risposta.",
-      "recap_1": "Corsa: vince chi porta fuori per primo tutte le 15 pedine",
-      "recap_2": "Tira due dadi; fermati solo su punte libere",
-      "recap_3": "Colpisci le pedine scoperte → vanno sulla barra",
-      "recap_4": "Si portano fuori le pedine solo dalla propria casa",
-      "recap_5": "All'inizio ognuno tira un dado: inizia chi fa di più (in caso di pareggio si ritira)",
-      "recap_6": "Conteggio pip: chi ha il numero più basso è avanti nella corsa",
-      "recap_7": "Scegli un piano: corsa, attacco, muro o blocco",
-      "recap_8": "Il cubo raddoppia la posta: accetta o rifiuta quando ti raddoppiano",
-      "recap_9": "Gli incontri arrivano a un punteggio fissato; nella partita Crawford non si raddoppia",
       "title": "Sei pronto a giocare"
     },
     "hint": "Suggerimento",
@@ -401,15 +398,19 @@
     "home_cta_ready": "Sei pronto: gioca una partita vera",
     "home_cta_sub": "Lezioni interattive per principianti",
     "lesson_complete": "Lezione completata!",
+    "lesson_steps_count": "{{count}} passaggi",
     "lessons": {
       "app_tools": {
         "steps": {
           "hint": {
             "body": "Bloccato? Tocca Suggerimento per vedere sul tabellone la mossa migliore del motore. Prima di tirare ti dice anche se conviene raddoppiare e, quando ti raddoppiano, se accettare o rifiutare.",
+            "opt_guess": "Scegli una mossa a caso",
+            "prompt": "Hai tirato 3–1. Come puoi vedere una mossa suggerita prima di confermare?",
             "title": "Suggerimento"
           },
           "history": {
             "body": "Annulla ritira una mossa durante il tuo turno. La cronologia sotto il tabellone ripercorre ogni turno della partita. Con la modalità tutor segna anche i tuoi errori: ?! una svista, ? un errore, ?? un grave errore.",
+            "prompt": "Sposta da 8 a 5, poi tocca Annulla. Ripeti da 8 a 5 e termina da 6 a 5.",
             "title": "Annulla e cronologia"
           },
           "levels": {
@@ -418,6 +419,7 @@
           },
           "tutor": {
             "body": "Attiva la modalità tutor nelle Impostazioni e il motore controlla ogni mossa e ogni decisione sul cubo. Dopo un errore puoi annullare e riprovare, mantenere la tua scelta o disattivare il tutor.",
+            "prompt": "Le frecce arancioni mostrano la tua mossa. Quelle verdi mostrano come colpire e chiudere il punto 5. Cosa faresti?",
             "title": "Modalità tutor"
           }
         },
@@ -426,6 +428,11 @@
       },
       "bearing_off": {
         "steps": {
+          "gate": {
+            "body": "Una pedina bianca è ancora fuori casa. Cosa devi fare prima di portare fuori le pedine?",
+            "opt_bear": "Porta fuori subito",
+            "opt_home": "Portala a casa"
+          },
           "overshoot": {
             "body": "Sulla punta 5 non c'è nulla, ma hai tirato un 5. Porta fuori la pedina più alta (quella sulla 3). Anche un numero più grande fa uscire una pedina.",
             "hint": "Seleziona la punta 3, poi tocca l'area di uscita.",
@@ -459,6 +466,12 @@
             "hint": "In basso a destra: cinque pedine bianche sulla punta 6.",
             "praise": "È la tua pila di casa: cinque pedine aspettano già sulla punta 6, le più vicine all'uscita. Ogni partita inizia così.",
             "title": "La tua pila di casa"
+          },
+          "opening": {
+            "body": "Ogni parte tira un dado. Chi inizia con questo tiro?",
+            "praise": "Chi tira il numero più alto inizia e usa entrambi i dadi. Se sono pari, si tira di nuovo.",
+            "reroll": "Tira di nuovo",
+            "title": "Il tiro di apertura"
           }
         },
         "subtitle": "In che direzione ti muovi",
@@ -468,18 +481,25 @@
         "steps": {
           "gammon": {
             "body": "Se porti fuori tutte e 15 le pedine prima che l'avversario ne porti fuori una, è un gammon: la partita vale il doppio del cubo. Se ha ancora una pedina sulla barra o nella tua casa, come il nero qui, è un backgammon: il triplo.",
+            "opt_play": "Continua a giocare",
+            "prompt": "Il nero ha una pedina in casa tua e non ne ha ancora portata fuori nessuna. Potresti vincere un backgammon. E se il nero passasse al raddoppio?",
             "title": "Il gammon vale doppio"
           },
           "offer": {
             "body": "Prima di tirare, se sei nettamente avanti puoi raddoppiare: tocca Raddoppia. La posta sale a 2 e l'avversario deve rispondere subito. Qui il bianco è molto avanti nella corsa, un buon momento per raddoppiare.",
+            "praise": "Hai raddoppiato prima del tiro. Il nero ha accettato, prende il cubo e la partita vale 2.",
+            "prompt": "Sei avanti in una corsa senza contatto. Non è possibile un gammon. Raddoppi o tiri?",
             "title": "Offrire un raddoppio"
           },
           "own": {
             "body": "Chi accetta possiede il cubo, e solo lui potrà raddoppiare di nuovo più avanti, a 4, poi a 8. È un vantaggio: l'avversario non può più farti abbandonare con un raddoppio.",
+            "opt_either": "Entrambi i giocatori",
+            "prompt": "Il nero ha accettato l’ultimo raddoppio e possiede il cubo. Chi può raddoppiare ancora?",
             "title": "Possedere il cubo"
           },
           "take_pass": {
             "body": "Quando ti raddoppiano, Rifiuta perde subito la partita alla posta attuale. Accetta continua per il doppio. Una buona regola: accetta se vinci ancora almeno 1 partita su 4.",
+            "prompt": "Il nero ha raddoppiato e gli restano poche pedine. Tu sei ancora lontano da casa. Accetti o passi?",
             "title": "Accettare o rifiutare"
           },
           "what": {
@@ -497,6 +517,9 @@
             "hint": "Tocca la striscia verticale tra la metà sinistra e quella destra della tavola.",
             "praise": "Esatto: le pedine colpite restano sulla barra finché non rientrano.",
             "title": "La barra"
+          },
+          "blot": {
+            "body": "Una pedina sola è scoperta. Trova quella bianca."
           },
           "explain": {
             "body": "Tu e il tuo avversario avete 15 pedine ciascuno. Fategli fare il giro della tavola e portatele fuori: vince chi finisce per primo.",
@@ -526,6 +549,9 @@
             "hint": "Tocca la tua pedina sulla 8, poi la punta 5.",
             "praise": "Colpita! Quella pedina nera ora è sulla barra.",
             "title": "Colpisci la pedina scoperta"
+          },
+          "priority": {
+            "body": "Il bianco ha una pedina sulla barra e può colpire una pedina nera scoperta. Cosa viene prima?"
           }
         },
         "subtitle": "Il gioco di contatto",
@@ -535,15 +561,20 @@
         "steps": {
           "crawford": {
             "body": "Quando un giocatore arriva per la prima volta a un punto dalla vittoria, la partita successiva è la partita Crawford: nessuno può raddoppiare e il cubo è in grigio. Dopo, il raddoppio torna.",
+            "opt_leader": "Solo chi è in vantaggio",
+            "prompt": "Il bianco è appena arrivato a 4 in un incontro a 5. Chi può raddoppiare in questa partita?",
             "title": "La regola Crawford"
           },
           "dead_cube": {
             "body": "A fine incontro un raddoppio può essere inutile: se vincere questa partita ti dà già l'incontro, raddoppiare non aggiunge nulla. L'app allora offre solo Lancia i dadi e ti spiega perché.",
-            "title": "Quando il cubo non serve"
+            "praise": "Raddoppia prima di tirare. Se l’avversario accetta, vincere questa partita vale l’incontro.",
+            "prompt": "La partita Crawford è finita. Ti mancano 2 punti, al tuo avversario 1. Quando raddoppi?",
+            "title": "Dopo Crawford"
           },
           "start": {
             "body": "Nella Home scegli Incontro, la lunghezza e se usare la regola Crawford, poi inizia. Gli incontri si giocano contro il computer o contro un amico sullo stesso dispositivo.",
-            "title": "Iniziare un incontro"
+            "prompt": "Il punteggio è 4 a 4. Usa 6–1 per portare fuori le ultime due pedine.",
+            "title": "Vinci l’incontro"
           },
           "what": {
             "body": "Un incontro si gioca fino a un punteggio fissato: 3, 5, 7 punti o più. Ogni partita dà al vincitore il suo valore: il cubo, doppio per un gammon. Chi arriva prima all'obiettivo vince l'incontro.",
@@ -598,6 +629,11 @@
           "explain": {
             "body": "Il conteggio dei pip è il totale delle punte che le tue pedine devono ancora percorrere per uscire. Ogni pedina vale il numero della sua punta: una pedina sulla punta 6 vale 6, sulla 13 vale 13. Sommale tutte e ottieni il tuo conteggio. Meno è meglio: sei più vicino all'uscita. In ogni partita il conteggio di ogni giocatore compare accanto al suo nome.",
             "title": "Cos'è il conteggio dei pip?"
+          },
+          "race": {
+            "body": "Gioca il 6 da 13 a 7 e il 5 da 8 a 3. Osserva il conteggio del bianco.",
+            "praise": "Al bianco restano 11 pip in meno. Contano sia il 6 sia il 5.",
+            "title": "Cambia il conteggio dei pip"
           }
         },
         "subtitle": "Capire chi sta vincendo la corsa",
@@ -610,6 +646,10 @@
           },
           "blitz": {
             "body": "La tua casa è forte e l'avversario ha pedine scoperte o pedine sulla barra. Attacca! Colpisci tutte le pedine scoperte che puoi e chiudi le punte della tua casa. L'obiettivo è tenere le sue pedine bloccate sulla barra mentre porti fuori le tue. Qui il Bianco ha tre punte chiuse in casa e il Nero ha una pedina sulla barra."
+          },
+          "extend": {
+            "body": "Con 6–1, chiudi il punto 7 portandoci una pedina dal 13 e una dall’8.",
+            "title": "Estendi il prime"
           },
           "holding": {
             "body": "Sei indietro nella corsa, ma tieni un'ancora nella casa avversaria — qui sul punto 20. Mantienila, gioca sicuro e aspetta un colpo mentre le sue pedine le passano accanto per tornare a casa."
@@ -631,6 +671,7 @@
         "title": "Piani di gioco"
       }
     },
+    "mastery_detail": "Completa una lezione senza suggerimenti o errori per ottenere tre stelle. Puoi ripeterla per migliorare il risultato.",
     "next_lesson": "Lezione successiva",
     "quiz": {
       "bar": {
@@ -642,7 +683,7 @@
       "bear": {
         "a": "Ogni volta che tiri un 6",
         "b": "Solo dopo aver colpito una pedina scoperta",
-        "c": "Quando tutte le 15 pedine sono nella tua casa",
+        "c": "Quando tutte le tue pedine rimaste sono in casa",
         "prompt": "Quando puoi portare fuori le pedine?"
       },
       "blot": {
@@ -690,6 +731,8 @@
     },
     "replay": "Rivedi",
     "skip_to_play": "Salta e gioca",
+    "stars_earned": "{{stars}} stelle su {{max}}",
+    "start_lesson": "Inizia lezione",
     "step_progress": "Passo {{current}} di {{total}}",
     "subtitle": "Brevi lezioni interattive — poi sei pronto",
     "title": "Impara a giocare"

@@ -370,28 +370,25 @@
   },
   "learn": {
     "back_to_hub": "Todas las lecciones",
+    "chapters": {
+      "foundations": "Los fundamentos",
+      "reading": "Lee el tablero",
+      "stakes": "Sube la apuesta"
+    },
     "continue": "Continuar",
     "feedback": {
+      "find_again": "Prueba otro lugar o toca Pista.",
       "hint_nudge": "¿Necesitas ayuda? Fíjate en las zonas resaltadas.",
       "illegal": "Prueba un punto resaltado o toca Pista.",
       "legal_but_wrong": "En una partida real sería válido, pero aquí prueba la jugada que enseña esta idea.",
-      "move_progress": "Bien: {{done}} de {{needed}} movimientos hechos."
+      "move_progress": "Bien: {{done}} de {{needed}} movimientos hechos.",
+      "undone": "Jugada deshecha. Inténtalo de nuevo."
     },
     "graduation": {
-      "body": "Ya conoces el objetivo, el tablero, cómo funcionan los turnos, cómo golpear y sacar fichas, el recuento de pips y los principales planes de juego. Una comprobación rápida y luego tu primera partida de verdad.",
       "play_cta": "Juega tu primera partida",
       "quiz_done": "¡Perfecto! A jugar.",
       "quiz_title": "Comprobación rápida",
       "quiz_wrong": "No exactamente: prueba otra respuesta.",
-      "recap_1": "Carrera: gana quien saca primero sus 15 fichas",
-      "recap_2": "Tira dos dados; mueve solo a puntos abiertos",
-      "recap_3": "Golpea fichas solas → van a la barra",
-      "recap_4": "Solo se sacan fichas desde tu tablero interior",
-      "recap_5": "Al empezar, cada uno tira un dado: el más alto empieza (si empatan, se repite)",
-      "recap_6": "Recuento de pips: el menor va delante en la carrera",
-      "recap_7": "Elige un plan: carrera, ataque, muralla o retención",
-      "recap_8": "El cubo dobla la apuesta: acepta o rechaza cuando te doblen",
-      "recap_9": "Los encuentros van hasta una puntuación fija; no se dobla en la partida Crawford",
       "title": "Ya estás listo para jugar"
     },
     "hint": "Pista",
@@ -401,15 +398,19 @@
     "home_cta_ready": "Ya estás listo: juega una partida de verdad",
     "home_cta_sub": "Lecciones interactivas para principiantes",
     "lesson_complete": "¡Lección completada!",
+    "lesson_steps_count": "{{count}} pasos",
     "lessons": {
       "app_tools": {
         "steps": {
           "hint": {
             "body": "¿Atascado? Toca Pista para ver en el tablero la mejor jugada del motor. Antes de tirar, también te dice si conviene doblar y, cuando te doblan, si aceptar o rechazar.",
+            "opt_guess": "Probar al azar",
+            "prompt": "Sacaste 3–1. ¿Cómo puedes ver una jugada sugerida antes de confirmar?",
             "title": "Pista"
           },
           "history": {
             "body": "Deshacer anula un movimiento durante tu turno. El historial bajo el tablero recorre cada turno de la partida. Con el modo tutor, también marca tus errores: ?! un despiste, ? un error, ?? un error grave.",
+            "prompt": "Mueve de 8 a 5 y toca Deshacer. Repite de 8 a 5 y termina de 6 a 5.",
             "title": "Deshacer e historial"
           },
           "levels": {
@@ -418,6 +419,7 @@
           },
           "tutor": {
             "body": "Activa el modo tutor en Ajustes y el motor revisará cada jugada y cada decisión del cubo. Tras un error puedes deshacer y reintentar, mantener tu elección o apagar el tutor.",
+            "prompt": "Las flechas naranjas muestran tu jugada. Las verdes muestran cómo golpear y cerrar el punto 5. ¿Qué harías?",
             "title": "Modo tutor"
           }
         },
@@ -426,6 +428,11 @@
       },
       "bearing_off": {
         "steps": {
+          "gate": {
+            "body": "Una ficha blanca sigue fuera de casa. ¿Qué debes hacer antes de sacar fichas?",
+            "opt_bear": "Sacar una ficha ya",
+            "opt_home": "Llevarla a casa"
+          },
           "overshoot": {
             "body": "No hay nada en el punto 5, pero has sacado un 5. Saca la ficha más alta (la del 3). Un número mayor también sirve para sacar una ficha.",
             "hint": "Selecciona el punto 3 y toca la bandeja de salida.",
@@ -459,6 +466,12 @@
             "hint": "Abajo a la derecha: cinco fichas blancas en el punto 6.",
             "praise": "Esa es tu pila de casa: cinco fichas ya esperan en el punto 6, las más cerca de salir. Todas las partidas empiezan así.",
             "title": "Tu pila de casa"
+          },
+          "opening": {
+            "body": "Cada lado tira un dado. ¿Quién juega primero con esta tirada?",
+            "praise": "Quien saca el número más alto juega primero y usa ambos dados. Si hay empate, se vuelve a tirar.",
+            "reroll": "Volver a tirar",
+            "title": "La tirada inicial"
           }
         },
         "subtitle": "Hacia dónde te mueves",
@@ -468,18 +481,25 @@
         "steps": {
           "gammon": {
             "body": "Si sacas tus 15 fichas antes de que tu rival saque alguna, es un gammon: la partida vale el doble del cubo. Si aún tiene una ficha en la barra o en tu tablero interior, como las negras aquí, es un backgammon: el triple.",
+            "opt_play": "Seguir jugando",
+            "prompt": "Las negras aún tienen una ficha en tu casa y no han sacado ninguna. Es probable que ganes un backgammon. ¿Y si rechazarían el redoble?",
             "title": "El gammon cuenta doble"
           },
           "offer": {
             "body": "Antes de tirar, si vas claramente por delante puedes doblar: toca Doblar. La apuesta sube a 2 y tu rival debe responder enseguida. Aquí las blancas llevan mucha ventaja en la carrera, buen momento para doblar.",
+            "praise": "Doblaste antes de tirar. Las negras aceptaron, así que reciben el cubo y la partida vale 2.",
+            "prompt": "Vas por delante en una carrera sin contacto. No hay posibilidad de gammon. ¿Doblar o tirar?",
             "title": "Ofrecer un doble"
           },
           "own": {
             "body": "Quien acepta se queda con el cubo, y solo él puede volver a doblar más tarde, a 4 y luego a 8. Es una ventaja: tu rival ya no puede echarte de la partida con un doble.",
+            "opt_either": "Cualquiera",
+            "prompt": "Las negras aceptaron el último doble y poseen el cubo. ¿Quién puede volver a doblar?",
             "title": "Ser dueño del cubo"
           },
           "take_pass": {
             "body": "Cuando te doblan, Rechazar pierde la partida ya, con la apuesta actual. Aceptar sigue jugando por el doble. Una buena regla: acepta si todavía ganarías al menos 1 partida de cada 4.",
+            "prompt": "Las negras doblaron y les quedan pocas fichas. Tú sigues lejos de casa. ¿Aceptar o pasar?",
             "title": "Aceptar o rechazar"
           },
           "what": {
@@ -497,6 +517,9 @@
             "hint": "Toca la franja vertical entre las mitades izquierda y derecha del tablero.",
             "praise": "Correcto: las fichas golpeadas se quedan en la barra hasta que vuelven a entrar.",
             "title": "La barra"
+          },
+          "blot": {
+            "body": "Una ficha sola es una ficha expuesta. Encuentra la blanca."
           },
           "explain": {
             "body": "Tu rival y tú tenéis 15 fichas cada uno. Dales la vuelta al tablero y sácalas: gana quien termine primero.",
@@ -526,6 +549,9 @@
             "hint": "Toca tu ficha del 8 y luego el punto 5.",
             "praise": "¡Golpe! Esa ficha negra está ahora en la barra.",
             "title": "Golpea el blot"
+          },
+          "priority": {
+            "body": "Las blancas tienen una ficha en la barra y pueden golpear una negra. ¿Qué va primero?"
           }
         },
         "subtitle": "Juego de contacto",
@@ -535,15 +561,20 @@
         "steps": {
           "crawford": {
             "body": "Cuando un jugador se queda por primera vez a un punto de ganar, la siguiente partida es la partida Crawford: nadie puede doblar y el cubo aparece atenuado. Después, vuelve el doblaje.",
+            "opt_leader": "Solo quien va por delante",
+            "prompt": "Las blancas acaban de llegar a 4 en un encuentro a 5. ¿Quién puede doblar en esta partida?",
             "title": "La regla Crawford"
           },
           "dead_cube": {
             "body": "Al final de un encuentro un doble puede no tener sentido: si ganar esta partida ya te da el encuentro, doblar no aporta nada. La aplicación solo te ofrece Tirar los dados y te explica por qué.",
-            "title": "Cuando el cubo no sirve"
+            "praise": "Dobla antes de tirar. Si tu rival acepta, ganar esta partida te da el encuentro.",
+            "prompt": "La partida Crawford ya pasó. A ti te faltan 2 puntos y a tu rival 1. ¿Cuándo conviene doblar?",
+            "title": "Después de Crawford"
           },
           "start": {
             "body": "En Inicio, elige Encuentro, la longitud y si usar la regla Crawford, y empieza. Puedes jugar encuentros contra el ordenador o contra un amigo en el mismo dispositivo.",
-            "title": "Empezar un encuentro"
+            "prompt": "El encuentro va 4 a 4. Usa el 6–1 para sacar tus dos últimas fichas.",
+            "title": "Gana el encuentro"
           },
           "what": {
             "body": "Un encuentro se juega hasta una puntuación fija: 3, 5, 7 puntos o más. Cada partida suma su valor al ganador: el cubo, el doble si es gammon. Quien llega primero a la meta gana el encuentro.",
@@ -598,6 +629,11 @@
           "explain": {
             "body": "El conteo de pips es el total de puntos que tus fichas deben recorrer para salir. Cada ficha cuenta el número de su punto: una ficha en el punto 6 cuenta 6, en el 13 cuenta 13. Súmalas todas y tendrás tu conteo de pips. Menos es mejor: estás más cerca de sacar. En cada partida, el conteo de pips de cada jugador aparece junto a su nombre.",
             "title": "¿Qué es el conteo de pips?"
+          },
+          "race": {
+            "body": "Mueve de 13 a 7 con el 6 y de 8 a 3 con el 5. Observa la cuenta de las blancas.",
+            "praise": "A las blancas les quedan 11 pips menos. Cuentan tanto el 6 como el 5.",
+            "title": "Cambia la cuenta de pips"
           }
         },
         "subtitle": "Aprende a ver quién gana la carrera",
@@ -610,6 +646,10 @@
           },
           "blitz": {
             "body": "Tienes un tablero interior fuerte y tu rival tiene blots o fichas en la barra. ¡Ataca! Golpea cada blot que puedas y cierra los puntos de tu tablero interior. El objetivo es dejar sus fichas atrapadas en la barra mientras sacas las tuyas. Aquí las blancas tienen tres puntos hechos en casa y las negras una ficha en la barra."
+          },
+          "extend": {
+            "body": "Con el 6–1, cierra el punto 7 con una ficha del 13 y otra del 8 para alargar tu prima.",
+            "title": "Alarga la prima"
           },
           "holding": {
             "body": "Vas por detrás en la carrera, pero tienes un ancla en el tablero interior del rival — aquí en el punto 20. Mantenla, juega seguro y espera un tiro mientras sus fichas pasan a su lado camino de casa."
@@ -631,6 +671,7 @@
         "title": "Planes de juego"
       }
     },
+    "mastery_detail": "Gana tres estrellas completando una lección sin pistas ni errores. Puedes repetirla para mejorar tu marca.",
     "next_lesson": "Siguiente lección",
     "quiz": {
       "bar": {
@@ -642,7 +683,7 @@
       "bear": {
         "a": "Siempre que saques un 6",
         "b": "Solo después de golpear un blot",
-        "c": "Cuando tus 15 fichas estén en tu tablero interior",
+        "c": "Cuando todas las fichas que te quedan están en casa",
         "prompt": "¿Cuándo puedes sacar fichas?"
       },
       "blot": {
@@ -690,6 +731,8 @@
     },
     "replay": "Repetir",
     "skip_to_play": "Ir a jugar",
+    "stars_earned": "{{stars}} de {{max}} estrellas",
+    "start_lesson": "Empezar lección",
     "step_progress": "Paso {{current}} de {{total}}",
     "subtitle": "Lecciones cortas e interactivas — y estarás listo",
     "title": "Aprende a jugar"

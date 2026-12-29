@@ -370,28 +370,25 @@
   },
   "learn": {
     "back_to_hub": "Toutes les leçons",
+    "chapters": {
+      "foundations": "Les bases",
+      "reading": "Lire le plateau",
+      "stakes": "Monter les enjeux"
+    },
     "continue": "Continuer",
     "feedback": {
+      "find_again": "Essaie une autre case ou touche Indice.",
       "hint_nudge": "Besoin d'un coup de pouce ? Regardez les zones en surbrillance.",
       "illegal": "Essayez une case en surbrillance, ou touchez Indice.",
       "legal_but_wrong": "Ce coup est permis en vraie partie, mais ici, essayez celui qui illustre cette idée.",
-      "move_progress": "Bien : {{done}} déplacement(s) sur {{needed}}."
+      "move_progress": "Bien : {{done}} déplacement(s) sur {{needed}}.",
+      "undone": "Coup annulé. Réessaie."
     },
     "graduation": {
-      "body": "Tu connais le but, le plateau, le déroulement d’un tour, comment frapper et sortir tes pions, le compte de pips et les grands plans de jeu. Une petite vérification, puis ta première vraie partie.",
       "play_cta": "Jouer ma première partie",
       "quiz_done": "Parfait. À vous de jouer.",
       "quiz_title": "Petite vérification",
       "quiz_wrong": "Pas tout à fait : essayez une autre réponse.",
-      "recap_1": "Course : le premier à sortir ses 15 pions gagne",
-      "recap_2": "Lancez deux dés ; posez-vous seulement sur des cases ouvertes",
-      "recap_3": "Frappez les blots → ils vont sur la barre",
-      "recap_4": "On ne sort des pions que depuis son jan intérieur",
-      "recap_5": "Au début, chacun lance un dé : le plus haut commence (en cas d'égalité, on relance)",
-      "recap_6": "Compte de pips : le plus bas mène la course",
-      "recap_7": "Choisis un plan : course, attaque, muraille ou blocage",
-      "recap_8": "Le videau double l'enjeu : acceptez ou refusez quand on vous double",
-      "recap_9": "Les matchs se jouent jusqu'à un score fixé ; pas de double pendant la partie Crawford",
       "title": "Vous êtes prêt à jouer"
     },
     "hint": "Indice",
@@ -401,15 +398,19 @@
     "home_cta_ready": "Vous êtes prêt : jouez une vraie partie",
     "home_cta_sub": "Leçons interactives pour débutants",
     "lesson_complete": "Leçon terminée !",
+    "lesson_steps_count": "{{count}} étapes",
     "lessons": {
       "app_tools": {
         "steps": {
           "hint": {
             "body": "Bloqué ? Touchez Indice pour voir le meilleur coup du moteur sur le plateau. Avant de lancer, il vous dit aussi s'il faut doubler et, quand on vous double, s'il faut accepter ou refuser.",
+            "opt_guess": "Jouer au hasard",
+            "prompt": "Tu as fait 3–1. Comment voir un coup suggéré avant de jouer ?",
             "title": "Indice"
           },
           "history": {
             "body": "Annuler reprend un déplacement pendant votre tour. L'historique sous le plateau parcourt chaque tour de la partie. Avec le mode tuteur, il marque aussi vos erreurs : ?! une imprécision, ? une erreur, ?? une grosse gaffe.",
+            "prompt": "Joue de 8 à 5 puis touche Annuler. Rejoue de 8 à 5 et termine de 6 à 5.",
             "title": "Annuler et historique"
           },
           "levels": {
@@ -418,6 +419,7 @@
           },
           "tutor": {
             "body": "Activez le mode tuteur dans les Réglages : le moteur vérifie chaque coup et chaque décision de videau. Après une erreur, vous pouvez annuler et réessayer, garder votre choix ou désactiver le tuteur.",
+            "prompt": "Les flèches orange montrent ton coup. Les vertes montrent comment frapper et fermer la case 5. Que ferais-tu ?",
             "title": "Mode tuteur"
           }
         },
@@ -426,6 +428,11 @@
       },
       "bearing_off": {
         "steps": {
+          "gate": {
+            "body": "Un pion blanc est encore hors du jan intérieur. Que faire avant de sortir des pions ?",
+            "opt_bear": "Sortir un pion maintenant",
+            "opt_home": "Le ramener dans le jan intérieur"
+          },
           "overshoot": {
             "body": "Il n'y a rien sur la case 5, mais vous avez fait un 5. Sortez votre pion le plus haut (celui du 3). Un chiffre plus grand permet quand même de sortir.",
             "hint": "Sélectionnez la case 3, puis touchez la zone de sortie.",
@@ -459,6 +466,12 @@
             "hint": "En bas à droite : cinq pions blancs sur la case 6.",
             "praise": "C'est votre pile maison : cinq pions attendent déjà sur la case 6, les plus proches de la sortie. Chaque partie commence ainsi.",
             "title": "Votre pile maison"
+          },
+          "opening": {
+            "body": "Chaque camp lance un dé. Qui joue en premier avec ce jet ?",
+            "praise": "Le dé le plus fort donne le premier tour, joué avec les deux dés. En cas d’égalité, relancez.",
+            "reroll": "Relancer",
+            "title": "Le jet d’ouverture"
           }
         },
         "subtitle": "Dans quel sens vous jouez",
@@ -468,18 +481,25 @@
         "steps": {
           "gammon": {
             "body": "Si vous sortez vos 15 pions avant que l'adversaire en sorte un seul, c'est un gammon : la partie vaut deux fois le videau. S'il a encore un pion sur la barre ou dans votre jan intérieur, comme les noirs ici, c'est un backgammon : trois fois.",
+            "opt_play": "Continuer à jouer",
+            "prompt": "Noir a encore un pion dans ton jan intérieur et n’en a sorti aucun. Tu peux gagner un backgammon. Et si Noir refuse le double ?",
             "title": "Le gammon compte double"
           },
           "offer": {
             "body": "Avant de lancer les dés, si vous êtes nettement devant, vous pouvez doubler : touchez Doubler. L'enjeu passe à 2 et l'adversaire doit répondre tout de suite. Ici les blancs mènent largement la course, un bon moment pour doubler.",
+            "praise": "Tu as doublé avant de lancer. Noir a accepté, reçoit le videau et la partie vaut 2.",
+            "prompt": "Tu mènes dans une course sans contact. Aucun gammon n’est possible. Doubler ou lancer ?",
             "title": "Proposer un double"
           },
           "own": {
             "body": "Celui qui accepte possède le videau, et lui seul pourra redoubler plus tard, à 4, puis 8. C'est un avantage : l'adversaire ne peut plus vous faire abandonner en doublant.",
+            "opt_either": "L’un ou l’autre",
+            "prompt": "Noir a accepté le dernier double et possède le videau. Qui peut redoubler ?",
             "title": "Posséder le videau"
           },
           "take_pass": {
             "body": "Quand on vous double, Refuser perd la partie tout de suite à l'enjeu actuel. Accepter continue pour le double. Bonne règle : acceptez si vous gagnez encore au moins 1 partie sur 4.",
+            "prompt": "Noir a doublé et il ne lui reste que quelques pions. Tes pions sont encore loin. Accepter ou passer ?",
             "title": "Accepter ou refuser"
           },
           "what": {
@@ -497,6 +517,9 @@
             "hint": "Touchez la bande verticale entre les moitiés gauche et droite du plateau.",
             "praise": "Exact : les pions frappés restent sur la barre jusqu'à ce qu'ils rentrent.",
             "title": "La barre"
+          },
+          "blot": {
+            "body": "Un pion seul est un blot. Trouve le blot blanc."
           },
           "explain": {
             "body": "Vous et votre adversaire avez chacun 15 pions. Faites-leur faire le tour du plateau puis sortez-les : le premier qui a fini gagne.",
@@ -526,6 +549,9 @@
             "hint": "Touchez votre pion sur la 8, puis la case 5.",
             "praise": "Frappé ! Ce pion noir est maintenant sur la barre.",
             "title": "Frappez le blot"
+          },
+          "priority": {
+            "body": "Blanc a un pion sur la barre et peut frapper un pion noir. Que faire d’abord ?"
           }
         },
         "subtitle": "Le jeu de contact",
@@ -535,15 +561,20 @@
         "steps": {
           "crawford": {
             "body": "Quand un joueur arrive pour la première fois à un point de la victoire, la partie suivante est la partie Crawford : personne ne peut doubler et le videau est grisé. Ensuite, le double revient.",
+            "opt_leader": "Seulement le joueur en tête",
+            "prompt": "Blanc vient d’atteindre 4 dans un match en 5 points. Qui peut doubler cette partie ?",
             "title": "La règle de Crawford"
           },
           "dead_cube": {
             "body": "En fin de match, un double peut être inutile : si gagner cette partie vous donne déjà le match, doubler n'apporte rien. L'appli ne propose alors que Lancer les dés et vous dit pourquoi.",
-            "title": "Quand le videau ne sert à rien"
+            "praise": "Double avant de lancer. Si ton adversaire accepte, gagner la partie te fait gagner le match.",
+            "prompt": "La partie Crawford est terminée. Il te manque 2 points et il en manque 1 à ton adversaire. Quand doubler ?",
+            "title": "Après Crawford"
           },
           "start": {
             "body": "Sur l'accueil, choisissez Match, la longueur et la règle de Crawford ou non, puis lancez. Les matchs se jouent contre l'ordinateur ou contre un ami sur le même appareil.",
-            "title": "Lancer un match"
+            "prompt": "Le score est de 4 à 4. Utilise 6–1 pour sortir tes deux derniers pions.",
+            "title": "Gagne le match"
           },
           "what": {
             "body": "Un match se joue jusqu'à un score fixé : 3, 5, 7 points ou plus. Chaque partie rapporte sa valeur au gagnant : le videau, doublé pour un gammon. Le premier à atteindre l'objectif gagne le match.",
@@ -598,6 +629,11 @@
           "explain": {
             "body": "Le compte des pips, c'est le nombre total de cases que vos pions doivent encore parcourir pour sortir. Chaque pion compte le numéro de sa case : un pion sur la case 6 compte 6, sur la case 13 compte 13. Additionnez-les tous : c'est votre compte de pips. Plus il est bas, mieux c'est : vous êtes plus près de la sortie. Pendant chaque partie, le compte de chaque joueur s'affiche à côté de son nom.",
             "title": "Qu'est-ce que le compte des pips ?"
+          },
+          "race": {
+            "body": "Joue le 6 de 13 à 7 et le 5 de 8 à 3. Observe le compte de Blanc pendant les déplacements.",
+            "praise": "Il reste 11 pips de moins à Blanc. Le 6 et le 5 comptent tous les deux.",
+            "title": "Fais évoluer le compte de pips"
           }
         },
         "subtitle": "Savoir qui gagne la course",
@@ -610,6 +646,10 @@
           },
           "blitz": {
             "body": "Votre jan intérieur est solide et l'adversaire a des blots ou des pions sur la barre. Attaquez ! Frappez tous les blots possibles et fermez les cases de votre jan intérieur. Le but : garder ses pions bloqués sur la barre pendant que vous sortez les vôtres. Ici, les Blancs ont fait trois cases dans leur jan et les Noirs ont un pion sur la barre."
+          },
+          "extend": {
+            "body": "Avec 6–1, ferme la case 7 en y amenant un pion de 13 et un de 8. Ta prime gagne une case.",
+            "title": "Prolonge la prime"
           },
           "holding": {
             "body": "Vous êtes en retard dans la course, mais vous tenez une ancre dans le jan intérieur adverse — ici sur le point 20. Gardez-la, jouez prudemment et attendez un tir quand ses pions passent devant pour rentrer."
@@ -631,6 +671,7 @@
         "title": "Plans de jeu"
       }
     },
+    "mastery_detail": "Termine une leçon sans indice ni erreur pour gagner trois étoiles. Rejoue-la pour améliorer ton résultat.",
     "next_lesson": "Leçon suivante",
     "quiz": {
       "bar": {
@@ -642,7 +683,7 @@
       "bear": {
         "a": "Chaque fois que vous faites un 6",
         "b": "Seulement après avoir frappé un blot",
-        "c": "Quand vos 15 pions sont dans votre jan intérieur",
+        "c": "Quand tous tes pions restants sont dans ton jan intérieur",
         "prompt": "Quand pouvez-vous sortir vos pions ?"
       },
       "blot": {
@@ -690,6 +731,8 @@
     },
     "replay": "Revoir",
     "skip_to_play": "Passer et jouer",
+    "stars_earned": "{{stars}} étoiles sur {{max}}",
+    "start_lesson": "Commencer la leçon",
     "step_progress": "Étape {{current}} sur {{total}}",
     "subtitle": "Courtes leçons interactives — puis vous êtes prêt",
     "title": "Apprendre à jouer"
