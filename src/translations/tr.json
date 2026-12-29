@@ -829,6 +829,11 @@
     "win_rate": "Kazanma oranı",
     "won": "Kazanılan"
   },
+  "tabs": {
+    "learn": "Öğren",
+    "play": "Oyna",
+    "you": "Sen"
+  },
   "timer": {
     "active": "Çalışıyor",
     "black": "Siyah",

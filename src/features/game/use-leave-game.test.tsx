@@ -120,3 +120,15 @@ it('does not finish on web when there is no session (missing-state redirect)', a
     Platform.OS = original;
   }
 });
+
+it('returns a practice game to Learn without changing how it saves', () => {
+  jest.mocked(useRoute).mockReturnValue({ key: 'game-route', params: { origin: '/learn' } } as ReturnType<typeof useRoute>);
+  const { result: provider } = renderHook(() => useGameProviderValue(true));
+  act(() => provider.current.startFromPosition(createPositionState({ useStandardSetup: true, mode: 'vs-human' })));
+  const { result } = renderHook(() => useLeaveGame(), {
+    wrapper: ({ children }) => <GameContext value={provider.current}>{children}</GameContext>,
+  });
+  act(() => result.current.leaveGame());
+  expect(router.replace).toHaveBeenLastCalledWith('/learn');
+  expect(loadPersistedSession()?.state.mode).toBe('vs-human');
+});

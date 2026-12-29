@@ -1,7 +1,6 @@
 import type { GameStats } from '@/lib/game/stats';
 import { emptyStats, recordResult } from '@/lib/game/stats';
 import { cleanup, render, screen } from '@/lib/test-utils';
-import { HomeStatsLink } from './home-stats-link';
 import { StatsScreen } from './stats-screen';
 
 let mockStats: GameStats = emptyStats();
@@ -42,24 +41,5 @@ describe('stats screen', () => {
     expect(screen.getByTestId('stats-share-streak')).toBeTruthy();
     expect(screen.getByTestId('stats-pass-and-play')).toBeTruthy();
     expect(screen.getByText('Black won')).toBeTruthy();
-  });
-});
-
-describe('home stats link', () => {
-  it('stays hidden until a game is finished', () => {
-    render(<HomeStatsLink />);
-    expect(screen.queryByTestId('home-stats-link')).toBeNull();
-  });
-
-  it('summarizes the record against the computer', () => {
-    mockStats = withGames();
-    render(<HomeStatsLink />);
-    expect(screen.getByText('Won 3 of 4')).toBeTruthy();
-  });
-
-  it('reads the win streak to screen readers, not just the badge', () => {
-    mockStats = withGames();
-    render(<HomeStatsLink />);
-    expect(screen.getByTestId('home-stats-link').props.accessibilityLabel).toContain('Win streak: 2');
   });
 });

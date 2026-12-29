@@ -829,6 +829,11 @@
     "win_rate": "승률",
     "won": "승리"
   },
+  "tabs": {
+    "learn": "배우기",
+    "play": "플레이",
+    "you": "나"
+  },
   "timer": {
     "active": "진행 중",
     "black": "흑",

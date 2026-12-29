@@ -53,7 +53,7 @@ export function LearnHubScreen() {
       onReplace: () => {
         enableBeginnerGameAids();
         startGame('vs-computer');
-        router.replace('/game');
+        router.replace({ pathname: '/game', params: { origin: '/learn' } });
       },
     });
   }, [posthog, startGame, state]);

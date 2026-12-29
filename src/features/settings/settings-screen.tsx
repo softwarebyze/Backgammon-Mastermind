@@ -1,4 +1,3 @@
-import Feather from '@expo/vector-icons/Feather';
 import Env from 'env';
 import { router } from 'expo-router';
 import { usePostHog } from 'posthog-react-native';
@@ -29,23 +28,15 @@ import { SettingsItem } from './components/settings-item';
 import { DeveloperItem } from './developer-item';
 import { isDeveloperToolsEnabled } from './developer-tools-gate';
 
-function GeneralSection({ iconColor }: { iconColor: string }) {
+function GeneralSection() {
   return (
     <SettingsContainer title="settings.general">
       <LanguageItem />
-      <SettingsItem text="positions.title" onPress={() => router.push('/position')} />
-      <SettingsItem text="timer.title" testID="settings-timer" onPress={() => router.push('/timer')} />
-      <SettingsItem
-        text="stats.home_cta"
-        icon={<Feather name="bar-chart-2" size={20} color={iconColor} />}
-        testID="settings-stats"
-        onPress={() => router.push('/stats')}
-      />
     </SettingsContainer>
   );
 }
 
-/** Present app preferences and links to standalone tools using the current language and platform layout. */
+/** Present app preferences and support links using the current language and platform layout. */
 export function SettingsScreen() {
   const posthog = usePostHog();
   const { insets } = useLayoutMetrics();
@@ -75,7 +66,7 @@ export function SettingsScreen() {
         ]}
       >
         <View className="px-4" style={styles.page}>
-          <GeneralSection iconColor={iconColor} />
+          <GeneralSection />
 
           <GameSettingsSection showHints />
 

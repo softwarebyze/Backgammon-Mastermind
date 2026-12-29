@@ -829,6 +829,11 @@
     "win_rate": "Percentuale di vittorie",
     "won": "Vinte"
   },
+  "tabs": {
+    "learn": "Impara",
+    "play": "Gioca",
+    "you": "Tu"
+  },
   "timer": {
     "active": "In corso",
     "black": "Nero",
