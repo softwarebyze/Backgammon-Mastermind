@@ -7,6 +7,11 @@ import { useGame } from '@/features/game/use-game';
 import { savePersistedSession } from '@/lib/game/persistence';
 import { hapticLight } from '@/lib/haptics';
 
+// The game screen and the cube tutor overlay each call useLeaveGame, so one
+// exit can unmount two copies of the hook. Share which removals were already
+// handled so an exit saves and reports game_exited once.
+const handledRemovals = new Set<string>();
+
 export function useLeaveGame() {
   const posthog = usePostHog();
   const navigation = useNavigation();
@@ -38,25 +43,36 @@ export function useLeaveGame() {
   useEffect(() => {
     mounted.current = true;
     const routeKey = route.key;
+    handledRemovals.delete(routeKey);
     return () => {
       mounted.current = false;
       // Strict Mode replays effects on mount; defer until that replay settles.
       void Promise.resolve().then(() => {
-        if (mounted.current || Platform.OS !== 'web' || allowLeaveRef.current)
+        if (mounted.current || Platform.OS !== 'web')
           return;
-        const stillPresent = navigation.getState()?.routes.some(r => r.key === routeKey) ?? false;
-        if (!stillPresent && stateRef.current)
-          finishOnRemove.current();
+        // The game index lives in the nested /game stack, which keeps its own
+        // routes after the root stack pops `game`. The root stack is the one
+        // that drops the route, so ask it whether this screen is still there.
+        let root = navigation;
+        while (root.getParent())
+          root = root.getParent()!;
+        const stillPresent = root.getState()?.routes.some(r =>
+          r.key === routeKey || r.state?.routes?.some(c => c.key === routeKey)) ?? false;
+        if (stillPresent || !stateRef.current || handledRemovals.has(routeKey))
+          return;
+        handledRemovals.add(routeKey);
+        finishOnRemove.current();
       });
     };
   }, [navigation, route.key]);
 
   const leaveGame = useCallback(() => {
     finishGame();
+    handledRemovals.add(route.key);
     allowLeaveRef.current = true;
     hapticLight();
     router.replace('/');
-  }, [finishGame]);
+  }, [finishGame, route.key]);
 
   const handleBackPress = useCallback(() => {
     leaveGame();
